@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="neo-b">
+<html lang="ar" dir="rtl" class="neo-b" id="mp">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2738,6 +2738,312 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 .mist-sec{font-size:11.5px;color:var(--mut);margin-top:8px;text-align:right}
 .mist-page{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.02em;margin-top:3px;text-align:right}
 .mist-empty{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:4px auto 12px;background:var(--paper2);border:1px solid var(--line2);color:var(--teal)}
+
+/* ============================================================
+   v3 — the new shell on the old themes.
+   Three original palettes untouched (ورق الغابة, أزرق ماسي, نار),
+   one added theme (زجاج داكن), and the calmer structure on top.
+   ============================================================ */
+
+/* ---------- 1. the shared rhythm ---------- */
+html{
+  --r:22px; --r2:16px; --r3:12px;
+  --sh:0 10px 28px rgba(20,40,32,.07);
+  --sh2:0 2px 10px rgba(20,40,32,.05);
+  --pad:20px;
+  --navbg:#FBFCF8;
+  --navon:rgba(30,92,67,.10);
+}
+html#mp.neo-b body{ color:var(--ink) !important }
+html#mp.neo-b body .app{ background:transparent !important; padding:0 18px calc(104px + var(--safeb)) !important; max-width:720px }
+
+/* type: calmer scale, one display face per theme */
+html#mp.neo-b body h1{ font-size:26px; line-height:1.28; letter-spacing:-.2px }
+html#mp.neo-b body h2{ font-size:20px; line-height:1.35 }
+html#mp.neo-b body h3{ font-size:17px }
+html#mp.neo-b body .mut{ color:var(--mut) !important }
+html#mp.neo-b body .mut2{ color:var(--mut2) !important }
+
+/* section heads: a quiet label, no rules */
+html#mp.neo-b body .sechead{ border:0 !important; box-shadow:none !important; background:none !important;
+  margin:28px 0 12px !important; padding:0 !important; display:flex; align-items:baseline; justify-content:space-between; gap:10px }
+html#mp.neo-b body .sechead h3{ font-size:13px !important; font-weight:700; letter-spacing:.4px; color:var(--mut) !important; text-transform:none }
+html#mp.neo-b body .sechead .link{ font-size:12.5px; color:var(--teal) !important; font-weight:700 }
+
+/* cards: soft, borderless, generous */
+html#mp.neo-b body .card{ background:var(--panel) !important; border:1px solid var(--line2) !important;
+  border-radius:var(--r) !important; padding:20px !important; box-shadow:var(--sh) !important }
+html#mp.neo-b body .card.tight{ padding:16px !important }
+html#mp.neo-b body .card + .card{ margin-top:14px !important }
+html#mp.neo-b body .hr{ background:var(--line) !important; margin:16px 0 !important }
+
+/* buttons: pills, one filled action per screen */
+html#mp.neo-b body .btn{ border-radius:999px !important; padding:11px 18px !important; font-size:14px !important;
+  font-weight:700 !important; border:1px solid var(--line2) !important; background:var(--panel2) !important; color:var(--ink) !important;
+  box-shadow:none !important; transition:transform .12s ease, background .15s ease }
+html#mp.neo-b body .btn:active{ transform:scale(.98) }
+html#mp.neo-b body .btn.primary{ background:var(--teal) !important; border-color:var(--teal) !important; color:var(--onacc) !important;
+  box-shadow:0 10px 22px rgba(0,0,0,.14) !important }
+html#mp.neo-b body .btn.ghost{ background:transparent !important }
+html#mp.neo-b body .btn.sm{ padding:8px 14px !important; font-size:12.5px !important }
+html#mp.neo-b body .btn.danger{ background:rgba(169,50,38,.10) !important; border-color:rgba(169,50,38,.35) !important; color:var(--rose) !important }
+
+/* tags and chips: quiet pills */
+html#mp.neo-b body .tag{ border-radius:999px !important; padding:3px 10px !important; font-size:11px !important;
+  border:1px solid var(--line2) !important; background:var(--panel2) !important; color:var(--mut) !important }
+html#mp.neo-b body .tag.em, html#mp.neo-b body .tag.cy{ background:var(--tint) !important; color:var(--teal) !important; border-color:transparent !important }
+html#mp.neo-b body .tag.amb{ background:var(--tintwarm) !important; color:var(--amb) !important; border-color:transparent !important }
+html#mp.neo-b body .tag.rose{ background:var(--tintbad) !important; color:var(--rose) !important; border-color:transparent !important }
+
+/* the top bar: a whisper, not a rule */
+html#mp.neo-b body .topbar{ background:transparent !important; border-bottom:0 !important; padding:18px 0 10px !important; backdrop-filter:none !important }
+html#mp.neo-b body .logo{ width:36px; height:36px; border-radius:12px !important; border:0 !important; background:var(--teal) !important; color:var(--onacc) !important; font-size:17px }
+html#mp.neo-b body .bt1{ font-size:16px; letter-spacing:.1px }
+html#mp.neo-b body .bt2{ font-size:9.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--mut2) !important }
+html#mp.neo-b body .iconbtn{ border-radius:14px !important; border:1px solid var(--line2) !important; background:var(--panel) !important; color:var(--ink) !important; box-shadow:var(--sh2) !important }
+
+/* home hero: the one card that carries the mood */
+html#mp.neo-b body .hero{ background:var(--herobg) !important; border:1px solid var(--line2) !important; border-radius:26px !important;
+  padding:24px !important; box-shadow:var(--sh) !important; position:relative; overflow:hidden }
+html#mp.neo-b body .hero .kicker{ font-size:10.5px !important; letter-spacing:1.6px !important; text-transform:uppercase; color:var(--mut2) !important; font-weight:700 }
+html#mp.neo-b body .hero h1{ font-size:27px !important; margin:10px 0 8px !important; color:var(--ink) !important }
+html#mp.neo-b body .hero p{ font-size:13.5px !important; color:var(--mut) !important; line-height:1.75 }
+html#mp.neo-b body .hero .ringwrap{ border-top:1px solid var(--line) !important; margin-top:20px !important; padding-top:18px !important }
+html#mp.neo-b body .ring{ width:86px; height:86px }
+html#mp.neo-b body .ring:before{ background:var(--paper) !important }
+html#mp.neo-b body .ring span{ font-size:15px }
+
+/* stats and quick actions */
+html#mp.neo-b body .stat{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:14px 14px !important; box-shadow:var(--sh2) !important }
+html#mp.neo-b body .stat .n{ font-size:20px !important; letter-spacing:-.4px }
+html#mp.neo-b body .stat .l{ font-size:10.5px !important; letter-spacing:.2px; color:var(--mut2) !important }
+html#mp.neo-b body .qact{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:14px !important; box-shadow:var(--sh2) !important; margin-bottom:10px }
+html#mp.neo-b body .qact .ic{ width:38px; height:38px; border-radius:12px !important; background:var(--tint) !important; border:0 !important; color:var(--teal) !important }
+html#mp.neo-b body .qact .t1{ font-size:14.5px; font-weight:700 }
+html#mp.neo-b body .qact .t2{ font-size:11.5px; color:var(--mut2) !important; margin-top:2px }
+html#mp.neo-b body .savedline{ font-size:11px; color:var(--mut2) !important }
+
+/* subject tiles */
+html#mp.neo-b body .subjtile{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  box-shadow:var(--sh2) !important; padding:16px !important }
+html#mp.neo-b body .stname{ font-size:14.5px; font-weight:700 }
+html#mp.neo-b body .stpct{ color:var(--mut2) !important }
+
+/* chooser cells and the all-questions row */
+html#mp.neo-b body .pickcell{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  box-shadow:var(--sh2) !important; padding:16px !important }
+html#mp.neo-b body .pc-name{ font-size:14.5px; font-weight:700 }
+html#mp.neo-b body .pc-bar{ background:var(--panel2) !important }
+html#mp.neo-b body .allq{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  box-shadow:var(--sh2) !important; padding:16px !important }
+html#mp.neo-b body .aq-t{ font-size:15px; font-weight:700 }
+html#mp.neo-b body .aq-n{ color:var(--mut2) !important }
+
+/* the question card: room to breathe, comfortable measure */
+html#mp.neo-b body .qstem{ font-family:var(--qserif) !important; font-size:17px !important; line-height:1.6 !important;
+  font-weight:600 !important; color:var(--ink) !important; margin:14px 0 18px !important; letter-spacing:0 }
+html#mp.neo-b body .opt{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:15px 16px !important; font-size:15px !important; line-height:1.5 !important; color:var(--ink) !important;
+  box-shadow:var(--sh2) !important; margin-bottom:10px }
+html#mp.neo-b body .opt .k, html#mp.neo-b body .opt .ltr{ color:var(--mut2) }
+html#mp.neo-b body .opt.correct{ background:var(--tint) !important; border-color:var(--teal) !important; color:var(--ink) !important }
+html#mp.neo-b body .opt.wrong{ background:var(--tintbad) !important; border-color:var(--rose) !important }
+html#mp.neo-b body .expl{ background:var(--tint) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:16px !important; font-size:14px !important; line-height:1.7 !important; color:var(--ink) !important; box-shadow:none !important }
+html#mp.neo-b body .expl.bad{ background:var(--tintbad) !important }
+html#mp.neo-b body .expl-page{ color:var(--teal) !important; opacity:.85 }
+html#mp.neo-b body .qcount, html#mp.neo-b body .timer{ color:var(--mut2) !important }
+html#mp.neo-b body .qhead{ border:0 !important }
+
+/* the bottom bar: one floating pill */
+html#mp.neo-b body .nav{ left:14px !important; right:14px !important; bottom:calc(12px + var(--safeb)) !important; max-width:692px;
+  border:1px solid var(--line2) !important; border-radius:26px !important; background:var(--navbg) !important;
+  box-shadow:0 14px 34px rgba(10,25,20,.14) !important; padding:8px 8px !important;
+  -webkit-backdrop-filter:blur(20px) saturate(150%); backdrop-filter:blur(20px) saturate(150%) }
+html#mp.neo-b body .navbtn{ border-radius:18px !important; padding:7px 2px !important; font-size:10px !important; gap:4px !important;
+  color:var(--mut2) !important; letter-spacing:.1px }
+html#mp.neo-b body .navbtn .ic-svg{ width:20px; height:20px }
+html#mp.neo-b body .navbtn.on{ background:var(--navon) !important; color:var(--teal) !important }
+html#mp.neo-b body .navbtn.on span{ opacity:1 }
+
+/* toast + modal in the same language */
+html#mp.neo-b body .toast{ border-radius:999px !important; border:0 !important; background:var(--ink) !important; color:var(--paper) !important;
+  padding:11px 18px !important; box-shadow:0 12px 30px rgba(0,0,0,.22) !important }
+html#mp.neo-b body .modal{ background:rgba(10,20,18,.5) !important; backdrop-filter:blur(6px) }
+html#mp.neo-b body .modal-card{ border-radius:26px 26px 0 0 !important; border:0 !important; background:var(--paper) !important;
+  padding:22px 18px calc(22px + var(--safeb)) !important; box-shadow:0 -12px 40px rgba(0,0,0,.18) !important }
+
+/* mistakes rows keep the new card rhythm */
+html#mp.neo-b body .mistrow{ padding:18px !important }
+
+
+/* ---------- 2b. the bridge: the old themes keep their own colours ---------- */
+/* every tint below is derived from that theme's own accent, so nothing here
+   repaints ورق الغابة, أزرق ماسي or نار — it only gives the new shell the
+   variables it expects. */
+html#mp.neo-b{
+  --r:18px; --r2:13px; --r3:10px; --pad:20px;
+  --tint:rgba(11,93,82,.10); --tintbad:rgba(179,50,76,.09); --tintwarm:rgba(75,111,168,.12);
+  --onacc:#F7FBF0;
+  --herobg:linear-gradient(160deg,#F7FBF0 0%,#EAF2DC 100%);
+  --qserif:var(--serif);
+  --navbg:#F1F6E9; --navon:rgba(11,93,82,.10);
+  --ringin:#F7FBF0; --track:rgba(40,74,48,.14);
+  --sh:0 10px 28px rgba(24,44,30,.08); --sh2:0 2px 10px rgba(24,44,30,.05);
+}
+html#mp.neo-b[data-theme="dark"]{
+  --tint:rgba(76,155,255,.14); --tintbad:rgba(255,124,147,.12); --tintwarm:rgba(156,200,255,.14);
+  --onacc:#08152E;
+  --herobg:linear-gradient(160deg,#10264F 0%,#0C1E45 100%);
+  --navbg:#10264F; --navon:rgba(76,155,255,.18);
+  --ringin:#10264F; --track:rgba(140,190,255,.22);
+  --sh:0 12px 30px rgba(0,0,0,.45); --sh2:0 2px 10px rgba(0,0,0,.35);
+}
+html#mp.neo-b[data-theme="fire"]{
+  --tint:rgba(255,194,74,.14); --tintbad:rgba(255,61,90,.12); --tintwarm:rgba(255,179,71,.14);
+  --onacc:#1A0D08;
+  --herobg:linear-gradient(160deg,#210B0C 0%,#170708 100%);
+  --navbg:#1B0809; --navon:rgba(255,194,74,.16);
+  --ringin:#210B0C; --track:rgba(255,150,80,.22);
+  --sh:0 12px 30px rgba(0,0,0,.5); --sh2:0 2px 10px rgba(0,0,0,.4);
+}
+
+/* ---------- 6. minimal glass, dark ground ---------- */
+html#mp.neo-b[data-theme="glassdark"]{
+  --paper:#070B14; --panel:rgba(255,255,255,.075); --panel2:rgba(255,255,255,.11);
+  --ink:#E9EFFA; --mut:#9DAEC6; --mut2:#7488A3;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+  --teal:#7FB2FF; --teal2:#9BC4FF; --rose:#FF9A93; --amb:#E9C46A;
+  --tint:rgba(127,178,255,.12); --tintbad:rgba(255,154,147,.12); --tintwarm:rgba(233,196,106,.14);
+  --onacc:#06101F;
+  --herobg:linear-gradient(150deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 100%);
+  --qserif:"Noto Naskh Arabic","Amiri",Georgia,serif;
+  --navbg:rgba(14,20,34,.76); --navon:rgba(127,178,255,.16); --ringin:#0B1220; --track:rgba(255,255,255,.12);
+  --sh:0 20px 46px rgba(0,0,0,.5); --sh2:0 6px 18px rgba(0,0,0,.35);
+}
+html#mp.neo-b[data-theme="glassdark"] body{ background:
+  radial-gradient(58% 42% at 6% -6%, #2E2A6B 0%, rgba(46,42,107,0) 62%),
+  radial-gradient(52% 40% at 99% 4%, #16405F 0%, rgba(22,64,95,0) 64%),
+  radial-gradient(75% 45% at 50% 104%, #131B3A 0%, rgba(19,27,58,0) 66%),
+  linear-gradient(180deg,#070A16 0%,#04060D 100%) !important }
+html#mp.neo-b[data-theme="glassdark"] body .card,
+html#mp.neo-b[data-theme="glassdark"] body .qact,
+html#mp.neo-b[data-theme="glassdark"] body .stat,
+html#mp.neo-b[data-theme="glassdark"] body .pickcell,
+html#mp.neo-b[data-theme="glassdark"] body .subjtile,
+html#mp.neo-b[data-theme="glassdark"] body .allq,
+html#mp.neo-b[data-theme="glassdark"] body .opt,
+html#mp.neo-b[data-theme="glassdark"] body .hero,
+html#mp.neo-b[data-theme="glassdark"] body .expl{
+  -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 20px 46px rgba(0,0,0,.5) !important }
+html#mp.neo-b[data-theme="glassdark"] body .nav{ box-shadow:0 18px 40px rgba(0,0,0,.6) !important }
+
+/* ---------- 8. readability floor on a phone ---------- */
+@media (max-width:420px){
+  html#mp.neo-b body .app{ padding:0 16px calc(104px + var(--safeb)) !important }
+  html#mp.neo-b body .card{ padding:18px !important }
+  html#mp.neo-b body .qstem{ font-size:16.5px !important }
+  html#mp.neo-b body .opt{ font-size:14.5px !important }
+  html#mp.neo-b body .navbtn{ font-size:9.5px !important }
+}
+
+/* ---------- 9. the small things the old sheet still paints ---------- */
+html#mp.neo-b body .sechead::before,
+html#mp.neo-b body .sechead::after,
+html#mp.neo-b body .sechead h3::before,
+html#mp.neo-b body .sechead h3::after{ display:none !important; content:none !important; background:none !important }
+html#mp.neo-b body .grid3{ display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:10px !important; margin-top:18px !important }
+html#mp.neo-b body .grid2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px !important }
+html#mp.neo-b body #nav{ background-color:var(--navbg) !important; border:1px solid var(--line2) !important }
+html#mp.neo-b body .hero .cta{ display:flex !important; gap:10px !important; margin-top:20px !important }
+html#mp.neo-b body .hero .cta .btn{ flex:1 1 auto; width:auto !important }
+html#mp.neo-b body .hero .cta .btn.wide{ width:auto !important; margin-top:0 !important }
+html#mp.neo-b body .subjgrid{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:12px !important }
+html#mp.neo-b body .savedline{ margin-top:14px !important }
+html#mp.neo-b body .hero .ringwrap{ display:flex !important; align-items:center !important; gap:18px !important }
+html#mp.neo-b body .hero .ringwrap .grow{ text-align:right }
+
+/* ---------- 10. accents the old sheet hardcoded ---------- */
+html#mp.neo-b body .hero h1 .two{ color:var(--teal) !important; font-style:normal }
+html#mp.neo-b body .hero h1{ color:var(--ink) !important; font-family:var(--qserif) !important }
+html#mp.neo-b body .ring,
+html#mp.neo-b body .hero .ring{ background:conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line2) 0) !important;
+  width:84px !important; height:84px !important; border:0 !important; box-shadow:none !important }
+html#mp.neo-b body .ring::before,
+html#mp.neo-b body .ring::after,
+html#mp.neo-b body .hero .ring::after{ background:var(--ringin) !important; border:0 !important }
+html#mp.neo-b body .ring span,
+html#mp.neo-b body .hero .ring span{ color:var(--ink) !important; font-family:var(--mono) !important; font-size:15px !important }
+html#mp.neo-b body .statrow{ display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:0 !important;
+  padding:18px 8px !important; margin-top:18px !important }
+html#mp.neo-b body .statrow .sc{ text-align:center; padding:0 8px; position:relative }
+html#mp.neo-b body .statrow .sc + .sc::before{ content:""; position:absolute; inset-inline-start:0; top:6px; bottom:6px; width:1px; background:var(--line) }
+html#mp.neo-b body .statrow .n{ font-family:var(--mono); font-size:22px; font-weight:700; color:var(--ink); line-height:1.2; letter-spacing:-.5px }
+html#mp.neo-b body .statrow .l{ font-size:10.5px; color:var(--mut2); margin-top:5px; line-height:1.35 }
+html#mp.neo-b body .subjtile .stname{ font-family:var(--sans) !important }
+html#mp.neo-b body .hero .cta{ flex-wrap:nowrap !important }
+html#mp.neo-b body .hero .cta .btn{ white-space:nowrap; font-size:13.5px !important; padding:11px 14px !important }
+html#mp.neo-b body .hero .cta .btn.primary{ flex:1.2 1 0 }
+html#mp.neo-b body .hero .cta .btn.ghost{ flex:1 1 0; background:transparent !important; border-color:var(--line2) !important; color:var(--ink) !important }
+
+/* ---------- 12. the surfaces the old sheet still tints ---------- */
+html#mp.neo-b body .qcard{ background:var(--panel) !important; border:1px solid var(--line2) !important;
+  border-radius:var(--r) !important; box-shadow:var(--sh) !important }
+html#mp.neo-b body .qcard .qhead{ background:transparent !important; border:0 !important }
+html#mp.neo-b body .expl .h{ color:var(--teal) !important; font-family:var(--qserif) !important; font-size:14px !important;
+  display:flex !important; flex-wrap:wrap !important; align-items:baseline !important; gap:6px !important }
+html#mp.neo-b body .expl.bad .h{ color:var(--rose) !important }
+html#mp.neo-b body .expl .h .ans{ font-weight:800 }
+html#mp.neo-b body .qprior{ background:var(--tintbad) !important; border-color:transparent !important; color:var(--rose) !important }
+html#mp.neo-b body .qprior.ok{ background:var(--tint) !important; color:var(--teal) !important }
+html#mp.neo-b body .opt .k{ background:var(--panel2) !important; color:var(--mut2) !important; border:0 !important }
+html#mp.neo-b body .opt.correct .k{ background:var(--teal) !important; color:var(--onacc) !important }
+html#mp.neo-b body .opt.wrong .k{ background:var(--rose) !important; color:#fff !important }
+html#mp.neo-b body .qbar, html#mp.neo-b body .qprog{ background:var(--line2) !important }
+html#mp.neo-b body .qbar i, html#mp.neo-b body .qprog i{ background:var(--teal) !important }
+
+html#mp.neo-b[data-theme="glassdark"]{
+  --qserif:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+}
+
+/* ---------- 13. pills and answer colour in the wrong state ---------- */
+html#mp.neo-b body .qprior{ display:inline-flex !important; width:auto !important; align-self:flex-end !important;
+  margin-inline-start:auto !important; border-radius:999px !important; padding:4px 12px !important;
+  font-size:11.5px !important; font-weight:700 }
+html#mp.neo-b body .expl.bad .h .ans{ color:var(--teal) !important }
+html#mp.neo-b body .expl.bad .h .lbl{ color:var(--rose) !important }
+
+/* ---------- 14. the ring reads in every theme ---------- */
+html#mp.neo-b body .ring,
+html#mp.neo-b body .hero .ring{ background:conic-gradient(var(--teal) calc(var(--p) * 1%), var(--track) 0) !important }
+html#mp.neo-b body .ring span,
+html#mp.neo-b body .hero .ring span{ color:var(--ink) !important; opacity:1 !important; text-shadow:none !important }
+html#mp.neo-b body .subjtile .stname{ font-family:var(--sans) !important; font-weight:700 !important; letter-spacing:0 !important }
+html#mp.neo-b body .subjtile .sticon{ color:var(--teal) !important }
+
+/* ---------- 16. tiles and locked badges follow the theme ---------- */
+html#mp.neo-b body .navtile{ background:var(--panel) !important; border:1px solid var(--line2) !important;
+  border-radius:var(--r2) !important; box-shadow:var(--sh2) !important; color:var(--ink) !important }
+html#mp.neo-b body .nticon{ background:var(--tint) !important; border:0 !important; border-radius:12px !important }
+html#mp.neo-b body .nticon .ic-svg{ stroke:var(--teal) !important }
+html#mp.neo-b body .ntlabel{ color:var(--ink) !important; font-weight:700 }
+html#mp.neo-b body .ach-locked{ background:var(--panel2) !important; color:var(--mut) !important }
+html#mp.neo-b body .ach-locked .mut2{ color:var(--mut2) !important }
+html#mp.neo-b body #nav, html#mp.neo-b body .nav{ transition:box-shadow .26s ease, transform .26s ease !important }
+
+/* the pill nav takes its theme colour at once, no fade from the old theme */
+html#mp.neo-b body #nav, html#mp.neo-b body .nav{
+  transition:box-shadow .26s cubic-bezier(.22,.61,.36,1), transform .26s cubic-bezier(.22,.61,.36,1) !important }
+
+/* the hero's two actions stack instead of overflowing the card */
+html#mp.neo-b body .hero .cta{ flex-wrap:wrap !important; gap:10px !important }
+html#mp.neo-b body .hero .cta .btn{ flex:1 1 100% !important; width:100% !important; white-space:normal !important;
+  font-size:14px !important; padding:12px 16px !important }
+html#mp.neo-b body .hero .cta .btn{ order:2 }
+html#mp.neo-b body .hero .cta .btn.primary{ order:1 }
 </style>
 </head>
 <body>
@@ -2778,8 +3084,8 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="9948d63a";</script>
-<script src="data.js?v=9948d63a"></script>
+<script>window.__BUILD="44803781";</script>
+<script src="data.js?v=44803781"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3201,10 +3507,10 @@ function renderHome(){
   h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% خلصت · حافظ على السلسلة');
   h.push('<div class="cta"><button class="btn primary" onclick="'+(S.lastQ?"resumeQuestion()":"startDaily()")+'">كمّل من حيث وقفت</button><button class="btn wide mt" onclick="startDaily()">جلسة النهاردة (٢٠ سؤال)</button></div></div></div></div>');
 
-  h.push('<div class="grid3 mt">');
-  h.push('<div class="stat"><div class="n">'+m.seen+'</div><div class="l">أسئلة محلولة من '+m.total+'</div></div>');
-  h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">نسبة الصح</div></div>');
-  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
+  h.push('<div class="card statrow">');
+  h.push('<div class="sc"><div class="n">'+m.seen+'</div><div class="l">محلولة من '+m.total+'</div></div>');
+  h.push('<div class="sc"><div class="n">'+accAll()+'%</div><div class="l">نسبة الصح</div></div>');
+  h.push('<div class="sc"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
   h.push('</div>');
   h.push('<div class="savedline"><span class="dot"></span>'+savedAgo()+'</div>');
 
@@ -4148,26 +4454,29 @@ function animateNumbers(root){
 }
 
 /* ---------- theme system: royal (default) / cream / dark ---------- */
-const THEMES = ['paper','dark','fire'];
-const THEME_LABEL = {paper:'ورق الغابة', dark:'أزرق ماسي', fire:'نار'};
-function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return (v==='dark'||v==='fire')?v:'paper'; }catch(e){ return 'paper'; } }
+const THEMES = ['paper','dark','fire','glassdark'];
+const THEME_LABEL = {paper:'ورق الغابة', dark:'أزرق ماسي', fire:'نار', glassdark:'زجاج داكن'};
+function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return THEMES.indexOf(v) >= 0 ? v : 'paper'; }catch(e){ return 'paper'; } }
 function applyTheme(t){
-  if(!t){ t = window.__theme || ((typeof S !== 'undefined' && S.theme === 'dark') ? 'dark' : 'paper'); } else { window.__theme = t; }
+  if(!t){ t = window.__theme || (typeof S !== 'undefined' && S.theme ? S.theme : 'paper'); } else { window.__theme = t; }
   if(t === 'light' || t === 'cream'){ t = 'paper'; }
-  if(typeof S !== 'undefined'){ S.theme = (t === 'dark' ? 'dark' : 'light'); }
+  if(THEMES.indexOf(t) < 0){ t = 'paper'; }
+  if(typeof S !== 'undefined'){ S.theme = t; }
   if(t === 'paper'){ document.documentElement.removeAttribute('data-theme'); }
   else { document.documentElement.setAttribute('data-theme', t); }
   const g = document.querySelector('.tglyph');
-  if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : '◐');
+  if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : (t === 'glassdark' ? '◒' : '◐'));
   const m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', t === 'dark' ? '#0A1B3E' : (t === 'fire' ? '#140609' : '#E7EEE1'));
+  if(m) m.setAttribute('content', t === 'dark' ? '#0A1B3E' : (t === 'fire' ? '#140609' : (t === 'glassdark' ? '#070B14' : '#E7EEE1')));
   try{
     var nv = document.getElementById('nav');
     if(nv){
-      var nbg = (t === 'dark') ? '#10264F' : (t === 'fire' ? '#1B0809' : '#F1F6E9');
+      var nbg = (t === 'dark') ? '#10264F' : (t === 'fire' ? '#1B0809' : (t === 'glassdark' ? 'rgba(14,20,34,.88)' : '#F1F6E9'));
       nv.style.setProperty('background-color', nbg, 'important');
-      nv.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
-      nv.style.setProperty('backdrop-filter', 'none', 'important');
+      if(t !== 'glassdark'){
+        nv.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+        nv.style.setProperty('backdrop-filter', 'none', 'important');
+      }
     }
   }catch(e){}
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
