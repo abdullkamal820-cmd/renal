@@ -1845,6 +1845,41 @@ html.neo-b[data-theme="dark"] .opt.wrong{ box-shadow:-6px -6px 18px rgba(64,132,
 html.neo-b[data-theme="dark"] .qmap .qn.ok, html.neo-b[data-theme="dark"] .qmap .qn.bad{
   box-shadow:-3px -3px 9px rgba(64,132,255,.14), 5px 6px 14px rgba(0,0,0,.7), inset 0 0 0 2px currentColor !important;
 }
+
+/* v3: kill the warm accent bars, dark surfaces, short lip on small controls */
+html.neo-a .hero::before, html.neo-b .hero::before,
+html.neo-a .hero::after, html.neo-b .hero::after{ display:none !important; content:none !important }
+html.neo-a .kicker, html.neo-b .kicker{ color:var(--teal) !important }
+html.neo-a .nav, html.neo-b .nav,
+html.neo-a .btn, html.neo-b .btn,
+html.neo-a .qmap .qn, html.neo-b .qmap .qn,
+html.neo-a .chip, html.neo-b .chip,
+html.neo-a .iconbtn, html.neo-b .iconbtn{
+  background-image:linear-gradient(180deg, var(--n-spec) 0, var(--n-cool) 1px, rgba(255,255,255,0) 13px) !important;
+}
+html.neo-b[data-theme="dark"] .hero,
+html.neo-b[data-theme="dark"] .nav,
+html.neo-b[data-theme="dark"] .card,
+html.neo-b[data-theme="dark"] .qcard,
+html.neo-b[data-theme="dark"] .pickcell,
+html.neo-b[data-theme="dark"] .allq,
+html.neo-b[data-theme="dark"] .pickbar,
+html.neo-b[data-theme="dark"] .opt,
+html.neo-b[data-theme="dark"] .btn,
+html.neo-b[data-theme="dark"] .qact,
+html.neo-b[data-theme="dark"] .subjtile,
+html.neo-b[data-theme="dark"] .subj,
+html.neo-b[data-theme="dark"] .stat,
+html.neo-b[data-theme="dark"] .shelfcard,
+html.neo-b[data-theme="dark"] .navtile,
+html.neo-b[data-theme="dark"] .qmap .qn,
+html.neo-b[data-theme="dark"] .modal-card,
+html.neo-b[data-theme="dark"] .flash .face,
+html.neo-b[data-theme="dark"] .expl{
+  background-color:#0A1526 !important;
+  color:#EDF4FF !important;
+}
+html.neo-b[data-theme="dark"] .btn.primary{ background-color:#0E6B62 !important }
 </style>
 </head>
 <body>
