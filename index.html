@@ -2724,6 +2724,20 @@ html.neo-b[data-theme="fire"] .stpct{ color:#FFC24A !important }
 }
 html.neo-b[data-theme="dark"] .savewarn{ background:#2B6BE4; color:#F2F8FF; border-bottom-color:rgba(160,205,255,.45) }
 html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; border-bottom-color:rgba(255,180,110,.45) }
+
+/* ---------- mistakes bank ---------- */
+.expl .h{flex-wrap:wrap}
+.expl .h .lbl{white-space:nowrap}
+.expl .h .ans{font-weight:800}
+.mist-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mist-q{font-size:14.5px;font-weight:700;line-height:1.45;direction:ltr;text-align:left;unicode-bidi:isolate;color:var(--ink)}
+.mist-key,.mist-pick{display:flex;gap:7px;align-items:flex-start;margin-top:7px;font-size:13px;line-height:1.45;direction:ltr;text-align:left;unicode-bidi:isolate}
+.mist-key{color:var(--teal);font-weight:700}
+.mist-pick{color:var(--clay);text-decoration:line-through;text-decoration-thickness:1px;opacity:.85}
+.mist-key .mi,.mist-pick .mi{flex:0 0 auto;margin-top:1px}
+.mist-sec{font-size:11.5px;color:var(--mut);margin-top:8px;text-align:right}
+.mist-page{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.02em;margin-top:3px;text-align:right}
+.mist-empty{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:4px auto 12px;background:var(--paper2);border:1px solid var(--line2);color:var(--teal)}
 </style>
 </head>
 <body>
@@ -2752,6 +2766,7 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
     <section class="view" id="view-dash" hidden></section>
     <section class="view" id="view-modules" hidden></section>
     <section class="view" id="view-more" hidden></section>
+    <section class="view" id="view-mistakes" hidden></section>
   </main>
 
   <nav class="nav" id="nav">
@@ -2763,8 +2778,8 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="3d69ec66";</script>
-<script src="data.js?v=3d69ec66"></script>
+<script>window.__BUILD="9948d63a";</script>
+<script src="data.js?v=9948d63a"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3135,7 +3150,7 @@ function paintChips(){
 function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme==="dark"?"dark":"light"); }
 
 /* ---------- navigation ---------- */
-const VIEWS = ["home","dash","modules","subjects","quiz","cards","practical","reader","ai","more"];
+const VIEWS = ["home","dash","modules","subjects","quiz","cards","practical","reader","ai","more","mistakes"];
 let CURRENT = "home";
 const STACK = [];
 function go(view, data, push){
@@ -3144,6 +3159,7 @@ function go(view, data, push){
   VIEWS.forEach(function(v){ const el = $("view-"+v); if(el) el.hidden = (v !== view); });
   document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
   document.querySelectorAll("#tabrow button, #nav .navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
+  if(view === "mistakes"){ const mb = document.querySelector('#nav .navbtn[data-go="quiz"]'); if(mb) mb.classList.add("on"); }
   const main = $("view-"+view);
   if(view === "home") renderHome();
   else if(view === "dash") renderDash();
@@ -3155,6 +3171,7 @@ function go(view, data, push){
   else if(view === "reader") renderReader();
   else if(view === "ai") renderAI();
   else if(view === "more") renderMore();
+  else if(view === "mistakes") renderMistakes();
   if(push !== false && history.replaceState){ try{ history.replaceState(null, "", "#"+view); }catch(e){} }
   window.scrollTo({top:0, behavior:"instant"});
   save();
@@ -3195,7 +3212,7 @@ function renderHome(){
   if(lastTopic) h.push(qact("clock","كمّل من حيث وقفت","آخر حاجة فتحتها: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
   if(S.lastQ) h.push(qact("bolt","رجوع لآخر سؤال","سؤال في "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" · كمّل من مكانك", "resumeQuestion()"));
   if(weak) h.push(qact("target","أضعف نقطة عندك", esc(weak.t)+" · "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
-  if(Object.keys(S.wrong).length) h.push(qact("repeat","راجع أخطاءك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "startMistakes()"));
+  if(Object.keys(S.wrong).length) h.push(qact("repeat","راجع أخطاءك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "openMistakes()"));
   h.push(qact("book","المكتبة","كتبه الأصلية مقروءة جوه المنصة", "go('reader')"));
   h.push(qact("exam","امتحان تجريبي","٢٥ سؤال · ٢٠ دقيقة · النتيجة في الآخر", "startExam()"));
 
@@ -3466,10 +3483,49 @@ function startElapsed(){
   }, 1000);
 }
 function rememberQ(qid){ if(qid && S.lastQ !== qid){ S.lastQ = qid; save(); } }
+function pageLine(q){
+  if(!q) return "";
+  if(q.src) return q.src;
+  if(q.page) return (SUB(q.s).name||"Book")+", p. "+q.page;
+  return "";
+}
+function mistakesList(){
+  return Object.keys(S.wrong||{}).filter(function(id){ return BYID[id]; }).map(function(id){
+    return {id:id, q:BYID[id], m:S.wrong[id]||{}};
+  }).sort(function(a,b){ return (b.m.n||1)-(a.m.n||1) || (b.m.t||0)-(a.m.t||0); });
+}
+function openMistakes(){ go("mistakes"); }
 function startMistakes(){
-  const ids = Object.keys(S.wrong).filter(function(id){ return BYID[id]; });
-  if(!ids.length){ toast("مفيش أخطاء مسجّلة"); return; }
-  startQuiz(pickN(ids, Math.min(ids.length, 20)), "مراجعة الأخطاء", "practice");
+  const rows = mistakesList();
+  if(!rows.length){ toast("مفيش أخطاء مسجّلة"); return; }
+  startQuiz(rows.map(function(r){ return r.id; }), "الأخطاء", "practice");
+}
+function renderMistakes(){
+  const box = $("view-mistakes"); if(!box) return;
+  const rows = mistakesList();
+  const h = [];
+  h.push('<div class="sechead"><h3>الأخطاء</h3><span class="mut2" style="font-size:12px">'+rows.length+' سؤال</span></div>');
+  if(!rows.length){
+    h.push('<div class="card center"><div class="mist-empty">'+ic("check","sm")+'</div><div style="font-weight:800;font-size:15px">مفيش أخطاء لحد دلوقتي</div><div class="mut" style="font-size:13px;margin-top:6px;line-height:1.6">كل سؤال تغلط فيه بيتسجّل هنا لوحده، ومعاه صفحته والاختيار اللي اخترته. أول ما تغلط في سؤال هتلاقيه مستنيك هنا.</div><button class="btn mt" onclick="go(\'quiz\')">ارجع لبنك الأسئلة</button></div>');
+  } else {
+    h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:15px">مراجعة الأخطاء</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+rows.length+' سؤال · اللي غلطت فيه أكتر بييجي الأول · الصح بيتشال لوحده</div></div><button class="btn primary sm" onclick="startMistakes()">ابدأ</button></div></div>');
+    rows.forEach(function(r){
+      const q = r.q, m = r.m;
+      const sec = m.sec || (TOPICS[q.t]||{}).t || "";
+      const page = m.page || pageLine(q);
+      const picked = (m.pick != null && q.o[m.pick]) ? q.o[m.pick] : "";
+      const times = m.n || 1;
+      h.push('<div class="card tight mistrow">');
+      h.push('<div class="mist-top"><span class="tag '+tagColor(q.s)+'">'+esc(SUB(q.s).name)+'</span>'+(times>1?'<span class="tag amb ltr" dir="ltr">×'+times+'</span>':'')+'</div>');
+      h.push('<div class="mist-q">'+esc(q.q)+'</div>');
+      if(picked) h.push('<div class="mist-pick"><span class="mi">'+ic("close","sm")+'</span><span>'+esc(picked)+'</span></div>');
+      h.push('<div class="mist-key"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
+      if(sec) h.push('<div class="mist-sec">'+esc(sec)+'</div>');
+      if(page) h.push('<div class="mist-page ltr" dir="ltr">'+esc(page)+'</div>');
+      h.push('</div>');
+    });
+  }
+  box.innerHTML = h.join("");
 }
 function startExam(){
   startQuiz(pickN(ALLQ, 25).map(function(q){return q.id;}), "امتحان محاكاة", "exam");
@@ -3507,6 +3563,8 @@ function renderQuiz(){
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">اختبار عشوائي</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · كل المواد'+(S.best?' · أحسن '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · شرح فوري</div></div><button class="btn" onclick="startDaily()">ابدأ</button></div></div>');
     h.push('<div class="card mt"><div class="field" style="margin:0"><label>دوّر في '+ALLQ.length+' سؤال</label><input type="text" id="qSearch" dir="ltr" oninput="searchBank(this.value)" placeholder="اكتب كلمة أو اتنين" autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
+    const mrows = mistakesList();
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">الأخطاء</div><div class="mut" style="font-size:12.5px">'+(mrows.length ? mrows.length+' سؤال غلطت فيه · راجعه بصفحته' : 'مفيش أخطاء مسجّلة')+'</div></div>'+(mrows.length ? '<span class="tag amb ltr" dir="ltr">'+mrows.length+'</span>' : '')+'<button class="btn" onclick="openMistakes()">افتح</button></div></div>');
     if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحانات سابقة</div><div class="mut" style="font-size:12.5px">القسم جاهز — مستني أوراق كليتك.</div></div><span class="tag amb">قريب</span></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
@@ -3545,7 +3603,7 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("check","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':''))+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+' <span class="lbl">صح</span>':ic("check","sm")+' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">'+esc(q.o[q.a])+'</bdi>')+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">'+esc(SUB(q.s).name)+', p. '+q.page+'</div>':''))+esc(q.e||"")+whyHtml+'</div>');
     h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
@@ -3570,7 +3628,13 @@ function answer(idx){
   S.stats[q.s].seen++; if(good) S.stats[q.s].correct++;
   const prev = S.seenQ[q.id] || {n:0, c:0};
   S.seenQ[q.id] = {n:prev.n+1, c:(good?1:0)};
-  if(good){ delete S.wrong[q.id]; } else { S.wrong[q.id] = {t:Date.now()}; }
+  if(good){ delete S.wrong[q.id]; }
+  else {
+    /* the mistake keeps its subject, its section, the page it comes from and the
+       option he actually picked, and counts how many times it has caught him */
+    const pw = S.wrong[q.id] || {};
+    S.wrong[q.id] = {t:Date.now(), s:q.s, sec:(TOPICS[q.t]||{}).t||"", pick:idx, page:pageLine(q), n:(pw.n||0)+1};
+  }
   const tk = todayKey(); S.days[tk] = (S.days[tk]||0) + 1;
   saveQZ(); beep(good?"ok":"bad");
   if(QZ.mode === "exam"){ nextQ(); return; }
@@ -4370,7 +4434,7 @@ function showStats(){
     const st = subjStats(s.id);
     h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700">'+s.icon+' '+s.name+'</div><div class="mut2" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'% صح</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
   });
-  h.push('<div class="card tight"><div class="spread"><div style="font-weight:700">أخطاء محتاجة مراجعة</div><button class="btn sm" onclick="startMistakes()">راجع</button></div><div class="mut2" style="font-size:12px;margin-top:4px">'+Object.keys(S.wrong).length+' سؤال</div></div>');
+  h.push('<div class="card tight"><div class="spread"><div style="font-weight:700">الأخطاء</div><button class="btn sm" onclick="openMistakes()">راجع</button></div><div class="mut2" style="font-size:12px;margin-top:4px">'+Object.keys(S.wrong).length+' سؤال</div></div>');
   STACK.push({v:"more"}); CURRENT = "more";
   $("view-more").innerHTML = h.join(""); window.scrollTo(0,0);
 }
@@ -4565,7 +4629,15 @@ function importData(){
 function mergeState(o){
   const num = function(v){ return (typeof v === "number" && isFinite(v)) ? v : 0; };
   Object.keys(o.seenQ||{}).forEach(function(k){ S.seenQ[k] = o.seenQ[k]; });
-  Object.keys(o.wrong||{}).forEach(function(k){ if(!S.wrong[k]) S.wrong[k] = o.wrong[k]; });
+  Object.keys(o.wrong||{}).forEach(function(k){
+    const a = S.wrong[k], b = o.wrong[k];
+    if(!a){ S.wrong[k] = b; return; }
+    /* same question missed on two devices: keep the page and the pick, and the
+       higher count, so the mistakes bank never loses how often it caught him */
+    S.wrong[k] = {t:Math.max(a.t||0, b.t||0), s:b.s||a.s, sec:b.sec||a.sec,
+                  pick:(b.pick != null ? b.pick : a.pick), page:b.page||a.page,
+                  n:Math.max(a.n||1, b.n||1)};
+  });
   Object.keys(o.cards||{}).forEach(function(k){ if(!S.cards[k]) S.cards[k] = o.cards[k]; });
   Object.keys(o.notesRead||{}).forEach(function(k){ if(!S.notesRead[k]) S.notesRead[k] = o.notesRead[k]; });
   Object.keys(o.fav||{}).forEach(function(k){ if(!S.fav[k]) S.fav[k] = o.fav[k]; });
