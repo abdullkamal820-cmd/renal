@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070A18">
+<title>Reader · Mind Palace</title>
+<style>
+:root{--paper:#070A18;--panel:#0C1230;--panel2:#111A3F;--ink:#EAF2FF;--mut:#A6B6D6;--mut2:#6E7FA3;
+  --line:#1C2856;--line2:#2B3A70;--teal:#22D3EE;--clay:#FF2D8A;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+  background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:3px 3px}
+.rwrap{max-width:860px;margin:0 auto;padding:0 12px 90px;position:relative;z-index:1}
+.rhead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:11px 0;
+  background:rgba(7,10,24,.97);border-bottom:1px solid var(--line2)}
+.rhead .back{display:inline-flex;align-items:center;gap:7px;color:var(--teal);text-decoration:none;
+  font-weight:700;font-size:13px;border:1px solid var(--line2);padding:7px 11px;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.rtitle{flex:1;min-width:0}
+.rtitle .t{font-family:var(--serif);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtitle .s{font-size:11px;color:var(--mut2);direction:ltr;text-align:right}
+.rbar{display:flex;align-items:center;gap:8px;margin:12px 0}
+.rbar button,.rbar a{background:transparent;border:1px solid var(--line2);color:var(--ink);font-weight:700;
+  font-size:12.5px;padding:9px 12px;cursor:pointer;text-decoration:none;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.rbar button:hover,.rbar a:hover{border-color:var(--teal);color:var(--teal)}
+.rbar input{width:66px;text-align:center;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);
+  padding:9px 6px;font-variant-numeric:tabular-nums}
+.rbar .sp{flex:1;text-align:center;color:var(--mut2);font-size:12px;direction:ltr}
+#page{background:#fff;border:1px solid var(--line2);min-height:220px;display:grid;place-items:center}
+#page canvas{display:block;width:100%;height:auto}
+.msg{color:var(--mut);font-size:13px;padding:40px 16px;text-align:center;direction:ltr}
+.frame{width:100%;height:76vh;border:1px solid var(--line2);background:var(--panel)}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="rwrap">
+  <div class="rhead">
+    <a class="back" id="back" href="index.html#reader">← Library</a>
+    <div class="rtitle"><div class="t" id="ttl">Reader</div><div class="s" id="sub"></div></div>
+  </div>
+  <div id="body"><div class="msg">Loading…</div></div>
+</div>
+<script>
+var BOOKS = [
+  {id:"tubular", t:"Renal Physiology: Tubular Transport", s:"Physiology", f:"books/tubular-transport.pdf", kind:"pdf"},
+  {id:"sttar",   t:"STTAR Physiology", s:"Physiology", f:"books/sttar-physiology.pdf", kind:"pdf"},
+  {id:"histo",   t:"Histology: Sattar & Omar", s:"Histology", f:"books/histology-sattar-omar.pdf", kind:"pdf"},
+  {id:"patho",   t:"Renal Pathology: Clinical Reference", s:"Pathology", f:"books/pathology-renal.pdf", kind:"pdf"},
+  {id:"micro",   t:"Urinary Tract Infection: Source", s:"Microbiology", f:"books/micro-uti.pdf", kind:"pdf"},
+  {id:"mcq80",   t:"Renal Physiology: 80 MCQs", s:"Physiology", f:"books/physiology-80-mcqs.pdf", kind:"pdf"},
+  {id:"notebook",t:"Kidney Function Notebook", s:"Physiology", f:"books/kidney-function-notebook.pdf", kind:"pdf"},
+  {id:"loop",    t:"Loop Anatomy Lab: Urinary System", s:"Anatomy", f:"books/loop-anatomy-lab.html", kind:"html"}
+];
+var POSKEY = "mp.readPos";
+function pos(){ try{ return JSON.parse(localStorage.getItem(POSKEY)||"{}"); }catch(e){ return {}; } }
+function savePos(id, p){ try{ var m = pos(); m[id] = p; localStorage.setItem(POSKEY, JSON.stringify(m)); }catch(e){} }
+var id = new URLSearchParams(location.search).get("book");
+var book = BOOKS.filter(function(b){ return b.id === id; })[0];
+var doc = null, page = 1, pages = 0, zoom = 1, busy = false;
+document.getElementById("ttl").textContent = book ? book.t : "Library";
+document.getElementById("sub").textContent = book ? book.s : "";
+if(!book){ location.replace("index.html#reader"); }
+else if(book.kind === "html"){ frame(); } else { loadEngine(); }
+
+function frame(){
+  document.getElementById("body").innerHTML =
+    '<div class="frame"><iframe src="'+book.f+'" title=""></iframe></div>' +
+    '<div class="rbar"><a href="'+book.f+'" target="_blank" rel="noopener">Open in a new tab</a></div>';
+}
+function loadEngine(){
+  var s = document.createElement("script");
+  s.src = "books/pdfjs/pdf.min.js";
+  s.async = true;
+  s.onload = function(){
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc = "books/pdfjs/pdf.worker.min.js"; }catch(e){}
+    open();
+  };
+  s.onerror = function(){ fail(); };
+  document.head.appendChild(s);
+}
+function fail(){
+  document.getElementById("body").innerHTML = '<div class="msg">The book did not open here. <a style="color:#22D3EE" href="'+book.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
+}
+function shell(){
+  document.getElementById("body").innerHTML =
+    '<div class="rbar"><button id="prev">‹ Prev</button>' +
+    '<div class="sp"><input id="jump" inputmode="numeric" value="'+page+'"><span id="tot"> / …</span></div>' +
+    '<button id="next">Next ›</button></div>' +
+    '<div id="page"><div class="msg" dir="ltr">Opening the book…</div></div>' +
+    '<div class="rbar"><button id="zin">Bigger</button><button id="zout">Smaller</button><a href="'+book.f+'" target="_blank" rel="noopener">New tab</a></div>';
+  document.getElementById("prev").onclick = function(){ step(-1); };
+  document.getElementById("next").onclick = function(){ step(1); };
+  document.getElementById("zin").onclick = function(){ zoom = Math.min(2.4, zoom + 0.2); draw(); };
+  document.getElementById("zout").onclick = function(){ zoom = Math.max(0.8, zoom - 0.2); draw(); };
+  document.getElementById("jump").onchange = function(){ var n = parseInt(this.value,10); if(n >= 1 && n <= pages){ page = n; draw(); } else { this.value = page; } };
+}
+async function open(){
+  shell();
+  page = pos()[book.id] || 1;
+  try{
+    doc = await pdfjsLib.getDocument(book.f).promise;
+    pages = doc.numPages;
+    if(page > pages) page = 1;
+    document.getElementById("tot").textContent = " / " + pages;
+    document.getElementById("sub").textContent = book.s + " · " + pages + " pages";
+    draw();
+  }catch(e){ fail(); }
+}
+async function draw(){
+  if(!doc || busy) return;
+  busy = true;
+  var host = document.getElementById("page");
+  try{
+    var p = await doc.getPage(page);
+    var w = Math.min(host.clientWidth || (window.innerWidth - 26), 820);
+    var base = p.getViewport({scale:1});
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var vp = p.getViewport({scale: (w / base.width) * dpr * zoom});
+    var c = document.createElement("canvas");
+    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    host.innerHTML = ""; host.appendChild(c);
+    await p.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
+    document.getElementById("jump").value = page;
+    savePos(book.id, page);
+  }catch(e){
+    host.innerHTML = '<div class="msg">Page ' + page + ' did not render.</div>';
+  }
+  busy = false;
+}
+function step(d){
+  var n = page + d;
+  if(n < 1 || n > pages) return;
+  page = n; draw(); window.scrollTo({top:0, behavior:"instant"});
+}
+</script>
+</body>
+</html>
