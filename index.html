@@ -1898,17 +1898,31 @@ const CFG = {
   version: "1.0"
 };
 const LSKEY = "renalPlatform.v1";
-const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25};
-function storedUser(){ try{ return JSON.parse(localStorage.getItem("renalPlatform.user")||"null"); }catch(e){ return null; } }
+/* ------------------------------------------------------------------
+   Data access sits behind this one object. Today it is device-local
+   storage. To move accounts and progress to a server later, implement
+   the same five methods against that provider and swap DATASTORE —
+   nothing else in the app reads storage directly.
+   ------------------------------------------------------------------ */
+const DATASTORE = {
+  name: "local",
+  getState(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } },
+  setState(key,val){ try{ localStorage.setItem(key,val); return true; }catch(e){ return false; } },
+  getUser(){ try{ return JSON.parse(localStorage.getItem("renalPlatform.user")||"null"); }catch(e){ return null; } },
+  setUser(u){ try{ localStorage.setItem("renalPlatform.user", JSON.stringify(u)); return true; }catch(e){ return false; } },
+  clearUser(){ try{ localStorage.removeItem("renalPlatform.user"); }catch(e){} }
+};
+const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null};
+function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
 let S = loadState();
 S.user = storedUser();
 function loadState(){
-  try{ const raw = localStorage.getItem(stateKey()); return raw ? Object.assign({}, DEF, JSON.parse(raw)) : Object.assign({}, DEF); }
+  try{ const raw = DATASTORE.getState(stateKey()); return raw ? Object.assign({}, DEF, JSON.parse(raw)) : Object.assign({}, DEF); }
   catch(e){ return Object.assign({}, DEF); }
 }
-function save(){ try{ localStorage.setItem(stateKey(), JSON.stringify(S)); }catch(e){} }
+function save(){ DATASTORE.setState(stateKey(), JSON.stringify(S)); }
 function reloadState(){ S = loadState(); S.user = storedUser(); }
 
 /* ---------- data ---------- */
@@ -2069,7 +2083,8 @@ function renderHome(){
   h.push('</div>');
 
   h.push('<div class="sechead"><h3>كمّل من هنا</h3></div>');
-  if(lastTopic) h.push(qact("clock","كمّل اللي بدأته","آخر موضوع: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
+  if(lastTopic) h.push(qact("clock","كمّل من حيث وقفت","آخر حاجة فتحتها: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
+  if(S.lastQ) h.push(qact("bolt","رجّعني لآخر سؤال","سؤال "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" — كمّل من نفس المكان", "resumeQuestion()"));
   if(weak) h.push(qact("target","أضعف نقطة عندك", esc(weak.t)+" — "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
   if(Object.keys(S.wrong).length) h.push(qact("repeat","راجع أخطائك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "startMistakes()"));
   h.push(qact("bot","اسأل الـAI Tutor","شرح أي فكرة أو سؤال بضغطة", "go('ai')"));
@@ -2149,7 +2164,7 @@ function openTopic(tid){
   const qn = qsByTopic(tid).length, cn = cardsByTopic(tid).length;
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+esc(t.en||"")+'</div></div></div>');
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">اختبرني ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كاردز ('+cn+')</button><button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل AI</button></div>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">اختبرني ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كاردز ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">قراءة الأسئلة</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل AI</button></div>');
   h.push('<div class="card">');
   (t.blocks||[]).forEach(function(b){
     h.push('<div class="block"><h4>'+b.h+'</h4><ul>');
@@ -2193,6 +2208,7 @@ function startDaily(){
 }
 function quizSubject(sid){ startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice"); }
 function quizTopic(tid){ const l = qsByTopic(tid); startQuiz(l.map(function(q){return q.id;}), TOPICS[tid].t, "practice"); }
+function rememberQ(qid){ if(qid && S.lastQ !== qid){ S.lastQ = qid; save(); } }
 function startMistakes(){
   const ids = Object.keys(S.wrong).filter(function(id){ return BYID[id]; });
   if(!ids.length){ toast("مفيش أخطاء مسجّلة"); return; }
@@ -2213,6 +2229,9 @@ function renderQuiz(){
     h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">25 سؤال · 20 دقيقة · تصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">20 سؤال عشوائي بشرح فوري</div></div><button class="btn" onclick="startDaily()">ابدأ</button></div></div>');
+    h.push('<div class="card mt"><div class="field" style="margin:0"><label>ابحث في '+ALLQ.length+' سؤال</label><input type="text" id="qSearch" oninput="searchBank(this.value)" placeholder="اكتب كلمة أو حرفين..." autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
+    if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال علّمته بنجمة</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحانات سابقة</div><div class="mut" style="font-size:12.5px">قسم جاهز، وناقصه أوراق كليتك. ابعتها وأنا أرفعها.</div></div><span class="tag amb">قريباً</span></div></div>');
     h.push('<div class="sechead"><h3>اختار مادة</h3></div>');
     SUBJECTS.forEach(function(s){
       const st = subjStats(s.id);
@@ -2229,9 +2248,10 @@ function renderQuiz(){
   }
   const q = BYID[QZ.ids[QZ.i]];
   if(!q){ finishQuiz(); return; }
+  rememberQ(q.id);
   const h = [];
   h.push('<div class="qhead"><div class="qmeta"><span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span><span class="tag">'+(["","تذكّر","فهم","تحدٍّ"][q.d]||"")+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'</div>');
-  h.push('<div class="mut2" style="font-size:12.5px">'+(QZ.i+1)+' / '+QZ.ids.length+'</div></div>');
+  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button><div class="mut2" style="font-size:12.5px">'+(QZ.i+1)+' / '+QZ.ids.length+'</div></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   q.o.forEach(function(opt, idx){
@@ -2366,6 +2386,51 @@ function rate(k){
   FC.i++; FC.flipped = false;
   if(FC.i >= FC.ids.length){ toast("خلصت الكاردز"); FC = null; renderCards(); return; }
   renderCards();
+}
+
+
+/* ================= features: favourites, search, read-only, resume ================= */
+function toggleFav(qid){
+  if(!S.fav) S.fav = {};
+  if(S.fav[qid]) delete S.fav[qid]; else S.fav[qid] = 1;
+  save(); toast(S.fav[qid] ? "اتضاف للمفضلة" : "اتشال من المفضلة");
+  renderQuiz();
+}
+function startFav(){
+  const ids = Object.keys(S.fav||{}).filter(function(id){ return BYID[id]; });
+  if(!ids.length){ toast("مفيش أسئلة في المفضلة"); return; }
+  startQuiz(ids, "المفضلة", "practice");
+}
+function searchBank(v){
+  const out = $("searchOut"); if(!out) return;
+  const q = (v||"").trim();
+  if(q.length < 2){ out.innerHTML = '<div class="mut2" style="font-size:12px">اكتب حرفين على الأقل.</div>'; return; }
+  const hits = ALLQ.filter(function(x){
+    return (x.q||"").indexOf(q) >= 0 || (x.o||[]).some(function(o){ return (o||"").indexOf(q) >= 0; }) || (x.e||"").indexOf(q) >= 0;
+  }).slice(0, 25);
+  if(!hits.length){ out.innerHTML = '<div class="mut2" style="font-size:12.5px">مفيش نتيجة لـ «'+esc(q)+'».</div>'; return; }
+  out.innerHTML = '<div class="mut2" style="font-size:12px;margin-bottom:6px">'+hits.length+' نتيجة</div>' + hits.map(function(x){
+    return '<div class="topicitem" onclick="quizTopic(\''+x.t+'\')"><div class="num">'+SUB(x.s).name.slice(0,1)+'</div><div class="grow"><div class="t">'+esc(x.q.slice(0,80))+'</div><div class="m">'+SUB(x.s).name+'</div></div><div class="mut2">›</div></div>';
+  }).join("");
+}
+function readOnly(tid){
+  const t = TOPICS[tid]; const qs = qsByTopic(tid);
+  const h = [];
+  h.push('<div class="spread mb"><div><div style="font-weight:700;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+qs.length+' سؤال · الإجابة الصح متعلّمة والشرح تحتها</div></div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>');
+  qs.forEach(function(q,i){
+    h.push('<div class="card tight" style="margin-bottom:10px"><div class="qstem" style="font-size:14.5px;margin:0 0 8px">'+(i+1)+'. '+esc(q.q)+'</div>');
+    q.o.forEach(function(o,idx){
+      const good = idx === q.a;
+      h.push('<div style="padding:6px 0;border-bottom:1px solid var(--line);font-size:13.6px;'+(good?'font-weight:700;color:var(--teal)':'')+'">'+["A","B","C","D"][idx]+'. '+esc(o)+(good?' ✓':'')+'</div>');
+    });
+    if(q.e) h.push('<div class="mut" style="font-size:12.8px;margin-top:8px">'+esc(q.e)+'</div>');
+    h.push('</div>');
+  });
+  openModal(h.join(""));
+}
+function resumeQuestion(){
+  const q = BYID[S.lastQ]; if(!q){ toast("مفيش سؤال محفوظ"); return; }
+  quizTopic(q.t);
 }
 
 /* ===================== AI tutor ===================== */
