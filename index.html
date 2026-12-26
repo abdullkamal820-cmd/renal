@@ -1234,6 +1234,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 /* previous-attempt pill under the stem */
 .qprior{display:flex;justify-content:flex-start;margin:-4px 0 10px}
 .qprior .tag{font-size:11.5px}
+
+/* keep a page range on one line */
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1824,7 +1827,7 @@ function renderSubject(){
     const sub = (t.id === 'physioTT' || t.id === 'physioPre') ? (qs.length + ' items · ' + _nc + '/' + _nc + ' concepts')
               : (qs.length ? qs.length + ' questions' : 'notes only');
     h.push('<div class="pickcell'+on+'" onclick="togglePick(\''+t.id+'\')">');
-    h.push('<div class="pc-name">'+esc(t.t)+'</div>');
+    h.push('<div class="pc-name">'+esc(t.t).replace(/(pp\.\s*[0-9]+\s*[\u2013-]\s*[0-9]+)/, '<span class="nw">$1</span>')+'</div>');
     h.push('<div class="pc-sub ltr" dir="ltr">'+esc(sub)+'</div>');
     h.push('<div class="pc-bar"><i style="width:'+pct+'%"></i></div>');
     h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+qs.length+'</span>');
