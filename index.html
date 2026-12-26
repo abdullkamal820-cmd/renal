@@ -2609,6 +2609,68 @@ html.neo-b[data-theme="dark"] .card, html.neo-b[data-theme="dark"] .qcard, html.
 html.neo-b[data-theme="dark"] .qact, html.neo-b[data-theme="dark"] .navtile, html.neo-b[data-theme="dark"] .shelfcard, html.neo-b[data-theme="dark"] .modal-card{
   border-color:rgba(150,198,255,.40) !important;
 }
+
+/* ============================================================
+   v13 — the accent belongs to the theme. No mint/green in the blue
+   theme, no ember-red primary in the fire theme: the one filled
+   button, the rings, the state tags and the nav pill all take the
+   active theme's own accent.
+   ============================================================ */
+html.neo-b[data-theme="dark"]{ --teal:#4C9BFF; --teal2:#8CC6FF }
+
+/* the one filled button: azure in blue, gold in fire, green in forest */
+html.neo-b[data-theme="dark"] .btn.primary{
+  background-color:#2B6BE4 !important;
+  background-image:linear-gradient(180deg,
+      rgba(232,244,255,.62) 0,
+      rgba(150,200,255,.16) 30%,
+      rgba(43,107,228,0) 64%) !important;
+  box-shadow:-6px -6px 16px rgba(96,160,255,.24),
+             10px 14px 30px rgba(0,3,14,.72),
+             inset 0 1px 0 rgba(240,248,255,.82) !important;
+  color:#F6FAFF !important;
+}
+html.neo-b[data-theme="dark"] .btn.primary:active{
+  box-shadow:inset 4px 4px 10px rgba(0,10,32,.55), inset -3px -3px 9px rgba(150,205,255,.28) !important;
+}
+html.neo-b[data-theme="fire"] .btn.primary{
+  background-color:#F2B63E !important;
+  background-image:linear-gradient(180deg,
+      rgba(255,253,244,.88) 0,
+      rgba(255,228,158,.30) 32%,
+      rgba(242,182,62,0) 70%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,253,246,.95),
+             0 0 26px rgba(255,186,70,.34),
+             8px 12px 28px rgba(0,0,0,.62) !important;
+  color:#2B1503 !important;
+}
+
+/* progress rings read in the theme's accent, never in mint */
+html.neo-b[data-theme="dark"] .hero .ring{
+  background:conic-gradient(#4C9BFF calc(var(--p)*1%), rgba(120,170,255,.16) 0) !important;
+}
+html.neo-b[data-theme="dark"] .hero .ring::after{ background:#10264F !important }
+html.neo-b[data-theme="dark"] .ring span{ color:#BFDCFF !important }
+
+/* answered / state tags */
+html.neo-b[data-theme="dark"] .tag.em, html.neo-b[data-theme="dark"] .tag.cy,
+html.neo-b[data-theme="dark"] .tag.amb{ color:#8CC6FF !important }
+html.neo-b[data-theme="dark"] .qmap .qn.ok{
+  box-shadow:-3px -3px 7px rgba(96,160,255,.14), 4px 4px 9px rgba(0,3,14,.7),
+             inset 0 0 0 2px #4C9BFF !important;
+  color:#8CC6FF !important;
+}
+html.neo-b[data-theme="dark"] .mapkey .k.ok{ background:#4C9BFF !important; border-color:#4C9BFF !important }
+html.neo-b[data-theme="dark"] .pickcell .pc-read,
+html.neo-b[data-theme="dark"] .fcgroup{ color:#8CC6FF !important }
+
+/* the selected nav pill */
+html.neo-b[data-theme="dark"] #nav .navbtn.on,
+html.neo-b[data-theme="dark"] #nav .navbtn.on span{ color:#8CC6FF !important }
+html.neo-b[data-theme="dark"] #nav .navbtn.on .ic-svg{
+  stroke:#8CC6FF !important;
+  filter:drop-shadow(0 0 7px rgba(76,155,255,.65)) !important;
+}
 </style>
 </head>
 <body>
@@ -3907,11 +3969,11 @@ function applyTheme(t){
   const g = document.querySelector('.tglyph');
   if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : '◐');
   const m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', t === 'dark' ? '#05122E' : (t === 'fire' ? '#140609' : '#E7EEE1'));
+  if(m) m.setAttribute('content', t === 'dark' ? '#0A1B3E' : (t === 'fire' ? '#140609' : '#E7EEE1'));
   try{
     var nv = document.getElementById('nav');
     if(nv){
-      var nbg = (t === 'dark') ? '#0A1C3E' : (t === 'fire' ? '#1B0809' : '#F1F6E9');
+      var nbg = (t === 'dark') ? '#10264F' : (t === 'fire' ? '#1B0809' : '#F1F6E9');
       nv.style.setProperty('background-color', nbg, 'important');
       nv.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
       nv.style.setProperty('backdrop-filter', 'none', 'important');
