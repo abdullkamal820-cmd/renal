@@ -1244,6 +1244,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .fchint{margin-top:10px;text-align:center;font-size:11.5px;color:var(--mut2);line-height:1.5}
 .flash{transition:transform .12s ease}
 .flash:active{transform:scale(.995)}
+
+/* the card content is English: give it its own direction so punctuation lands right */
+.flash .q, .flash .a{direction:ltr;text-align:left;unicode-bidi:isolate}
+.flash .q{font-size:18px;line-height:1.55;font-weight:600}
+.flash .a{font-size:15.5px;line-height:1.75}
+.flash .face{min-height:250px}
 </style>
 </head>
 <body>
@@ -2100,8 +2106,8 @@ function renderCards(){
   const tp = TOPICS[c.t] ? TOPICS[c.t].t : FC.title;
   h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
   h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="cardTap()" ontouchstart="swStart(event)" ontouchend="swEnd(event)"><div class="inner">');
-  h.push('<div class="face"><div class="lb">سؤال</div><div class="q">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
-  h.push('<div class="face back"><div class="lb">إجابة</div><div class="a">'+esc(c.b)+'</div></div>');
+  h.push('<div class="face"><div class="lb">سؤال</div><div class="q" dir="ltr">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
+  h.push('<div class="face back"><div class="lb">إجابة</div><div class="a" dir="ltr">'+esc(c.b)+'</div></div>');
   h.push('</div></div>');
   if(FC.flipped){
     h.push('<div class="grid3 mt"><button class="btn" onclick="rate(0)">تاني</button><button class="btn" onclick="rate(1)">تمام</button><button class="btn primary" onclick="rate(2)">سهل</button></div>');
