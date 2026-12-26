@@ -1880,6 +1880,50 @@ html.neo-b[data-theme="dark"] .expl{
   color:#EDF4FF !important;
 }
 html.neo-b[data-theme="dark"] .btn.primary{ background-color:#0E6B62 !important }
+
+/* ============================================================
+   v4 — the paper theme becomes a green forest.
+   ============================================================ */
+html.neo-b{
+  --n-bg:#E7EEE1;
+  --n-surface:#F4F8EC;
+  --n-flat:#F4F8EC;
+  --n-warm:rgba(30,52,36,.30);
+  --n-hi-soft:rgba(255,255,255,.96);
+  --n-cool:rgba(206,232,198,.60);
+  --n-spec:rgba(255,255,255,.99);
+  --ink:#16241B; --tx:#16241B;
+  --mut:#3F5344; --mut2:#4E6353;
+  --teal:#0B5D52; --teal2:#0F7A6B;
+  --paper:#E7EEE1; --paper2:#F4F8EC; --panel:#F4F8EC; --panel2:#E1E9D8;
+  --line:rgba(46,82,54,.18); --line2:rgba(46,82,54,.26);
+}
+html.neo-b body{
+  background-color:var(--n-bg) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27820%27%20height%3D%27560%27%20viewBox%3D%270%200%20820%20560%27%3E%0A%3Cg%20fill%3D%27none%27%20stroke%3D%27%232E5236%27%20stroke-opacity%3D%270.13%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%0A%3Cpath%20d%3D%27M60%20560%20L60%20470%27%2F%3E%3Cpath%20d%3D%27M60%20470%20C34%20470%2028%20440%2052%20432%20C40%20404%2062%20388%2078%20402%20C86%20380%20112%20384%20116%20408%20C138%20404%20146%20432%20126%20444%20C142%20456%20132%20478%20108%20474%20L60%20470%27%2F%3E%0A%3Cpath%20d%3D%27M150%20560%20L150%20500%27%2F%3E%3Cpath%20d%3D%27M150%20500%20C132%20498%20126%20476%20142%20470%20C134%20450%20152%20438%20164%20450%20C172%20434%20192%20440%20192%20458%20C206%20462%20204%20482%20188%20486%20C196%20498%20180%20506%20168%20500%20L150%20500%27%2F%3E%0A%3Cpath%20d%3D%27M250%20560%20L250%20430%27%2F%3E%3Cpath%20d%3D%27M250%20500%20L214%20466%20M250%20480%20L286%20448%20M250%20522%20L222%20500%20M250%20512%20L280%20492%27%2F%3E%0A%3Cpath%20d%3D%27M250%20430%20C232%20430%20226%20408%20242%20402%20C234%20380%20254%20368%20266%20382%20C274%20364%20296%20370%20296%20390%20C312%20394%20310%20416%20294%20420%20C302%20432%20286%20440%20274%20434%20L250%20430%27%2F%3E%0A%3Cpath%20d%3D%27M360%20560%20L360%20486%27%2F%3E%3Cpath%20d%3D%27M330%20560%20C330%20520%20342%20500%20360%20486%20C378%20500%20390%20520%20390%20560%27%2F%3E%0A%3Cpath%20d%3D%27M360%20500%20C342%20486%20336%20470%20344%20456%20M360%20500%20C378%20486%20384%20470%20376%20456%27%2F%3E%0A%3Cpath%20d%3D%27M470%20560%20L470%20452%27%2F%3E%3Cpath%20d%3D%27M470%20452%20C450%20452%20444%20428%20462%20420%20C452%20396%20474%20382%20488%20398%20C498%20376%20524%20384%20524%20408%20C542%20412%20540%20438%20520%20442%20C530%20456%20512%20464%20498%20456%20L470%20452%27%2F%3E%0A%3Cpath%20d%3D%27M560%20560%20L560%20508%27%2F%3E%3Cpath%20d%3D%27M560%20508%20C544%20506%20538%20486%20552%20480%20C546%20462%20562%20452%20572%20462%20C580%20448%20598%20454%20598%20470%20C610%20474%20608%20492%20594%20496%20C600%20506%20586%20514%20574%20508%20L560%20508%27%2F%3E%0A%3Cpath%20d%3D%27M650%20560%20L650%20470%27%2F%3E%3Cpath%20d%3D%27M650%20520%20L620%20492%20M650%20500%20L682%20472%20M650%20540%20L626%20522%20M650%20532%20L676%20516%27%2F%3E%0A%3Cpath%20d%3D%27M650%20470%20C632%20470%20626%20448%20642%20442%20C634%20420%20654%20408%20666%20422%20C674%20404%20696%20410%20696%20430%20C712%20434%20710%20456%20694%20460%20C702%20472%20686%20480%20674%20474%20L650%20470%27%2F%3E%0A%3Cpath%20d%3D%27M740%20560%20L740%20506%27%2F%3E%3Cpath%20d%3D%27M740%20506%20C724%20504%20718%20484%20732%20478%20C726%20460%20742%20450%20752%20460%20C760%20446%20778%20452%20778%20468%20C790%20472%20788%20490%20774%20494%20C780%20504%20766%20512%20754%20506%20L740%20506%27%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(46,82,54,.07) 31px, rgba(46,82,54,.07) 32px) !important;
+  background-repeat:no-repeat, repeat !important;
+  background-position:center bottom, top left !important;
+  background-size:min(160vw, 820px) auto, auto !important;
+  background-attachment:fixed, scroll !important;
+}
+html.neo-b .app{ background:transparent !important }
+html.neo-b .topbar{ background:transparent !important }
+html.neo-b .nav{ background-color:#F1F6E9 !important }
+html.neo-b .pickcell, html.neo-b .allq, html.neo-b .card, html.neo-b .qcard,
+html.neo-b .opt, html.neo-b .pickbar, html.neo-b .hero, html.neo-b .qact,
+html.neo-b .subjtile, html.neo-b .subj, html.neo-b .stat, html.neo-b .shelfcard,
+html.neo-b .navtile, html.neo-b .modal-card, html.neo-b .flash .face, html.neo-b .expl{
+  background-color:#F4F8EC !important;
+}
+html.neo-b .expl{ background-color:#EEF4E4 !important }
+html.neo-b .stat{ background-color:#EEF4E4 !important }
+html.neo-b .btn.primary{ background-color:#0B5D52 !important; color:#F2FBF4 !important }
+html.neo-b .tag{ background:transparent !important; box-shadow:inset 0 0 0 1px rgba(46,82,54,.22) !important }
+html.neo-b .tag.em, html.neo-b .tag.cy{ color:#0B5D52 !important }
+html.neo-b .tag.rose{ color:#A82F49 !important }
+html.neo-b .hero h1 .two{ color:#0B5D52 !important }
 </style>
 </head>
 <body>
