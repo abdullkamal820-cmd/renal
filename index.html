@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBF7F1">
+<meta name="theme-color" content="#070A18">
 <title>Mind Palace — Renal Module</title>
 <link rel="icon" href="data:,">
 <style>
@@ -355,6 +355,136 @@ h3{font-size:17px}
 .opt .k{ margin-inline-end:10px }
 .expl{ line-height:1.6 }
 .expl .h{ text-align:right }
+
+/* ============================================================
+   PERSONA 3 RELOAD SKIN
+   Midnight ground, electric cyan, hot pink. Sharp diagonal cuts,
+   oversized tabular numerals, short deliberate motion.
+   Structure is untouched: same classes, same information layout.
+   ============================================================ */
+:root{
+  --paper:#070A18; --paper2:#0C1230; --panel:#0C1230; --panel2:#111A3F;
+  --ink:#EAF2FF; --tx:#EAF2FF; --mut:#A6B6D6; --mut2:#6E7FA3;
+  --line:#1C2856; --line2:#2B3A70;
+  --teal:#22D3EE; --teal2:#67E8F9; --clay:#FF2D8A; --gold:#F5C542;
+  --rose:#FF4D6D; --blu:#4C7DFF; --ind:#6E8BFF; --amb:#F5C542; --cy:#22D3EE; --em:#22D3EE; --em2:#67E8F9;
+  --r:2px; --r2:2px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Naskh Arabic",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  --cut:14px;
+}
+[data-theme="dark"]{ --paper:#070A18; --paper2:#0C1230; --panel:#0C1230; --panel2:#111A3F; }
+html,body{background:var(--paper)}
+body{color:var(--ink);font-size:15.5px}
+.app{background:transparent}
+h1,h2,h3{color:#fff;letter-spacing:-.2px}
+.mut{color:var(--mut)} .mut2{color:var(--mut2)}
+
+/* top bar: thin cyan rule, dark glass-free */
+.topbar{background:rgba(7,10,24,.96);border-bottom:1px solid var(--line2)}
+.topbar::after{content:"";display:block;position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,var(--teal),transparent 45%,var(--clay))}
+.logo{background:linear-gradient(135deg,var(--teal),#1BA8C4);color:#04121C;border:0;border-radius:0;
+  clip-path:polygon(0 0,100% 0,100% 68%,68% 100%,0 100%)}
+.bt1{color:#fff} .bt2{color:var(--mut2);letter-spacing:.4px}
+.chip{background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:0}
+.chip.fire{border-color:var(--clay);color:var(--clay);background:rgba(255,45,138,.08)}
+
+/* cards and rows: diagonal cut corner, hairline, no shadow */
+.card,.qact,.topicitem,.subj,.stat{
+  background:var(--paper2);border:1px solid var(--line);border-radius:0;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);
+}
+.card{padding:17px}
+.qact:hover,.topicitem:hover,.subj:hover{border-color:var(--teal)}
+.sechead h3{color:#fff}
+.sechead{border-bottom:1px solid var(--line)}
+.sechead .link{color:var(--clay)}
+
+/* buttons */
+.btn{background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);font-weight:700;letter-spacing:.2px}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.primary{background:linear-gradient(135deg,var(--teal),#12A7C2);color:#04121C;border-color:transparent}
+.btn.primary:hover{color:#04121C;filter:brightness(1.08)}
+.btn.danger{border-color:var(--clay);color:var(--clay)}
+.iconbtn{background:var(--panel);border:1px solid var(--line2);color:var(--teal);border-radius:0}
+
+/* stats: oversized numerals */
+.stat{background:var(--panel2);padding:12px 14px}
+.stat .n{font-family:var(--serif);font-size:26px;color:#fff;letter-spacing:-1px}
+.stat .l{color:var(--mut2);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+.prog .p,.ring span{color:var(--teal);font-family:var(--serif)}
+.ring{background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--panel2) 0);border-radius:50%}
+.ring::after{content:"";position:absolute;inset:7px;background:var(--paper);border-radius:50%}
+.ring span{position:relative;z-index:1}
+.bar{background:#141C42;height:4px}
+.bar i{background:linear-gradient(90deg,var(--teal),var(--clay))}
+
+/* nav: dark strip, cyan active with a slash */
+.nav{background:rgba(7,10,24,.97);border-top:1px solid var(--line2)}
+.navbtn{color:var(--mut2)}
+.navbtn.on{color:var(--teal)}
+.navbtn.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--teal)}
+
+/* question card */
+.qhead .tag{background:var(--panel2);border:1px solid var(--line2);color:var(--mut)}
+.qstem{color:#fff;font-family:var(--serif);font-size:18px;line-height:1.5;font-weight:600}
+.opt{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.opt .k{background:transparent;border:1px solid var(--line2);color:var(--teal);font-weight:800}
+.opt.correct{border-color:var(--teal);background:rgba(34,211,238,.12)}
+.opt.correct .k{background:var(--teal);color:#04121C;border-color:var(--teal)}
+.opt.wrong{border-color:var(--clay);background:rgba(255,45,138,.12)}
+.opt.wrong .k{background:var(--clay);color:#12030A;border-color:var(--clay)}
+.opt.dim{opacity:.5}
+.expl{background:rgba(34,211,238,.07);border:1px solid var(--line2);color:var(--ink)}
+.expl.bad{background:rgba(255,45,138,.07);border-color:rgba(255,45,138,.35)}
+.why li{color:var(--mut)} .why li b{color:#fff}
+.timer{color:var(--teal);font-variant-numeric:tabular-nums}
+
+/* inputs */
+input[type=number],input[type=text],input[type=password],input[type=email],select,textarea{
+  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(34,211,238,.18)}
+
+/* modal */
+.modal{background:rgba(4,6,16,.72)}
+.modal-card{background:var(--paper2);border:1px solid var(--line2);border-radius:0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+
+/* hero */
+.hero{background:
+  radial-gradient(120% 90% at 100% 0%,rgba(34,211,238,.10),transparent 60%),
+  radial-gradient(90% 80% at 0% 100%,rgba(255,45,138,.08),transparent 60%),
+  var(--paper2);
+  border:1px solid var(--line2);border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.hero h1{font-family:var(--serif);font-size:30px;line-height:1.15;letter-spacing:-.6px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+
+/* halftone grain, big surfaces only, cheap tiled background */
+.hero::before,.card::before{content:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);
+  background-size:3px 3px;mix-blend-mode:overlay}
+.app,.nav,.topbar{position:relative;z-index:1}
+
+/* ---------- motion ---------- */
+@keyframes p3wipe{from{opacity:0;transform:translate3d(0,10px,0) skewY(.4deg)}to{opacity:1;transform:none}}
+@keyframes p3snap{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
+@keyframes p3reveal{0%{transform:scale(1)}45%{transform:scale(1.015)}100%{transform:scale(1)}}
+.view:not([hidden]){animation:p3wipe .26s cubic-bezier(.2,.7,.3,1) both}
+.opt{animation:p3snap .22s cubic-bezier(.2,.7,.3,1) both}
+.opt:nth-of-type(1){animation-delay:.02s}
+.opt:nth-of-type(2){animation-delay:.06s}
+.opt:nth-of-type(3){animation-delay:.10s}
+.opt:nth-of-type(4){animation-delay:.14s}
+.opt:nth-of-type(5){animation-delay:.18s}
+.opt.correct,.opt.wrong{animation:p3reveal .3s ease-out both}
+@media (prefers-reduced-motion:reduce){
+  .view:not([hidden]),.opt{animation:none !important}
+}
 
 </style>
 </head>
@@ -2344,7 +2474,7 @@ async function sbRestore(){
   }catch(e){ sbSetSession(null); return false; }
 }
 
-const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}};
+const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}, theme:"dark"};
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
