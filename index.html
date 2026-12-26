@@ -1607,6 +1607,19 @@ html.neo-b[data-theme="dark"] .mapkey .k.ok{ background:var(--teal) !important; 
 html.neo-b[data-theme="dark"] .mapkey .k.bad{ background:var(--rose) !important; border-color:var(--rose) !important }
 html.neo-b[data-theme="dark"] .maphead b{ color:var(--ink) !important }
 html.neo-b[data-theme="dark"] .maphead .mut2{ color:var(--mut2) !important }
+
+/* ============================================================
+   Clearance for the floating nav, on every screen.
+   ============================================================ */
+html.neo-a .app, html.neo-b .app{
+  padding-bottom:calc(148px + env(safe-area-inset-bottom,0px)) !important;
+}
+html.neo-a .pickbar, html.neo-b .pickbar{
+  bottom:calc(104px + env(safe-area-inset-bottom,0px)) !important;
+}
+html.neo-a .opt.dim, html.neo-b .opt.dim{ opacity:.8 !important }
+html.neo-b[data-theme="dark"] .opt.dim{ opacity:.84 !important }
+html.neo-b[data-theme="dark"] .opt.dim .k{ color:var(--mut) !important }
 </style>
 </head>
 <body>
