@@ -1025,6 +1025,11 @@ body{background-image:repeating-linear-gradient(to bottom,
 /* the favourite button reads as a quiet outlined square, not a chip */
 .qhead .iconbtn{width:34px;height:34px;border-radius:5px !important;border:1px solid var(--line) !important}
 .qhead .iconbtn .ic-svg{stroke:var(--mut) !important}
+
+/* the question's top line: counter, then the subject chip; nothing else */
+.qcount{color:var(--red);font-weight:800;font-size:12px;letter-spacing:.14em;white-space:nowrap}
+.qhead .qmeta{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.qhead .tag{white-space:nowrap}
 </style>
 </head>
 <body>
