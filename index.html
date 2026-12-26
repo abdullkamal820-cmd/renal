@@ -32,9 +32,6 @@ body{
   font-family:var(--sans);
   font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
   min-height:100vh;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px);
-  background-size:100% 64px; background-position:0 -1px;
-  background-repeat:repeat-y;
 }
 .app{max-width:760px;margin:0 auto;padding:0 16px calc(78px + var(--safeb));background:var(--paper)}
 h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700;font-family:var(--serif);letter-spacing:0}
@@ -265,7 +262,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
   --teal:#5FBFA8; --teal2:#7FD3BE; --clay:#D9825B; --gold:#D6AE5F;
   --rose:#D9736A; --blu:#7FA8C4; --ind:#8FA7C9; --amb:#D6AE5F; --cy:#5FBFA8; --em:#5FBFA8; --em2:#7FD3BE;
 }
-[data-theme="dark"] body{background-image:linear-gradient(var(--line) 1px,transparent 1px)}
 [data-theme="dark"] .topbar{background:var(--paper)}
 [data-theme="dark"] .nav{background:var(--paper)}
 [data-theme="dark"] .logo{background:var(--teal);color:#101815;border-color:var(--ink)}
