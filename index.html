@@ -639,6 +639,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 [data-theme="dark"] .stat,[data-theme="dark"] .qact{background:#16223E !important;border-color:#2E3F63 !important}
 [data-theme="dark"] .stat .n,[data-theme="dark"] .qact .t1{color:#EAF0FF !important}
 [data-theme="dark"] .stat .l,[data-theme="dark"] .qact .t2{color:#A9B8D4 !important}
+
+/* subject tiles: two-up grid, each subject its own accent */
+.subjgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.subjtile{position:relative;display:block;width:100%;text-align:right;font-family:inherit;cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;box-shadow:var(--sh);
+  overflow:hidden;transition:transform .12s ease-out,border-color .12s}
+.subjtile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.subjtile:active{transform:scale(.985)}
+.subjtile:hover{border-color:var(--c)}
+.stitop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sticon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 14%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.sticon .ic-svg{width:18px;height:18px;stroke:var(--c)}
+.stpct{font-size:12px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.stname{font-family:var(--serif);font-size:16px;font-weight:800;color:#0E1A33;margin-top:10px;letter-spacing:-.2px}
+.stmeta{font-size:11.5px;color:#5A6780;margin-top:2px;direction:ltr;text-align:right}
+.stbar{height:5px;border-radius:99px;background:#EDF1F8;margin-top:10px;overflow:hidden}
+.stbar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.stat .n{letter-spacing:0 !important}
+.stat .n span{margin-inline-start:1px}
+[data-theme="dark"] .subjtile{background:#16223E;border-color:#2E3F63}
+[data-theme="dark"] .stname{color:#EAF0FF}
+[data-theme="dark"] .stmeta{color:#A9B8D4}
+[data-theme="dark"] .stbar{background:#1E2C4A}
 </style>
 </head>
 <body>
@@ -1091,13 +1115,9 @@ function renderHome(){
   h.push('</div>');
 
   h.push('<div class="sechead"><h3>المواد</h3><span class="link" onclick="go(\'subjects\')">الكل</span></div>');
-  SUBJECTS.forEach(function(s){
-    const st = subjStats(s.id);
-    h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr" dir="ltr">'+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div>');
-    h.push('<div class="bar" style="margin-top:6px"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
-    h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.seen+'/'+st.total+'</div></div></div>');
-  });
+  h.push('<div class="subjgrid">');
+  SUBJECTS.forEach(function(s){ h.push(subjectTile(s, subjStats(s.id))); });
+  h.push('</div>');
   h.push('<div class="sig">Mind Palace · Abqareeno</div>');
   $("view-home").innerHTML = h.join("");
 }
@@ -1122,14 +1142,25 @@ function weakestTopic(){
 }
 
 /* ---------- subjects & notes ---------- */
+
+function subjectTile(s, st){
+  const files = (NOTES[s.id]||[]).length, qs = (BANK[s.id]||[]).length;
+  return '<button class="subjtile" style="--c:'+s.color+'" onclick="openSubject(\''+s.id+'\')">'
+   + '<div class="stitop"><span class="sticon">'+ic(s.icon)+'</span><span class="stpct">'+st.pct+'%</span></div>'
+   + '<div class="stname">'+s.name+'</div>'
+   + '<div class="stmeta">'+files+' files · '+qs+' Qs</div>'
+   + '<div class="stbar"><i style="width:'+Math.max(2,st.pct)+'%"></i></div>'
+   + '</button>';
+}
+
 function renderSubjects(){
   const h = ['<div class="sechead"><h3>Subjects &amp; files</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+TOPICLIST.length+' files</span></div>'];
+  h.push('<div class="subjgrid">');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
-    h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr" dir="ltr">'+s.en+' · '+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div></div>');
-    h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.acc+'% صح</div></div></div>');
+    h.push(subjectTile(s, st));
   });
+  h.push('</div>');
   h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">Full question bank</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+ALLQ.length+' questions · explanation under every one</div></div><button class="btn primary sm" onclick="go(\'quiz\')">Open</button></div></div>');
   $("view-subjects").innerHTML = h.join("");
 }
