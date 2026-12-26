@@ -1271,7 +1271,7 @@ const MCQ_PHYSIO_TT = EN_PHYSIO_TT.map(function(x){
 });
 MCQ_PHYSIO.push.apply(MCQ_PHYSIO, MCQ_PHYSIO_TT);
 
-NOTES_PHYSIO.push({id:'physioTT', t:'Tubular Transport · pp. 49–57', en:'Tubular load to regulation of reabsorption', blocks:[
+NOTES_PHYSIO.push({id:'physioTT', t:'Tubular Transport · pp. 49–57', en:'Tubular load to regulation of reabsorption', blocks:[
  {h:'Tubular load and Tm', li:[
   'الحمل الأنبوبي = GFR × تركيز المادة في البلازما. الـ Tm = أقصى كمية تنقلها الخلايا في الدقيقة.',
   'TmG = 375 مجم/دقيقة، والعتبة الكلوية 180 مجم/دل لأن النيفرونات مختلفة في الـ Tm.'
@@ -2187,7 +2187,7 @@ const SEC = {
     {n:"Loop and countercurrent", en:"Loop of Henle, countercurrent, vasa recta", ids:["physio2","physio3","physio4"]},
     {n:"Distal nephron", en:"Early and late distal, collecting ducts", ids:["physio5","physio6","physio7"]},
     {n:"Concentration and control", en:"Dilution, concentration, regulation", ids:["physio8","physio9"]},
-    {n:"Tubular Transport · pp. 49–57", en:"New items, tubular load to regulation", ids:["physioTT"]}
+    {n:"Tubular Transport · pp. 49–57", en:"New items, tubular load to regulation", ids:["physioTT"]}
   ],
   patho: [
     {n:"Structure and injury", en:"Normal kidney, barrier, complexes, classification, LM/EM/IF", ids:["patho1","patho2","patho3","patho4","patho5"]},
