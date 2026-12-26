@@ -522,6 +522,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 .chip#chipMute{background:var(--panel);border-color:var(--line2);cursor:pointer}
 .chip#chipMute b{font-weight:700;font-size:11px;letter-spacing:.3px}
 
+/* tab row reads left to right like the reference; empty states isolate direction */
+.tabrow{direction:ltr;justify-content:flex-start}
+.empty{direction:ltr;text-align:center}
+
 </style>
 </head>
 <body>
