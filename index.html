@@ -663,6 +663,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 [data-theme="dark"] .stname{color:#EAF0FF}
 [data-theme="dark"] .stmeta{color:#A9B8D4}
 [data-theme="dark"] .stbar{background:#1E2C4A}
+.filecard{background:#fff !important;border:1px solid var(--line) !important}
+.filecard .ft{color:#0E1A33 !important}
+.filecard .fm{color:#5A6780 !important}
+[data-theme="dark"] .filecard{background:#16223E !important;border-color:#2E3F63 !important}
+[data-theme="dark"] .filecard .ft{color:#EAF0FF !important}
 </style>
 </head>
 <body>
@@ -1088,7 +1093,7 @@ function renderHome(){
   h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">ابدأ جلسة النهاردة (٢٠ سؤال)</button></div></div></div></div>');
 
   h.push('<div class="grid3 mt">');
-  h.push('<div class="stat"><div class="n">'+m.seen+'<span class="mut2" style="font-size:12px">/'+m.total+'</span></div><div class="l">أسئلة محلولة</div></div>');
+  h.push('<div class="stat"><div class="n">'+m.seen+'</div><div class="l">أسئلة محلولة من '+m.total+'</div></div>');
   h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">نسبة الصح</div></div>');
   h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
   h.push('</div>');
@@ -1109,7 +1114,7 @@ function renderHome(){
   TOPICLIST.forEach(function(t,i){
     if(i % 3 !== 0) return;
     const qn = qsByTopic(t.id).length, c = SUB(t.s);
-    h.push('<div class="filecard" onclick="openTopic(\''+t.id+'\')"><div class="row" style="gap:6px"><span class="tag" style="background:'+c.color+'22;color:#fff;border-color:'+c.color+'55">'+ic(c.icon,'sm')+' '+c.name+'</span></div>');
+    h.push('<div class="filecard" onclick="openTopic(\''+t.id+'\')"><div class="row" style="gap:6px"><span class="tag" style="background:'+c.color+'22;color:'+c.color+';border-color:'+c.color+'55">'+ic(c.icon,'sm')+' '+c.name+'</span></div>');
     h.push('<div class="ft">'+esc(t.t)+'</div><div class="fm">'+qn+' سؤال · '+cardsByTopic(t.id).length+' كارد</div></div>');
   });
   h.push('</div>');
