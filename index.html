@@ -689,6 +689,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .navbtn{font-size:10px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:2px !important}
 .navbtn span{max-width:100%}
 #tabrow button{font-size:12.5px !important;padding:8px 10px !important;white-space:nowrap}
+
+/* tab row: fit all seven on a 412px phone */
+.tabrow{display:flex;gap:4px;overflow:visible !important;flex-wrap:nowrap}
+.tabrow button{flex:1 1 0;min-width:0;font-size:11px !important;padding:8px 2px !important;
+  white-space:nowrap;text-align:center;letter-spacing:-.2px}
 </style>
 </head>
 <body>
@@ -709,12 +714,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
   <div class="tabrow" id="tabrow">
     <button data-go="home">الرئيسية</button>
-    <button data-go="dash">لوحة التقدّم</button>
-    <button data-go="modules">الموديولات</button>
-    <button data-go="quiz">بنك الأسئلة</button>
-    <button data-go="cards">الكروت</button>
-    <button data-go="practical">العملي</button>
-    <button data-go="reader">المكتبة</button>
+    <button data-go="dash">لوحة</button>
+    <button data-go="modules">موديولات</button>
+    <button data-go="quiz">بنك</button>
+    <button data-go="cards">كروت</button>
+    <button data-go="practical">عملي</button>
+    <button data-go="reader">مكتبة</button>
   </div>
 
   <main id="main">
@@ -733,8 +738,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   <nav class="nav" id="nav">
     <button class="navbtn" data-go="home"><span data-icon="home"></span>الرئيسية</button>
     <button class="navbtn" data-go="subjects"><span data-icon="book"></span>المواد</button>
-    <button class="navbtn" data-go="quiz"><span data-icon="target"></span>بنك الأسئلة</button>
-    <button class="navbtn" data-go="cards"><span data-icon="cards"></span>الكروت</button>
+    <button class="navbtn" data-go="quiz"><span data-icon="target"></span>بنك</button>
+    <button class="navbtn" data-go="cards"><span data-icon="cards"></span>كروت</button>
     <button class="navbtn" data-go="ai"><span data-icon="bot"></span>المدرّس</button>
     <button class="navbtn" data-go="more"><span data-icon="more"></span>المزيد</button>
   </nav>
@@ -1197,8 +1202,8 @@ function subjectTile(s, st){
   const action = isBook ? ("openBook('" + (s.book||s.id) + "')") : ("openSubject('" + s.id + "')");
   const translating = !isBook && qs === 0 && (BANK_HIDDEN[s.id] || 0) > 0;
   const meta = isBook ? 'كتابه في المكتبة'
-    : translating ? (files + ' ملخص · الأسئلة بتتترجم')
-    : (files + ' ملخص · ' + qs + ' سؤال');
+    : translating ? 'الأسئلة بتتترجم'
+    : (qs + ' سؤال');
   const right = isBook ? 'كتاب' : (st.pct + '%');
   const w = isBook ? 100 : Math.max(2, st.pct);
   return '<button class="subjtile" style="--c:' + s.color + '" onclick="' + action + '">'
@@ -1210,7 +1215,7 @@ function subjectTile(s, st){
 }
 
 function renderSubjects(){
-  const h = ['<div class="sechead"><h3>المواد والملفات</h3><span class="mut2" style="font-size:12px">'+SUBJECTS.length+' مواد · '+TOPICLIST.length+' ملخص · '+BOOKS.length+' كتب</span></div>'];
+  const h = ['<div class="sechead"><h3>المواد والكتب</h3><span class="mut2" style="font-size:12px">'+SUBJECTS.length+' مواد · '+BOOKS.length+' كتب</span></div>'];
   h.push('<div class="subjgrid">');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
