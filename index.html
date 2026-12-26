@@ -1773,7 +1773,7 @@ function quizAll(sid){
   startQuiz(b.map(function(q){ return q.id; }), "كل أسئلة " + SUB(sid).name, "practice");
 }
 function startPick(){
-  const sel = Object.keys(PICK.sel);
+  const sel = Object.keys(PICK.sel).filter(function(t){ return qsByTopic(t).length > 0; });
   let ids = [];
   if(sel.length){ sel.forEach(function(t){ ids = ids.concat(qsByTopic(t).map(function(q){ return q.id; })); }); }
   else { ids = (BANK[PICK.sid] || []).map(function(q){ return q.id; }); }
@@ -1797,6 +1797,11 @@ function renderSubject(){
   }
   const all = BANK[sid] || [];
   const allSeen = all.filter(function(q){ return S.seenQ[q.id]; }).length;
+  const validIds = {};
+  list.forEach(function(t){ if(qsByTopic(t.id).length) validIds[t.id] = 1; });
+  let pruned = false;
+  Object.keys(PICK.sel).forEach(function(k){ if(!validIds[k]){ delete PICK.sel[k]; pruned = true; } });
+  if(pruned) pickSave();
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
   h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">All Questions</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' answered</span><span class="aq-go">›</span></button>');
