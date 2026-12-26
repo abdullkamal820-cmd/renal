@@ -3121,7 +3121,7 @@ function renderSubject(){
   Object.keys(PICK.sel).forEach(function(k){ if(!validIds[k]){ delete PICK.sel[k]; pruned = true; } });
   if(pruned) pickSave();
   const h = [];
-  h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
+  h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div>'+(s.en && s.en !== s.name ? '<div class="mut2" style="font-size:13px">'+s.en+'</div>' : '')+'</div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
   h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' تمت الإجابة</span><span class="aq-go">›</span></button>');
   h.push('<div class="pickgrid">');
   list.forEach(function(t){
@@ -3145,11 +3145,6 @@ function renderSubject(){
   h.push('</div>');
   const sel = Object.keys(PICK.sel);
   let selCount = 0; sel.forEach(function(t){ selCount += qsByTopic(t).length; });
-  h.push('<div class="pickbar">');
-  h.push('<div class="pb-info"><b>'+(sel.length ? sel.length+' ملف · '+selCount+' سؤال' : 'كل الملفات · '+all.length+' سؤال')+'</b></div>');
-  if(sel.length) h.push('<button class="btn sm" onclick="clearPick()">مسح</button>');
-  h.push('<button class="btn" onclick="startPick()">ابدأ المختار</button>');
-  h.push('</div>');
   $("view-subjects").innerHTML = h.join("");
   window.scrollTo(0,0);
 }
