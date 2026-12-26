@@ -1172,20 +1172,8 @@ function renderHome(){
   if(weak) h.push(qact("target","أضعف نقطة عندك", esc(weak.t)+" · "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
   if(Object.keys(S.wrong).length) h.push(qact("repeat","راجع أخطاءك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "startMistakes()"));
   h.push(qact("book","المكتبة","كتبه الأصلية مقروءة جوه المنصة", "go('reader')"));
-  h.push(qact("bot","اسأل المدرّس الذكي","اشرح أي فكرة أو سؤال", "go('ai')"));
-  h.push(qact("micro","سلايدات العملي", (SLIDES.length+SLIDES_ANAT.length)+" صورة · لوحات وسلايدات وتدريب", "go('practical')"));
   h.push(qact("exam","امتحان تجريبي","٢٥ سؤال · ٢٠ دقيقة · النتيجة في الآخر", "startExam()"));
-  h.push(qact("timer","بومودورو ٢٥ دقيقة","مؤقت مذاكرة مع راحة", "openPomodoro()"));
 
-  h.push('<div class="sechead"><h3>ملفات ملخّصة + أسئلتها</h3><span class="link" onclick="go(\'subjects\')">كل الملفات</span></div>');
-  h.push('<div class="hscroll">');
-  TOPICLIST.forEach(function(t,i){
-    if(i % 3 !== 0) return;
-    const qn = qsByTopic(t.id).length, c = SUB(t.s);
-    h.push('<div class="filecard" onclick="openTopic(\''+t.id+'\')"><div class="row" style="gap:6px"><span class="tag" style="background:'+c.color+'22;color:'+c.color+';border-color:'+c.color+'55">'+ic(c.icon,'sm')+' '+c.name+'</span></div>');
-    h.push('<div class="ft">'+esc(t.t)+'</div><div class="fm">'+qn+' سؤال · '+cardsByTopic(t.id).length+' كارد</div></div>');
-  });
-  h.push('</div>');
 
   h.push('<div class="sechead"><h3>المواد</h3><span class="link" onclick="go(\'subjects\')">الكل</span></div>');
   h.push('<div class="subjgrid">');
