@@ -2956,9 +2956,9 @@ html#mp.neo-b[data-theme="glass"] body .nav{ box-shadow:0 18px 40px rgba(28,58,1
 
 /* ---------- 6. minimal glass, dark ground ---------- */
 html#mp.neo-b[data-theme="glassdark"]{
-  --paper:#070B14; --panel:rgba(255,255,255,.06); --panel2:rgba(255,255,255,.09);
+  --paper:#070B14; --panel:rgba(255,255,255,.075); --panel2:rgba(255,255,255,.11);
   --ink:#E9EFFA; --mut:#9DAEC6; --mut2:#7488A3;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
   --teal:#7FB2FF; --teal2:#9BC4FF; --rose:#FF9A93; --amb:#E9C46A;
   --tint:rgba(127,178,255,.12); --tintbad:rgba(255,154,147,.12); --tintwarm:rgba(233,196,106,.14);
   --onacc:#06101F;
@@ -2968,10 +2968,10 @@ html#mp.neo-b[data-theme="glassdark"]{
   --sh:0 20px 46px rgba(0,0,0,.5); --sh2:0 6px 18px rgba(0,0,0,.35);
 }
 html#mp.neo-b[data-theme="glassdark"] body{ background:
-  radial-gradient(55% 40% at 10% 2%, #1B2B4A 0%, rgba(27,43,74,0) 60%),
-  radial-gradient(50% 38% at 95% 10%, #242E5A 0%, rgba(36,46,90,0) 62%),
-  radial-gradient(70% 45% at 50% 102%, #12203A 0%, rgba(18,32,58,0) 65%),
-  linear-gradient(180deg,#080D18 0%,#05080F 100%) !important }
+  radial-gradient(58% 42% at 6% -6%, #2E2A6B 0%, rgba(46,42,107,0) 62%),
+  radial-gradient(52% 40% at 99% 4%, #16405F 0%, rgba(22,64,95,0) 64%),
+  radial-gradient(75% 45% at 50% 104%, #131B3A 0%, rgba(19,27,58,0) 66%),
+  linear-gradient(180deg,#070A16 0%,#04060D 100%) !important }
 html#mp.neo-b[data-theme="glassdark"] body .card,
 html#mp.neo-b[data-theme="glassdark"] body .qact,
 html#mp.neo-b[data-theme="glassdark"] body .stat,
@@ -3118,6 +3118,16 @@ html#mp.neo-b[data-theme="mint"] body{
   background-size:300px auto, 340px auto, cover !important;
   background-attachment:fixed, fixed, fixed !important;
 }
+
+/* ---------- 16. tiles and locked badges follow the theme ---------- */
+html#mp.neo-b body .navtile{ background:var(--panel) !important; border:1px solid var(--line2) !important;
+  border-radius:var(--r2) !important; box-shadow:var(--sh2) !important; color:var(--ink) !important }
+html#mp.neo-b body .nticon{ background:var(--tint) !important; border:0 !important; border-radius:12px !important }
+html#mp.neo-b body .nticon .ic-svg{ stroke:var(--teal) !important }
+html#mp.neo-b body .ntlabel{ color:var(--ink) !important; font-weight:700 }
+html#mp.neo-b body .ach-locked{ background:var(--panel2) !important; color:var(--mut) !important }
+html#mp.neo-b body .ach-locked .mut2{ color:var(--mut2) !important }
+html#mp.neo-b body #nav, html#mp.neo-b body .nav{ transition:box-shadow .26s ease, transform .26s ease !important }
 </style>
 </head>
 <body>
@@ -3158,8 +3168,8 @@ html#mp.neo-b[data-theme="mint"] body{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="07030339";</script>
-<script src="data.js?v=07030339"></script>
+<script>window.__BUILD="0924d90d";</script>
+<script src="data.js?v=0924d90d"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -4554,7 +4564,10 @@ function applyTheme(t){
   if(m) m.setAttribute('content', THEME_META[t] || THEME_META.paper);
   try{ document.documentElement.style.setProperty('--navbg', THEME_NAV[t] || THEME_NAV.paper); }catch(e){}
   try{ const nv = document.getElementById('nav');
-    if(nv){ nv.style.setProperty('background-color', THEME_NAV[t] || THEME_NAV.paper, 'important');
+    if(nv){ const bg = THEME_NAV[t] || THEME_NAV.paper;
+            nv.style.setProperty('--navbg', bg);
+            nv.style.setProperty('background-color', bg, 'important');
+            nv.style.setProperty('background-image', 'none', 'important');
             nv.style.setProperty('border-color', THEME_NAVLINE[t] || 'transparent', 'important'); } }catch(e){}
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
 }
@@ -4756,7 +4769,7 @@ function renderMore(){
   h.push('<div class="grid2">');
   ACH.forEach(function(a){
     const on = !!S.ach[a.id];
-    h.push('<div class="card tight" style="'+(on?'':'background-color:#EDF3E3;color:#5E7566')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic('trophy','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
+    h.push('<div class="card tight'+(on?'':' ach-locked')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic('trophy','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
   });
   h.push('</div>');
   h.push('<div class="sechead"><h3>أدوات</h3></div>');
@@ -4771,11 +4784,10 @@ function renderMore(){
   h.push('<div class="sechead"><h3>الإعدادات</h3></div>');
   h.push('<div class="card tight">');
   h.push('<div class="row" style="justify-content:space-between"><div>الصوت</div><button class="btn sm" onclick="toggleSound()">'+(S.sound?ic('sound','sm')+' مفعّل':ic('mute','sm')+' مقفول')+'</button></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Sound</div><button class="btn sm" onclick="toggleSound()">'+(S.muted?'Muted':'On')+'</button></div>');
   var _ct=(typeof currentTheme==='function')?currentTheme():(S.theme==="dark"?"dark":"paper");
   var _tl=(typeof THEME_LABEL!=='undefined'&&THEME_LABEL[_ct])?THEME_LABEL[_ct]:"ورق الغابة";
   var _ti=(_ct==="dark")?ic('moon','sm'):(_ct==="fire"?'<span class="ic-svg">\u2737</span>':ic('sun','sm'));
-  h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
+  h.push('<div class="row mt" style="justify-content:space-between"><div>الثيم</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>تصدير تقدّمي</div><button class="btn sm" onclick="exportData()">تنزيل</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>استرجاع تقدّم من ملف</div><button class="btn sm" onclick="importData()">استرجع</button></div>');
