@@ -1977,6 +1977,41 @@ const BOOKS = [
   {id:"loop",    t:"Loop Anatomy Lab: Urinary System", s:"anat", f:"books/loop-anatomy-lab.html", kb:4242, kind:"html", d:"The interactive lab page, opened inside the reader."}
 ];
 
+/* Sections group the files of a subject the way the module is taught.
+   Each section lists topic ids in source order; status is computed from the
+   student's own answers, never stored separately. */
+const SEC = {
+  anat: [
+    {n:"The kidney", en:"Position, coverings, inside, relations", ids:["anat1","anat2","anat3","anat4","anat5"]},
+    {n:"Vessels and segments", en:"Arteries, veins, segmental supply", ids:["anat6"]},
+    {n:"Ureter and bladder", en:"Course, parts, wall", ids:["anat7","anat8"]},
+    {n:"Micturition and urethra", en:"Muscles, nerves, urethral parts", ids:["anat9","anat10"]},
+    {n:"Development", en:"Embryology of kidney and lower tract", ids:["anat11","anat12"]}
+  ],
+  histo: [
+    {n:"Nephron and corpuscle", en:"General structure to filtration barrier", ids:["histo1","histo2","histo3","histo4","histo5","histo6"]},
+    {n:"Tubules", en:"PCT, DCT, JGA, loop, collecting", ids:["histo7","histo8","histo9","histo10","histo11"]},
+    {n:"Lower tract", en:"Ureter, bladder, urothelium", ids:["histo12"]}
+  ],
+  physio: [
+    {n:"Tubular handling", en:"Reabsorption and tubular load", ids:["physio1"]},
+    {n:"Loop and countercurrent", en:"Loop of Henle, countercurrent, vasa recta", ids:["physio2","physio3","physio4"]},
+    {n:"Distal nephron", en:"Early and late distal, collecting ducts", ids:["physio5","physio6","physio7"]},
+    {n:"Concentration and control", en:"Dilution, concentration, regulation", ids:["physio8","physio9"]}
+  ],
+  patho: [
+    {n:"Structure and injury", en:"Normal kidney, barrier, complexes, classification, LM/EM/IF", ids:["patho1","patho2","patho3","patho4","patho5"]},
+    {n:"The two syndromes", en:"Nephrotic, nephritic, and the contrast", ids:["patho6","patho7","patho8","patho9","patho10"]},
+    {n:"PSGN", en:"Microscopy, course, crescents", ids:["patho11","patho12"]}
+  ],
+  micro: [
+    {n:"Basics and specimen", en:"Numbers, risk factors, sterile pyuria", ids:["micro1","micro2","micro3"]},
+    {n:"Treatment lines", en:"The three lines", ids:["micro4"]},
+    {n:"Organisms", en:"E. coli, staph, enterococcus, Proteus, Pseudomonas", ids:["micro5","micro6","micro7","micro8","micro9","micro10"]},
+    {n:"Exam table", en:"The golden table", ids:["micro11"]}
+  ]
+};
+
 /* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -2391,17 +2426,43 @@ function renderSubjects(){
   h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">Full question bank</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+ALLQ.length+' questions · explanation under every one</div></div><button class="btn primary sm" onclick="go(\'quiz\')">Open</button></div></div>');
   $("view-subjects").innerHTML = h.join("");
 }
+function secGroups(sid, list){
+  const secs = (typeof SEC !== "undefined" && SEC[sid]) || [];
+  const used = {};
+  const out = secs.map(function(s){
+    const topics = s.ids.map(function(id){ const t = list.filter(function(x){ return x.id === id; })[0]; if(t) used[id] = 1; return t; }).filter(Boolean);
+    return {n:s.n, en:s.en, topics:topics};
+  }).filter(function(g){ return g.topics.length; });
+  const rest = list.filter(function(t){ return !used[t.id]; });
+  if(rest.length) out.push({n:"Other files", en:"", topics:rest});
+  return out;
+}
 function openSubject(sid){
   go("subjects");
   const s = SUB(sid), list = NOTES[sid];
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div></div>');
   h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizSubject(\''+sid+'\')">Test me</button><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">Cards</button></div>');
-  list.forEach(function(t,i){
-    const qn = qsByTopic(t.id).length;
-    const done = S.notesRead[t.id];
-    h.push('<div class="topicitem '+(done?"done":"")+'" onclick="openTopic(\''+t.id+'\')"><div class="num">'+(done?ic("check","sm"):(i+1))+'</div>');
-    h.push('<div class="grow"><div class="t">'+esc(t.t)+'</div><div class="m">'+esc(t.en||"")+' · '+(qn? qn+' questions' : 'notes only')+'</div></div><div class="mut2">›</div></div>');
+  const groups = secGroups(sid, list);
+  groups.forEach(function(g){
+    let qTotal = 0, qSeen = 0, fRead = 0;
+    g.topics.forEach(function(t){
+      const qs = qsByTopic(t.id);
+      qTotal += qs.length;
+      qSeen += qs.filter(function(q){ return S.seenQ[q.id]; }).length;
+      if(S.notesRead[t.id]) fRead++;
+    });
+    const pctS = qTotal ? Math.round(qSeen / qTotal * 100) : 0;
+    h.push('<div class="sechead"><h3>'+esc(g.n)+'</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+qSeen+'/'+qTotal+' Qs · '+fRead+'/'+g.topics.length+' files</span></div>');
+    if(g.en) h.push('<div class="mut2" dir="ltr" style="font-size:11.5px;text-align:right;margin:-4px 0 6px">'+esc(g.en)+'</div>');
+    h.push('<div class="bar" style="margin-bottom:10px"><i style="width:'+pctS+'%;background:'+SUB(sid).color+'"></i></div>');
+    g.topics.forEach(function(t){
+      const qn = qsByTopic(t.id).length;
+      const done = S.notesRead[t.id];
+      const idx = list.indexOf(t) + 1;
+      h.push('<div class="topicitem '+(done?"done":"")+'" onclick="openTopic(\''+t.id+'\')"><div class="num">'+(done?ic("check","sm"):idx)+'</div>');
+      h.push('<div class="grow"><div class="t">'+esc(t.t)+'</div><div class="m">'+esc(t.en||"")+' · '+(qn? qn+' questions' : 'notes only')+'</div></div><div class="mut2">›</div></div>');
+    });
   });
   $("view-subjects").innerHTML = h.join("");
   window.scrollTo(0,0);
