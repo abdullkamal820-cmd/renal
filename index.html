@@ -2275,7 +2275,7 @@ function renderHome(){
   const name = S.user && S.user.name ? S.user.name.split(" ")[0] : "";
   const h = [];
   h.push('<div class="hero"><h1>'+(name? "Welcome back, "+esc(name) : "Study smarter")+'</h1>');
-  h.push('<p>'+(name? "All your subjects, their questions, cards and the AI tutor, in one place." : "Every renal subject: anatomy, histology, physiology, pathology and microbiology, with summaries, questions and explanations.")+'</p>');
+  h.push('<p dir="ltr" style="text-align:right">'+(name? "All your subjects, their questions, cards and the AI tutor, in one place." : "Every renal subject: anatomy, histology, physiology, pathology and microbiology, with summaries, questions and explanations.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
   h.push('<div class="grow"><div style="font-weight:800;font-size:15px">Goal for today</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% done · keep the streak alive');
   h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">Start today\'s session (20 questions)</button></div></div></div></div>');
@@ -2991,8 +2991,8 @@ function openAuth(){
     h.push('<button class="btn wide mt" onclick="signOut()">Sign out</button>');
     h.push('<button class="btn wide mt" onclick="closeModal()">Keep studying</button>');
   } else if(!on){
-    h.push('<p class="mut" style="font-size:13px">Accounts switch on when the Supabase project is connected. Until then the whole platform works as a guest and your progress is saved in this browser.</p>');
-    h.push('<div class="card tight mt"><div style="font-weight:700;font-size:13.5px">What is stored now</div><div class="mut" style="font-size:12.5px">Questions answered, flashcards, written answers, study time and achievements, in this browser only. No server receives anything.</div></div>');
+    h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">Accounts switch on when the Supabase project is connected. Until then the whole platform works as a guest and your progress is saved in this browser.</p>');
+    h.push('<div class="card tight mt"><div style="font-weight:700;font-size:13.5px">What is stored now</div><div class="mut" dir="ltr" style="font-size:12.5px;text-align:right">Questions answered, flashcards, written answers, study time and achievements, in this browser only. No server receives anything.</div></div>');
     h.push('<button class="btn primary wide mt" onclick="closeModal()">Continue as guest</button>');
   } else {
     const inMode = AUTHMODE === "in";
