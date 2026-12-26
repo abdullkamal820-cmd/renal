@@ -2821,12 +2821,12 @@ function renderPractical(){
   const box = $("view-practical");
   const h = [];
   const nA = SLIDES_ANAT.length, nH = SLIDES.length, nD = DRILLS.length;
-  h.push('<div class="sechead"><h3>Practical</h3><span class="mut2" style="font-size:12px">'+(nA+nH)+' images · '+nD+' drills</span></div>');
+  h.push('<div class="sechead"><h3>Practical</h3><span class="mut2 ltr" style="font-size:12px">'+(nA+nH)+' images · '+nD+' drills</span></div>');
   h.push('<div class="grid3 mb"><div class="stat"><div class="n">'+nA+'</div><div class="l">Anatomy plates</div></div><div class="stat"><div class="n">'+nH+'</div><div class="l">Histology slides</div></div><div class="stat"><div class="n">'+nD+'</div><div class="l">Pin drills</div></div></div>');
   if(nD){
     h.push('<div class="sechead"><h3>Pin identification</h3></div>');
     DRILLS.forEach(function(d){
-      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:700">'+esc(d.t)+'</div><div class="mut2" style="font-size:12px">'+d.pins+' pins · name each structure, then reveal</div></div><button class="btn primary sm" onclick="openDrill(\''+d.id+'\')">Start</button></div></div>');
+      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:700">'+esc(d.t)+'</div><div class="mut2 ltr" style="font-size:12px">'+d.pins+' pins · name each structure, then reveal</div></div><button class="btn primary sm" onclick="openDrill(\''+d.id+'\')">Start</button></div></div>');
     });
   }
   h.push('<div class="sechead"><h3>Anatomy plates</h3><span class="mut2" style="font-size:12px">'+nA+'</span></div>');
