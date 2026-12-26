@@ -2804,22 +2804,51 @@ function boot(){
 boot();
 
 
-/* ================= practical slides ================= */
+/* ================= Practical: slides + identify drills ================= */
+function slideCard(sl){
+  return '<div class="card tight" style="margin-bottom:10px"><img src="'+sl.img+'" alt="slide" style="width:100%;height:auto;display:block;border:1px solid var(--line2);border-radius:2px" onclick="openSlide(\''+sl.s+'-'+sl.p+'\')">'
+    + '<div class="mut2" style="font-size:11.5px;margin-top:6px">'+esc(sl.t)+'</div></div>';
+}
 function renderPractical(){
   const box = $("view-practical");
   const h = [];
-  h.push('<div class="sechead"><h3>الشرائح العملية</h3><span class="mut2" style="font-size:12px">'+SLIDES.length+' شريحة</span></div>');
-  h.push('<div class="mut" style="font-size:12.5px;margin-bottom:10px">صور من هاندأوت الهستولوجي (د. آية عبد الستار). اضغط أي صورة تكبّرها.</div>');
-  SLIDES.forEach(function(sl){
-    h.push('<div class="card tight" style="margin-bottom:10px"><img src="'+sl.img+'" alt="شريحة" style="width:100%;height:auto;display:block;border:1px solid var(--line2);border-radius:2px" onclick="openSlide('+sl.p+')">');
-    h.push('<div class="mut2" style="font-size:11.5px;margin-top:6px;font-family:var(--mono)">'+esc(sl.t)+'</div></div>');
-  });
-  h.push('<div class="sig">Abqareeno</div>');
+  const nA = SLIDES_ANAT.length, nH = SLIDES.length, nD = DRILLS.length;
+  h.push('<div class="sechead"><h3>Practical</h3><span class="mut2" style="font-size:12px">'+(nA+nH)+' images · '+nD+' drills</span></div>');
+  h.push('<div class="grid3 mb"><div class="stat"><div class="n">'+nA+'</div><div class="l">Anatomy plates</div></div><div class="stat"><div class="n">'+nH+'</div><div class="l">Histology slides</div></div><div class="stat"><div class="n">'+nD+'</div><div class="l">Pin drills</div></div></div>');
+  if(nD){
+    h.push('<div class="sechead"><h3>Pin identification</h3></div>');
+    DRILLS.forEach(function(d){
+      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:700">'+esc(d.t)+'</div><div class="mut2" style="font-size:12px">'+d.pins+' pins · name each structure, then reveal</div></div><button class="btn primary sm" onclick="openDrill(\''+d.id+'\')">Start</button></div></div>');
+    });
+  }
+  h.push('<div class="sechead"><h3>Anatomy plates</h3><span class="mut2" style="font-size:12px">'+nA+'</span></div>');
+  SLIDES_ANAT.forEach(function(sl){ h.push(slideCard(sl)); });
+  h.push('<div class="sechead"><h3>Histology slides</h3><span class="mut2" style="font-size:12px">'+nH+'</span></div>');
+  h.push('<div class="mut" style="font-size:12.5px;margin-bottom:10px">From Dr. Aya Abdelsattar\'s handout. Tap any image to enlarge.</div>');
+  SLIDES.forEach(function(sl){ h.push(slideCard(sl)); });
+  h.push('<div class="sig">Mind Palace</div>');
   box.innerHTML = h.join("");
 }
-function openSlide(page){
-  const sl = SLIDES.filter(function(x){ return x.p === page; })[0]; if(!sl) return;
+function findSlide(key){
+  const parts = String(key).split("-"), sub = parts[0], num = parseInt(parts[1],10);
+  const arr = sub === "anat" ? SLIDES_ANAT : SLIDES;
+  return arr.filter(function(x){ return x.p === num; })[0];
+}
+function openSlide(key){
+  const sl = findSlide(key); if(!sl) return;
   openModal('<div class="spread mb"><div style="font-weight:700">'+esc(sl.t)+'</div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div><img src="'+sl.img+'" style="width:100%;height:auto;border:1px solid var(--line2)">');
+}
+function openDrill(id){
+  const d = DRILLS.filter(function(x){ return x.id === id; })[0]; if(!d) return;
+  openModal('<div class="spread mb"><div style="font-weight:700">'+esc(d.t)+' · '+d.pins+' pins</div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>'
+    + '<div class="mut2" style="font-size:12px;margin-bottom:8px">Name each numbered pin out loud, then reveal.</div>'
+    + '<img id="drillImg" src="'+d.q+'" style="width:100%;height:auto;border:1px solid var(--line2)">'
+    + '<button class="btn primary wide mt" id="drillBtn" onclick="revealDrill(\''+d.id+'\')">Reveal answers</button>');
+}
+function revealDrill(id){
+  const d = DRILLS.filter(function(x){ return x.id === id; })[0]; if(!d) return;
+  $("drillImg").src = d.a;
+  const b = $("drillBtn"); if(b){ b.textContent = "Back to the pins"; b.onclick = function(){ openDrill(id); }; }
 }
 
 </script>
