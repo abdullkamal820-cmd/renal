@@ -1136,6 +1136,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 /* the closing note reads as a quiet line, not a chip */
 .disc{background:transparent !important;border:0 !important;color:var(--mut2) !important;
   font-size:11.5px !important;text-align:center;padding:6px 2px !important;border-radius:0 !important}
+
+/* ---- contrast sweep fixes (paper theme) ---- */
+.hero{color:var(--ink) !important}
+.hero div{color:inherit}
+.hero .mut,.hero .mut2,.hero p{color:var(--mut) !important}
+.stat .n{color:var(--teal) !important}
+.stat .l,.stat .n span{color:var(--mut) !important}
+.navbtn{color:var(--mut) !important}
+.navbtn.on{color:var(--paper2) !important}
+[data-theme="dark"] .navbtn.on{color:#0b1016 !important}
+.sig{color:var(--mut) !important}
+/* clear the floating pill on every view, not just home */
+.app{padding-bottom:calc(120px + var(--safeb)) !important}
 </style>
 </head>
 <body>
