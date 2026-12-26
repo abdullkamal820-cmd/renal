@@ -1269,7 +1269,7 @@ function openSubject(sid){
   const s = SUB(sid), list = NOTES[sid];
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div></div>');
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizSubject(\''+sid+'\')">Test me</button><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">Cards</button></div>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizSubject(\''+sid+'\')">اختبرني</button><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
   const groups = secGroups(sid, list);
   groups.forEach(function(g){
     let qTotal = 0, qSeen = 0, fRead = 0;
@@ -1280,7 +1280,7 @@ function openSubject(sid){
       if(S.notesRead[t.id]) fRead++;
     });
     const pctS = qTotal ? Math.round(qSeen / qTotal * 100) : 0;
-    h.push('<div class="sechead"><h3>'+esc(g.n)+'</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+qSeen+'/'+qTotal+' Qs · '+fRead+'/'+g.topics.length+' files</span></div>');
+    h.push('<div class="sechead"><h3>'+esc(g.n)+'</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+qSeen+'/'+qTotal+' سؤال · '+fRead+'/'+g.topics.length+' ملف</span></div>');
     if(g.en) h.push('<div class="mut2" dir="ltr" style="font-size:11.5px;text-align:right;margin:-4px 0 6px">'+esc(g.en)+'</div>');
     h.push('<div class="bar" style="margin-bottom:10px"><i style="width:'+pctS+'%;background:'+SUB(sid).color+'"></i></div>');
     g.topics.forEach(function(t){
@@ -1301,7 +1301,7 @@ function openTopic(tid){
   const qn = qsByTopic(tid).length, cn = cardsByTopic(tid).length;
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+esc(t.en||"")+'</div></div></div>');
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">Test me ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">Cards ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">Read questions</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل AI</button></div>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">اختبرني ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كروت ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">اقرأ الأسئلة</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل المدرّس</button></div>');
   h.push('<div class="card">');
   (t.blocks||[]).forEach(function(b){
     h.push('<div class="block"><h4>'+b.h+'</h4><ul>');
