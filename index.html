@@ -3083,7 +3083,7 @@ function renderSubject(){
     let _cc = {}; qs.forEach(function(q){ if(q && q.c) _cc[q.c] = 1; });
     const _nc = Object.keys(_cc).length;
     const sub = (t.id === 'physioTT' || t.id === 'physioPre') ? (qs.length + ' عنصر · ' + _nc + '/' + _nc + ' concepts')
-              : (qs.length ? qs.length + ' questions' : 'ملاحظات فقط');
+              : (qs.length ? qs.length + ' سؤال' : 'ملاحظات فقط');
     h.push('<div class="pickcell'+on+'" onclick="togglePick(\''+t.id+'\')">');
     h.push('<div class="pc-name">'+esc(t.t).replace(/(pp\.\s*[0-9]+\s*[\u2013-]\s*[0-9]+)/, '<span class="nw">$1</span>')+'</div>');
     h.push('<div class="pc-sub ltr" dir="ltr">'+esc(sub)+'</div>');
@@ -3185,7 +3185,7 @@ function renderQuiz(){
   if(!QZ){
     const h = [];
     h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
-    h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">All Questions</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · all subjects</span><span class="aq-go">›</span></button>');
+    h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · كل المواد</span><span class="aq-go">›</span></button>');
     h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
       const b = BANK[s.id] || [];
@@ -3193,7 +3193,7 @@ function renderQuiz(){
       const pct = b.length ? Math.round(seen / b.length * 100) : 0;
       h.push('<div class="pickcell'+(b.length ? '' : ' empty')+'" onclick="openSubject(\''+s.id+'\')">');
       h.push('<div class="pc-name">'+esc(s.name)+'</div>');
-      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' questions' : 'الأسئلة جاية')+'</div>');
+      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' سؤال' : 'الأسئلة جاية')+'</div>');
       h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
       h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+b.length+'</span></div>');
       h.push('</div>');
@@ -3442,7 +3442,7 @@ function resumeQuestion(){
 function openWritten(){
   if(!S.written) S.written = {};
   const h = [];
-  h.push('<div class="spread mb"><div><div style="font-weight:700;font-size:15px">Written questions</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+WRITTEN.length+' prompts · self-graded</div></div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>');
+  h.push('<div class="spread mb"><div><div style="font-weight:700;font-size:15px">أسئلة مكتوبة</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+WRITTEN.length+' prompts · self-graded</div></div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>');
   SUBJECTS.forEach(function(sub){
     const items = WRITTEN.map(function(w,i){ return {w:w,i:i}; }).filter(function(x){ return x.w.s === sub.id; });
     if(!items.length) return;
@@ -3670,12 +3670,12 @@ function renderDash(){
   h.push('<div class="sechead"><h3>كمّل</h3></div>');
   if(lt || S.lastQ){
     const qn = lt ? qsByTopic(lt.id).length : 0;
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(lt ? lt.t : "آخر سؤال ليك")+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+(lt? esc(lt.en||"") : "")+(qn?' · '+qn+' questions':'')+'</div></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(lt ? lt.t : "آخر سؤال ليك")+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+(lt? esc(lt.en||"") : "")+(qn?' · '+qn+' سؤال':'')+'</div></div></div>');
     h.push('<div class="row mt" style="gap:8px">'+(lt?'<button class="btn primary sm grow" onclick="openTopic(\''+lt.id+'\')">افتح الملف</button>':'')+(S.lastQ?'<button class="btn sm grow" onclick="resumeQuestion()">Last question</button>':'')+'</div></div>');
   } else {
     h.push('<div class="empty">Nothing opened yet. Start with any subject and this card fills itself.</div>');
   }
-  h.push('<div class="sechead"><h3>This week</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+weekTotal()+' questions</span></div>');
+  h.push('<div class="sechead"><h3>الأسبوع ده</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+weekTotal()+' questions</span></div>');
   h.push('<div class="grid2">');
   h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
   h.push('<div class="stat"><div class="n">'+acc+'%</div><div class="l">نسبة الصح</div></div>');
