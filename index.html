@@ -1172,16 +1172,21 @@ function weakestTopic(){
 
 function subjectTile(s, st){
   const files = (NOTES[s.id]||[]).length, qs = (BANK[s.id]||[]).length;
-  return '<button class="subjtile" style="--c:'+s.color+'" onclick="openSubject(\''+s.id+'\')">'
-   + '<div class="stitop"><span class="sticon">'+ic(s.icon)+'</span><span class="stpct">'+st.pct+'%</span></div>'
-   + '<div class="stname">'+s.name+'</div>'
-   + '<div class="stmeta">'+files+' files · '+qs+' Qs</div>'
-   + '<div class="stbar"><i style="width:'+Math.max(2,st.pct)+'%"></i></div>'
+  const isBook = !files && !qs;
+  const action = isBook ? ("openBook('" + (s.book||s.id) + "')") : ("openSubject('" + s.id + "')");
+  const meta = isBook ? 'كتابه في المكتبة' : (files + ' ملخص · ' + qs + ' سؤال');
+  const right = isBook ? 'كتاب' : (st.pct + '%');
+  const w = isBook ? 100 : Math.max(2, st.pct);
+  return '<button class="subjtile" style="--c:' + s.color + '" onclick="' + action + '">'
+   + '<div class="stitop"><span class="sticon">' + ic(s.icon) + '</span><span class="stpct">' + right + '</span></div>'
+   + '<div class="stname">' + s.name + '</div>'
+   + '<div class="stmeta">' + meta + '</div>'
+   + '<div class="stbar"><i style="width:' + w + '%"></i></div>'
    + '</button>';
 }
 
 function renderSubjects(){
-  const h = ['<div class="sechead"><h3>المواد والملفات</h3><span class="mut2" style="font-size:12px">'+TOPICLIST.length+' ملف</span></div>'];
+  const h = ['<div class="sechead"><h3>المواد والملفات</h3><span class="mut2" style="font-size:12px">'+SUBJECTS.length+' مواد · '+TOPICLIST.length+' ملخص · '+BOOKS.length+' كتب</span></div>'];
   h.push('<div class="subjgrid">');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
