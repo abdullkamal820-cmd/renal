@@ -2360,6 +2360,30 @@ html.neo-b[data-theme="fire"] .qmap .qn.ok{ box-shadow:inset 0 0 0 2px #35D07A, 
 html.neo-b[data-theme="fire"] .qmap .qn.bad{ box-shadow:inset 0 0 0 2px #FF3D5A, 0 0 12px rgba(255,61,90,.28) !important; color:#FF3D5A !important }
 html.neo-b[data-theme="fire"] .tag.rose{ color:#FF3D5A !important }
 html.neo-b[data-theme="fire"] #nav .navbtn.on{ color:#FFC24A !important }
+
+/* v7.1 — the accents a screen actually shows, per theme */
+
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .sechead::before{ background:#0B5D52 !important }
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .sechead .link{ color:#0B5D52 !important }
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .qhead .row>div[dir="ltr"]{ color:#0B5D52 !important }
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .qcard::before{ background:color-mix(in srgb, #0B5D52 45%, transparent) !important }
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .qcard .bar i{ background:linear-gradient(90deg,#0B5D52,#4E8F6B) !important }
+
+html.neo-b[data-theme="dark"] .sechead::before{ background:#7FC4FF !important }
+html.neo-b[data-theme="dark"] .sechead .link{ color:#7FC4FF !important }
+html.neo-b[data-theme="dark"] .qhead .row>div[dir="ltr"]{ color:#7FC4FF !important }
+html.neo-b[data-theme="dark"] .qcard::before{ background:color-mix(in srgb, #7FC4FF 45%, transparent) !important }
+html.neo-b[data-theme="dark"] .qcard .bar i{ background:linear-gradient(90deg,#1E56C8,#7FC4FF) !important }
+
+html.neo-b[data-theme="fire"] .sechead::before{ background:#FFC24A !important }
+html.neo-b[data-theme="fire"] .sechead .link{ color:#FFC24A !important }
+html.neo-b[data-theme="fire"] .qhead .row>div[dir="ltr"]{ color:#FFC24A !important }
+html.neo-b[data-theme="fire"] .qcard::before{ background:color-mix(in srgb, #FFC24A 45%, transparent) !important }
+html.neo-b[data-theme="fire"] .qcard .bar i{ background:linear-gradient(90deg,#C2480F,#FFC24A) !important }
+
+.qcard .qstem{ font-size:19.5px !important; line-height:1.56 !important; font-weight:600 !important }
+.qcard .opt{ font-size:17.5px !important }
+@media (max-width:430px){ .qcard .qstem{ font-size:19px !important } }
 </style>
 </head>
 <body>
