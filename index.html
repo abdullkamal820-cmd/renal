@@ -2689,10 +2689,17 @@ function signOut(){
 
 /* ===================== init ===================== */
 function boot(){
+  try{
+    const q = new URLSearchParams(location.search);
+    const t = q.get("theme");
+    if(t === "light" || t === "dark"){ S.theme = t; }
+  }catch(e){}
   applyTheme(); paintChips();
   document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === "home"); });
   renderHome();
   document.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target && e.target.id === "aiIn" && !e.shiftKey){ e.preventDefault(); sendAI(); } });
+  const hv = (location.hash || "").replace("#","");
+  if(hv && VIEWS.indexOf(hv) >= 0){ go(hv, null, false); }
 }
 boot();
 
