@@ -2073,6 +2073,174 @@ html.neo-b[data-theme="dark"] .ic-svg{
   stroke:#CFE2FF !important;
   filter:drop-shadow(0 0 6px rgba(96,162,255,.55)) drop-shadow(0 1px 0 rgba(215,235,255,.40));
 }
+
+/* ============================================================
+   v5.1 — the nav obeys the dark ramp (id selector: nothing above it)
+   ============================================================ */
+html.neo-b[data-theme="dark"] #nav{
+  background-color:#0A1C3E !important;
+  background-image:linear-gradient(180deg,
+      rgba(255,255,255,.94) 0,
+      rgba(198,226,255,.72) 1px,
+      rgba(130,188,255,.36) 3px,
+      rgba(72,138,255,.15) 9px,
+      rgba(10,28,62,0) 22px) !important;
+  box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 2px 6px rgba(150,202,255,.34),
+      inset 0 -24px 32px -24px rgba(0,4,18,.82),
+      -8px -8px 24px rgba(72,142,255,.15),
+      10px 14px 36px rgba(0,4,18,.78) !important;
+  border:0 !important;
+}
+html.neo-b[data-theme="dark"] #nav .navbtn{ color:#8CA6CB !important }
+html.neo-b[data-theme="dark"] #nav .navbtn.on{ color:#4FF0D6 !important }
+html.neo-b[data-theme="dark"] #nav .navbtn .ic-svg{ stroke:#8CA6CB !important }
+html.neo-b[data-theme="dark"] #nav .navbtn.on .ic-svg{ stroke:#4FF0D6 !important }
+
+/* ============================================================
+   v6 — fire: the room burns, the page stays readable.
+   ============================================================ */
+html.neo-b[data-theme="fire"]{
+  --n-bg:#140609;
+  --n-surface:#210B0C;
+  --n-flat:#210B0C;
+  --n-warm:rgba(0,0,0,.72);
+  --n-dark:rgba(20,3,3,.80);
+  --n-dark-soft:rgba(20,3,3,.55);
+  --n-light:rgba(255,140,60,.30);
+  --n-hi-soft:rgba(255,150,70,.20);
+  --n-spec:rgba(255,238,214,.85);
+  --n-cool:rgba(255,140,60,.45);
+  --n-gloss:rgba(255,180,110,.35);
+  --ink:#FFF7EF; --tx:#FFF7EF;
+  --mut:#E7C8B6; --mut2:#C69C88;
+  --teal:#4DECC6; --teal2:#6FFAD6;      /* correct stays cool: never fire-coloured */
+  --red:#FF6BAE; --rose:#FF6BAE;        /* wrong stays magenta-rose, clear of ember */
+  --clay:#FF8A3D; --gold:#FFC24A; --amb:#FFB347;
+  --paper:#140609; --paper2:#210B0C; --panel:#210B0C; --panel2:#2E1011;
+  --line:rgba(255,150,80,.18); --line2:rgba(255,150,80,.28);
+}
+html.neo-b[data-theme="fire"] body{
+  background-color:#140609 !important;
+  background-image:
+    radial-gradient(120% 60% at 50% 118%, rgba(255,110,30,.42), rgba(20,6,9,0) 68%),
+    radial-gradient(90% 45% at 50% -10%, rgba(255,80,20,.16), rgba(20,6,9,0) 70%) !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+  color:#FFF7EF !important;
+}
+/* flames rise behind the content, never inside the reading column */
+html.neo-b[data-theme="fire"] body::before{
+  content:""; position:fixed; left:0; right:0; bottom:0; height:56vh; z-index:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27820%27%20height%3D%27420%27%20viewBox%3D%270%200%20820%20420%27%3E%3Cg%20fill%3D%27%23FF6A18%27%20fill-opacity%3D%270.16%27%3E%3Cpath%20d%3D%27M30%20420%20C-8.5%20420%20-13.399999999999999%20321.0%2017.4%20285.0%20C26.5%20315.0%2037.0%20294.0%2045.4%20270%20C53.8%20315.0%2073.4%20333.0%2068.5%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M120%20420%20C71.6%20420%2065.44%20281.4%20104.16%20231.0%20C115.6%20273.0%20128.8%20243.6%20139.36%20210%20C149.92000000000002%20273.0%20174.56%20298.2%20168.4%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M210%20420%20C151.7%20420%20144.28%20340.8%20190.92000000000002%20312.0%20C204.7%20336.0%20220.6%20319.2%20233.32%20300%20C246.04%20336.0%20275.72%20350.4%20268.3%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M300%20420%20C261.5%20420%20256.6%20261.6%20287.4%20204.0%20C296.5%20252.0%20307.0%20218.4%20315.4%20180%20C323.8%20252.0%20343.4%20280.8%20338.5%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M390%20420%20C341.6%20420%20335.44%20307.8%20374.16%20267.0%20C385.6%20301.0%20398.8%20277.2%20409.36%20250%20C419.92%20301.0%20444.56%20321.4%20438.4%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M480%20420%20C421.7%20420%20414.28%20268.2%20460.92%20213.0%20C474.7%20259.0%20490.6%20226.8%20503.32%20190%20C516.04%20259.0%20545.72%20286.6%20538.3%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M570%20420%20C531.5%20420%20526.6%20334.2%20557.4%20303.0%20C566.5%20329.0%20577.0%20310.8%20585.4%20290%20C593.8%20329.0%20613.4%20344.6%20608.5%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M660%20420%20C611.6%20420%20605.44%20288.0%20644.16%20240.0%20C655.6%20280.0%20668.8%20252.0%20679.36%20220%20C689.92%20280.0%20714.56%20304.0%20708.4%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M750%20420%20C691.7%20420%20684.28%20314.4%20730.92%20276.0%20C744.7%20308.0%20760.6%20285.6%20773.32%20260%20C786.04%20308.0%20815.72%20327.2%20808.3%20420%20Z%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23FFC24A%27%20fill-opacity%3D%270.15%27%3E%3Cpath%20d%3D%27M44%20420%20C40%20420%2024%20357.0%2046%20327.0%20C64%20366.0%2068%20390.0%2064%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M134%20420%20C130%20420%20114%20331.8%20136%20289.8%20C154%20344.4%20158%20378.0%20154%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M224%20420%20C220%20420%20204%20369.6%20226%20345.6%20C244%20376.8%20248%20396.0%20244%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M314%20420%20C310%20420%20294%20319.2%20316%20271.2%20C334%20333.6%20338%20372.0%20334%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M404%20420%20C400%20420%20384%20348.6%20406%20314.6%20C424%20358.8%20428%20386.0%20424%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M494%20420%20C490%20420%20474%20323.4%20496%20277.4%20C514%20337.2%20518%20374.0%20514%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M584%20420%20C580%20420%20564%20365.4%20586%20339.4%20C604%20373.2%20608%20394.0%20604%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M674%20420%20C670%20420%20654%20336.0%20676%20296.0%20C694%20348.0%20698%20380.0%20694%20420%20Z%27%2F%3E%3Cpath%20d%3D%27M764%20420%20C760%20420%20744%20352.8%20766%20320.8%20C784%20362.4%20788%20388.0%20784%20420%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat; background-position:center bottom; background-size:cover;
+  opacity:.55;
+  animation:mpflick 7.5s ease-in-out infinite;
+}
+html.neo-b[data-theme="fire"] body::after{
+  content:""; position:fixed; left:0; right:0; bottom:0; height:34vh; z-index:0;
+  pointer-events:none;
+  background:radial-gradient(75% 100% at 50% 108%, rgba(255,150,60,.30), rgba(255,90,20,.10) 45%, rgba(20,6,9,0) 78%);
+  animation:mpflick2 9.5s ease-in-out infinite;
+}
+@keyframes mpflick{ 0%,100%{opacity:.50; transform:translateY(2px) scaleY(1)} 35%{opacity:.66; transform:translateY(-2px) scaleY(1.03)} 62%{opacity:.44; transform:translateY(1px) scaleY(.99)} }
+@keyframes mpflick2{ 0%,100%{opacity:.80} 40%{opacity:1} 70%{opacity:.72} }
+html.neo-b[data-theme="fire"] .app,
+html.neo-b[data-theme="fire"] .topbar{ background:transparent !important }
+
+/* surfaces glow from within: hot core low in the body, not a light from above */
+html.neo-b[data-theme="fire"] .hero,
+html.neo-b[data-theme="fire"] .card,
+html.neo-b[data-theme="fire"] .qcard,
+html.neo-b[data-theme="fire"] .pickcell,
+html.neo-b[data-theme="fire"] .allq,
+html.neo-b[data-theme="fire"] .pickbar,
+html.neo-b[data-theme="fire"] .opt,
+html.neo-b[data-theme="fire"] .btn,
+html.neo-b[data-theme="fire"] .qact,
+html.neo-b[data-theme="fire"] .subjtile,
+html.neo-b[data-theme="fire"] .subj,
+html.neo-b[data-theme="fire"] .topicitem,
+html.neo-b[data-theme="fire"] .stat,
+html.neo-b[data-theme="fire"] .shelfcard,
+html.neo-b[data-theme="fire"] .navtile,
+html.neo-b[data-theme="fire"] .filecard,
+html.neo-b[data-theme="fire"] .wrongitem,
+html.neo-b[data-theme="fire"] .modal-card,
+html.neo-b[data-theme="fire"] .msg.bot,
+html.neo-b[data-theme="fire"] .flash .face,
+html.neo-b[data-theme="fire"] .logo,
+html.neo-b[data-theme="fire"] .iconbtn,
+html.neo-b[data-theme="fire"] .chip,
+html.neo-b[data-theme="fire"] .composer textarea,
+html.neo-b[data-theme="fire"] input,
+html.neo-b[data-theme="fire"] select{
+  background-color:#210B0C !important;
+  background-image:
+      radial-gradient(120% 100% at 50% 122%, rgba(255,130,45,.30), rgba(255,110,30,.08) 46%, rgba(33,11,12,0) 74%),
+      linear-gradient(180deg, rgba(255,238,214,.50) 0, rgba(255,196,140,.22) 1px, rgba(255,140,60,.10) 4px, rgba(33,11,12,0) 16px) !important;
+  box-shadow:
+      inset 0 1px 0 rgba(255,236,210,.62),
+      inset 0 -20px 26px -20px rgba(255,120,40,.45),
+      0 0 22px rgba(255,96,24,.13),
+      8px 12px 30px rgba(0,0,0,.66) !important;
+  color:#FFF7EF !important;
+}
+html.neo-b[data-theme="fire"] .expl{
+  background-color:#1A0809 !important;
+  background-image:radial-gradient(120% 120% at 50% 130%, rgba(255,120,40,.16), rgba(26,8,9,0) 70%) !important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.6), inset 0 0 26px rgba(255,110,30,.10) !important;
+  color:#FFF7EF !important;
+}
+html.neo-b[data-theme="fire"] .btn:active,
+html.neo-b[data-theme="fire"] .iconbtn:active,
+html.neo-b[data-theme="fire"] .opt:active,
+html.neo-b[data-theme="fire"] .navbtn:active,
+html.neo-b[data-theme="fire"] .subjtile:active,
+html.neo-b[data-theme="fire"] .subj:active,
+html.neo-b[data-theme="fire"] .navtile:active{
+  background-image:radial-gradient(120% 100% at 50% 20%, rgba(0,0,0,.35), rgba(0,0,0,0) 70%) !important;
+  box-shadow:inset 0 3px 12px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,170,90,.30) !important;
+}
+html.neo-b[data-theme="fire"] .opt.correct{
+  background-image:radial-gradient(120% 100% at 50% 122%, rgba(77,236,198,.18), rgba(33,11,12,0) 70%) !important;
+  box-shadow:inset 0 1px 0 rgba(230,255,250,.55), inset 0 0 0 2px var(--teal), 0 0 22px rgba(77,236,198,.18), 8px 12px 30px rgba(0,0,0,.66) !important;
+}
+html.neo-b[data-theme="fire"] .opt.wrong{
+  background-image:radial-gradient(120% 100% at 50% 122%, rgba(255,107,174,.18), rgba(33,11,12,0) 70%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,225,240,.55), inset 0 0 0 2px var(--red), 0 0 22px rgba(255,107,174,.18), 8px 12px 30px rgba(0,0,0,.66) !important;
+}
+html.neo-b[data-theme="fire"] .btn.primary{
+  background-color:#C2480F !important;
+  background-image:radial-gradient(120% 130% at 50% 125%, rgba(255,236,190,.85), rgba(255,160,60,.45) 34%, rgba(194,72,15,0) 74%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,248,225,.9), 0 0 26px rgba(255,110,30,.40), 10px 14px 28px rgba(0,0,0,.6) !important;
+  color:#FFF8EF !important;
+}
+html.neo-b[data-theme="fire"] .ic-svg{
+  stroke:#FFD9BE !important;
+  filter:drop-shadow(0 0 6px rgba(255,130,50,.55)) drop-shadow(0 1px 0 rgba(255,230,200,.35));
+}
+html.neo-b[data-theme="fire"] #nav{
+  background-color:#1B0809 !important;
+  background-image:radial-gradient(120% 140% at 50% 130%, rgba(255,120,40,.26), rgba(27,8,9,0) 72%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,230,200,.45), 0 0 26px rgba(255,96,24,.20), 10px 14px 34px rgba(0,0,0,.7) !important;
+  border:0 !important;
+}
+html.neo-b[data-theme="fire"] #nav .navbtn{ color:#C69C88 !important }
+html.neo-b[data-theme="fire"] #nav .navbtn.on{ color:#FFC24A !important }
+html.neo-b[data-theme="fire"] #nav .navbtn .ic-svg{ stroke:#C69C88 !important }
+html.neo-b[data-theme="fire"] #nav .navbtn.on .ic-svg{ stroke:#FFC24A !important }
+html.neo-b[data-theme="fire"] .hero h1 .two{ color:#FFC24A !important }
+html.neo-b[data-theme="fire"] .kicker{ color:#FF9A4D !important }
+html.neo-b[data-theme="fire"] .tag{ background:transparent !important; box-shadow:inset 0 0 0 1px rgba(255,150,80,.28) !important }
+html.neo-b[data-theme="fire"] .tag.em, html.neo-b[data-theme="fire"] .tag.cy{ color:#4DECC6 !important }
+html.neo-b[data-theme="fire"] .tag.rose{ color:#FF6BAE !important }
+html.neo-b[data-theme="fire"] .tag.amb{ color:#FFC24A !important }
+html.neo-b[data-theme="fire"] .expl-page{ color:#FFC24A !important }
+html.neo-b[data-theme="fire"] .qmap .qn.ok{ box-shadow:inset 0 0 0 2px var(--teal), 0 0 12px rgba(77,236,198,.25) !important; color:var(--teal) !important }
+html.neo-b[data-theme="fire"] .qmap .qn.bad{ box-shadow:inset 0 0 0 2px var(--red), 0 0 12px rgba(255,107,174,.25) !important; color:var(--red) !important }
 </style>
 </head>
 <body>
@@ -3356,9 +3524,9 @@ function animateNumbers(root){
 }
 
 /* ---------- theme system: royal (default) / cream / dark ---------- */
-const THEMES = ['paper','royal','dark'];
-const THEME_LABEL = {paper:'ورقي', royal:'ملكي', dark:'ليلي'};
-function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return (v==='royal'||v==='dark')?v:'paper'; }catch(e){ return 'paper'; } }
+const THEMES = ['paper','dark','fire'];
+const THEME_LABEL = {paper:'ورق الغابة', dark:'أزرق ماسي', fire:'نار'};
+function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return (v==='dark'||v==='fire')?v:'paper'; }catch(e){ return 'paper'; } }
 function applyTheme(t){
   if(!t){ t = window.__theme || ((typeof S !== 'undefined' && S.theme === 'dark') ? 'dark' : 'paper'); } else { window.__theme = t; }
   if(t === 'light' || t === 'cream'){ t = 'paper'; }
@@ -3366,9 +3534,9 @@ function applyTheme(t){
   if(t === 'paper'){ document.documentElement.removeAttribute('data-theme'); }
   else { document.documentElement.setAttribute('data-theme', t); }
   const g = document.querySelector('.tglyph');
-  if(g) g.textContent = t === 'dark' ? '☾' : (t === 'royal' ? '◈' : '◐');
+  if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : '◐');
   const m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', t === 'dark' ? '#11151c' : (t === 'royal' ? '#1E3A8A' : '#f4efe4'));
+  if(m) m.setAttribute('content', t === 'dark' ? '#05122E' : (t === 'fire' ? '#140609' : '#E7EEE1'));
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
 }
 function cycleTheme(){
@@ -3536,7 +3704,10 @@ function renderMore(){
   h.push('<div class="card tight">');
   h.push('<div class="row" style="justify-content:space-between"><div>الصوت</div><button class="btn sm" onclick="toggleSound()">'+(S.sound?ic('sound','sm')+' مفعّل':ic('mute','sm')+' مقفول')+'</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Sound</div><button class="btn sm" onclick="toggleSound()">'+(S.muted?'Muted':'On')+'</button></div>');
-  h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="toggleTheme()">'+(S.theme==="dark"?ic('moon','sm')+' ليلي':ic('sun','sm')+' نهاري')+'</button></div>');
+  var _ct=(typeof currentTheme==='function')?currentTheme():(S.theme==="dark"?"dark":"paper");
+  var _tl=(typeof THEME_LABEL!=='undefined'&&THEME_LABEL[_ct])?THEME_LABEL[_ct]:"ورق الغابة";
+  var _ti=(_ct==="dark")?ic('moon','sm'):(_ct==="fire"?'<span class="ic-svg">\u2737</span>':ic('sun','sm'));
+  h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>تصدير تقدّمي</div><button class="btn sm" onclick="exportData()">تنزيل</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>مسح كل التقدّم</div><button class="btn sm danger" onclick="resetAll()">مسح</button></div>');
