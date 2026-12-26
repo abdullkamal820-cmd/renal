@@ -2763,7 +2763,8 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script src="data.js?v=1"></script>
+<script>window.__BUILD="df275505";</script>
+<script src="data.js?v=df275505"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3828,7 +3829,7 @@ function renderReader(){
 function openBook(id){
   const b = BOOKS.filter(function(x){ return x.id === id; })[0];
   if(!b) return;
-  if(location.protocol !== "file:"){ location.href = "reader.html?book=" + encodeURIComponent(id); return; }
+  if(location.protocol !== "file:"){ location.href = "reader.html?book=" + encodeURIComponent(id) + "&v=" + (window.__BUILD || ""); return; }
   ROPEN = id; RPDF = null; RPAGES = 0; RZOOM = 1;
   RPAGE = ((S.readPos||{})[id]) || 1;
   if(CURRENT !== "reader"){ go("reader"); } else { renderReader(); }
@@ -4577,8 +4578,52 @@ function storageBanner(){
   document.body.appendChild(d);
 }
 
+/* ===================== state has to match the data on disk ===================== */
+function reconcileState(){
+  const known = {};
+  ALLQ.forEach(function(q){ known[q.id] = 1; });
+  let dropped = 0;
+  ["seenQ","wrong","fav"].forEach(function(k){
+    if(!S[k]) return;
+    Object.keys(S[k]).forEach(function(id){ if(!known[id]){ delete S[k][id]; dropped++; } });
+  });
+  /* the per-subject counters are rebuilt from the answers that still exist,
+     so a saved count can never disagree with the bank again */
+  const fresh = {};
+  ALLQ.forEach(function(q){
+    if(!S.seenQ[q.id]) return;
+    const st = fresh[q.s] || (fresh[q.s] = {seen:0, correct:0});
+    st.seen++;
+    if(S.seenQ[q.id] && S.seenQ[q.id].c) st.correct++;
+  });
+  S.stats = fresh;
+  if(S.quiz){
+    const ids = S.quiz.ids || [];
+    const alive = ids.filter(function(id){ return known[id]; });
+    if(!ids.length || alive.length !== ids.length || S.quiz.i >= ids.length) S.quiz = null;
+  }
+  if(S.lastQ && !known[S.lastQ]) S.lastQ = null;
+  if(S.lastTopic && !TOPICS[S.lastTopic]) S.lastTopic = null;
+  if(dropped) save();
+  return dropped;
+}
+
+/* a new deploy gets a new data.js URL; if this page itself came out of the
+   browser cache, one reload puts it on the current build */
+function checkBuild(){
+  try{
+    fetch("v.txt?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+      t = (t || "").trim();
+      if(!t || !window.__BUILD || t === window.__BUILD) return;
+      try{ if(sessionStorage.getItem("mp.vretry") === t) return; sessionStorage.setItem("mp.vretry", t); }catch(e){}
+      location.replace(location.pathname + "?v=" + encodeURIComponent(t) + (location.hash || ""));
+    }).catch(function(){});
+  }catch(e){}
+}
+
 /* ===================== init ===================== */
 function boot(){
+  reconcileState();
   try{
     const q = new URLSearchParams(location.search);
     const t = q.get("theme");
@@ -4603,6 +4648,7 @@ function boot(){
     const qq = new URLSearchParams(location.search);
     const bk = qq.get("book"); if(bk) setTimeout(function(){ openBook(bk); }, 250);
   }catch(e){}
+  checkBuild();
 }
 boot();
 
