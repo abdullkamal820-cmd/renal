@@ -1815,7 +1815,9 @@ function renderSubject(){
     const seen = qs.filter(function(q){ return S.seenQ[q.id]; }).length;
     const pct = qs.length ? Math.round(seen / qs.length * 100) : 0;
     const on = PICK.sel[t.id] ? ' on' : '';
-    const sub = (t.id === 'physioTT') ? (qs.length + ' items · 45/45 concepts')
+    let _cc = {}; qs.forEach(function(q){ if(q && q.c) _cc[q.c] = 1; });
+    const _nc = Object.keys(_cc).length;
+    const sub = (t.id === 'physioTT' || t.id === 'physioPre') ? (qs.length + ' items · ' + _nc + '/' + _nc + ' concepts')
               : (qs.length ? qs.length + ' questions' : 'notes only');
     h.push('<div class="pickcell'+on+'" onclick="togglePick(\''+t.id+'\')">');
     h.push('<div class="pc-name">'+esc(t.t)+'</div>');
