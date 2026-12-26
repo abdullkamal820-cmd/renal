@@ -515,6 +515,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 .eyebrow{font-size:10.5px;letter-spacing:1.6px;color:var(--clay);font-weight:800}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
+/* press feedback: immediate, transform only */
+.btn:active,.qact:active,.topicitem:active,.subj:active,.opt:active,.iconbtn:active,#tabrow button:active{
+  transform:scale(.985); transition:transform .06s ease-out}
+.btn,.qact,.topicitem,.subj,.opt,.iconbtn,#tabrow button{transition:transform .12s ease-out,border-color .12s ease-out,color .12s ease-out,background-color .12s ease-out}
+.chip#chipMute{background:var(--panel);border-color:var(--line2);cursor:pointer}
+.chip#chipMute b{font-weight:700;font-size:11px;letter-spacing:.3px}
+
 </style>
 </head>
 <body>
@@ -2652,25 +2659,7 @@ function bumpStreak(){
   S.streak = (S.lastDay === yk) ? (S.streak+1) : 1;
   S.lastDay = t;
 }
-let _ac = null;
-function beep(kind){
-  if(S.muted || S.sound === false) return;
-  try{
-    if(!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)();
-    const t = _ac.currentTime;
-    const o = _ac.createOscillator(), g = _ac.createGain();
-    o.connect(g); g.connect(_ac.destination);
-    const ok = kind === "ok";
-    o.type = ok ? "sine" : "triangle";
-    o.frequency.setValueAtTime(ok ? 660 : 220, t);
-    if(ok) o.frequency.exponentialRampToValueAtTime(990, t + 0.09);
-    else o.frequency.exponentialRampToValueAtTime(160, t + 0.14);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.09, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + (ok ? 0.16 : 0.2));
-    o.start(t); o.stop(t + 0.22);
-  }catch(e){}
-}
+function beep(kind){ fx(kind === "ok" ? "ok" : "bad"); }
 function addStudyTime(ms){
   const k = todayKey();
   S.studyMs[k] = (S.studyMs[k] || 0) + Math.max(0, ms);
@@ -3114,6 +3103,7 @@ function finishQuiz(){
   S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode});
   S.history = S.history.slice(0, 30);
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
+  if(pct >= 80) setTimeout(function(){ fx("complete"); }, 260);
   if(QZ.mode === "random" && pct > (S.best||0)) S.best = pct;
   save();
   const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
@@ -3447,6 +3437,7 @@ function renderDash(){
     h.push('<div class="card tight" style="margin-bottom:8px"><div class="spread mb"><div style="font-weight:700">'+s.en+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'%</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
   });
   $("view-dash").innerHTML = h.join("");
+  animateNumbers($("view-dash"));
   window.scrollTo(0,0);
 }
 
@@ -3463,6 +3454,72 @@ function renderModules(){
   });
   $("view-modules").innerHTML = h.join("");
   window.scrollTo(0,0);
+}
+
+/* ===================== interaction layer: sound, haptics, motion ===================== */
+const FX = (function(){
+  let ctx = null;
+  function on(){ return !(S && S.muted); }
+  function ac(){
+    if(!on()) return null;
+    if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ ctx = null; } }
+    if(ctx && ctx.state === "suspended"){ try{ ctx.resume(); }catch(e){} }
+    return ctx;
+  }
+  function tone(freq, dur, type, gain, delay, slideTo){
+    const c = ac(); if(!c) return;
+    const t0 = c.currentTime + (delay || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.08, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function haptic(ms){ try{ if(navigator.vibrate && on()) navigator.vibrate(ms); }catch(e){} }
+  const voices = {
+    tick(){ tone(1180, 0.045, "sine", 0.05); haptic(6); },
+    click(){ tone(520, 0.07, "triangle", 0.07, 0, 320); haptic(10); },
+    ok(){ tone(660, 0.09, "sine", 0.08); tone(990, 0.14, "sine", 0.07, 0.075); haptic(14); },
+    bad(){ tone(320, 0.16, "sine", 0.08, 0, 190); haptic(22); },
+    unlock(){ tone(523, 0.12, "triangle", 0.07); tone(784, 0.12, "triangle", 0.07, 0.1); tone(1046, 0.24, "triangle", 0.08, 0.2); haptic([12,40,18]); },
+    complete(){ tone(392, 0.18, "sine", 0.06); tone(587, 0.26, "sine", 0.06, 0.14); haptic(16); },
+    page(){ tone(880, 0.04, "sine", 0.04); haptic(5); }
+  };
+  function play(name){ try{ const v = voices[name]; if(v && on()) v(); }catch(e){} }
+  return {play: play, haptic: haptic, on: on};
+})();
+function fx(name){ if(typeof FX !== "undefined") FX.play(name); }
+
+document.addEventListener("pointerdown", function(e){
+  const t = e.target && e.target.closest ? e.target.closest(".btn,.qact,.topicitem,.navbtn,#tabrow button,.opt,.subj,.iconbtn,.chip") : null;
+  if(!t) return;
+  if(t.classList.contains("opt")) fx("click"); else fx("tick");
+}, {passive:true});
+
+function animateNumbers(root){
+  try{
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    (root || document).querySelectorAll(".stat .n").forEach(function(el){
+      const raw = el.textContent || "";
+      const m = raw.match(/^(\d+)/);
+      if(!m) return;
+      const target = parseInt(m[1], 10);
+      if(!target || target > 100000) return;
+      const t0 = performance.now();
+      function step(now){
+        const k = Math.min(1, (now - t0) / 260);
+        const v = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+        if(el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = v;
+        else el.textContent = v + raw.slice(m[1].length);
+        if(k < 1) requestAnimationFrame(step); else el.textContent = raw;
+      }
+      requestAnimationFrame(step);
+    });
+  }catch(e){}
 }
 
 /* ===================== AI tutor ===================== */
@@ -3627,7 +3684,6 @@ function renderMore(){
   $("view-more").innerHTML = h.join("");
   if(!S.user) setTimeout(initGoogleButton, 60);
 }
-function toggleSound(){ S.sound = !S.sound; save(); beep("ok"); renderMore(); }
 function toggleSound(){ S.muted = !S.muted; save(); renderMore(); toast(S.muted?"Sound off":"Sound on"); }
 function toggleTheme(){ S.theme = S.theme==="dark"?"light":"dark"; save(); applyTheme(); renderMore(); }
 function exportData(){
