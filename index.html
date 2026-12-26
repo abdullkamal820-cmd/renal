@@ -891,6 +891,125 @@ body{background:var(--bg) !important;color:var(--ink) !important;
 /* eyebrow above the hero headline */
 .kicker{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
   color:var(--teal);margin-bottom:10px;direction:rtl}
+/* ============================================================
+   NOTEBOOK PASS — from his Pathology 70 MCQs notebook.
+   Ruled paper ground, red margin rule on the question card,
+   red + teal working accents, outlined chips, lettered options.
+   ============================================================ */
+
+/* accents become the notebook's red + teal */
+:root{
+  --paper:#f4efe4; --paper2:#fffdf6; --panel:#fffdf6; --panel2:#f1ebdd;
+  --bg:#f4efe4; --ink:#24364b; --tx:#24364b; --mut:#687789; --mut2:#8494a4;
+  --line:#e0d9c8; --line2:#cfc5ae;
+  --teal:#287d78; --teal2:#2f8f89; --blue:#287d78; --blue2:#287d78;
+  --sand:#b64e45; --clay:#b64e45; --rose:#b64e45; --red:#b64e45;
+  --gold:#a8771c; --ind:#73558e; --purple:#73558e;
+}
+[data-theme="royal"]{
+  --paper:#eef2f6; --paper2:#ffffff; --panel:#ffffff; --panel2:#f3f7fa;
+  --bg:#eef2f6; --ink:#24364b; --tx:#24364b; --mut:#687789; --mut2:#8b98a6;
+  --line:#dce5ec; --line2:#c6d3de;
+  --teal:#287d78; --teal2:#2f8f89; --blue:#287d78; --sand:#b64e45; --rose:#b64e45; --red:#b64e45;
+  --gold:#9a7b2a; --ind:#73558e;
+}
+[data-theme="dark"]{
+  --paper:#14181f; --paper2:#1a1f27; --panel:#1a1f27; --panel2:#212832;
+  --bg:#14181f; --ink:#e8eef4; --tx:#e8eef4; --mut:#9aa7b4; --mut2:#7d8a98;
+  --line:#2a333f; --line2:#3a4552;
+  --teal:#5cb8b0; --teal2:#6ec9c0; --blue:#5cb8b0; --sand:#d9847b; --rose:#d9847b; --red:#d9847b;
+  --gold:#c9a86a; --ind:#a894c4;
+}
+
+/* the ground is ruled paper: faint rules every 32px */
+body{
+  background-color:var(--bg) !important;
+  background-image:repeating-linear-gradient(to bottom,
+      transparent 0, transparent 31px,
+      color-mix(in srgb, var(--line) 70%, transparent) 31px,
+      color-mix(in srgb, var(--line) 70%, transparent) 32px) !important;
+  background-attachment:fixed !important;
+  background-size:100% 32px !important;
+}
+
+/* cards sit on the paper, so they keep a clean face */
+.card,.hero,.subjtile,.qact,.qcard,.topicitem,.subj{background-image:none !important}
+
+/* section divider: a short red rule, then the label */
+.sechead{border-bottom:0 !important;padding:0 0 2px !important;
+  display:flex !important;align-items:center;gap:9px !important}
+.sechead::before{content:"";flex:0 0 auto;width:20px;height:2px;background:var(--red);
+  border-radius:0;order:-1}
+.sechead h3{font-family:var(--display) !important;font-weight:600 !important;
+  font-size:16.5px !important;color:var(--ink) !important;letter-spacing:-.01em}
+
+/* chips: outlined pill with a soft fill, the notebook's shape */
+.stat{background:color-mix(in srgb, var(--teal) 8%, var(--panel)) !important;
+  border:1px solid color-mix(in srgb, var(--teal) 26%, var(--line)) !important;
+  border-radius:999px !important;padding:5px 12px !important}
+.stat .n{color:color-mix(in srgb, var(--teal) 78%, var(--ink)) !important;font-size:13px !important}
+.stat .l,.stat .n span{color:color-mix(in srgb, var(--teal) 55%, var(--mut)) !important;font-size:11.5px !important}
+.qhead .tag{background:color-mix(in srgb, var(--teal) 8%, var(--panel)) !important;
+  border:1px solid color-mix(in srgb, var(--teal) 26%, var(--line)) !important;
+  border-radius:999px !important;padding:3px 10px !important;letter-spacing:.1em}
+
+/* the question card: ruled face + a red margin rule down the right edge */
+.qcard{position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:5px;padding:16px 22px 18px 18px;overflow:hidden;
+  box-shadow:0 4px 16px rgba(40,55,75,.07)}
+[dir="rtl"] .qcard{padding:16px 22px 18px 18px}
+.qcard::before{content:"";position:absolute;top:0;bottom:0;right:11px;width:2px;
+  background:color-mix(in srgb, var(--red) 55%, transparent)}
+.qcard::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,
+    color-mix(in srgb, var(--line) 80%, transparent) 31px,
+    color-mix(in srgb, var(--line) 80%, transparent) 32px);
+  opacity:.55}
+.qcard>*{position:relative;z-index:1}
+.qcard .qstem{font-family:var(--sans) !important;font-weight:700 !important;
+  font-size:17px !important;line-height:1.55 !important;letter-spacing:-.005em}
+
+/* the counter reads like the notebook's "QUESTION 01 / 70" */
+.qhead .row>div[dir="ltr"]{color:var(--red) !important;font-weight:800 !important;
+  font-size:11.5px !important;letter-spacing:.12em}
+.qhead{margin-bottom:6px}
+.qcard .bar{background:color-mix(in srgb, var(--line) 70%, transparent) !important;height:3px !important}
+.qcard .bar i{background:var(--red) !important}
+
+/* options: full-width outlined rows, lettered circle, generous height */
+.opt{border-radius:5px !important;padding:14px 15px !important;min-height:52px;
+  display:flex !important;align-items:center;gap:12px !important;
+  border-color:color-mix(in srgb, var(--line2) 80%, var(--line)) !important}
+.opt .k{flex:0 0 auto;width:27px;height:27px;display:grid;place-items:center;
+  border-radius:50% !important;border:1.5px solid color-mix(in srgb, var(--line2) 90%, var(--ink)) !important;
+  color:var(--mut) !important;font-weight:800 !important;font-size:12px !important}
+.opt:hover{border-color:var(--teal) !important}
+.opt.correct{border-color:var(--em) !important}
+.opt.wrong{border-color:var(--red) !important}
+
+/* hero: red margin rule too, so the home screen and the question share a face */
+.hero{position:relative;border-top:0 !important;padding-right:26px !important}
+.hero::before{content:"";position:absolute;top:0;bottom:0;right:12px;width:2px;
+  background:color-mix(in srgb, var(--red) 50%, transparent)}
+.hero::after{content:"";position:absolute;top:0;right:0;left:0;height:3px;
+  background:var(--teal)}
+.hero h1 .two{color:var(--red) !important}
+.hero>.kicker{color:var(--teal) !important}
+
+/* one solid primary per screen, deep teal */
+.btn.primary{background:var(--teal) !important;border-color:var(--teal) !important;
+  color:#fff !important;font-weight:700 !important;border-radius:5px !important}
+[data-theme="dark"] .btn.primary{background:var(--teal) !important;color:#0b1016 !important}
+.btn:not(.primary){border-radius:5px !important}
+
+/* subject tiles: paper card with a colour rule and a lettered-ish icon */
+.subjtile{border-radius:5px !important;border-top:3px solid var(--c) !important}
+
+/* nav: the active destination is a teal underline, not a black chip */
+.navbtn.on{background:transparent !important;color:var(--teal) !important;
+  box-shadow:inset 0 -2px 0 var(--teal) !important}
+.navbtn.on .ic-svg{stroke:var(--teal) !important}
+.navbtn{color:var(--mut2) !important}
 </style>
 </head>
 <body>
@@ -1573,7 +1692,7 @@ function renderQuiz(){
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
   }
-  box.innerHTML = h.join("");
+  box.innerHTML = '<div class="qcard">' + h.join("") + '</div>';
   if(QZ.mode === "exam") tickTimer();
 }
 function tagColor(s){ return s==="anat"?"":s==="histo"?"cy":s==="physio"?"em":s==="patho"?"rose":"amb"; }
