@@ -1129,6 +1129,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
 }
+
+/* subject strip: cards keep their full height, nothing clipped */
+.subjgrid{align-items:flex-start !important}
+.subjtile{overflow:visible !important;min-height:184px}
+/* the closing note reads as a quiet line, not a chip */
+.disc{background:transparent !important;border:0 !important;color:var(--mut2) !important;
+  font-size:11.5px !important;text-align:center;padding:6px 2px !important;border-radius:0 !important}
 </style>
 </head>
 <body>
@@ -1787,7 +1794,7 @@ function renderQuiz(){
   rememberQ(q.id);
   const h = [];
   h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+(QZ.i+1)+' / '+QZ.ids.length+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span></div>');
-  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div>');
+  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   q.o.forEach(function(opt, idx){
@@ -2042,7 +2049,7 @@ function renderReader(){
     const last = shelfPos()[b.id] || (S.readPos||{})[b.id];
     const size = b.kb > 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
     const meta = (b.mark ? b.mark + " · " : "") + SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
-    h.push('<button class="shelfcard" style="--c:'+(SUB(b.s).color||'var(--teal)')+'" onclick="openBook(\''+b.id+'\')"><div class="sc-s">'+SUB(b.s).en+'</div><div class="sc-t">'+esc(b.t)+'</div><div class="sc-n">'+size+(last?' · p.'+last:'')+'</div></button>');
+    h.push('<button class="shelfcard" style="--c:'+(SUB(b.s).color||'var(--teal)')+'" onclick="openBook(\''+b.id+'\')"><div class="sc-s">'+SUB(b.s).en+'</div><div class="sc-t">'+esc(b.t.replace(/^[^·]*·\s*/,''))+'</div><div class="sc-n">'+size+(last?' · p.'+last:'')+'</div></button>');
   });
   h.push('</div>');
   h.push('<div class="disc mt">دي ملفات الكورس الأصلية زي ما هي. القارئ بيعرضها بس.</div>');
