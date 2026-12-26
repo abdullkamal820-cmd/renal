@@ -1158,6 +1158,38 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .sechead{flex-wrap:wrap !important;row-gap:2px}
 .sechead h3{font-size:15px !important;letter-spacing:-.012em !important;flex:0 1 auto;min-width:0}
 .sechead > .mut2,.sechead > .link{flex:0 0 auto}
+
+/* ---------- chooser: subject page and bank as pickable cells ---------- */
+.allq{display:flex;align-items:center;gap:10px;width:100%;text-align:right;margin:6px 0 14px;
+  background:var(--ink);color:var(--paper2);border:0;border-radius:6px;padding:16px 16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(36,54,75,.18)}
+.allq .aq-t{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.allq .aq-n{margin-right:auto;font-family:var(--mono);font-size:11.5px;opacity:.72}
+.allq .aq-go{font-size:18px;opacity:.7}
+[data-theme="dark"] .allq{background:var(--teal);color:#0b1016}
+.pickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pickcell{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;
+  padding:13px 12px 11px;text-align:right;min-height:104px;display:flex;flex-direction:column;gap:7px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(36,54,75,.06);
+  transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.pickcell.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,var(--panel));
+  box-shadow:inset 0 0 0 1px var(--teal)}
+.pickcell:active{transform:scale(.985)}
+.pickcell .pc-name{font-family:var(--display);font-size:14.5px;line-height:1.28;color:var(--ink);font-weight:600}
+.pickcell .pc-sub{font-family:var(--mono);font-size:10px;color:var(--mut2);letter-spacing:0}
+.pickcell .pc-bar{margin-top:auto;height:3px;background:color-mix(in srgb,var(--line) 80%,transparent);border-radius:2px;overflow:hidden}
+.pickcell .pc-bar i{display:block;height:100%;background:var(--teal)}
+.pickcell .pc-foot{display:flex;align-items:center;justify-content:space-between}
+.pickcell .pc-n{font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+.pickcell .pc-read{font-size:11px;color:var(--teal);font-weight:700;padding:2px 0 2px 6px}
+.pickbar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;
+  display:flex;align-items:center;gap:8px;margin:2px 0 6px;
+  background:color-mix(in srgb,var(--paper2) 88%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 14px;
+  box-shadow:0 8px 24px rgba(36,54,75,.14)}
+.pickbar .pb-info{flex:1;font-size:12px;color:var(--mut)}
+.pickbar .pb-info b{color:var(--ink);font-family:var(--mono);font-size:12px}
 </style>
 </head>
 <body>
@@ -1678,36 +1710,60 @@ function secGroups(sid, list){
   if(rest.length) out.push({n:"Other files", en:"", topics:rest});
   return out;
 }
-function openSubject(sid){
-  go("subjects");
-  const s = SUB(sid), list = NOTES[sid];
+let PICK = {sid:null, sel:{}};
+function pickReset(sid){ if(PICK.sid !== sid){ PICK = {sid:sid, sel:{}}; } }
+function togglePick(tid){ if(PICK.sel[tid]) delete PICK.sel[tid]; else PICK.sel[tid] = 1; renderSubject(); }
+function clearPick(){ PICK.sel = {}; renderSubject(); }
+function quizAll(sid){
+  const b = BANK[sid] || [];
+  if(!b.length){ toast("أسئلة المادة دي لسه بتتترجم للإنجليزي"); return; }
+  startQuiz(b.map(function(q){ return q.id; }), "كل أسئلة " + SUB(sid).name, "practice");
+}
+function startPick(){
+  const sel = Object.keys(PICK.sel);
+  let ids = [];
+  if(sel.length){ sel.forEach(function(t){ ids = ids.concat(qsByTopic(t).map(function(q){ return q.id; })); }); }
+  else { ids = (BANK[PICK.sid] || []).map(function(q){ return q.id; }); }
+  if(!ids.length){ toast("مفيش أسئلة في الاختيار ده"); return; }
+  const title = sel.length === 1 ? TOPICS[sel[0]].t
+              : (sel.length ? sel.length + " ملفات" : "كل أسئلة " + SUB(PICK.sid).name);
+  startQuiz(ids, title, "practice");
+}
+function renderSubject(){
+  const sid = PICK.sid, s = SUB(sid), list = NOTES[sid] || [];
+  const all = BANK[sid] || [];
+  const allSeen = all.filter(function(q){ return S.seenQ[q.id]; }).length;
   const h = [];
-  h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div></div>');
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizSubject(\''+sid+'\')">اختبرني</button><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
-  const groups = secGroups(sid, list);
-  groups.forEach(function(g){
-    let qTotal = 0, qSeen = 0, fRead = 0;
-    g.topics.forEach(function(t){
-      const qs = qsByTopic(t.id);
-      qTotal += qs.length;
-      qSeen += qs.filter(function(q){ return S.seenQ[q.id]; }).length;
-      if(S.notesRead[t.id]) fRead++;
-    });
-    const pctS = qTotal ? Math.round(qSeen / qTotal * 100) : 0;
-    h.push('<div class="sechead"><h3>'+esc(g.n)+'</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+qSeen+'/'+qTotal+' سؤال · '+fRead+'/'+g.topics.length+' ملف</span></div>');
-    if(g.en) h.push('<div class="mut2" dir="ltr" style="font-size:11.5px;text-align:right;margin:-4px 0 6px">'+esc(g.en)+'</div>');
-    h.push('<div class="bar" style="margin-bottom:10px"><i style="width:'+pctS+'%;background:'+SUB(sid).color+'"></i></div>');
-    g.topics.forEach(function(t){
-      const qn = qsByTopic(t.id).length;
-      const done = S.notesRead[t.id];
-      const idx = list.indexOf(t) + 1;
-      h.push('<div class="topicitem '+(done?"done":"")+'" onclick="openTopic(\''+t.id+'\')"><div class="num">'+(done?ic("check","sm"):idx)+'</div>');
-      h.push('<div class="grow"><div class="t">'+esc(t.t)+'</div><div class="m">'+(qn ? qn+' سؤال' : 'ملاحظات')+'</div></div><div class="mut2">›</div></div>');
-    });
+  h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
+  h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">All Questions</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' answered</span><span class="aq-go">›</span></button>');
+  h.push('<div class="pickgrid">');
+  list.forEach(function(t){
+    const qs = qsByTopic(t.id);
+    const seen = qs.filter(function(q){ return S.seenQ[q.id]; }).length;
+    const pct = qs.length ? Math.round(seen / qs.length * 100) : 0;
+    const on = PICK.sel[t.id] ? ' on' : '';
+    const sub = (t.id === 'physioTT') ? (qs.length + ' items · 45/45 concepts')
+              : (qs.length ? qs.length + ' questions' : 'notes only');
+    h.push('<div class="pickcell'+on+'" onclick="togglePick(\''+t.id+'\')">');
+    h.push('<div class="pc-name">'+esc(t.t)+'</div>');
+    h.push('<div class="pc-sub ltr" dir="ltr">'+esc(sub)+'</div>');
+    h.push('<div class="pc-bar"><i style="width:'+pct+'%"></i></div>');
+    h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+qs.length+'</span>');
+    h.push('<span class="pc-read" onclick="event.stopPropagation();openTopic(\''+t.id+'\')">اقرأ</span></div>');
+    h.push('</div>');
   });
+  h.push('</div>');
+  const sel = Object.keys(PICK.sel);
+  let selCount = 0; sel.forEach(function(t){ selCount += qsByTopic(t).length; });
+  h.push('<div class="pickbar">');
+  h.push('<div class="pb-info"><b>'+(sel.length ? sel.length+' ملف · '+selCount+' سؤال' : 'كل الملفات · '+all.length+' سؤال')+'</b></div>');
+  if(sel.length) h.push('<button class="btn sm" onclick="clearPick()">مسح</button>');
+  h.push('<button class="btn primary" onclick="startPick()">ابدأ</button>');
+  h.push('</div>');
   $("view-subjects").innerHTML = h.join("");
   window.scrollTo(0,0);
 }
+function openSubject(sid){ go("subjects"); pickReset(sid); renderSubject(); }
 function openTopic(tid){
   go("subjects");
   const t = TOPICS[tid]; if(!t) return;
@@ -1796,18 +1852,20 @@ function renderQuiz(){
     if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحانات سابقة</div><div class="mut" style="font-size:12.5px">القسم جاهز — مستني أوراق كليتك.</div></div><span class="tag amb">قريب</span></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
-    h.push('<div class="sechead"><h3>اختار مادة</h3></div>');
+    h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">All Questions</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · all subjects</span><span class="aq-go">›</span></button>');
+    h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
-      const st = subjStats(s.id);
-      h.push('<div class="subj" onclick="quizSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2" style="direction:rtl">'
-        + (((BANK[s.id]||[]).length) ? ((BANK[s.id].length)+' سؤال · '+st.acc+'% صح') : 'الأسئلة بتتترجم') + '</div></div><div class="mut2">›</div></div>');
+      const b = BANK[s.id] || [];
+      const seen = b.filter(function(q){ return S.seenQ[q.id]; }).length;
+      const pct = b.length ? Math.round(seen / b.length * 100) : 0;
+      h.push('<div class="pickcell" onclick="openSubject(\''+s.id+'\')">');
+      h.push('<div class="pc-name">'+esc(s.name)+'</div>');
+      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' questions' : 'coming soon')+'</div>');
+      h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
+      h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+b.length+'</span></div>');
+      h.push('</div>');
     });
-    h.push('<div class="sechead"><h3>اختار ملف</h3></div>');
-    TOPICLIST.forEach(function(t){
-      const n = qsByTopic(t.id).length; if(!n) return;
-      h.push('<div class="topicitem" onclick="quizTopic(\''+t.id+'\')"><div class="num" style="background:'+SUBCOL[t.s]+'33;color:#fff">'+n+'</div><div class="grow"><div class="t">'+esc(t.t)+'</div><div class="m">'+SUB(t.s).name+'</div></div><div class="mut2">›</div></div>');
-    });
+    h.push('</div>');
     box.innerHTML = h.join("");
     return;
   }
