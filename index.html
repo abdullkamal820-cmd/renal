@@ -2722,6 +2722,131 @@ function gradeWritten(i, g){
   openWritten();
 }
 
+/* ===================== library + reader ===================== */
+let ROPEN = null, RPDF = null, RPAGE = 1, RPAGES = 0, RZOOM = 1, RBUSY = false;
+
+function renderReader(){
+  if(ROPEN) return renderBookView();
+  const h = [];
+  h.push('<div class="sechead"><h3>Library</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' books</span></div>');
+  h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">The sources behind every subject, read here without leaving the platform. Pages load as you turn them.</p>');
+  BOOKS.forEach(function(b){
+    const last = (S.readPos||{})[b.id];
+    const size = b.kb > 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
+    const meta = SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
+    h.push('<div class="qact" onclick="openBook(\''+b.id+'\')"><div class="ic">'+ic(b.kind==="html"?"bolt":"book")+'</div><div class="tx"><div class="t1">'+esc(b.t)+'</div><div class="t2"><span class="ltr" dir="ltr">'+meta+'</span></div></div><div class="mut2">›</div></div>');
+  });
+  h.push('<div class="disc mt">These are his own course files, unchanged. The reader only displays them.</div>');
+  $("view-reader").innerHTML = h.join("");
+  window.scrollTo(0,0);
+}
+
+function openBook(id){
+  const b = BOOKS.filter(function(x){ return x.id === id; })[0];
+  if(!b) return;
+  ROPEN = id; RPDF = null; RPAGES = 0; RZOOM = 1;
+  RPAGE = ((S.readPos||{})[id]) || 1;
+  if(CURRENT !== "reader"){ go("reader"); } else { renderReader(); }
+}
+
+function closeBook(){
+  ROPEN = null; RPDF = null; RPAGE = 1;
+  if(CURRENT !== "reader"){ go("reader"); } else { renderReader(); }
+}
+
+function renderBookView(){
+  const b = BOOKS.filter(function(x){ return x.id === ROPEN; })[0];
+  if(!b){ ROPEN = null; return renderReader(); }
+  const h = [];
+  h.push('<div class="backrow"><button class="iconbtn" onclick="closeBook()">→</button><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(b.t)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:11.5px" id="rnum">'+SUB(b.s).en+' · '+esc(b.d)+'</div></div></div>');
+  if(b.kind === "html"){
+    h.push('<div class="rframe"><iframe src="'+b.f+'" title="'+esc(b.t)+'" loading="lazy"></iframe></div>');
+    h.push('<div class="row mt"><a class="btn wide" href="'+b.f+'" target="_blank" rel="noopener">Open in a new tab</a></div>');
+  } else {
+    h.push('<div class="rbar"><button class="btn sm" onclick="rStep(-1)">‹ Prev</button><div class="grow center"><input id="rjump" class="rjump" dir="ltr" inputmode="numeric" value="'+RPAGE+'" onchange="rJumpTo(this.value)"><span class="mut2" id="rtot" dir="ltr"> / …</span></div><button class="btn sm" onclick="rStep(1)">Next ›</button></div>');
+    h.push('<div id="rpage" class="rpage"><div class="rmut">Opening the book…</div></div>');
+    h.push('<div class="row mt" style="gap:8px"><button class="btn sm grow" onclick="rZoom(-1)">Smaller</button><button class="btn sm grow" onclick="rZoom(1)">Bigger</button><a class="btn sm grow" href="'+b.f+'" target="_blank" rel="noopener">New tab</a></div>');
+  }
+  $("view-reader").innerHTML = h.join("");
+  window.scrollTo(0,0);
+  if(b.kind === "pdf") loadPdf(b);
+}
+
+function loadPdf(b){
+  if(window.pdfjsLib){ return openPdf(b); }
+  if(window._pdfq){ window._pdfq.push(function(){ openPdf(b); }); return; }
+  window._pdfq = [function(){ openPdf(b); }];
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  s.async = true;
+  s.onload = function(){
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }catch(e){}
+    const q = window._pdfq || []; window._pdfq = null;
+    q.forEach(function(f){ try{ f(); }catch(e){} });
+  };
+  s.onerror = function(){
+    const el = $("rpage");
+    if(el) el.innerHTML = '<div class="rmut">The book engine could not load. <a href="'+b.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
+  };
+  document.head.appendChild(s);
+}
+
+async function openPdf(b){
+  const el = $("rpage");
+  try{
+    if(!RPDF){
+      RPDF = await pdfjsLib.getDocument(b.f).promise;
+      RPAGES = RPDF.numPages;
+      if(RPAGE > RPAGES) RPAGE = 1;
+      const tot = $("rtot"); if(tot) tot.textContent = " / " + RPAGES;
+      const num = $("rnum"); if(num) num.textContent = SUB(b.s).en + " · " + RPAGES + " pages";
+    }
+    await drawPage();
+  }catch(e){
+    if(el) el.innerHTML = '<div class="rmut">This book did not open. <a href="'+b.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
+  }
+}
+
+async function drawPage(){
+  if(!RPDF || RBUSY) return;
+  RBUSY = true;
+  const cont = $("rpage");
+  try{
+    const page = await RPDF.getPage(RPAGE);
+    const host = cont ? cont.clientWidth || (window.innerWidth - 28) : (window.innerWidth - 28);
+    const w = Math.min(host, 820);
+    const base = page.getViewport({scale: 1});
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vp = page.getViewport({scale: (w / base.width) * dpr * RZOOM});
+    const c = document.createElement("canvas");
+    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    c.style.width = "100%"; c.style.height = "auto"; c.style.display = "block"; c.style.background = "#fff";
+    if(cont){ cont.innerHTML = ""; cont.appendChild(c); }
+    await page.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
+    const jump = $("rjump"); if(jump) jump.value = RPAGE;
+    S.readPos = S.readPos || {}; S.readPos[ROPEN] = RPAGE; save();
+  }catch(e){
+    if(cont) cont.innerHTML = '<div class="rmut">Page ' + RPAGE + ' did not render.</div>';
+  }
+  RBUSY = false;
+}
+
+function rStep(d){
+  if(!RPDF) return;
+  const n = RPAGE + d;
+  if(n < 1 || n > RPAGES) return;
+  RPAGE = n; drawPage(); window.scrollTo({top:0, behavior:"instant"});
+}
+function rJumpTo(v){
+  const n = parseInt(v, 10);
+  if(!n || n < 1 || n > RPAGES){ toast("Page 1 to " + RPAGES); return; }
+  RPAGE = n; drawPage(); window.scrollTo({top:0, behavior:"instant"});
+}
+function rZoom(d){
+  RZOOM = Math.max(0.8, Math.min(2.4, RZOOM + d * 0.2));
+  drawPage();
+}
+
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
 let AI_BUSY = false;
@@ -3156,131 +3281,6 @@ function revealDrill(id){
   const d = DRILLS.filter(function(x){ return x.id === id; })[0]; if(!d) return;
   $("drillImg").src = d.a;
   const b = $("drillBtn"); if(b){ b.textContent = "Back to the pins"; b.onclick = function(){ openDrill(id); }; }
-}
-
-/* ===================== library + reader ===================== */
-let ROPEN = null, RPDF = null, RPAGE = 1, RPAGES = 0, RZOOM = 1, RBUSY = false;
-
-function renderReader(){
-  if(ROPEN) return renderBookView();
-  const h = [];
-  h.push('<div class="sechead"><h3>Library</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' books</span></div>');
-  h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">The sources behind every subject, read here without leaving the platform. Pages load as you turn them.</p>');
-  BOOKS.forEach(function(b){
-    const last = (S.readPos||{})[b.id];
-    const size = b.kb > 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
-    const meta = SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
-    h.push('<div class="qact" onclick="openBook(\''+b.id+'\')"><div class="ic">'+ic(b.kind==="html"?"bolt":"book")+'</div><div class="tx"><div class="t1">'+esc(b.t)+'</div><div class="t2"><span class="ltr" dir="ltr">'+meta+'</span></div></div><div class="mut2">›</div></div>');
-  });
-  h.push('<div class="disc mt">These are his own course files, unchanged. The reader only displays them.</div>');
-  $("view-reader").innerHTML = h.join("");
-  window.scrollTo(0,0);
-}
-
-function openBook(id){
-  const b = BOOKS.filter(function(x){ return x.id === id; })[0];
-  if(!b) return;
-  ROPEN = id; RPDF = null; RPAGES = 0; RZOOM = 1;
-  RPAGE = ((S.readPos||{})[id]) || 1;
-  if(CURRENT !== "reader"){ go("reader"); } else { renderReader(); }
-}
-
-function closeBook(){
-  ROPEN = null; RPDF = null; RPAGE = 1;
-  if(CURRENT !== "reader"){ go("reader"); } else { renderReader(); }
-}
-
-function renderBookView(){
-  const b = BOOKS.filter(function(x){ return x.id === ROPEN; })[0];
-  if(!b){ ROPEN = null; return renderReader(); }
-  const h = [];
-  h.push('<div class="backrow"><button class="iconbtn" onclick="closeBook()">→</button><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(b.t)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:11.5px" id="rnum">'+SUB(b.s).en+' · '+esc(b.d)+'</div></div></div>');
-  if(b.kind === "html"){
-    h.push('<div class="rframe"><iframe src="'+b.f+'" title="'+esc(b.t)+'" loading="lazy"></iframe></div>');
-    h.push('<div class="row mt"><a class="btn wide" href="'+b.f+'" target="_blank" rel="noopener">Open in a new tab</a></div>');
-  } else {
-    h.push('<div class="rbar"><button class="btn sm" onclick="rStep(-1)">‹ Prev</button><div class="grow center"><input id="rjump" class="rjump" dir="ltr" inputmode="numeric" value="'+RPAGE+'" onchange="rJumpTo(this.value)"><span class="mut2" id="rtot" dir="ltr"> / …</span></div><button class="btn sm" onclick="rStep(1)">Next ›</button></div>');
-    h.push('<div id="rpage" class="rpage"><div class="rmut">Opening the book…</div></div>');
-    h.push('<div class="row mt" style="gap:8px"><button class="btn sm grow" onclick="rZoom(-1)">Smaller</button><button class="btn sm grow" onclick="rZoom(1)">Bigger</button><a class="btn sm grow" href="'+b.f+'" target="_blank" rel="noopener">New tab</a></div>');
-  }
-  $("view-reader").innerHTML = h.join("");
-  window.scrollTo(0,0);
-  if(b.kind === "pdf") loadPdf(b);
-}
-
-function loadPdf(b){
-  if(window.pdfjsLib){ return openPdf(b); }
-  if(window._pdfq){ window._pdfq.push(function(){ openPdf(b); }); return; }
-  window._pdfq = [function(){ openPdf(b); }];
-  const s = document.createElement("script");
-  s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-  s.async = true;
-  s.onload = function(){
-    try{ pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }catch(e){}
-    const q = window._pdfq || []; window._pdfq = null;
-    q.forEach(function(f){ try{ f(); }catch(e){} });
-  };
-  s.onerror = function(){
-    const el = $("rpage");
-    if(el) el.innerHTML = '<div class="rmut">The book engine could not load. <a href="'+b.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
-  };
-  document.head.appendChild(s);
-}
-
-async function openPdf(b){
-  const el = $("rpage");
-  try{
-    if(!RPDF){
-      RPDF = await pdfjsLib.getDocument(b.f).promise;
-      RPAGES = RPDF.numPages;
-      if(RPAGE > RPAGES) RPAGE = 1;
-      const tot = $("rtot"); if(tot) tot.textContent = " / " + RPAGES;
-      const num = $("rnum"); if(num) num.textContent = SUB(b.s).en + " · " + RPAGES + " pages";
-    }
-    await drawPage();
-  }catch(e){
-    if(el) el.innerHTML = '<div class="rmut">This book did not open. <a href="'+b.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
-  }
-}
-
-async function drawPage(){
-  if(!RPDF || RBUSY) return;
-  RBUSY = true;
-  const cont = $("rpage");
-  try{
-    const page = await RPDF.getPage(RPAGE);
-    const host = cont ? cont.clientWidth || (window.innerWidth - 28) : (window.innerWidth - 28);
-    const w = Math.min(host, 820);
-    const base = page.getViewport({scale: 1});
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const vp = page.getViewport({scale: (w / base.width) * dpr * RZOOM});
-    const c = document.createElement("canvas");
-    c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
-    c.style.width = "100%"; c.style.height = "auto"; c.style.display = "block"; c.style.background = "#fff";
-    if(cont){ cont.innerHTML = ""; cont.appendChild(c); }
-    await page.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
-    const jump = $("rjump"); if(jump) jump.value = RPAGE;
-    S.readPos = S.readPos || {}; S.readPos[ROPEN] = RPAGE; save();
-  }catch(e){
-    if(cont) cont.innerHTML = '<div class="rmut">Page ' + RPAGE + ' did not render.</div>';
-  }
-  RBUSY = false;
-}
-
-function rStep(d){
-  if(!RPDF) return;
-  const n = RPAGE + d;
-  if(n < 1 || n > RPAGES) return;
-  RPAGE = n; drawPage(); window.scrollTo({top:0, behavior:"instant"});
-}
-function rJumpTo(v){
-  const n = parseInt(v, 10);
-  if(!n || n < 1 || n > RPAGES){ toast("Page 1 to " + RPAGES); return; }
-  RPAGE = n; drawPage(); window.scrollTo({top:0, behavior:"instant"});
-}
-function rZoom(d){
-  RZOOM = Math.max(0.8, Math.min(2.4, RZOOM + d * 0.2));
-  drawPage();
 }
 
 </script>
