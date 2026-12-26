@@ -2161,12 +2161,12 @@ function openTopic(tid){
     h.push('</ul></div>');
   });
   if(t.pearls && t.pearls.length){
-    h.push('<div class="pearl"><h4>⚡ خلاصة تُسأل</h4><ul>');
+    h.push('<div class="pearl"><h4>'+ic('bolt','sm')+' خلاصة تُسأل</h4><ul>');
     t.pearls.forEach(function(p){ h.push('<li>'+p+'</li>'); });
     h.push('</ul></div>');
   }
   h.push('</div>');
-  h.push('<div class="row mt"><button class="btn wide" onclick="markRead(\''+tid+'\')">'+(S.notesRead[tid]?"✓ تمت القراءة":"علّم كـ مقروء")+'</button></div>');
+  h.push('<div class="row mt"><button class="btn wide" onclick="markRead(\''+tid+'\')">'+(S.notesRead[tid]?"تمت القراءة":"علّم كـ مقروء")+'</button></div>');
   h.push('<div class="sig">Abqareeno</div>');
   $("view-subjects").innerHTML = h.join("");
   window.scrollTo(0,0);
@@ -2249,7 +2249,7 @@ function renderQuiz(){
   });
   if(QZ.locked && QZ.mode !== "exam"){
     const good = QZ.picked === q.a;
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?"✅ صح":"❌ الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+esc(q.e||"")+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("close","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+esc(q.e||"")+'</div>');
     h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
@@ -2304,7 +2304,7 @@ function finishQuiz(){
   save();
   const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
   const h = [];
-  h.push('<div class="hero" style="text-align:center"><div style="font-size:44px">'+(pct>=80?"🏆":pct>=50?"💪":"📚")+'</div>');
+  h.push('<div class="hero" style="text-align:center"><div style="width:52px;height:52px;margin:0 auto;color:#34D399">'+ic(pct>=80?"trophy":pct>=50?"flame":"book")+'</div>');
   h.push('<h1 style="font-size:20px;margin-top:6px">'+pct+'%</h1><p>'+ok+' من '+total+' صح · +'+xp+' XP</p></div>');
   h.push('<div class="grid2 mt">');
   h.push('<div class="stat"><div class="n">'+ok+'</div><div class="l">صح</div></div>');
@@ -2382,7 +2382,7 @@ function renderAI(){
   const h = [];
   h.push('<div class="sechead"><h3>AI Tutor</h3><span class="mut2" style="font-size:12px">'+(aiReady()?"متصل":"محتاج مفتاح")+'</span></div>');
   if(!aiReady()){
-    h.push('<div class="card"><div style="font-weight:800;margin-bottom:6px">🤖 فعّل الـAI في 3 خطوات</div>');
+    h.push('<div class="card"><div style="font-weight:800;margin-bottom:6px">'+ic('bot','sm')+' فعّل الـAI في 3 خطوات</div>');
     h.push('<ol style="padding-inline-start:20px;font-size:13.6px;color:#DCE6F5;margin:6px 0">');
     h.push('<li>افتح <span class="en">aistudio.google.com/apikey</span> وسجّل بجوجل.</li>');
     h.push('<li>اضغط <b>Create API key</b> وانسخ المفتاح.</li>');
@@ -2639,7 +2639,7 @@ function startPomo(){
     const el = $("pomoT"); if(el) el.textContent = Math.floor(left/60)+":"+(left%60<10?"0":"")+(left%60);
     if(left <= 0){ stopPomo(); beep("ok"); beep("ok"); toast("خلصت البومودورو — خد راحة ٥ دقايق"); }
   }, 1000);
-  toast("يلا بينا 🍅");
+  toast("يلا بينا");
 }
 function stopPomo(){ if(POMO){ clearInterval(POMO); POMO = null; } }
 
