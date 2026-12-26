@@ -1170,11 +1170,33 @@ function weakestTopic(){
 
 /* ---------- subjects & notes ---------- */
 
+
+/* ---------- language guard: only English stems/options reach the bank ---------- */
+function isArabicText(s){
+  return /[\u0600-\u06FF]/.test(String(s || ''));
+}
+var BANK_HIDDEN = {patho:0, micro:0};
+(function filterArabicBanks(){
+  Object.keys(BANK).forEach(function(sid){
+    var arr = BANK[sid] || [];
+    var keep = arr.filter(function(q){
+      var stem = q.q || '';
+      var opts = (q.o || []).join(' ');
+      return !isArabicText(stem) && !isArabicText(opts);
+    });
+    BANK_HIDDEN[sid] = arr.length - keep.length;
+    BANK[sid] = keep;
+  });
+})();
+
 function subjectTile(s, st){
   const files = (NOTES[s.id]||[]).length, qs = (BANK[s.id]||[]).length;
   const isBook = !files && !qs;
   const action = isBook ? ("openBook('" + (s.book||s.id) + "')") : ("openSubject('" + s.id + "')");
-  const meta = isBook ? 'كتابه في المكتبة' : (files + ' ملخص · ' + qs + ' سؤال');
+  const translating = !isBook && qs === 0 && (BANK_HIDDEN[s.id] || 0) > 0;
+  const meta = isBook ? 'كتابه في المكتبة'
+    : translating ? (files + ' ملخص · الأسئلة بتتترجم')
+    : (files + ' ملخص · ' + qs + ' سؤال');
   const right = isBook ? 'كتاب' : (st.pct + '%');
   const w = isBook ? 100 : Math.max(2, st.pct);
   return '<button class="subjtile" style="--c:' + s.color + '" onclick="' + action + '">'
@@ -1286,7 +1308,10 @@ function startDaily(){
   const pool = unseenFirst(ALLQ);
   startQuiz(pickN(pool, 20).map(function(q){ return q.id; }), "جلسة النهاردة", "practice");
 }
-function quizSubject(sid){ startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice"); }
+function quizSubject(sid){
+  if(!(BANK[sid]||[]).length){ toast("أسئلة المادة دي لسه بتتترجم للإنجليزي"); return; }
+  startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice");
+}
 function quizTopic(tid){ const l = qsByTopic(tid); startQuiz(l.map(function(q){return q.id;}), TOPICS[tid].t, "practice"); }
 function startElapsed(){
   clearInterval(window._qe);
