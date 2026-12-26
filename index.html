@@ -2091,6 +2091,50 @@ function sbHashSession(){
   return true;
 }
 function sbAnswered(x){ return x ? Object.keys(x.seenQ||{}).length : -1; }
+
+/* Merge two saved states so nobody loses work. Used when a guest signs in,
+   and when a second device signs in to an account that already has progress:
+   answers, cards, achievements and study time are unioned, never replaced. */
+function mergeStates(remote, local){
+  if(!remote) return local || {};
+  if(!local) return remote;
+  const out = Object.assign({}, DEF, remote);
+  const uni = function(field){
+    const a = remote[field] || {}, b = local[field] || {};
+    const o = Object.assign({}, a);
+    Object.keys(b).forEach(function(k){
+      if(o[k] === undefined) o[k] = b[k];
+      else if(typeof o[k] === "number" && typeof b[k] === "number") o[k] = Math.max(o[k], b[k]);
+      else if(o[k] !== true) o[k] = o[k] || b[k];
+    });
+    return o;
+  };
+  out.seenQ = uni("seenQ");
+  out.cards = uni("cards");
+  out.notesRead = uni("notesRead");
+  out.fav = uni("fav");
+  out.ach = uni("ach");
+  out.readPos = uni("readPos");
+  out.days = uni("days");
+  out.studyMs = uni("studyMs");
+  out.wrong = {};
+  [remote.wrong||{}, local.wrong||{}].forEach(function(w){ Object.keys(w).forEach(function(k){ if(!out.seenQ[k]) out.wrong[k] = w[k]; }); });
+  out.written = {};
+  [remote.written||{}, local.written||{}].forEach(function(w){ Object.keys(w).forEach(function(k){ if(out.written[k] === undefined) out.written[k] = w[k]; }); });
+  const hist = (remote.history||[]).concat(local.history||[]);
+  out.history = hist.slice(Math.max(0, hist.length - 100));
+  out.best = Math.max(remote.best||0, local.best||0);
+  const rl = remote.lastDay || "", ll = local.lastDay || "";
+  out.streak = (ll >= rl) ? (local.streak||0) : (remote.streak||0);
+  out.lastDay = (ll >= rl) ? (local.lastDay||null) : (remote.lastDay||null);
+  out.lastQ = local.lastQ || remote.lastQ || null;
+  out.lastTopic = local.lastTopic || remote.lastTopic || null;
+  ["goal","theme","sound","muted","pomo","aiKey","aiModel"].forEach(function(k){
+    if(local[k] !== undefined) out[k] = local[k];
+  });
+  return out;
+}
+
 let SB_TABLES = null;   /* null = not checked, false = the SQL has not been run yet */
 async function sbProbe(){
   const s = sbSession(); if(!s || !s.access_token) return SB_TABLES;
@@ -2106,12 +2150,10 @@ async function sbSyncDown(){
   const remote = rows[0] && rows[0].data;
   const raw = localStorage.getItem(stateKey());
   const local = raw ? JSON.parse(raw) : null;
-  if(remote && sbAnswered(remote) >= sbAnswered(local)){
-    try{ localStorage.setItem(stateKey(), JSON.stringify(remote)); }catch(e){}
-  } else {
-    sbPush(true);
-  }
+  const merged = remote ? mergeStates(remote, local) : local;
+  try{ if(merged) localStorage.setItem(stateKey(), JSON.stringify(merged)); }catch(e){}
   reloadState();
+  if(remote && JSON.stringify(merged) !== JSON.stringify(remote)) sbPush(true);
 }
 let sbTimer = null;
 function sbPush(now){
