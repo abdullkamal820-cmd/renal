@@ -3,7 +3,9 @@ const SUBJECTS = [
   {id:'histo', name:'Histology', en:'Histology', icon:'histo', color:'#0E7490'},
   {id:'physio', name:'Physiology', en:'Physiology', icon:'physio', color:'#0F766E'},
   {id:'patho', name:'Pathology', en:'Pathology', icon:'patho', color:'#B42318'},
-  {id:'micro', name:'Microbiology', en:'Microbiology', icon:'micro', color:'#B45309'}
+  {id:'micro', name:'Microbiology', en:'Microbiology', icon:'micro', color:'#B45309'},
+  {id:'biochem', name:'Biochemistry', en:'Biochemistry', icon:'book', color:'#7C3AED', book:'biochem'},
+  {id:'parasito', name:'Parasitology', en:'Parasitology', icon:'book', color:'#0E7490', book:'parasito'}
 ];
 const SUB = id => SUBJECTS.find(s=>s.id===id) || {id:id,name:id,en:id,icon:'•',color:'#64748B'};
 function Q(t,d,q,o,a,e){ return {t:t, d:d, q:q, o:o, a:a, e:e}; }
