@@ -1950,7 +1950,7 @@ function renderQuiz(){
   QZ.seen[q.id] = 1;
   if(QZ.done[q.id]){ QZ.locked = true; QZ.picked = QZ.done[q.id].p; }
   const h = [];
-  h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+(QZ.i+1)+' / '+QZ.ids.length+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span></div>');
+  h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+(QZ.i+1)+' / '+QZ.ids.length+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span>'+priorPill(q)+'</div>');
   h.push('<div class="row" style="gap:6px"><button class="iconbtn" onclick="exitQuiz()" title="خروج">'+ic('exit','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="openMap()" title="خريطة الأسئلة">'+ic('grid','sm')+'</button>');
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
@@ -1982,6 +1982,11 @@ function renderQuiz(){
   }
   box.innerHTML = '<div class="qcard">' + h.join("") + '</div>';
   if(QZ.mode === "exam") tickTimer();
+}
+function priorPill(q){
+  const p = (S.seenQ || {})[q.id];
+  if(!p) return "";
+  return '<span class="tag ' + (p.c ? 'em' : 'rose') + '">' + (p.c ? 'آخر مرة: صح' : 'آخر مرة: غلط') + '</span>';
 }
 function tagColor(s){ return s==="anat"?"":s==="histo"?"cy":s==="physio"?"em":s==="patho"?"rose":"amb"; }
 function answer(idx){
