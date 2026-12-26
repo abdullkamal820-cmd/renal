@@ -2125,7 +2125,7 @@ function renderSubjects(){
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+s.en+' · '+NOTES[s.id].length+' ملف ملخص · '+BANK[s.id].length+' سؤال</div></div>');
+    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+s.en+' · '+NOTES[s.id].length+' ملف · '+BANK[s.id].length+' سؤال</div></div>');
     h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.acc+'% صح</div></div></div>');
   });
   h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">بنك الأسئلة الكامل</div><div class="mut" style="font-size:12.5px">'+ALLQ.length+' سؤال بشرح لكل إجابة</div></div><button class="btn primary sm" onclick="go(\'quiz\')">افتح</button></div></div>');
