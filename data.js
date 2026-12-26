@@ -2451,7 +2451,7 @@ const BOOKS = [
   {id:"micro", t:"Microbiology · Sattar & Omar", s:"micro", f:"books/microbiology-sattar-omar.pdf", kb:107, kind:"pdf", mark:"SATTAR", d:"The college microbiology book."},
   {id:"parasito", t:"Parasitology · Sattar & Omar", s:"parasito", f:"books/parasitology-sattar-omar.pdf", kb:458, kind:"pdf", mark:"SATTAR", d:"The college parasitology book."},
   {id:"biochem", t:"Biochemistry · Sattar & Omar", s:"biochem", f:"books/biochemistry-sattar-omar.pdf", kb:103, kind:"pdf", mark:"SATTAR", d:"The college biochemistry book."},
-  {id:"pharm", t:"Pharmacology · Ellisy & Abulwafa", s:"pharm", f:"books/pharmacology-ellisy-abulwafa.pdf", kb:1173, kind:"pdf", mark:"pp. 127–151", d:"The diuretics chapter onwards - only pp. 127-151, not the whole book."}
+  {id:"pharm", t:"Pharmacology · Ellisy & Abulwafa · pp. 127-151", s:"pharm", f:"books/pharmacology-ellisy-abulwafa.pdf", kb:1173, kind:"pdf", mark:"pp. 127–151", d:"The diuretics chapter onwards - only pp. 127-151, not the whole book."}
 ];
 
 /* Sections group the files of a subject the way the module is taught.
