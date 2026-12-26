@@ -1830,7 +1830,7 @@ const THEMES = ['royal','cream','dark'];
 const THEME_LABEL = {royal:'الأزرق الملكي', cream:'ورقي دافئ', dark:'ليلي'};
 function currentTheme(){ try{ return localStorage.getItem('mp.theme') || 'royal'; }catch(e){ return 'royal'; } }
 function applyTheme(t){
-  if(!t){ t = (typeof S !== 'undefined' && S.theme === 'dark') ? 'dark' : 'royal'; }
+  if(!t){ t = window.__theme || ((typeof S !== 'undefined' && S.theme === 'dark') ? 'dark' : 'royal'); } else { window.__theme = t; }
   if(t === 'light'){ t = 'royal'; }
   if(typeof S !== 'undefined'){ S.theme = (t === 'dark' ? 'dark' : 'light'); }
   if(t === 'royal'){ document.documentElement.removeAttribute('data-theme'); }
