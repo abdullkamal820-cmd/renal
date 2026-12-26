@@ -643,7 +643,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       </div>
     </div>
     <div class="topchips">
-      <div class="chip fire" id="chipStreak" title="أيام متواصلة"><b>0</b></div>
+      <div class="chip fire" id="chipStreak" title="day streak"><b>0</b></div>
     </div>
   </header>
 
@@ -684,10 +684,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 <script src="data.js?v=1"></script>
 <script>
 
-/* ===================== منصة الرينال — core ===================== */
+/* ===================== renal platform - core ===================== */
 const CFG = {
-  googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
-  supabaseUrl: "https://rdmzjpnemahwkupvzfco.supabase.co",   /* مشروع Abdullah */
+  googleClientId: "",            /* optional: Google Cloud client id if you add Google sign-in */
+  supabaseUrl: "https://rdmzjpnemahwkupvzfco.supabase.co",   /* Abdullah's project */
   supabaseAnon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkbXpqcG5lbWFod2t1cHZ6ZmNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY1MTgsImV4cCI6MjExMzg2MjUxOH0.-ISw6nKtKSXzThdc-g1rT8Iczd-pZMoJK4BzjnBbHBU",   /* anon public key */
   siteName: "Mind Palace",
   version: "1.0"
@@ -1073,17 +1073,17 @@ function renderHome(){
   h.push(qact("exam","Mock exam","25 questions · 20 minutes · result at the end", "startExam()"));
   h.push(qact("timer","Pomodoro 25 min","Study timer with a break", "openPomodoro()"));
 
-  h.push('<div class="sechead"><h3>ملفات ملخّصة + أسئلتها</h3><span class="link" onclick="go(\'subjects\')">كل الملفات</span></div>');
+  h.push('<div class="sechead"><h3>Summarised files and their questions</h3><span class="link" onclick="go(\'subjects\')">All files</span></div>');
   h.push('<div class="hscroll">');
   TOPICLIST.forEach(function(t,i){
     if(i % 3 !== 0) return;
     const qn = qsByTopic(t.id).length, c = SUB(t.s);
     h.push('<div class="filecard" onclick="openTopic(\''+t.id+'\')"><div class="row" style="gap:6px"><span class="tag" style="background:'+c.color+'22;color:#fff;border-color:'+c.color+'55">'+ic(c.icon,'sm')+' '+c.name+'</span></div>');
-    h.push('<div class="ft">'+esc(t.t)+'</div><div class="fm">'+qn+' سؤال · '+cardsByTopic(t.id).length+' كارد</div></div>');
+    h.push('<div class="ft">'+esc(t.t)+'</div><div class="fm">'+qn+' question · '+cardsByTopic(t.id).length+' card</div></div>');
   });
   h.push('</div>');
 
-  h.push('<div class="sechead"><h3>Subjects</h3><span class="link" onclick="go(\'subjects\')">الكل</span></div>');
+  h.push('<div class="sechead"><h3>Subjects</h3><span class="link" onclick="go(\'subjects\')">All</span></div>');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
@@ -1121,7 +1121,7 @@ function renderSubjects(){
     const st = subjStats(s.id);
     h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
     h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr" dir="ltr">'+s.en+' · '+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div></div>');
-    h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.acc+'% صح</div></div></div>');
+    h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.acc+'% Correct</div></div></div>');
   });
   h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">Full question bank</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+ALLQ.length+' questions · explanation under every one</div></div><button class="btn primary sm" onclick="go(\'quiz\')">Open</button></div></div>');
   $("view-subjects").innerHTML = h.join("");
@@ -1174,7 +1174,7 @@ function openTopic(tid){
   const qn = qsByTopic(tid).length, cn = cardsByTopic(tid).length;
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+esc(t.en||"")+'</div></div></div>');
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">Test me ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">Cards ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">Read questions</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل AI</button></div>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">Test me ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">Cards ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">Read questions</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">Ask AI</button></div>');
   h.push('<div class="card">');
   (t.blocks||[]).forEach(function(b){
     h.push('<div class="block"><h4>'+b.h+'</h4><ul>');
@@ -1182,7 +1182,7 @@ function openTopic(tid){
     h.push('</ul></div>');
   });
   if(t.pearls && t.pearls.length){
-    h.push('<div class="pearl"><h4>'+ic('bolt','sm')+' خلاصة تُسأل</h4><ul>');
+    h.push('<div class="pearl"><h4>'+ic('bolt','sm')+' Exam pearls</h4><ul>');
     t.pearls.forEach(function(p){ h.push('<li>'+p+'</li>'); });
     h.push('</ul></div>');
   }
@@ -1214,9 +1214,9 @@ function unseenFirst(list){
 }
 function startDaily(){
   const pool = unseenFirst(ALLQ);
-  startQuiz(pickN(pool, 20).map(function(q){ return q.id; }), "جلسة النهاردة", "practice");
+  startQuiz(pickN(pool, 20).map(function(q){ return q.id; }), "Today's session", "practice");
 }
-function quizSubject(sid){ startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice"); }
+function quizSubject(sid){ startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "questions "+SUB(sid).name, "practice"); }
 function quizTopic(tid){ const l = qsByTopic(tid); startQuiz(l.map(function(q){return q.id;}), TOPICS[tid].t, "practice"); }
 function startElapsed(){
   clearInterval(window._qe);
@@ -1229,15 +1229,15 @@ function startElapsed(){
 function rememberQ(qid){ if(qid && S.lastQ !== qid){ S.lastQ = qid; save(); } }
 function startMistakes(){
   const ids = Object.keys(S.wrong).filter(function(id){ return BYID[id]; });
-  if(!ids.length){ toast("مفيش أخطاء مسجّلة"); return; }
-  startQuiz(pickN(ids, Math.min(ids.length, 20)), "مراجعة الأخطاء", "practice");
+  if(!ids.length){ toast("No mistakes recorded yet"); return; }
+  startQuiz(pickN(ids, Math.min(ids.length, 20)), "Review mistakes", "practice");
 }
 function startExam(){
   startQuiz(pickN(ALLQ, 25).map(function(q){return q.id;}), "Mock exam", "exam");
 }
 function startQuiz(ids, title, mode){
-  if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
-  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0};
+  if(!ids || !ids.length){ toast("Not enough questions yet"); return; }
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"session", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0};
   go("quiz");
 }
 function renderQuiz(){
@@ -1271,7 +1271,7 @@ function renderQuiz(){
   rememberQ(q.id);
   const h = [];
   h.push('<div class="qhead"><div class="qmeta"><span class="timer" id="qElapsed">0:00</span><span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span><span class="tag">'+(["","Recall","Understand","Apply"][q.d]||"")+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'</div>');
-  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button><div class="mut2 ltr" dir="ltr" style="font-size:12.5px">'+(QZ.i+1)+' / '+QZ.ids.length+'</div></div></div>');
+  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="Saved">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button><div class="mut2 ltr" dir="ltr" style="font-size:12.5px">'+(QZ.i+1)+' / '+QZ.ids.length+'</div></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   q.o.forEach(function(opt, idx){
@@ -1292,10 +1292,10 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("close","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+esc(q.e||"")+whyHtml+'</div>');
-    h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" Correct":ic("close","sm")+" Correct answer: "+esc(q.o[q.a]))+'</div>'+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"Result":"Next question")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' Explain</button></div>');
   } else if(QZ.locked){
-    h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
+    h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"Submit exam":"Next")+'</button></div>');
   }
   box.innerHTML = h.join("");
   if(QZ.mode === "exam") tickTimer();
@@ -1352,11 +1352,11 @@ function finishQuiz(){
   h.push('<div class="hero" style="text-align:center"><div style="width:52px;height:52px;margin:0 auto;color:#34D399">'+ic(pct>=80?"trophy":pct>=50?"flame":"book")+'</div>');
   h.push('<h1 style="font-size:20px;margin-top:6px">'+pct+'%</h1><p class="ltr" dir="ltr">'+ok+' of '+total+' correct</p></div>');
   h.push('<div class="grid2 mt">');
-  h.push('<div class="stat"><div class="n">'+ok+'</div><div class="l">صح</div></div>');
-  h.push('<div class="stat"><div class="n">'+(total-ok)+'</div><div class="l">غلط</div></div></div>');
-  if(total-ok > 0) h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">الأسئلة اللي غلطت فيها</div>'+QZ.ids.filter(function(id){return S.wrong[id];}).slice(0,12).map(function(id){ const q=BYID[id]; return '<div class="wrongitem"><div class="q">'+esc(q.q)+'</div><div class="a">✔ '+esc(q.o[q.a])+'</div><div class="e">'+esc(q.e||"")+'</div></div>'; }).join("")+'</div>');
-  h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">راجع أخطاءك</button><button class="btn grow" onclick="QZ=null;go(\'quiz\')">جلسة تانية</button></div>');
-  h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">الرئيسية</button></div>');
+  h.push('<div class="stat"><div class="n">'+ok+'</div><div class="l">Correct</div></div>');
+  h.push('<div class="stat"><div class="n">'+(total-ok)+'</div><div class="l">Wrong</div></div></div>');
+  if(total-ok > 0) h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">Questions you got wrong</div>'+QZ.ids.filter(function(id){return S.wrong[id];}).slice(0,12).map(function(id){ const q=BYID[id]; return '<div class="wrongitem"><div class="q">'+esc(q.q)+'</div><div class="a">✔ '+esc(q.o[q.a])+'</div><div class="e">'+esc(q.e||"")+'</div></div>'; }).join("")+'</div>');
+  h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">Review your mistakes</button><button class="btn grow" onclick="QZ=null;go(\'quiz\')">Another session</button></div>');
+  h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">Home</button></div>');
   $("view-quiz").innerHTML = h.join("");
   QZ = null;
 }
@@ -1368,24 +1368,24 @@ function dueCards(){
   return CARDS.filter(function(c){ const st = S.cards[c.id]; return !st || !st.due || st.due <= now; });
 }
 function startCards(list, title){
-  if(!list.length){ toast("مفيش كاردز"); return; }
-  FC = {ids:list.map(function(c){return c.id;}), i:0, flipped:false, title:title||"كاردز", ok:0};
+  if(!list.length){ toast("No cards yet"); return; }
+  FC = {ids:list.map(function(c){return c.id;}), i:0, flipped:false, title:title||"cards", ok:0};
   go("cards");
 }
-function cardsSubject(sid){ startCards(CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === sid; }), "كاردز "+SUB(sid).name); }
+function cardsSubject(sid){ startCards(CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === sid; }), "cards "+SUB(sid).name); }
 function cardsTopic(tid){ startCards(cardsByTopic(tid), TOPICS[tid].t); }
 function renderCards(){
   const box = $("view-cards");
   if(!FC){
     const due = dueCards();
     const h = [];
-    h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+CARDS.length+' كارد</span></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة مستحقة</div><div class="mut" style="font-size:12.5px">'+due.length+' كارد جاهز للمراجعة النهاردة</div></div><button class="btn primary" onclick="startCards(dueCards(),\'مراجعة مستحقة\')">Start</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">كل الكاردز</div><div class="mut" style="font-size:12.5px">'+CARDS.length+' كارد عشوائي</div></div><button class="btn" onclick="startCards(CARDS.slice(),\'كل الكاردز\')">Start</button></div></div>');
-    h.push('<div class="sechead"><h3>بالمادة</h3></div>');
+    h.push('<div class="sechead"><h3>Flashcards</h3><span class="mut2" style="font-size:12px">'+CARDS.length+' card</span></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Due review</div><div class="mut" style="font-size:12.5px">'+due.length+' cards ready for review today</div></div><button class="btn primary" onclick="startCards(dueCards(),\'Due review\')">Start</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">All cards</div><div class="mut" style="font-size:12.5px">'+CARDS.length+' random cards</div></div><button class="btn" onclick="startCards(CARDS.slice(),\'All cards\')">Start</button></div></div>');
+    h.push('<div class="sechead"><h3>By subject</h3></div>');
     SUBJECTS.forEach(function(s){
       const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
-      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' كارد</div></div><div class="mut2">›</div></div>');
+      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' card</div></div><div class="mut2">›</div></div>');
     });
     box.innerHTML = h.join("");
     return;
@@ -1395,13 +1395,13 @@ function renderCards(){
   const h = [];
   h.push('<div class="qhead"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
   h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="flipCard()"><div class="inner">');
-  h.push('<div class="face"><div class="lb">سؤال</div><div class="q">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
-  h.push('<div class="face back"><div class="lb">إجابة</div><div class="a">'+esc(c.b)+'</div></div>');
+  h.push('<div class="face"><div class="lb">question</div><div class="q">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">Tap to reveal</div></div>');
+  h.push('<div class="face back"><div class="lb">Answer</div><div class="a">'+esc(c.b)+'</div></div>');
   h.push('</div></div>');
   if(FC.flipped){
-    h.push('<div class="grid3 mt"><button class="btn" onclick="rate(0)">تاني</button><button class="btn" onclick="rate(1)">تمام</button><button class="btn primary" onclick="rate(2)">سهل</button></div>');
+    h.push('<div class="grid3 mt"><button class="btn" onclick="rate(0)">Again</button><button class="btn" onclick="rate(1)">Done</button><button class="btn primary" onclick="rate(2)">Easy</button></div>');
   } else {
-    h.push('<div class="row mt"><button class="btn wide primary" onclick="flipCard()">اعرض الإجابة</button></div>');
+    h.push('<div class="row mt"><button class="btn wide primary" onclick="flipCard()">Show answer</button></div>');
   }
   box.innerHTML = h.join("");
 }
@@ -1413,7 +1413,7 @@ function rate(k){
   S.cards[c.id] = {due: Date.now() + ivl*day, ease: k};
   addXp(k===0?1:3); save(); beep(k===0?"bad":"ok");
   FC.i++; FC.flipped = false;
-  if(FC.i >= FC.ids.length){ toast("خلصت الكاردز"); FC = null; renderCards(); return; }
+  if(FC.i >= FC.ids.length){ toast("Cards done"); FC = null; renderCards(); return; }
   renderCards();
 }
 
@@ -1422,7 +1422,7 @@ function rate(k){
 function toggleFav(qid){
   if(!S.fav) S.fav = {};
   if(S.fav[qid]) delete S.fav[qid]; else S.fav[qid] = 1;
-  save(); toast(S.fav[qid] ? "اتضاف للمفضلة" : "اتشال من المفضلة");
+  save(); toast(S.fav[qid] ? "Saved to favourites" : "Removed from favourites");
   renderQuiz();
 }
 function startRandom(){
@@ -1433,24 +1433,24 @@ function startRandom(){
 function startFav(){
   const ids = Object.keys(S.fav||{}).filter(function(id){ return BYID[id]; });
   if(!ids.length){ toast("No favorites yet"); return; }
-  startQuiz(ids, "المفضلة", "practice");
+  startQuiz(ids, "Saved", "practice");
 }
 function searchBank(v){
   const out = $("searchOut"); if(!out) return;
   const q = (v||"").trim();
-  if(q.length < 2){ out.innerHTML = '<div class="mut2" style="font-size:12px">اكتب حرفين على الأقل.</div>'; return; }
+  if(q.length < 2){ out.innerHTML = '<div class="mut2" style="font-size:12px">Type at least two letters.</div>'; return; }
   const hits = ALLQ.filter(function(x){
     return (x.q||"").indexOf(q) >= 0 || (x.o||[]).some(function(o){ return (o||"").indexOf(q) >= 0; }) || (x.e||"").indexOf(q) >= 0;
   }).slice(0, 25);
-  if(!hits.length){ out.innerHTML = '<div class="mut2" style="font-size:12.5px">مفيش نتيجة لـ «'+esc(q)+'».</div>'; return; }
-  out.innerHTML = '<div class="mut2" style="font-size:12px;margin-bottom:6px">'+hits.length+' نتيجة</div>' + hits.map(function(x){
+  if(!hits.length){ out.innerHTML = '<div class="mut2" style="font-size:12.5px">No results for "'+esc(q)+'».</div>'; return; }
+  out.innerHTML = '<div class="mut2" style="font-size:12px;margin-bottom:6px">'+hits.length+' results</div>' + hits.map(function(x){
     return '<div class="topicitem" onclick="quizTopic(\''+x.t+'\')"><div class="num">'+SUB(x.s).name.slice(0,1)+'</div><div class="grow"><div class="t">'+esc(x.q.slice(0,80))+'</div><div class="m">'+SUB(x.s).name+'</div></div><div class="mut2">›</div></div>';
   }).join("");
 }
 function readOnly(tid){
   const t = TOPICS[tid]; const qs = qsByTopic(tid);
   const h = [];
-  h.push('<div class="spread mb"><div><div style="font-weight:700;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+qs.length+' سؤال · الإجابة الصح متعلّمة والشرح تحتها</div></div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>');
+  h.push('<div class="spread mb"><div><div style="font-weight:700;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+qs.length+' questions · the correct answer is marked, with the explanation under it</div></div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>');
   qs.forEach(function(q,i){
     h.push('<div class="card tight" style="margin-bottom:10px"><div class="qstem" style="font-size:14.5px;margin:0 0 8px">'+(i+1)+'. '+esc(q.q)+'</div>');
     q.o.forEach(function(o,idx){
@@ -1463,7 +1463,7 @@ function readOnly(tid){
   openModal(h.join(""));
 }
 function resumeQuestion(){
-  const q = BYID[S.lastQ]; if(!q){ toast("مفيش سؤال محفوظ"); return; }
+  const q = BYID[S.lastQ]; if(!q){ toast("No saved questions yet"); return; }
   quizTopic(q.t);
 }
 
@@ -1764,45 +1764,45 @@ function animateNumbers(root){
 }
 
 /* ===================== AI tutor ===================== */
-const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
+const SYS_BASE = "You are a renal physiology and pathology tutor for a second-year medical student. Explain clearly and simply. Write English medical terms in brackets. Be medically accurate and brief: short points, clear numbers. When the question is an MCQ, explain why the right answer is right and the others are wrong. Never invent sources.";
 let AI_BUSY = false;
 
 function aiReady(){ return !!(S.aiKey && S.aiKey.trim().length > 15); }
 function renderAI(){
   const box = $("view-ai");
   const h = [];
-  h.push('<div class="sechead"><h3>AI Tutor</h3><span class="mut2" style="font-size:12px">'+(aiReady()?"متصل":"محتاج مفتاح")+'</span></div>');
+  h.push('<div class="sechead"><h3>AI Tutor</h3><span class="mut2" style="font-size:12px">'+(aiReady()?"Connected":"Key needed")+'</span></div>');
   if(!aiReady()){
-    h.push('<div class="card"><div style="font-weight:800;margin-bottom:6px">'+ic('bot','sm')+' فعّل الـAI في 3 خطوات</div>');
+    h.push('<div class="card"><div style="font-weight:800;margin-bottom:6px">'+ic('bot','sm')+' Turn on the AI in three steps</div>');
     h.push('<ol style="padding-inline-start:20px;font-size:13.6px;color:#DCE6F5;margin:6px 0">');
-    h.push('<li>افتح <span class="en">aistudio.google.com/apikey</span> وسجّل بجوجل.</li>');
-    h.push('<li>اضغط <b>Create API key</b> وانسخ المفتاح.</li>');
-    h.push('<li>الصقه هنا واضغط حفظ — بيتخزّن على جهازك بس.</li></ol>');
+    h.push('<li>Open <span class="en">aistudio.google.com/apikey</span> and sign in with Google.</li>');
+    h.push('<li>Press <b>Create API key</b> and copy the key.</li>');
+    h.push('<li>Paste it here and press Save. It is stored on your device only.</li></ol>');
     h.push('<div class="field mt"><label>Gemini API Key</label><input type="password" id="aiKeyIn" placeholder="AIza..." autocomplete="off"></div>');
-    h.push('<div class="row"><button class="btn primary grow" onclick="saveKey()">حفظ المفتاح</button><button class="btn" onclick="openModal(\'<h3 style=&quot;font-size:16px&quot;>ليه محتاج مفتاح؟</h3><p class=&quot;mut&quot; style=&quot;font-size:13.5px&quot;>الـAI بيشتغل من المتصفح مباشرة على حسابك المجاني في Google AI Studio. مفيش سيرفر بيشوف مفتاحك، ومفيش أي بيانات بتتبعت لحد. المفتاح بيتخزّن في متصفحك فقط، ولو مسحت بيانات الموقع هيتمسح.</p><button class=&quot;btn wide mt&quot; onclick=&quot;closeModal()&quot;>تمام</button>\')">ليه؟</button></div>');
-    h.push('<div class="disc mt">المجاني من Google بيكفي الاستخدام الشخصي. لو خلص الحد اليومي، استنى أو استخدم مفتاح تاني.</div></div>');
+    h.push('<div class="row"><button class="btn primary grow" onclick="saveKey()">Save key</button><button class="btn" onclick="openModal(\'<h3 style=&quot;font-size:16px&quot;>Why do I need a key?</h3><p class=&quot;mut&quot; style=&quot;font-size:13.5px&quot;>the AI runs straight from your browser on your free Google AI Studio account. No server ever sees your key and no data is sent anywhere. The key is stored in your browser only, and clearing site data clears it.</p><button class=&quot;btn wide mt&quot; onclick=&quot;closeModal()&quot;>Done</button>\')">Why?</button></div>');
+    h.push('<div class="disc mt">The free Google tier is enough for personal use. If you hit the daily limit, wait or use another key.</div></div>');
   }
   h.push('<div class="aiwrap mt"><div class="msgs" id="aiMsgs"></div>');
   h.push('<div class="chips" id="aiChips">');
-  ["اشرحلي الفرق بين nephritic و nephrotic","اعمللي ٥ أسئلة على ADH","ليه thiazide بيحتفظ بالكالسيوم؟","لخّصلي tubular transport في ١٠ نقط"].forEach(function(c){
+  ["Explain the difference between nephritic and nephrotic","Make me five questions on ADH","Why does thiazide retain calcium?","Summarise tubular transport in ten points"].forEach(function(c){
     h.push('<span class="chip" onclick="quickAsk(this.textContent)">'+c+'</span>');
   });
   h.push('</div>');
-  h.push('<div class="composer"><textarea id="aiIn" rows="1" placeholder="اسأل أي حاجة في الرينال…"></textarea><button class="btn primary" onclick="sendAI()">'+ic("arrow")+'</button></div>');
-  if(aiReady()) h.push('<div class="row mt"><button class="btn sm ghost" onclick="clearChat()">مسح المحادثة</button><button class="btn sm ghost" onclick="changeKey()">تغيير المفتاح</button></div>');
+  h.push('<div class="composer"><textarea id="aiIn" rows="1" placeholder="Ask anything about the renal module..."></textarea><button class="btn primary" onclick="sendAI()">'+ic("arrow")+'</button></div>');
+  if(aiReady()) h.push('<div class="row mt"><button class="btn sm ghost" onclick="clearChat()">Reset chat</button><button class="btn sm ghost" onclick="changeKey()">Change key</button></div>');
   h.push('</div>');
   box.innerHTML = h.join("");
   paintChat();
 }
 function saveKey(){
   const v = ($("aiKeyIn")||{}).value || "";
-  if(v.trim().length < 15){ toast("المفتاح قصير — انسخه كامل"); return; }
-  S.aiKey = v.trim(); save(); toast("تمام، الـAI شغال"); renderAI();
+  if(v.trim().length < 15){ toast("The key is too short, copy it in full"); return; }
+  S.aiKey = v.trim(); save(); toast("Done, the AI is running"); renderAI();
 }
 function changeKey(){ S.aiKey = ""; save(); renderAI(); }
 function paintChat(){
   const box = $("aiMsgs"); if(!box) return;
-  if(!S.chat.length){ box.innerHTML = '<div class="msg bot"><div class="who">AI Tutor</div>أهلاً، اسألني في أي حاجة في الرينال — أو ابعتلي سؤال من بنك الأسئلة وأنا أشرحه.</div>'; return; }
+  if(!S.chat.length){ box.innerHTML = '<div class="msg bot"><div class="who">AI Tutor</div>Ask me anything in the renal module, or send me a question from the bank and I will explain it.</div>'; return; }
   box.innerHTML = S.chat.map(function(m){
     return '<div class="msg '+(m.r==="u"?"me":"bot")+'">'+(m.r==="u"?"":'<div class="who">AI Tutor</div>')+fmt(m.t)+'</div>';
   }).join("");
@@ -1815,21 +1815,21 @@ function quickAsk(t){ const el = $("aiIn"); if(el) el.value = t; sendAI(); }
 function clearChat(){ S.chat = []; save(); paintChat(); }
 function askAIAbout(tid){
   const t = TOPICS[tid]; if(!t) return;
-  const txt = "اشرحلي موضوع «"+t.t+"» باختصار مركّز على اللي بيتسأل في الامتحان.";
+  const txt = 'Explain the topic "'+t.t+'" briefly, focused on what gets asked in the exam.';
   S.chat.push({r:"u", t:txt}); save(); go("ai");
   setTimeout(function(){ runAI(); }, 150);
 }
 function askAIQuestion(){
   if(!QZ) return;
   const q = BYID[QZ.ids[QZ.i]]; if(!q) return;
-  const txt = "سؤال MCQ: "+q.q+"\nالاختيارات: "+q.o.join(" | ")+"\nالإجابة الصح: "+q.o[q.a]+"\nاشرحلي ليه دي الصح وليه الباقي غلط، وأي معلومة إضافية بتتسأل.";
+  const txt = "question MCQ: "+q.q+"\nOptions: "+q.o.join(" | ")+"\nCorrect answer: "+q.o[q.a]+"\nExplain why this one is correct and the rest are wrong, plus anything else that gets asked.";
   S.chat.push({r:"u", t:txt}); save(); go("ai");
   setTimeout(function(){ runAI(); }, 150);
 }
 function sendAI(){
   const el = $("aiIn"); if(!el) return;
   const v = el.value.trim(); if(!v) return;
-  if(!aiReady()){ toast("افتح المفتاح الأول"); return; }
+  if(!aiReady()){ toast("Open the key first"); return; }
   el.value = "";
   S.chat.push({r:"u", t:v}); save(); paintChat(); runAI();
 }
@@ -1853,7 +1853,7 @@ async function callGemini(){
   const seen = {};
   const hist = S.chat.slice(-12);
   const contents = hist.map(function(m){ return {role: m.r==="u"?"user":"model", parts:[{text:m.t}]}; });
-  let lastErr = "مشكلة في الاتصال";
+  let lastErr = "Connection problem";
   for(const m of models){
     if(seen[m]) continue; seen[m] = 1;
     let r;
@@ -1863,18 +1863,18 @@ async function callGemini(){
         headers:{"Content-Type":"application/json","x-goog-api-key":S.aiKey.trim()},
         body: JSON.stringify({systemInstruction:{parts:[{text:SYS_BASE}]}, contents:contents, generationConfig:{temperature:0.4, maxOutputTokens:1400}})
       });
-    }catch(e){ throw new Error("مفيش اتصال بالإنترنت أو المتصفح منع الطلب."); }
+    }catch(e){ throw new Error("No internet, or the browser blocked the request."); }
     if(r.ok){
       const j = await r.json();
       const c = j.candidates && j.candidates[0];
       const txt = c && c.content && c.content.parts ? c.content.parts.map(function(p){return p.text||"";}).join("") : "";
       if(txt) return txt;
-      throw new Error("الرد فاضي — جرّب تعيد السؤال.");
+      throw new Error("The reply came back empty, try the question again.");
     }
-    if(r.status === 404){ lastErr = "الموديل غير متاح"; continue; }
-    if(r.status === 400 || r.status === 403){ throw new Error("المفتاح غير صحيح أو غير مفعّل. اعمل مفتاح جديد من AI Studio."); }
-    if(r.status === 429){ throw new Error("خلصت الحصة المجانية مؤقتاً — استنى شوية وجرّب تاني."); }
-    lastErr = "خطأ "+r.status;
+    if(r.status === 404){ lastErr = "Model unavailable"; continue; }
+    if(r.status === 400 || r.status === 403){ throw new Error("The key is invalid or inactive. Make a new key in AI Studio."); }
+    if(r.status === 429){ throw new Error("The free quota is used up for now, wait a little and try again."); }
+    lastErr = "Error "+r.status;
   }
   throw new Error(lastErr);
 }
@@ -1902,25 +1902,25 @@ function renderMore(){
   h.push('<div class="sechead"><h3>Tools</h3></div>');
   h.push('<div class="grid2">');
   h.push('<button class="btn" onclick="go(\'reader\')">'+ic("book")+' Library</button>');
-  h.push('<button class="btn" onclick="openCalc()">'+ic("calc")+' حاسبات كلوية</button>');
-  h.push('<button class="btn" onclick="openPomodoro()">'+ic("timer")+' بومودورو</button>');
-  h.push('<button class="btn" onclick="showResults()">'+ic("chart")+' نتائجي</button>');
-  h.push('<button class="btn" onclick="showStats()">'+ic("target")+' تقدّمي</button>');
+  h.push('<button class="btn" onclick="openCalc()">'+ic("calc")+' Renal calculators</button>');
+  h.push('<button class="btn" onclick="openPomodoro()">'+ic("timer")+' Pomodoro</button>');
+  h.push('<button class="btn" onclick="showResults()">'+ic("chart")+' My results</button>');
+  h.push('<button class="btn" onclick="showStats()">'+ic("target")+' My progress</button>');
   h.push('</div>');
 
-  h.push('<div class="sechead"><h3>الإعدادات</h3></div>');
+  h.push('<div class="sechead"><h3>Settings</h3></div>');
   h.push('<div class="card tight">');
-  h.push('<div class="row" style="justify-content:space-between"><div>الصوت</div><button class="btn sm" onclick="toggleSound()">'+(S.sound?ic('sound','sm')+' مفعّل':ic('mute','sm')+' مقفول')+'</button></div>');
+  h.push('<div class="row" style="justify-content:space-between"><div>Sound</div><button class="btn sm" onclick="toggleSound()">'+(S.sound?ic('sound','sm')+' On':ic('mute','sm')+' Off')+'</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Sound</div><button class="btn sm" onclick="toggleSound()">'+(S.muted?'Muted':'On')+'</button></div>');
-  h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="toggleTheme()">'+(S.theme==="dark"?ic('moon','sm')+' ليلي':ic('sun','sm')+' نهاري')+'</button></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>تصدير تقدّمي</div><button class="btn sm" onclick="exportData()">تنزيل</button></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>مسح كل التقدّم</div><button class="btn sm danger" onclick="resetAll()">مسح</button></div>');
+  h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="toggleTheme()">'+(S.theme==="dark"?ic('moon','sm')+' Dark':ic('sun','sm')+' Light')+'</button></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Daily goal</div><span class="pill">'+(S.goal||20)+' question</span></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Export my progress</div><button class="btn sm" onclick="exportData()">Download</button></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Reset all progress</div><button class="btn sm danger" onclick="resetAll()">Reset</button></div>');
   h.push('</div>');
 
-  h.push('<div class="sechead"><h3>عن المنصة</h3></div>');
-  h.push('<div class="card tight"><div style="font-size:13.5px;line-height:1.8">منصة مذاكرة لموديول الرينال: '+TOPICLIST.length+' ملف ملخص، '+ALLQ.length+' سؤال بشرح، '+CARDS.length+' فلاش كارد، AI Tutor، وحاسبات كلوية. شغالة على أي متصفح بدون تسجيل إجباري.</div>');
-  h.push('<div class="disc mt">المحتوى تعليمي لطلبة الطب، وليس بديلاً عن المراجع الرسمية أو استشارة طبية. الحقوق محفوظة لأصحاب المصادر الأصلية.</div>');
+  h.push('<div class="sechead"><h3>About</h3></div>');
+  h.push('<div class="card tight"><div style="font-size:13.5px;line-height:1.8">A study platform for the renal module: '+TOPICLIST.length+' summary files, '+ALLQ.length+' explained questions, '+CARDS.length+' flashcards, an AI tutor and renal calculators. It runs in any browser with no forced sign-up.</div>');
+  h.push('<div class="disc mt">Teaching material for medical students, not a substitute for the official references or medical advice. Rights belong to the original authors.</div>');
   h.push('<div class="sig">Abqareeno · v'+CFG.version+'</div></div>');
   $("view-more").innerHTML = h.join("");
   if(!S.user) setTimeout(initGoogleButton, 60);
@@ -1930,88 +1930,88 @@ function toggleTheme(){ S.theme = S.theme==="dark"?"light":"dark"; save(); apply
 function exportData(){
   const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "renal-progress.json"; a.click();
-  toast("اتنزّل ملف تقدّمك");
+  toast("Your progress file has been downloaded");
 }
 function resetAll(){
-  openModal('<h3 style="font-size:16px">مسح كل التقدّم؟</h3><p class="mut" style="font-size:13.5px">هيتمسح كل الأسئلة المحلولة والكاردز والإحصاءات على الجهاز ده. لا يمكن التراجع.</p><div class="row mt"><button class="btn grow" onclick="closeModal()">إلغاء</button><button class="btn danger grow" onclick="doReset()">امسح</button></div>');
+  openModal('<h3 style="font-size:16px">Reset all progress?</h3><p class="mut" style="font-size:13.5px">This clears every answered question, card and statistic on this device. It cannot be undone.</p><div class="row mt"><button class="btn grow" onclick="closeModal()">Cancel</button><button class="btn danger grow" onclick="doReset()">reset</button></div>');
 }
 function doReset(){
   S = Object.assign({}, DEF, {user:S.user, aiKey:S.aiKey, theme:S.theme, sound:S.sound});
-  save(); closeModal(); paintChips(); go("home"); toast("اتمسح");
+  save(); closeModal(); paintChips(); go("home"); toast("reset");
 }
 function showResults(){
-  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">نتائجي</div></div>'];
-  if(!S.history.length) h.push('<div class="card center mut">لسه محلتش أي جلسة.</div>');
+  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">My results</div></div>'];
+  if(!S.history.length) h.push('<div class="card center mut">You have not finished a session yet.</div>');
   S.history.forEach(function(r){
-    h.push('<div class="card tight"><div class="row"><div class="grow"><div style="font-weight:700;font-size:14px">'+esc(r.title)+'</div><div class="mut2" style="font-size:11.5px">'+new Date(r.t).toLocaleDateString("ar-EG")+' · '+(r.mode==="exam"?"امتحان":"تدريب")+'</div></div><div style="font-weight:800;color:'+(r.ok/r.total>=0.7?"#34D399":"#FB7185")+'">'+r.ok+'/'+r.total+'</div></div></div>');
+    h.push('<div class="card tight"><div class="row"><div class="grow"><div style="font-weight:700;font-size:14px">'+esc(r.title)+'</div><div class="mut2" style="font-size:11.5px">'+new Date(r.t).toLocaleDateString("ar-EG")+' · '+(r.mode==="exam"?"Exam":"Practice")+'</div></div><div style="font-weight:800;color:'+(r.ok/r.total>=0.7?"#34D399":"#FB7185")+'">'+r.ok+'/'+r.total+'</div></div></div>');
   });
   STACK.push({v:"more"}); CURRENT = "more";
   $("view-more").innerHTML = h.join(""); window.scrollTo(0,0);
 }
 function showStats(){
-  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">تقدّمي</div></div>'];
+  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">My progress</div></div>'];
   const m = mastery();
-  h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">'+m.seen+' / '+m.total+' سؤال</div><div class="mut2" style="font-size:12px">'+m.pct+'% من البنك</div></div><div class="ring" style="--p:'+m.pct+'"><span>'+m.pct+'%</span></div></div></div>');
+  h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">'+m.seen+' / '+m.total+' question</div><div class="mut2" style="font-size:12px">'+m.pct+'% of the bank</div></div><div class="ring" style="--p:'+m.pct+'"><span>'+m.pct+'%</span></div></div></div>');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
-    h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700">'+s.icon+' '+s.name+'</div><div class="mut2" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'% صح</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
+    h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700">'+s.icon+' '+s.name+'</div><div class="mut2" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'% Correct</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
   });
-  h.push('<div class="card tight"><div class="spread"><div style="font-weight:700">أخطاء محتاجة مراجعة</div><button class="btn sm" onclick="startMistakes()">راجع</button></div><div class="mut2" style="font-size:12px;margin-top:4px">'+Object.keys(S.wrong).length+' سؤال</div></div>');
+  h.push('<div class="card tight"><div class="spread"><div style="font-weight:700">Mistakes to review</div><button class="btn sm" onclick="startMistakes()">Review</button></div><div class="mut2" style="font-size:12px;margin-top:4px">'+Object.keys(S.wrong).length+' question</div></div>');
   STACK.push({v:"more"}); CURRENT = "more";
   $("view-more").innerHTML = h.join(""); window.scrollTo(0,0);
 }
 
 /* ===================== calculators ===================== */
 const CALCS = {
-  egfr: {n:"eGFR (CKD-EPI 2021)", f:[["age","العمر"],["scr","Creatinine mg/dL"],["sex","الجنس (m/f)"]], run:function(v){
+  egfr: {n:"eGFR (CKD-EPI 2021)", f:[["age","Age"],["scr","Creatinine mg/dL"],["sex","Sex (m/f)"]], run:function(v){
     const age=+v.age, scr=+v.scr, f=(v.sex||"m").toLowerCase().charAt(0)==="f";
     const k = f?0.7:0.9, a = f?-0.241:-0.302;
     const e = 142*Math.pow(Math.min(scr/k,1),a)*Math.pow(Math.max(scr/k,1),-1.200)*Math.pow(0.9938,age)*(f?1.012:1);
-    const st = e>=90?"طبيعي / G1":e>=60?"G2 — انخفاض طفيف":e>=45?"G3a":e>=30?"G3b":e>=15?"G4":"G5 — فشل كلوي";
+    const st = e>=90?"Normal / G1":e>=60?"G2 - mild impairment":e>=45?"G3a":e>=30?"G3b":e>=15?"G4":"G5 - kidney failure";
     return [e.toFixed(0)+" mL/min/1.73m²", st];
   }},
-  cg: {n:"Creatinine Clearance (Cockcroft-Gault)", f:[["age","العمر"],["wt","الوزن (kg)"],["scr","Creatinine mg/dL"],["sex","الجنس (m/f)"]], run:function(v){
+  cg: {n:"Creatinine Clearance (Cockcroft-Gault)", f:[["age","Age"],["wt","Weight (kg)"],["scr","Creatinine mg/dL"],["sex","Sex (m/f)"]], run:function(v){
     const f=(v.sex||"m").toLowerCase().charAt(0)==="f";
     const c = ((140-(+v.age))*(+v.wt)*(f?0.85:1))/(72*(+v.scr));
-    return [c.toFixed(0)+" mL/min", c<30?"جرعة الأدوية تُعدّل":c<60?"قصور متوسط":"داخل المدى"];
+    return [c.toFixed(0)+" mL/min", c<30?"Adjust drug doses":c<60?"Moderate impairment":"Within range"];
   }},
-  fena: {n:"FENa", f:[["sna","Na في الدم (mEq/L)"],["scr","Creatinine في الدم (mg/dL)"],["una","Na في البول (mEq/L)"],["ucr","Creatinine في البول (mg/dL)"]], run:function(v){
+  fena: {n:"FENa", f:[["sna","Serum Na (mEq/L)"],["scr","Serum creatinine (mg/dL)"],["una","Urine Na (mEq/L)"],["ucr","Urine creatinine (mg/dL)"]], run:function(v){
     const r = ((+v.una)*(+v.scr))/((+v.sna)*(+v.ucr))*100;
-    return [r.toFixed(2)+" %", r<1?"قبل الكلوي (pre-renal)":r>2?"كلوي داخلي (ATN)":"منطقة رمادية"];
+    return [r.toFixed(2)+" %", r<1?"Pre-renal":r>2?"Intrinsic (ATN)":"Grey zone"];
   }},
-  ag: {n:"Anion Gap + Delta", f:[["na","Na"],["cl","Cl"],["hco3","HCO3"],["alb","Albumin (اختياري)"]], run:function(v){
+  ag: {n:"Anion Gap + Delta", f:[["na","Na"],["cl","Cl"],["hco3","HCO3"],["alb","Albumin (optional)"]], run:function(v){
     let ag = (+v.na)-(+v.cl)-(+v.hco3);
     if(v.alb) ag = ag + 2.5*(4-(+v.alb));
     const d = ((ag-12)/(24-(+v.hco3))).toFixed(2);
-    return [ag.toFixed(1)+" mEq/L", (ag>12?"مرتفع (MUDPILES)":"طبيعي")+" · Delta ratio "+d];
+    return [ag.toFixed(1)+" mEq/L", (ag>12?"Raised (MUDPILES)":"Normal")+" · Delta ratio "+d];
   }},
-  osm: {n:"Osmolality المحسوبة", f:[["na","Na"],["glu","Glucose mg/dL"],["bun","BUN mg/dL"]], run:function(v){
+  osm: {n:"Calculated osmolality", f:[["na","Na"],["glu","Glucose mg/dL"],["bun","BUN mg/dL"]], run:function(v){
     const o = 2*(+v.na)+(+v.glu)/18+(+v.bun)/2.8;
-    return [o.toFixed(0)+" mOsm/kg", o>295?"فرط أسمولالية":o<275?"نقص أسمولالية":"طبيعي"];
+    return [o.toFixed(0)+" mOsm/kg", o>295?"Hyperosmolar":o<275?"Hypo-osmolar":"Normal"];
   }},
-  na: {n:"Na المصحّح للجلوكوز", f:[["na","Na المقاس"],["glu","Glucose mg/dL"]], run:function(v){
+  na: {n:"Glucose-corrected Na", f:[["na","Measured Na"],["glu","Glucose mg/dL"]], run:function(v){
     const c = (+v.na) + 1.6*((+v.glu)-100)/100;
-    return [c.toFixed(1)+" mEq/L", c<135?"نقص صوديوم حقيقي":c>145?"فرط صوديوم":"طبيعي"];
+    return [c.toFixed(1)+" mEq/L", c<135?"True hyponatraemia":c>145?"Hypernatraemia":"Normal"];
   }},
-  fwd: {n:"Free Water Deficit", f:[["na","Na الحالي"],["wt","الوزن (kg)"]], run:function(v){
+  fwd: {n:"Free Water Deficit", f:[["na","Current Na"],["wt","Weight (kg)"]], run:function(v){
     const d = 0.6*(+v.wt)*((+v.na)/140 - 1);
-    return [d.toFixed(2)+" لتر", "نقص الماء الحر — صحّح ببطء (≤10 mEq/L/24h)"];
+    return [d.toFixed(2)+" litres", "Free water deficit - correct slowly (<=10 mEq/L/24h)"];
   }},
-  winters: {n:"Winters (تعويض pCO2)", f:[["hco3","HCO3"]], run:function(v){
+  winters: {n:"Winters (expected pCO2)", f:[["hco3","HCO3"]], run:function(v){
     const e = 1.5*(+v.hco3)+8;
-    return ["pCO2 متوقع "+(e-2).toFixed(0)+"–"+(e+2).toFixed(0), "لو المقاس أعلى = حماض تنفسي مصاحب؛ أقل = قلاء تنفسي مصاحب"];
+    return ["Expected pCO2 "+(e-2).toFixed(0)+"–"+(e+2).toFixed(0), "If measured is higher there is a respiratory acidosis; lower means a respiratory alkalosis"];
   }}
 };
 let CALCKEY = "egfr";
 function openCalc(){
-  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">حاسبات كلوية</div></div>'];
+  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">Renal calculators</div></div>'];
   h.push('<div class="chips mb">');
   Object.keys(CALCS).forEach(function(k){ h.push('<span class="chip" style="'+(k===CALCKEY?"border-color:#10B981;color:#A7F3D0":"")+'" onclick="CALCKEY=\''+k+'\';openCalc()">'+CALCS[k].n+'</span>'); });
   h.push('</div>');
   const c = CALCS[CALCKEY];
   h.push('<div class="card"><div style="font-weight:800;margin-bottom:8px">'+c.n+'</div>');
   c.f.forEach(function(f){ h.push('<div class="field"><label>'+f[1]+'</label><input id="cf_'+f[0]+'" inputmode="decimal"></div>'); });
-  h.push('<button class="btn primary wide mt" onclick="doCalc()">احسب</button><div id="calcOut"></div></div>');
+  h.push('<button class="btn primary wide mt" onclick="doCalc()">Calculate</button><div id="calcOut"></div></div>');
   STACK.push({v:"more"}); CURRENT = "more";
   $("view-more").innerHTML = h.join(""); window.scrollTo(0,0);
 }
@@ -2022,14 +2022,14 @@ function doCalc(){
     const r = c.run(v);
     $("calcOut").innerHTML = '<div class="out"><div class="v">'+esc(r[0])+'</div><div class="d">'+esc(r[1])+'</div></div>';
     beep("ok");
-  }catch(e){ toast("كمّل الأرقام الأول"); }
+  }catch(e){ toast("Fill in the numbers first"); }
 }
 
 /* ===================== pomodoro ===================== */
 let POMO = null;
 function openPomodoro(){
   const mins = S.pomo || 25;
-  openModal('<h3 style="font-size:17px">'+ic("timer")+' بومودورو</h3><p class="mut" style="font-size:13px">'+mins+' دقيقة تركيز، وبعدها راحة 5 دقائق.</p><div class="center" id="pomoT" style="font-size:44px;font-weight:800;font-family:ui-monospace,monospace;margin:12px 0">'+mins+':00</div><div class="row"><button class="btn primary grow" onclick="startPomo()">ابدأ</button><button class="btn grow" onclick="stopPomo()">إيقاف</button></div>');
+  openModal('<h3 style="font-size:17px">'+ic("timer")+' Pomodoro</h3><p class="mut" style="font-size:13px">'+mins+' minutes of focus, then a 5 minute break.</p><div class="center" id="pomoT" style="font-size:44px;font-weight:800;font-family:ui-monospace,monospace;margin:12px 0">'+mins+':00</div><div class="row"><button class="btn primary grow" onclick="startPomo()">Start</button><button class="btn grow" onclick="stopPomo()">Stop</button></div>');
 }
 function startPomo(){
   stopPomo();
@@ -2038,9 +2038,9 @@ function startPomo(){
   POMO = setInterval(function(){
     left--;
     const el = $("pomoT"); if(el) el.textContent = Math.floor(left/60)+":"+(left%60<10?"0":"")+(left%60);
-    if(left <= 0){ stopPomo(); beep("ok"); beep("ok"); toast("خلصت البومودورو — خد راحة ٥ دقايق"); }
+    if(left <= 0){ stopPomo(); beep("ok"); beep("ok"); toast("Pomodoro done - take five minutes"); }
   }, 1000);
-  toast("يلا بينا");
+  toast("Let's go");
 }
 function stopPomo(){ if(POMO){ clearInterval(POMO); POMO = null; } }
 
