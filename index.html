@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="neo-b">
+<html lang="ar" dir="rtl" class="neo-b" id="mp">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2738,6 +2738,386 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 .mist-sec{font-size:11.5px;color:var(--mut);margin-top:8px;text-align:right}
 .mist-page{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.02em;margin-top:3px;text-align:right}
 .mist-empty{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:4px auto 12px;background:var(--paper2);border:1px solid var(--line2);color:var(--teal)}
+
+/* ============================================================
+   v2 design layer — six themes, one calm system
+   glass (light) · glass dark · mint editorial · forest paper
+   · diamond blue · fire
+   Loaded after the base sheet, so it owns the final look.
+   ============================================================ */
+
+/* ---------- 1. the shared rhythm ---------- */
+html{
+  --r:22px; --r2:16px; --r3:12px;
+  --sh:0 10px 28px rgba(20,40,32,.07);
+  --sh2:0 2px 10px rgba(20,40,32,.05);
+  --pad:20px;
+  --navbg:#FBFCF8;
+  --navon:rgba(30,92,67,.10);
+}
+html#mp.neo-b body{ background:var(--paper) !important; color:var(--ink) !important; }
+html#mp.neo-b body .app{ background:transparent !important; padding:0 18px calc(104px + var(--safeb)) !important; max-width:720px }
+
+/* type: calmer scale, one display face per theme */
+html#mp.neo-b body h1{ font-size:26px; line-height:1.28; letter-spacing:-.2px }
+html#mp.neo-b body h2{ font-size:20px; line-height:1.35 }
+html#mp.neo-b body h3{ font-size:17px }
+html#mp.neo-b body .mut{ color:var(--mut) !important }
+html#mp.neo-b body .mut2{ color:var(--mut2) !important }
+
+/* section heads: a quiet label, no rules */
+html#mp.neo-b body .sechead{ border:0 !important; box-shadow:none !important; background:none !important;
+  margin:28px 0 12px !important; padding:0 !important; display:flex; align-items:baseline; justify-content:space-between; gap:10px }
+html#mp.neo-b body .sechead h3{ font-size:13px !important; font-weight:700; letter-spacing:.4px; color:var(--mut) !important; text-transform:none }
+html#mp.neo-b body .sechead .link{ font-size:12.5px; color:var(--teal) !important; font-weight:700 }
+
+/* cards: soft, borderless, generous */
+html#mp.neo-b body .card{ background:var(--panel) !important; border:1px solid var(--line2) !important;
+  border-radius:var(--r) !important; padding:20px !important; box-shadow:var(--sh) !important }
+html#mp.neo-b body .card.tight{ padding:16px !important }
+html#mp.neo-b body .card + .card{ margin-top:14px !important }
+html#mp.neo-b body .hr{ background:var(--line) !important; margin:16px 0 !important }
+
+/* buttons: pills, one filled action per screen */
+html#mp.neo-b body .btn{ border-radius:999px !important; padding:11px 18px !important; font-size:14px !important;
+  font-weight:700 !important; border:1px solid var(--line2) !important; background:var(--panel2) !important; color:var(--ink) !important;
+  box-shadow:none !important; transition:transform .12s ease, background .15s ease }
+html#mp.neo-b body .btn:active{ transform:scale(.98) }
+html#mp.neo-b body .btn.primary{ background:var(--teal) !important; border-color:var(--teal) !important; color:var(--onacc) !important;
+  box-shadow:0 10px 22px rgba(0,0,0,.14) !important }
+html#mp.neo-b body .btn.ghost{ background:transparent !important }
+html#mp.neo-b body .btn.sm{ padding:8px 14px !important; font-size:12.5px !important }
+html#mp.neo-b body .btn.danger{ background:rgba(169,50,38,.10) !important; border-color:rgba(169,50,38,.35) !important; color:var(--rose) !important }
+
+/* tags and chips: quiet pills */
+html#mp.neo-b body .tag{ border-radius:999px !important; padding:3px 10px !important; font-size:11px !important;
+  border:1px solid var(--line2) !important; background:var(--panel2) !important; color:var(--mut) !important }
+html#mp.neo-b body .tag.em, html#mp.neo-b body .tag.cy{ background:var(--tint) !important; color:var(--teal) !important; border-color:transparent !important }
+html#mp.neo-b body .tag.amb{ background:var(--tintwarm) !important; color:var(--amb) !important; border-color:transparent !important }
+html#mp.neo-b body .tag.rose{ background:var(--tintbad) !important; color:var(--rose) !important; border-color:transparent !important }
+
+/* the top bar: a whisper, not a rule */
+html#mp.neo-b body .topbar{ background:transparent !important; border-bottom:0 !important; padding:18px 0 10px !important; backdrop-filter:none !important }
+html#mp.neo-b body .logo{ width:36px; height:36px; border-radius:12px !important; border:0 !important; background:var(--teal) !important; color:var(--onacc) !important; font-size:17px }
+html#mp.neo-b body .bt1{ font-size:16px; letter-spacing:.1px }
+html#mp.neo-b body .bt2{ font-size:9.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--mut2) !important }
+html#mp.neo-b body .iconbtn{ border-radius:14px !important; border:1px solid var(--line2) !important; background:var(--panel) !important; color:var(--ink) !important; box-shadow:var(--sh2) !important }
+
+/* home hero: the one card that carries the mood */
+html#mp.neo-b body .hero{ background:var(--herobg) !important; border:1px solid var(--line2) !important; border-radius:26px !important;
+  padding:24px !important; box-shadow:var(--sh) !important; position:relative; overflow:hidden }
+html#mp.neo-b body .hero .kicker{ font-size:10.5px !important; letter-spacing:1.6px !important; text-transform:uppercase; color:var(--mut2) !important; font-weight:700 }
+html#mp.neo-b body .hero h1{ font-size:27px !important; margin:10px 0 8px !important; color:var(--ink) !important }
+html#mp.neo-b body .hero p{ font-size:13.5px !important; color:var(--mut) !important; line-height:1.75 }
+html#mp.neo-b body .hero .ringwrap{ border-top:1px solid var(--line) !important; margin-top:20px !important; padding-top:18px !important }
+html#mp.neo-b body .ring{ width:86px; height:86px }
+html#mp.neo-b body .ring:before{ background:var(--paper) !important }
+html#mp.neo-b body .ring span{ font-size:15px }
+
+/* stats and quick actions */
+html#mp.neo-b body .stat{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:14px 14px !important; box-shadow:var(--sh2) !important }
+html#mp.neo-b body .stat .n{ font-size:20px !important; letter-spacing:-.4px }
+html#mp.neo-b body .stat .l{ font-size:10.5px !important; letter-spacing:.2px; color:var(--mut2) !important }
+html#mp.neo-b body .qact{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:14px !important; box-shadow:var(--sh2) !important; margin-bottom:10px }
+html#mp.neo-b body .qact .ic{ width:38px; height:38px; border-radius:12px !important; background:var(--tint) !important; border:0 !important; color:var(--teal) !important }
+html#mp.neo-b body .qact .t1{ font-size:14.5px; font-weight:700 }
+html#mp.neo-b body .qact .t2{ font-size:11.5px; color:var(--mut2) !important; margin-top:2px }
+html#mp.neo-b body .savedline{ font-size:11px; color:var(--mut2) !important }
+
+/* subject tiles */
+html#mp.neo-b body .subjtile{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  box-shadow:var(--sh2) !important; padding:16px !important }
+html#mp.neo-b body .stname{ font-size:14.5px; font-weight:700 }
+html#mp.neo-b body .stpct{ color:var(--mut2) !important }
+
+/* chooser cells and the all-questions row */
+html#mp.neo-b body .pickcell{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  box-shadow:var(--sh2) !important; padding:16px !important }
+html#mp.neo-b body .pc-name{ font-size:14.5px; font-weight:700 }
+html#mp.neo-b body .pc-bar{ background:var(--panel2) !important }
+html#mp.neo-b body .allq{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  box-shadow:var(--sh2) !important; padding:16px !important }
+html#mp.neo-b body .aq-t{ font-size:15px; font-weight:700 }
+html#mp.neo-b body .aq-n{ color:var(--mut2) !important }
+
+/* the question card: room to breathe, comfortable measure */
+html#mp.neo-b body .qstem{ font-family:var(--qserif) !important; font-size:17px !important; line-height:1.6 !important;
+  font-weight:600 !important; color:var(--ink) !important; margin:14px 0 18px !important; letter-spacing:0 }
+html#mp.neo-b body .opt{ background:var(--panel) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:15px 16px !important; font-size:15px !important; line-height:1.5 !important; color:var(--ink) !important;
+  box-shadow:var(--sh2) !important; margin-bottom:10px }
+html#mp.neo-b body .opt .k, html#mp.neo-b body .opt .ltr{ color:var(--mut2) }
+html#mp.neo-b body .opt.correct{ background:var(--tint) !important; border-color:var(--teal) !important; color:var(--ink) !important }
+html#mp.neo-b body .opt.wrong{ background:var(--tintbad) !important; border-color:var(--rose) !important }
+html#mp.neo-b body .expl{ background:var(--tint) !important; border:1px solid var(--line2) !important; border-radius:var(--r2) !important;
+  padding:16px !important; font-size:14px !important; line-height:1.7 !important; color:var(--ink) !important; box-shadow:none !important }
+html#mp.neo-b body .expl.bad{ background:var(--tintbad) !important }
+html#mp.neo-b body .expl-page{ color:var(--teal) !important; opacity:.85 }
+html#mp.neo-b body .qcount, html#mp.neo-b body .timer{ color:var(--mut2) !important }
+html#mp.neo-b body .qhead{ border:0 !important }
+
+/* the bottom bar: one floating pill */
+html#mp.neo-b body .nav{ left:14px !important; right:14px !important; bottom:calc(12px + var(--safeb)) !important; max-width:692px;
+  border:1px solid var(--line2) !important; border-radius:26px !important; background:var(--navbg) !important;
+  box-shadow:0 14px 34px rgba(10,25,20,.14) !important; padding:8px 8px !important;
+  -webkit-backdrop-filter:blur(20px) saturate(150%); backdrop-filter:blur(20px) saturate(150%) }
+html#mp.neo-b body .navbtn{ border-radius:18px !important; padding:7px 2px !important; font-size:10px !important; gap:4px !important;
+  color:var(--mut2) !important; letter-spacing:.1px }
+html#mp.neo-b body .navbtn .ic-svg{ width:20px; height:20px }
+html#mp.neo-b body .navbtn.on{ background:var(--navon) !important; color:var(--teal) !important }
+html#mp.neo-b body .navbtn.on span{ opacity:1 }
+
+/* toast + modal in the same language */
+html#mp.neo-b body .toast{ border-radius:999px !important; border:0 !important; background:var(--ink) !important; color:var(--paper) !important;
+  padding:11px 18px !important; box-shadow:0 12px 30px rgba(0,0,0,.22) !important }
+html#mp.neo-b body .modal{ background:rgba(10,20,18,.5) !important; backdrop-filter:blur(6px) }
+html#mp.neo-b body .modal-card{ border-radius:26px 26px 0 0 !important; border:0 !important; background:var(--paper) !important;
+  padding:22px 18px calc(22px + var(--safeb)) !important; box-shadow:0 -12px 40px rgba(0,0,0,.18) !important }
+
+/* mistakes rows keep the new card rhythm */
+html#mp.neo-b body .mistrow{ padding:18px !important }
+
+/* ---------- 2. forest paper (the reworked original) ---------- */
+html#mp.neo-b{
+  --paper:#F3F7EE; --panel:#FFFFFF; --panel2:#EDF2E5;
+  --ink:#14231C; --mut:#55665C; --mut2:#84958A;
+  --line:#E4EBDD; --line2:#E8EEDF;
+  --teal:#1E5C43; --teal2:#2C7A5A; --rose:#A93226; --amb:#8C6B22;
+  --tint:rgba(30,92,67,.08); --tintbad:rgba(169,50,38,.07); --tintwarm:rgba(140,107,34,.10);
+  --onacc:#F7FBF4;
+  --herobg:linear-gradient(160deg,#FFFFFF 0%,#F1F6E9 100%);
+  --qserif:"Noto Naskh Arabic","Amiri",Georgia,serif;
+  --navon:rgba(30,92,67,.10); --ringin:#FFFFFF; --track:#E3EBD9;
+}
+html#mp.neo-b body{ background:radial-gradient(120% 70% at 100% 0%, #FBFDF7 0%, #F3F7EE 55%, #EDF3E6 100%) !important }
+
+/* ---------- 3. diamond blue (dark) ---------- */
+html#mp.neo-b[data-theme="dark"]{
+  --paper:#0A1327; --panel:#111F3A; --panel2:#16294A;
+  --ink:#EAF1FB; --mut:#A9B8D2; --mut2:#7E90AE;
+  --line:#1D2E4C; --line2:#1C2C48;
+  --teal:#7FB2FF; --teal2:#9CC4FF; --rose:#FF9A93; --amb:#E9C46A;
+  --tint:rgba(127,178,255,.12); --tintbad:rgba(255,154,147,.12); --tintwarm:rgba(233,196,106,.14);
+  --onacc:#08152E;
+  --herobg:linear-gradient(160deg,#132341 0%,#0E1B33 100%);
+  --qserif:"Noto Naskh Arabic","Amiri",Georgia,serif;
+  --navbg:rgba(13,25,47,.92); --navon:rgba(127,178,255,.14); --ringin:#0E1B33; --track:#1B2C4A;
+  --sh:0 14px 34px rgba(0,0,0,.45); --sh2:0 2px 10px rgba(0,0,0,.3);
+}
+html#mp.neo-b[data-theme="dark"] body{ background:radial-gradient(120% 70% at 90% 0%, #132544 0%, #0A1327 60%, #081020 100%) !important }
+
+/* ---------- 4. fire (warm night) ---------- */
+html#mp.neo-b[data-theme="fire"]{
+  --paper:#140A0C; --panel:#1F1114; --panel2:#2A171A;
+  --ink:#F7EBE6; --mut:#C6ABA4; --mut2:#9C817B;
+  --line:#33201F; --line2:#2E1C1C;
+  --teal:#E8A33D; --teal2:#F0B65E; --rose:#FF8F7A; --amb:#E8A33D;
+  --tint:rgba(232,163,61,.12); --tintbad:rgba(255,143,122,.12); --tintwarm:rgba(232,163,61,.14);
+  --onacc:#1A0D08;
+  --herobg:linear-gradient(160deg,#291619 0%,#1A0E11 100%);
+  --qserif:"Noto Naskh Arabic","Amiri",Georgia,serif;
+  --navbg:rgba(26,12,15,.92); --navon:rgba(232,163,61,.14); --ringin:#1B0D10; --track:#33201F;
+  --sh:0 14px 34px rgba(0,0,0,.5); --sh2:0 2px 10px rgba(0,0,0,.35);
+}
+html#mp.neo-b[data-theme="fire"] body{ background:radial-gradient(120% 70% at 85% 0%, #2B161A 0%, #140A0C 60%, #0F0709 100%) !important }
+
+/* ---------- 5. minimal glass, light ground ---------- */
+html#mp.neo-b[data-theme="glass"]{
+  --paper:#E9EFFA; --panel:rgba(255,255,255,.58); --panel2:rgba(255,255,255,.42);
+  --ink:#0E1A2C; --mut:#48566D; --mut2:#78869C;
+  --line:rgba(255,255,255,.55); --line2:rgba(255,255,255,.62);
+  --teal:#2F63E8; --teal2:#4B7BF0; --rose:#D3455B; --amb:#A9741F;
+  --tint:rgba(47,99,232,.10); --tintbad:rgba(211,69,91,.10); --tintwarm:rgba(169,116,31,.12);
+  --onacc:#FFFFFF;
+  --herobg:linear-gradient(150deg,rgba(255,255,255,.85) 0%,rgba(232,240,255,.72) 100%);
+  --qserif:"Noto Naskh Arabic","Amiri",Georgia,serif;
+  --navbg:rgba(255,255,255,.72); --navon:rgba(47,99,232,.12); --ringin:rgba(255,255,255,.92); --track:rgba(14,26,44,.12);
+  --sh:0 18px 44px rgba(28,58,110,.12); --sh2:0 6px 18px rgba(28,58,110,.08);
+}
+html#mp.neo-b[data-theme="glass"] body{ background:
+  radial-gradient(60% 45% at 12% 4%, #FFFFFF 0%, rgba(255,255,255,0) 60%),
+  radial-gradient(55% 40% at 92% 12%, #DCE8FF 0%, rgba(220,232,255,0) 62%),
+  radial-gradient(70% 50% at 50% 100%, #E3ECFB 0%, rgba(227,236,251,0) 65%),
+  linear-gradient(180deg,#F2F6FE 0%,#E7EEFA 100%) !important }
+html#mp.neo-b[data-theme="glass"] body .card,
+html#mp.neo-b[data-theme="glass"] body .qact,
+html#mp.neo-b[data-theme="glass"] body .stat,
+html#mp.neo-b[data-theme="glass"] body .pickcell,
+html#mp.neo-b[data-theme="glass"] body .subjtile,
+html#mp.neo-b[data-theme="glass"] body .allq,
+html#mp.neo-b[data-theme="glass"] body .opt,
+html#mp.neo-b[data-theme="glass"] body .hero,
+html#mp.neo-b[data-theme="glass"] body .expl{
+  -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 18px 44px rgba(28,58,110,.12) !important }
+html#mp.neo-b[data-theme="glass"] body .nav{ box-shadow:0 18px 40px rgba(28,58,110,.18) !important }
+
+/* ---------- 6. minimal glass, dark ground ---------- */
+html#mp.neo-b[data-theme="glassdark"]{
+  --paper:#070B14; --panel:rgba(255,255,255,.06); --panel2:rgba(255,255,255,.09);
+  --ink:#E9EFFA; --mut:#9DAEC6; --mut2:#7488A3;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.11);
+  --teal:#7FB2FF; --teal2:#9BC4FF; --rose:#FF9A93; --amb:#E9C46A;
+  --tint:rgba(127,178,255,.12); --tintbad:rgba(255,154,147,.12); --tintwarm:rgba(233,196,106,.14);
+  --onacc:#06101F;
+  --herobg:linear-gradient(150deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 100%);
+  --qserif:"Noto Naskh Arabic","Amiri",Georgia,serif;
+  --navbg:rgba(14,20,34,.76); --navon:rgba(127,178,255,.16); --ringin:#0B1220; --track:rgba(255,255,255,.12);
+  --sh:0 20px 46px rgba(0,0,0,.5); --sh2:0 6px 18px rgba(0,0,0,.35);
+}
+html#mp.neo-b[data-theme="glassdark"] body{ background:
+  radial-gradient(55% 40% at 10% 2%, #1B2B4A 0%, rgba(27,43,74,0) 60%),
+  radial-gradient(50% 38% at 95% 10%, #242E5A 0%, rgba(36,46,90,0) 62%),
+  radial-gradient(70% 45% at 50% 102%, #12203A 0%, rgba(18,32,58,0) 65%),
+  linear-gradient(180deg,#080D18 0%,#05080F 100%) !important }
+html#mp.neo-b[data-theme="glassdark"] body .card,
+html#mp.neo-b[data-theme="glassdark"] body .qact,
+html#mp.neo-b[data-theme="glassdark"] body .stat,
+html#mp.neo-b[data-theme="glassdark"] body .pickcell,
+html#mp.neo-b[data-theme="glassdark"] body .subjtile,
+html#mp.neo-b[data-theme="glassdark"] body .allq,
+html#mp.neo-b[data-theme="glassdark"] body .opt,
+html#mp.neo-b[data-theme="glassdark"] body .hero,
+html#mp.neo-b[data-theme="glassdark"] body .expl{
+  -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 20px 46px rgba(0,0,0,.5) !important }
+html#mp.neo-b[data-theme="glassdark"] body .nav{ box-shadow:0 18px 40px rgba(0,0,0,.6) !important }
+
+/* ---------- 7. mint editorial: cream, deep green, serif ---------- */
+html#mp.neo-b[data-theme="mint"]{
+  --paper:#F6F2E7; --panel:#FFFDF8; --panel2:#EFECE0;
+  --ink:#1B2A21; --mut:#5C6A5F; --mut2:#8A968A;
+  --line:#E7E2D3; --line2:#EAE5D7;
+  --teal:#2C5741; --teal2:#3E7057; --rose:#9B3B2E; --amb:#8A6A2A;
+  --tint:rgba(44,87,65,.09); --tintbad:rgba(155,59,46,.09); --tintwarm:rgba(138,106,42,.12);
+  --onacc:#FBFDF8;
+  --herobg:linear-gradient(155deg,#FFFDF8 0%,#F1EEE1 100%);
+  --qserif:"Noto Naskh Arabic","Amiri",Georgia,"Times New Roman",serif;
+  --navbg:rgba(255,253,247,.92); --navon:rgba(44,87,65,.10); --ringin:#FFFDF8; --track:#E8E3D2;
+  --sh:0 10px 28px rgba(44,87,65,.08); --sh2:0 2px 10px rgba(44,87,65,.05);
+}
+html#mp.neo-b[data-theme="mint"] body{ background:
+  radial-gradient(70% 45% at 100% 0%, #FBF8EF 0%, rgba(251,248,239,0) 60%),
+  linear-gradient(180deg,#F8F4E9 0%,#F4F0E3 100%) !important }
+/* display serif on the editorial theme: latin headings get a true serif, arabic keeps Naskh */
+html#mp.neo-b[data-theme="mint"] body h1,
+html#mp.neo-b[data-theme="mint"] body h2,
+html#mp.neo-b[data-theme="mint"] body .hero h1{ font-family:"Noto Naskh Arabic","Amiri",Georgia,serif; letter-spacing:.2px }
+html#mp.neo-b[data-theme="mint"] body .hero{ border-radius:28px !important; border:1px solid #E8E3D2 !important }
+/* a single leaf, drawn once, sitting behind the hero copy */
+html#mp.neo-b[data-theme="mint"] body .hero:after{
+  content:""; position:absolute; inset-inline-start:-18px; bottom:-26px; width:150px; height:150px; opacity:.10; pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 6c22 14 34 34 34 52 0 18-15 34-34 34S16 76 16 58C16 40 28 20 50 6z' fill='none' stroke='%232C5741' stroke-width='2.4'/><path d='M50 8v84' stroke='%232C5741' stroke-width='2.4'/><path d='M50 34 30 22M50 34l20-12M50 56 28 42M50 56l22-14M50 76 32 62M50 76l18-14' stroke='%232C5741' stroke-width='1.8' fill='none'/></svg>") center/contain no-repeat }
+html#mp.neo-b[data-theme="mint"] body .sechead h3{ letter-spacing:.6px }
+html#mp.neo-b[data-theme="mint"] body .card{ box-shadow:0 8px 22px rgba(44,87,65,.07) !important }
+
+/* ---------- 8. readability floor on a phone ---------- */
+@media (max-width:420px){
+  html#mp.neo-b body .app{ padding:0 16px calc(104px + var(--safeb)) !important }
+  html#mp.neo-b body .card{ padding:18px !important }
+  html#mp.neo-b body .qstem{ font-size:16.5px !important }
+  html#mp.neo-b body .opt{ font-size:14.5px !important }
+  html#mp.neo-b body .navbtn{ font-size:9.5px !important }
+}
+
+/* ---------- 9. the small things the old sheet still paints ---------- */
+html#mp.neo-b body .sechead::before,
+html#mp.neo-b body .sechead::after,
+html#mp.neo-b body .sechead h3::before,
+html#mp.neo-b body .sechead h3::after{ display:none !important; content:none !important; background:none !important }
+html#mp.neo-b body .grid3{ display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:10px !important; margin-top:18px !important }
+html#mp.neo-b body .grid2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px !important }
+html#mp.neo-b body #nav{ background-color:var(--navbg) !important; border:1px solid var(--line2) !important }
+html#mp.neo-b body .hero .cta{ display:flex !important; gap:10px !important; margin-top:20px !important }
+html#mp.neo-b body .hero .cta .btn{ flex:1 1 auto; width:auto !important }
+html#mp.neo-b body .hero .cta .btn.wide{ width:auto !important; margin-top:0 !important }
+html#mp.neo-b body .subjgrid{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:12px !important }
+html#mp.neo-b body .savedline{ margin-top:14px !important }
+html#mp.neo-b body .hero .ringwrap{ display:flex !important; align-items:center !important; gap:18px !important }
+html#mp.neo-b body .hero .ringwrap .grow{ text-align:right }
+
+/* ---------- 10. accents the old sheet hardcoded ---------- */
+html#mp.neo-b body .hero h1 .two{ color:var(--teal) !important; font-style:normal }
+html#mp.neo-b body .hero h1{ color:var(--ink) !important; font-family:var(--qserif) !important }
+html#mp.neo-b body .ring,
+html#mp.neo-b body .hero .ring{ background:conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line2) 0) !important;
+  width:84px !important; height:84px !important; border:0 !important; box-shadow:none !important }
+html#mp.neo-b body .ring::before,
+html#mp.neo-b body .ring::after,
+html#mp.neo-b body .hero .ring::after{ background:var(--ringin) !important; border:0 !important }
+html#mp.neo-b body .ring span,
+html#mp.neo-b body .hero .ring span{ color:var(--ink) !important; font-family:var(--mono) !important; font-size:15px !important }
+html#mp.neo-b body .statrow{ display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:0 !important;
+  padding:18px 8px !important; margin-top:18px !important }
+html#mp.neo-b body .statrow .sc{ text-align:center; padding:0 8px; position:relative }
+html#mp.neo-b body .statrow .sc + .sc::before{ content:""; position:absolute; inset-inline-start:0; top:6px; bottom:6px; width:1px; background:var(--line) }
+html#mp.neo-b body .statrow .n{ font-family:var(--mono); font-size:22px; font-weight:700; color:var(--ink); line-height:1.2; letter-spacing:-.5px }
+html#mp.neo-b body .statrow .l{ font-size:10.5px; color:var(--mut2); margin-top:5px; line-height:1.35 }
+html#mp.neo-b body .subjtile .stname{ font-family:var(--sans) !important }
+html#mp.neo-b body .hero .cta{ flex-wrap:nowrap !important }
+html#mp.neo-b body .hero .cta .btn{ white-space:nowrap; font-size:13.5px !important; padding:11px 14px !important }
+html#mp.neo-b body .hero .cta .btn.primary{ flex:1.2 1 0 }
+html#mp.neo-b body .hero .cta .btn.ghost{ flex:1 1 0; background:transparent !important; border-color:var(--line2) !important; color:var(--ink) !important }
+
+/* ---------- 11. the editorial leaf, painted as a background so it always lands ---------- */
+html#mp.neo-b[data-theme="mint"] body .hero{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g fill='none' stroke='%232C5741' stroke-opacity='0.18' stroke-width='2'><path d='M60 8c26 16 40 40 40 60 0 21-18 40-40 40S20 89 20 68C20 48 34 24 60 8z'/><path d='M60 10v98'/><path d='M60 40 36 26M60 40l24-14M60 64 33 48M60 64l27-16M60 88 38 72M60 88l22-16'/></g></svg>"), linear-gradient(155deg,#FFFDF8 0%,#F1EEE1 100%) !important;
+  background-repeat:no-repeat, no-repeat !important;
+  background-position:right -34px bottom -44px, center !important;
+  background-size:180px auto, cover !important;
+}
+html#mp.neo-b[data-theme="mint"] body .hero:after{ content:none !important; display:none !important }
+html#mp.neo-b[data-theme="mint"] body .sechead h3{ color:var(--teal) !important; opacity:.75 }
+
+/* ---------- 12. the surfaces the old sheet still tints ---------- */
+html#mp.neo-b body .qcard{ background:var(--panel) !important; border:1px solid var(--line2) !important;
+  border-radius:var(--r) !important; box-shadow:var(--sh) !important }
+html#mp.neo-b body .qcard .qhead{ background:transparent !important; border:0 !important }
+html#mp.neo-b body .expl .h{ color:var(--teal) !important; font-family:var(--qserif) !important; font-size:14px !important;
+  display:flex !important; flex-wrap:wrap !important; align-items:baseline !important; gap:6px !important }
+html#mp.neo-b body .expl.bad .h{ color:var(--rose) !important }
+html#mp.neo-b body .expl .h .ans{ font-weight:800 }
+html#mp.neo-b body .qprior{ background:var(--tintbad) !important; border-color:transparent !important; color:var(--rose) !important }
+html#mp.neo-b body .qprior.ok{ background:var(--tint) !important; color:var(--teal) !important }
+html#mp.neo-b body .opt .k{ background:var(--panel2) !important; color:var(--mut2) !important; border:0 !important }
+html#mp.neo-b body .opt.correct .k{ background:var(--teal) !important; color:var(--onacc) !important }
+html#mp.neo-b body .opt.wrong .k{ background:var(--rose) !important; color:#fff !important }
+html#mp.neo-b body .qbar, html#mp.neo-b body .qprog{ background:var(--line2) !important }
+html#mp.neo-b body .qbar i, html#mp.neo-b body .qprog i{ background:var(--teal) !important }
+
+html#mp.neo-b[data-theme="glass"], html#mp.neo-b[data-theme="glassdark"],
+html#mp.neo-b[data-theme="dark"], html#mp.neo-b[data-theme="fire"]{
+  --qserif:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+}
+
+/* ---------- 13. pills and answer colour in the wrong state ---------- */
+html#mp.neo-b body .qprior{ display:inline-flex !important; width:auto !important; align-self:flex-end !important;
+  margin-inline-start:auto !important; border-radius:999px !important; padding:4px 12px !important;
+  font-size:11.5px !important; font-weight:700 }
+html#mp.neo-b body .expl.bad .h .ans{ color:var(--teal) !important }
+html#mp.neo-b body .expl.bad .h .lbl{ color:var(--rose) !important }
+
+/* ---------- 14. the ring reads in every theme ---------- */
+html#mp.neo-b body .ring,
+html#mp.neo-b body .hero .ring{ background:conic-gradient(var(--teal) calc(var(--p) * 1%), var(--track) 0) !important }
+html#mp.neo-b body .ring span,
+html#mp.neo-b body .hero .ring span{ color:var(--ink) !important; opacity:1 !important; text-shadow:none !important }
+html#mp.neo-b body .subjtile .stname{ font-family:var(--sans) !important; font-weight:700 !important; letter-spacing:0 !important }
+html#mp.neo-b body .subjtile .sticon{ color:var(--teal) !important }
+
+/* ---------- 15. mint: leaves on the ground, not buried in a card ---------- */
+html#mp.neo-b[data-theme="mint"] body{
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%232C5741' stroke-opacity='0.13' stroke-width='2'><path d='M100 12c44 27 66 66 66 100 0 35-30 66-66 66S34 147 34 112C34 78 56 39 100 12z'/><path d='M100 14v164'/><path d='M100 60 60 36M100 60l40-24M100 100 55 74M100 100l45-26M100 142 63 118M100 142l37-24'/></g></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%232C5741' stroke-opacity='0.10' stroke-width='2'><path d='M100 12c44 27 66 66 66 100 0 35-30 66-66 66S34 147 34 112C34 78 56 39 100 12z'/><path d='M100 14v164'/><path d='M100 60 60 36M100 60l40-24M100 100 55 74M100 100l45-26M100 142 63 118M100 142l37-24'/></g></svg>"),
+    linear-gradient(180deg,#F8F4E9 0%,#F4F0E3 100%) !important;
+  background-repeat:no-repeat, no-repeat, no-repeat !important;
+  background-position:right -70px top 120px, left -90px bottom 40px, center !important;
+  background-size:300px auto, 340px auto, cover !important;
+  background-attachment:fixed, fixed, fixed !important;
+}
 </style>
 </head>
 <body>
@@ -2778,8 +3158,8 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="9948d63a";</script>
-<script src="data.js?v=9948d63a"></script>
+<script>window.__BUILD="07030339";</script>
+<script src="data.js?v=07030339"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3147,7 +3527,8 @@ function paintChips(){
   const st = $("chipStreak");
   if(st) st.innerHTML = ic('flame')+" <b>"+S.streak+"</b>";
 }
-function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme==="dark"?"dark":"light"); }
+/* theme application lives in the fx layer, which knows every theme */
+function applyTheme(){ if(typeof window.__applyTheme==="function") window.__applyTheme(); }
 
 /* ---------- navigation ---------- */
 const VIEWS = ["home","dash","modules","subjects","quiz","cards","practical","reader","ai","more","mistakes"];
@@ -3199,12 +3580,12 @@ function renderHome(){
   h.push('<p dir="ltr" style="text-align:right">'+(name? "كل موادك وأسئلتها وكروتها والمدرّس الذكي في مكان واحد." : "كل مواد الرينال: التشريح والهستولوجي والفسيولوجي والباثولوجي والميكروبيولوجي، مع ملخصات وأسئلة وشرح.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
   h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% خلصت · حافظ على السلسلة');
-  h.push('<div class="cta"><button class="btn primary" onclick="'+(S.lastQ?"resumeQuestion()":"startDaily()")+'">كمّل من حيث وقفت</button><button class="btn wide mt" onclick="startDaily()">جلسة النهاردة (٢٠ سؤال)</button></div></div></div></div>');
+  h.push('<div class="cta"><button class="btn primary" onclick="'+(S.lastQ?"resumeQuestion()":"startDaily()")+'">كمّل من حيث وقفت</button><button class="btn ghost" onclick="startDaily()">جلسة النهاردة</button></div></div></div></div>');
 
-  h.push('<div class="grid3 mt">');
-  h.push('<div class="stat"><div class="n">'+m.seen+'</div><div class="l">أسئلة محلولة من '+m.total+'</div></div>');
-  h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">نسبة الصح</div></div>');
-  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
+  h.push('<div class="card statrow">');
+  h.push('<div class="sc"><div class="n">'+m.seen+'</div><div class="l">محلولة من '+m.total+'</div></div>');
+  h.push('<div class="sc"><div class="n">'+accAll()+'%</div><div class="l">نسبة الصح</div></div>');
+  h.push('<div class="sc"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
   h.push('</div>');
   h.push('<div class="savedline"><span class="dot"></span>'+savedAgo()+'</div>');
 
@@ -4148,30 +4529,36 @@ function animateNumbers(root){
 }
 
 /* ---------- theme system: royal (default) / cream / dark ---------- */
-const THEMES = ['paper','dark','fire'];
-const THEME_LABEL = {paper:'ورق الغابة', dark:'أزرق ماسي', fire:'نار'};
-function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return (v==='dark'||v==='fire')?v:'paper'; }catch(e){ return 'paper'; } }
+const THEMES = ['paper','glass','glassdark','mint','dark','fire'];
+const THEME_LABEL = {paper:'ورق الغابة', glass:'زجاج فاتح', glassdark:'زجاج داكن', mint:'نعناع', dark:'أزرق ماسي', fire:'نار'};
+const THEME_GLYPH = {paper:'◐', glass:'◍', glassdark:'◒', mint:'❧', dark:'◈', fire:'✷'};
+const THEME_NAV = {paper:'rgba(252,253,248,.88)', glass:'rgba(255,255,255,.74)', glassdark:'rgba(14,20,34,.78)',
+                   mint:'rgba(255,253,247,.92)', dark:'rgba(13,25,47,.94)', fire:'rgba(26,12,15,.94)'};
+const THEME_NAVLINE = {paper:'rgba(30,92,67,.10)', glass:'rgba(255,255,255,.75)', glassdark:'rgba(255,255,255,.12)',
+                        mint:'rgba(44,87,65,.10)', dark:'rgba(127,178,255,.14)', fire:'rgba(232,163,61,.16)'};
+const THEME_META = {paper:'#F3F7EE', glass:'#E9EFFA', glassdark:'#070B14', mint:'#F6F2E7', dark:'#0A1327', fire:'#140A0C'};
+function normTheme(t){
+  if(t === 'light' || t === 'cream'){ return 'paper'; }
+  return THEMES.indexOf(t) >= 0 ? t : 'paper';
+}
+function currentTheme(){ try{ return normTheme(localStorage.getItem('mp.theme')); }catch(e){ return 'paper'; } }
 function applyTheme(t){
-  if(!t){ t = window.__theme || ((typeof S !== 'undefined' && S.theme === 'dark') ? 'dark' : 'paper'); } else { window.__theme = t; }
-  if(t === 'light' || t === 'cream'){ t = 'paper'; }
-  if(typeof S !== 'undefined'){ S.theme = (t === 'dark' ? 'dark' : 'light'); }
+  if(!t){ t = window.__theme || (typeof S !== 'undefined' && S.theme ? S.theme : 'paper'); } else { window.__theme = t; }
+  t = normTheme(t);
+  if(typeof S !== 'undefined'){ S.theme = t; }
   if(t === 'paper'){ document.documentElement.removeAttribute('data-theme'); }
   else { document.documentElement.setAttribute('data-theme', t); }
   const g = document.querySelector('.tglyph');
-  if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : '◐');
+  if(g) g.textContent = THEME_GLYPH[t] || '◐';
   const m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', t === 'dark' ? '#0A1B3E' : (t === 'fire' ? '#140609' : '#E7EEE1'));
-  try{
-    var nv = document.getElementById('nav');
-    if(nv){
-      var nbg = (t === 'dark') ? '#10264F' : (t === 'fire' ? '#1B0809' : '#F1F6E9');
-      nv.style.setProperty('background-color', nbg, 'important');
-      nv.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
-      nv.style.setProperty('backdrop-filter', 'none', 'important');
-    }
-  }catch(e){}
+  if(m) m.setAttribute('content', THEME_META[t] || THEME_META.paper);
+  try{ document.documentElement.style.setProperty('--navbg', THEME_NAV[t] || THEME_NAV.paper); }catch(e){}
+  try{ const nv = document.getElementById('nav');
+    if(nv){ nv.style.setProperty('background-color', THEME_NAV[t] || THEME_NAV.paper, 'important');
+            nv.style.setProperty('border-color', THEME_NAVLINE[t] || 'transparent', 'important'); } }catch(e){}
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
 }
+window.__applyTheme = applyTheme;
 function cycleTheme(){
   const order = THEMES; const i = order.indexOf(currentTheme());
   const next = order[(i + 1) % order.length];
@@ -4404,7 +4791,7 @@ function renderMore(){
   if(!S.user) setTimeout(initGoogleButton, 60);
 }
 function toggleSound(){ S.muted = !S.muted; save(); renderMore(); toast(S.muted?"الصوت مقفول":"الصوت مفتوح"); }
-function toggleTheme(){ S.theme = S.theme==="dark"?"light":"dark"; save(); applyTheme(); renderMore(); }
+function toggleTheme(){ cycleTheme(); renderMore(); }
 function exportData(){
   const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "renal-progress.json"; a.click();
