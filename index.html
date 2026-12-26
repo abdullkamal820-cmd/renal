@@ -2078,9 +2078,10 @@ function sbSignOutCall(tok){ return SB.post("/auth/v1/logout", {}, tok); }
 async function sbRefresh(rt){ const j = await SB.post("/auth/v1/token?grant_type=refresh_token", {refresh_token:rt}); sbSetSession({access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now()+((j.expires_in||3600)*1000)}); return j; }
 
 async function sbAdopt(j){
+  const guestRaw = DATASTORE.getState(LSKEY + ".guest");
   sbSetSession({access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now()+((j.expires_in||3600)*1000)});
   DATASTORE.setUser(sbUserFrom(j.user));
-  await sbSyncDown();
+  await sbSyncDown(guestRaw ? JSON.parse(guestRaw) : null);
 }
 function sbHashSession(){
   const h = String(location.hash||"").replace(/^#/,"");
@@ -2142,14 +2143,14 @@ async function sbProbe(){
   catch(e){ SB_TABLES = false; }
   return SB_TABLES;
 }
-async function sbSyncDown(){
+async function sbSyncDown(fallbackLocal){
   const s = sbSession(); if(!s || !s.access_token) return;
   let rows = [];
   try{ rows = await SB.get("/rest/v1/states?select=data,updated_at", s.access_token) || []; SB_TABLES = true; }
   catch(e){ SB_TABLES = false; return; }
   const remote = rows[0] && rows[0].data;
   const raw = localStorage.getItem(stateKey());
-  const local = raw ? JSON.parse(raw) : null;
+  const local = raw ? JSON.parse(raw) : (fallbackLocal || null);
   const merged = remote ? mergeStates(remote, local) : local;
   try{ if(merged) localStorage.setItem(stateKey(), JSON.stringify(merged)); }catch(e){}
   reloadState();
