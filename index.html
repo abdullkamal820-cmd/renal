@@ -668,6 +668,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .filecard .fm{color:#5A6780 !important}
 [data-theme="dark"] .filecard{background:#16223E !important;border-color:#2E3F63 !important}
 [data-theme="dark"] .filecard .ft{color:#EAF0FF !important}
+
+/* ---------- warm paper theme ---------- */
+[data-theme="cream"]{
+  --paper:#F6EFE2; --paper2:#FFFDF8; --panel:#FFFDF8; --panel2:#F1E7D6;
+  --ink:#241C12; --tx:#241C12; --mut:#5B4C39; --mut2:#8A7A63;
+  --line:#E2D5BF; --line2:#D2C2A6;
+  --royal:#2A2118; --royal2:#1A140E; --blue:#8A6A2F; --blue2:#A07E3C;
+  --teal:#0F5F52; --sand:#C9A227;
+  --sh:0 1px 2px rgba(60,44,20,.06),0 6px 18px rgba(60,44,20,.06);
+}
+[data-theme="cream"] body{background:var(--paper)}
+[data-theme="cream"] .hero{background:linear-gradient(180deg,#2A2118,#1A140E) !important}
+[data-theme="cream"] .stat,[data-theme="cream"] .qact,[data-theme="cream"] .subjtile,[data-theme="cream"] .filecard{background:#FFFDF8 !important}
+[data-theme="cream"] .stat .n{color:#2A2118 !important}
+[data-theme="cream"] .qact .t1,[data-theme="cream"] .stname,[data-theme="cream"] .filecard .ft{color:#241C12 !important}
+.themebtn{border-radius:999px !important;width:34px;height:34px;font-size:15px;line-height:1;
+  background:rgba(255,255,255,.14) !important;color:#fff !important;border:1px solid rgba(255,255,255,.25) !important}
+.tglyph{display:block;transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -681,6 +699,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       </div>
     </div>
     <div class="topchips">
+      <button class="iconbtn themebtn" id="themeBtn" aria-label="theme" onclick="cycleTheme()"><span class="tglyph">◐</span></button>
       <div class="chip fire" id="chipStreak" title="أيام متواصلة"><b>0</b></div>
     </div>
   </header>
@@ -1805,6 +1824,28 @@ function animateNumbers(root){
     });
   }catch(e){}
 }
+
+/* ---------- theme system: royal (default) / cream / dark ---------- */
+const THEMES = ['royal','cream','dark'];
+const THEME_LABEL = {royal:'الأزرق الملكي', cream:'ورقي دافئ', dark:'ليلي'};
+function currentTheme(){ try{ return localStorage.getItem('mp.theme') || 'royal'; }catch(e){ return 'royal'; } }
+function applyTheme(t){
+  if(t === 'royal'){ document.documentElement.removeAttribute('data-theme'); }
+  else { document.documentElement.setAttribute('data-theme', t); }
+  const g = document.querySelector('.tglyph');
+  if(g) g.textContent = t === 'dark' ? '☾' : (t === 'cream' ? '❖' : '◐');
+  const m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', t === 'dark' ? '#0B1224' : (t === 'cream' ? '#F3EADA' : '#1E3A8A'));
+  try{ localStorage.setItem('mp.theme', t); }catch(e){}
+}
+function cycleTheme(){
+  const order = THEMES; const i = order.indexOf(currentTheme());
+  const next = order[(i + 1) % order.length];
+  applyTheme(next);
+  if(typeof toast === 'function') toast('الثيم: ' + THEME_LABEL[next]);
+  if(navigator.vibrate) navigator.vibrate(8);
+}
+applyTheme(currentTheme());
 
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
