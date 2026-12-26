@@ -2192,7 +2192,7 @@ function renderHome(){
   h.push('<div class="hero"><h1>'+(name? "Welcome back, "+esc(name) : "Study smarter")+'</h1>');
   h.push('<p>'+(name? "All your subjects, their questions, cards and the AI tutor, in one place." : "Every renal subject: anatomy, histology, physiology, pathology and microbiology, with summaries, questions and explanations.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
-  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">Goal for today</div><div class="mut" style="font-size:12.5px">'+pct+'% خلصت — كمّل وخلّي السلسلة تكبر</div>');
+  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">Goal for today</div><div class="mut" style="font-size:12.5px">'+pct+'% done · keep the streak alive');
   h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">Start today\'s session (20 questions)</button></div></div></div></div>');
 
   h.push('<div class="grid3 mt">');
@@ -2237,7 +2237,9 @@ function accAll(){
   return s? Math.round(c/s*100) : 0;
 }
 function qact(icn,t1,t2,fn){
-  return '<div class="qact" onclick="'+fn+'"><div class="ic">'+ic(icn)+'</div><div class="tx"><div class="t1">'+t1+'</div><div class="t2">'+t2+'</div></div><div class="mut2">›</div></div>';
+  const eng = !/[\u0600-\u06FF]/.test(t2);
+  const t2h = eng ? '<span class="ltr" dir="ltr">'+t2+'</span>' : t2;
+  return '<div class="qact" onclick="'+fn+'"><div class="ic">'+ic(icn)+'</div><div class="tx"><div class="t1">'+t1+'</div><div class="t2">'+t2h+'</div></div><div class="mut2">›</div></div>';
 }
 function weakestTopic(){
   let best = null;
