@@ -128,15 +128,44 @@ async function draw(){
     await p.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
     document.getElementById("jump").value = page;
     savePos(book.id, page);
+    try{ localStorage.setItem("mp.muted", localStorage.getItem("mp.muted") || "0"); }catch(e){}
   }catch(e){
     host.innerHTML = '<div class="msg">Page ' + page + ' did not render.</div>';
   }
   busy = false;
 }
+var actx = null;
+function cue(){
+  try{
+    if(localStorage.getItem("mp.muted") === "1") return;
+    if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state === "suspended") actx.resume();
+    var t0 = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(880, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.045, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.06);
+    if(navigator.vibrate) navigator.vibrate(5);
+  }catch(e){}
+}
 function step(d){
   var n = page + d;
   if(n < 1 || n > pages) return;
-  page = n; draw(); window.scrollTo({top:0, behavior:"instant"});
+  page = n; cue(); slide(d); draw(); window.scrollTo({top:0, behavior:"instant"});
+}
+function slide(d){
+  var host = document.getElementById("page"); if(!host) return;
+  try{
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    host.style.transition = "none";
+    host.style.transform = "translate3d(" + (d > 0 ? 18 : -18) + "px,0,0)";
+    host.style.opacity = ".35";
+    requestAnimationFrame(function(){
+      host.style.transition = "transform .18s ease-out, opacity .18s ease-out";
+      host.style.transform = "none"; host.style.opacity = "1";
+    });
+  }catch(e){}
 }
 </script>
 </body>
