@@ -1822,10 +1822,14 @@ const WRITTEN = [
  {s:'micro', q:'Mention the two laboratory cut-offs used to define significant bacteriuria and pyuria.', a:'10^5 CFU/mL for significant bacteriuria; 10 pus cells per high-power field for pyuria.'}
 ];
 
-/* The library: only his college books, both by Sattar. */
+/* The library: his college books, all by Sattar & Omar. */
 const BOOKS = [
-  {id:"sttar", t:"Physiology · Sattar", s:"physio", f:"books/sttar-physiology.pdf", kb:936, kind:"pdf", mark:"SATTAR", d:"The college physiology book, whole."},
-  {id:"histo", t:"Histology · Sattar & Omar", s:"histo", f:"books/histology-sattar-omar.pdf", kb:1293, kind:"pdf", mark:"SATTAR", d:"The college histology book, whole."}
+  {id:"physio", t:"Physiology · Sattar", s:"physio", f:"books/sttar-physiology.pdf", kb:936, kind:"pdf", mark:"SATTAR", d:"The college physiology book."},
+  {id:"histo", t:"Histology · Sattar & Omar", s:"histo", f:"books/histology-sattar-omar.pdf", kb:1293, kind:"pdf", mark:"SATTAR", d:"The college histology book."},
+  {id:"anat", t:"Anatomy · Sattar", s:"anat", f:"books/anatomy-sattar.pdf", kb:993, kind:"pdf", mark:"SATTAR", d:"The college anatomy book."},
+  {id:"micro", t:"Microbiology · Sattar & Omar", s:"micro", f:"books/microbiology-sattar-omar.pdf", kb:107, kind:"pdf", mark:"SATTAR", d:"The college microbiology book."},
+  {id:"parasito", t:"Parasitology · Sattar & Omar", s:"micro", f:"books/parasitology-sattar-omar.pdf", kb:458, kind:"pdf", mark:"SATTAR", d:"The college parasitology book."},
+  {id:"biochem", t:"Biochemistry · Sattar & Omar", s:"physio", f:"books/biochemistry-sattar-omar.pdf", kb:103, kind:"pdf", mark:"SATTAR", d:"The college biochemistry book."}
 ];
 
 /* Sections group the files of a subject the way the module is taught.
