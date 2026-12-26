@@ -298,6 +298,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .subj .ic .ic-svg{width:21px;height:21px;stroke:var(--teal)}
 .bigicon .ic-svg{width:44px;height:44px;margin:0 auto;stroke:var(--teal)}
 
+/* ---------- motion ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.view{animation:fadeUp .18s ease}
+.qstem{animation:fadeUp .18s ease}
+@keyframes xpPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.chip.xp.bump{animation:xpPop .35s ease}
+.opt{transition:background .15s,border-color .15s,transform .08s}
+@media (prefers-reduced-motion: reduce){.view,.qstem{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1950,7 +1959,7 @@ const DATASTORE = {
   setUser(u){ try{ localStorage.setItem("renalPlatform.user", JSON.stringify(u)); return true; }catch(e){ return false; } },
   clearUser(){ try{ localStorage.removeItem("renalPlatform.user"); }catch(e){} }
 };
-const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0};
+const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false};
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
@@ -1995,6 +2004,31 @@ function bumpStreak(){
   S.streak = (S.lastDay === yk) ? (S.streak+1) : 1;
   S.lastDay = t;
 }
+let _ac = null;
+function beep(kind){
+  if(S.muted || S.sound === false) return;
+  try{
+    if(!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)();
+    const t = _ac.currentTime;
+    const o = _ac.createOscillator(), g = _ac.createGain();
+    o.connect(g); g.connect(_ac.destination);
+    const ok = kind === "ok";
+    o.type = ok ? "sine" : "triangle";
+    o.frequency.setValueAtTime(ok ? 660 : 220, t);
+    if(ok) o.frequency.exponentialRampToValueAtTime(990, t + 0.09);
+    else o.frequency.exponentialRampToValueAtTime(160, t + 0.14);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (ok ? 0.16 : 0.2));
+    o.start(t); o.stop(t + 0.22);
+  }catch(e){}
+}
+function addStudyTime(ms){
+  const k = todayKey();
+  S.studyMs[k] = (S.studyMs[k] || 0) + Math.max(0, ms);
+  save();
+}
+function todayStudyMin(){ return Math.round((S.studyMs[todayKey()] || 0) / 60000); }
 function addXp(n){ S.xp += n; bumpStreak(); save(); paintChips(); }
 
 
@@ -2248,6 +2282,14 @@ function startDaily(){
 }
 function quizSubject(sid){ startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice"); }
 function quizTopic(tid){ const l = qsByTopic(tid); startQuiz(l.map(function(q){return q.id;}), TOPICS[tid].t, "practice"); }
+function startElapsed(){
+  clearInterval(window._qe);
+  window._qe = setInterval(function(){
+    const el = $("qElapsed"); if(!el || !QZ) return;
+    const s = Math.floor((Date.now() - QZ.t0)/1000);
+    el.textContent = Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  }, 1000);
+}
 function rememberQ(qid){ if(qid && S.lastQ !== qid){ S.lastQ = qid; save(); } }
 function startMistakes(){
   const ids = Object.keys(S.wrong).filter(function(id){ return BYID[id]; });
@@ -2291,7 +2333,7 @@ function renderQuiz(){
   if(!q){ finishQuiz(); return; }
   rememberQ(q.id);
   const h = [];
-  h.push('<div class="qhead"><div class="qmeta"><span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span><span class="tag">'+(["","تذكّر","فهم","تحدٍّ"][q.d]||"")+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'</div>');
+  h.push('<div class="qhead"><div class="qmeta"><span class="timer" id="qElapsed">0:00</span><span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span><span class="tag">'+(["","تذكّر","فهم","تحدٍّ"][q.d]||"")+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'</div>');
   h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button><div class="mut2" style="font-size:12.5px">'+(QZ.i+1)+' / '+QZ.ids.length+'</div></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
@@ -2350,7 +2392,8 @@ function tickTimer(){
   }, 500);
 }
 function finishQuiz(){
-  clearInterval(window._qt);
+  clearInterval(window._qt); clearInterval(window._qe);
+  if(QZ && QZ.t0) addStudyTime(Date.now() - QZ.t0);
   const total = QZ.ids.length, ok = QZ.ok;
   const pct = Math.round(ok/total*100);
   const xp = ok*5 + (pct>=80?20:0);
@@ -2619,7 +2662,8 @@ function renderMore(){
   h.push('<div class="sechead"><h3>الإعدادات</h3></div>');
   h.push('<div class="card tight">');
   h.push('<div class="row" style="justify-content:space-between"><div>الصوت</div><button class="btn sm" onclick="toggleSound()">'+(S.sound?ic('sound','sm')+' مفعّل':ic('mute','sm')+' مقفول')+'</button></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>الوضع</div><button class="btn sm" onclick="toggleTheme()">'+(S.theme==="dark"?ic('moon','sm')+' ليلي':ic('sun','sm')+' نهاري')+'</button></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Sound</div><button class="btn sm" onclick="toggleSound()">'+(S.muted?'Muted':'On')+'</button></div>');
+  h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="toggleTheme()">'+(S.theme==="dark"?ic('moon','sm')+' ليلي':ic('sun','sm')+' نهاري')+'</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>تصدير تقدّمي</div><button class="btn sm" onclick="exportData()">تنزيل</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>مسح كل التقدّم</div><button class="btn sm danger" onclick="resetAll()">مسح</button></div>');
@@ -2633,6 +2677,7 @@ function renderMore(){
   if(!S.user) setTimeout(initGoogleButton, 60);
 }
 function toggleSound(){ S.sound = !S.sound; save(); beep("ok"); renderMore(); }
+function toggleSound(){ S.muted = !S.muted; save(); renderMore(); toast(S.muted?"Sound off":"Sound on"); }
 function toggleTheme(){ S.theme = S.theme==="dark"?"light":"dark"; save(); applyTheme(); renderMore(); }
 function exportData(){
   const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
