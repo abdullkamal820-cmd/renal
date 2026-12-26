@@ -2768,7 +2768,7 @@ const ACH = [
   {id:"subject", name:"مادة كاملة", desc:"شوف كل أسئلة مادة واحدة", test:function(){ return SUBJECTS.some(function(x){ return subjStats(x.id).seen >= subjStats(x.id).total; }); }},
   {id:"mock", name:"نجحت في المحاكاة", desc:"جيب 60% أو أكتر في امتحان محاكاة", test:function(){ return (S.history||[]).some(function(h){ return h.mode === "exam" && h.total && (h.ok/h.total) >= 0.6; }); }},
   {id:"cards", name:"تمرين الاسترجاع", desc:"راجع 50 كارت", test:function(){ return Object.keys(S.cards||{}).length >= 50; }},
-  {id:"written", name:"On paper", desc:"علّم 10 إجابات مكتوبة إنك عرفتها", test:function(){ return Object.keys(S.written||{}).filter(function(k){ return S.written[k] === 2; }).length >= 10; }},
+  {id:"written", name:"على الورق", desc:"علّم 10 إجابات مكتوبة إنك عرفتها", test:function(){ return Object.keys(S.written||{}).filter(function(k){ return S.written[k] === 2; }).length >= 10; }},
   {id:"deep", name:"جلسة عميقة", desc:"خلّص جلسة 20 سؤال بدون غلطة", test:function(){ return (S.history||[]).some(function(h){ return h.total >= 20 && h.ok === h.total; }); }}
 ];
 function checkAch(){
