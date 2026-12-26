@@ -1620,6 +1620,121 @@ html.neo-a .pickbar, html.neo-b .pickbar{
 html.neo-a .opt.dim, html.neo-b .opt.dim{ opacity:.8 !important }
 html.neo-b[data-theme="dark"] .opt.dim{ opacity:.84 !important }
 html.neo-b[data-theme="dark"] .opt.dim .k{ color:var(--mut) !important }
+
+/* ============================================================
+   The rest of the app: home dashboard, modals, lists, reader chrome.
+   ============================================================ */
+html.neo-a .hero, html.neo-b .hero,
+html.neo-a .qact, html.neo-b .qact,
+html.neo-a .subjtile, html.neo-b .subjtile,
+html.neo-a .subj, html.neo-b .subj,
+html.neo-a .topicitem, html.neo-b .topicitem,
+html.neo-a .stat, html.neo-b .stat,
+html.neo-a .filecard, html.neo-b .filecard,
+html.neo-a .wrongitem, html.neo-b .wrongitem,
+html.neo-a .modal-card, html.neo-b .modal-card,
+html.neo-a .msg.bot, html.neo-b .msg.bot,
+html.neo-a .rpage, html.neo-b .rpage,
+html.neo-a .rframe, html.neo-b .rframe,
+html.neo-a .composer textarea, html.neo-b .composer textarea{
+  border:0 !important;
+  border-radius:22px !important;
+  background:var(--n-surface) !important;
+  background-image:linear-gradient(180deg, var(--n-spec) 0, var(--n-cool) 2px, rgba(255,255,255,0) 15px) !important;
+  box-shadow:-6px -6px 13px var(--n-hi-soft), 8px 10px 22px var(--n-warm),
+             inset 0 1px 0 var(--n-spec) !important;
+}
+html.neo-a .hero, html.neo-b .hero{ border-radius:26px !important; padding:20px !important }
+html.neo-a .hero::before, html.neo-b .hero::before{ display:none !important }
+html.neo-a .ring::after, html.neo-b .ring::after{ background:var(--n-surface) !important }
+html.neo-a .ring::before, html.neo-b .ring::before{ background:var(--n-surface) !important }
+html.neo-a .stat, html.neo-b .stat{
+  border-radius:16px !important;
+  box-shadow:inset 3px 3px 7px var(--n-dark-soft), inset -3px -3px 7px var(--n-light) !important;
+  background-image:none !important;
+}
+html.neo-a .qact, html.neo-b .qact,
+html.neo-a .subjtile, html.neo-b .subjtile,
+html.neo-a .subj, html.neo-b .subj,
+html.neo-a .topicitem, html.neo-b .topicitem{ border-radius:18px !important }
+html.neo-a .qact:active, html.neo-b .qact:active,
+html.neo-a .subjtile:active, html.neo-b .subjtile:active,
+html.neo-a .subj:active, html.neo-b .subj:active{
+  box-shadow:inset 4px 4px 10px var(--n-warm), inset -4px -4px 10px var(--n-hi-soft) !important;
+}
+html.neo-a .subjtile .ic, html.neo-b .subjtile .ic,
+html.neo-a .subj .ic, html.neo-b .subj .ic{
+  background:transparent !important; border:0 !important;
+  box-shadow:inset 0 0 0 1px var(--n-dark-soft) !important; border-radius:14px !important;
+}
+html.neo-a .modal-card, html.neo-b .modal-card{ border-radius:26px !important }
+html.neo-a .modal-back, html.neo-b .modal-back{
+  background:color-mix(in srgb, var(--n-bg) 72%, transparent) !important;
+  -webkit-backdrop-filter:blur(6px) !important; backdrop-filter:blur(6px) !important;
+}
+html.neo-b[data-theme="dark"] .hero, html.neo-b[data-theme="dark"] .qact,
+html.neo-b[data-theme="dark"] .subjtile, html.neo-b[data-theme="dark"] .subj,
+html.neo-b[data-theme="dark"] .topicitem, html.neo-b[data-theme="dark"] .stat,
+html.neo-b[data-theme="dark"] .filecard, html.neo-b[data-theme="dark"] .wrongitem,
+html.neo-b[data-theme="dark"] .modal-card, html.neo-b[data-theme="dark"] .msg.bot,
+html.neo-b[data-theme="dark"] .rpage, html.neo-b[data-theme="dark"] .rframe,
+html.neo-b[data-theme="dark"] .composer textarea{
+  background:var(--n-surface) !important; color:var(--ink) !important;
+  background-image:linear-gradient(180deg, var(--n-spec) 0, var(--n-cool) 2px, rgba(255,255,255,0) 15px) !important;
+  box-shadow:-6px -6px 13px var(--n-hi-soft), 8px 10px 22px var(--n-warm), inset 0 1px 0 var(--n-spec) !important;
+}
+html.neo-b[data-theme="dark"] .hero h1, html.neo-b[data-theme="dark"] .hero h2,
+html.neo-b[data-theme="dark"] .qact b, html.neo-b[data-theme="dark"] .subjtile .t1,
+html.neo-b[data-theme="dark"] .subj .t1, html.neo-b[data-theme="dark"] .topicitem .t1{
+  color:var(--ink) !important;
+}
+html.neo-b[data-theme="dark"] .subjtile .t2, html.neo-b[data-theme="dark"] .subj .t2,
+html.neo-b[data-theme="dark"] .qact .mut, html.neo-b[data-theme="dark"] .stat .mut2{
+  color:var(--mut) !important;
+}
+html.neo-b[data-theme="dark"] .stat{
+  box-shadow:inset 3px 3px 7px rgba(0,0,0,.55), inset -3px -3px 7px rgba(126,175,255,.10) !important;
+  background-image:none !important;
+}
+
+/* form fields belong to the same ground */
+html.neo-a input, html.neo-b input,
+html.neo-a textarea, html.neo-b textarea,
+html.neo-a select, html.neo-b select{
+  background:var(--n-surface) !important; color:var(--ink) !important; border:0 !important;
+  border-radius:14px !important;
+  box-shadow:inset 3px 3px 7px var(--n-dark-soft), inset -3px -3px 7px var(--n-light) !important;
+}
+html.neo-b[data-theme="dark"] input, html.neo-b[data-theme="dark"] textarea, html.neo-b[data-theme="dark"] select{
+  background:var(--n-surface) !important; color:var(--ink) !important;
+  box-shadow:inset 3px 3px 7px rgba(0,0,0,.55), inset -3px -3px 7px rgba(126,175,255,.10) !important;
+}
+
+/* library shelves and the more-tab tiles */
+html.neo-a .shelfcard, html.neo-b .shelfcard,
+html.neo-a .navtile, html.neo-b .navtile{
+  border:0 !important; border-radius:20px !important;
+  background:var(--n-surface) !important;
+  background-image:linear-gradient(180deg, var(--n-spec) 0, var(--n-cool) 2px, rgba(255,255,255,0) 15px) !important;
+  box-shadow:-6px -6px 13px var(--n-hi-soft), 8px 10px 22px var(--n-warm), inset 0 1px 0 var(--n-spec) !important;
+}
+html.neo-a .shelfcard:active, html.neo-b .shelfcard:active,
+html.neo-a .navtile:active, html.neo-b .navtile:active{
+  box-shadow:inset 4px 4px 10px var(--n-warm), inset -4px -4px 10px var(--n-hi-soft) !important;
+}
+html.neo-b[data-theme="dark"] .shelfcard, html.neo-b[data-theme="dark"] .navtile{
+  background:var(--n-surface) !important; color:var(--ink) !important;
+}
+
+/* flashcard faces */
+html.neo-a .flash .face, html.neo-b .flash .face{
+  background:var(--n-surface) !important; border:0 !important; border-radius:24px !important;
+  box-shadow:-6px -6px 13px var(--n-hi-soft), 8px 10px 22px var(--n-warm), inset 0 1px 0 var(--n-spec) !important;
+}
+html.neo-b[data-theme="dark"] .flash .face{
+  background:var(--n-surface) !important; color:var(--ink) !important;
+  box-shadow:-6px -6px 13px var(--n-hi-soft), 8px 10px 22px var(--n-warm), inset 0 1px 0 var(--n-spec) !important;
+}
 </style>
 </head>
 <body>
