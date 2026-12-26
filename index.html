@@ -747,6 +747,147 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   .view,.opt.correct,.opt.wrong{animation:none !important}
   .bar i,.stbar i{transition:none !important}
 }
+/* ============================================================
+   PAPER SHELL — modelled on his own Mastery Bank page.
+   Warm paper ground, serif display, teal + rust accents,
+   small quiet metadata, question card as the hero.
+   ============================================================ */
+:root{
+  --paper:#f4efe4; --paper2:#fffdf7; --panel:#fffdf7; --panel2:#f2ecdf;
+  --bg:#f4efe4; --ink:#1c2430; --tx:#1c2430; --mut:#6c6657; --mut2:#8b8474;
+  --line:#ddd3bf; --line2:#cec2a9;
+  --royal:#1c2430; --royal2:#11151c; --blue:#0e6f6a; --blue2:#0e6f6a;
+  --teal:#0e6f6a; --teal2:#12867f; --sand:#b5532e; --clay:#b5532e; --gold:#a8771c;
+  --rose:#b03a2e; --blu:#0e6f6a; --ind:#0e6f6a; --amb:#a8771c; --cy:#0e6f6a;
+  --em:#2f7d4f; --em2:#2f7d4f;
+  --r:4px; --r2:3px;
+  --sh:none;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Naskh Arabic","Amiri",serif;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Naskh Arabic","Amiri",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+}
+[data-theme="royal"]{
+  --paper:#F6F8FC; --paper2:#FFFFFF; --panel:#FFFFFF; --panel2:#EEF3FB; --bg:#F6F8FC;
+  --ink:#0E1A33; --tx:#0E1A33; --mut:#4A5A78; --mut2:#7C8BA6;
+  --line:#DCE4F2; --line2:#C3D0E6; --teal:#0F766E; --blue:#2563EB; --sand:#C8A97E;
+}
+[data-theme="dark"]{
+  --paper:#11151c; --paper2:#171d27; --panel:#171d27; --panel2:#1e2632; --bg:#11151c;
+  --ink:#eeeae0; --tx:#eeeae0; --mut:#9ca4b1; --mut2:#7f8794;
+  --line:#2b3543; --line2:#3a4557; --teal:#4fd1b8; --blue:#4fd1b8; --sand:#f0875a;
+  --em:#6fd39b; --rose:#f08a7a;
+}
+body{background:var(--bg) !important;color:var(--ink) !important;
+  background-image:radial-gradient(1100px 520px at 0% -8%,rgba(14,111,106,.07),transparent 62%),
+                   radial-gradient(900px 480px at 105% 108%,rgba(181,83,46,.06),transparent 60%);
+  background-attachment:fixed}
+.app{background:transparent !important}
+
+/* masthead: one warm band, serif wordmark, letter-spaced eyebrow */
+.topbar{background:var(--panel) !important;border:0 !important;border-bottom:1px solid var(--line) !important;
+  border-top:3px solid var(--teal) !important;border-radius:0 !important;box-shadow:none !important;
+  padding:14px 18px 12px !important;position:sticky;top:0}
+.topbar::after{display:none !important}
+.topbar .logo{background:var(--ink) !important;color:var(--paper2) !important;border-radius:2px !important;
+  width:32px;height:32px;font-size:15px;font-family:var(--display)}
+.topbar .bt1{font-family:var(--display) !important;color:var(--ink) !important;font-size:19px !important;
+  font-weight:600 !important;letter-spacing:-.01em;line-height:1.1}
+.topbar .bt2{color:var(--teal) !important;font-size:9.5px !important;font-weight:700 !important;
+  letter-spacing:.18em;text-transform:uppercase;margin-top:4px;line-height:1.3}
+.themebtn{background:transparent !important;border:1px solid var(--line) !important;color:var(--mut) !important;
+  border-radius:2px !important;width:32px;height:32px}
+
+/* four quiet destinations */
+.nav{background:var(--panel) !important;border-top:1px solid var(--line) !important;border-radius:0 !important;
+  box-shadow:none !important;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.navbtn{color:var(--mut2) !important;font-size:10.5px !important;letter-spacing:.02em;border-radius:2px !important}
+.navbtn.on{background:var(--ink) !important;color:var(--paper2) !important}
+.navbtn.on .ic-svg{stroke:var(--paper2)}
+
+/* hero: paper card with a teal rule, serif headline, two tones */
+.hero{background:var(--panel) !important;border:1px solid var(--line) !important;border-top:4px solid var(--teal) !important;
+  border-radius:4px !important;box-shadow:none !important;padding:22px 20px 20px !important}
+.hero h1{font-family:var(--display) !important;font-weight:500 !important;color:var(--ink) !important;
+  font-size:31px !important;line-height:1.08 !important;letter-spacing:-.015em;margin:0 0 8px}
+.hero h1 .two{color:var(--sand);font-style:italic}
+.hero p{color:var(--mut) !important;font-size:13.5px !important;line-height:1.6}
+.hero .ring{background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0) !important}
+.hero .ring::after{background:var(--panel) !important}
+.hero .ring span{color:var(--ink) !important;font-family:var(--display)}
+.hero .btn.primary{background:var(--ink) !important;color:var(--paper2) !important;border-color:var(--ink) !important}
+.hero .mut,.hero .mut2{color:var(--mut) !important}
+
+/* metadata as small quiet pills */
+.grid3{display:flex !important;flex-wrap:wrap;gap:8px !important;margin-top:16px !important}
+.stat{background:transparent !important;border:1px solid var(--line) !important;border-radius:2px !important;
+  box-shadow:none !important;padding:5px 12px !important;flex:0 0 auto;display:flex;align-items:baseline;gap:6px}
+.stat .n{font-family:var(--display) !important;font-size:14px !important;color:var(--ink) !important;
+  letter-spacing:0 !important;font-weight:700}
+.stat .l{color:var(--mut) !important;font-size:12px !important;text-transform:none !important;letter-spacing:0 !important}
+.stat .n span{color:var(--mut) !important;font-size:12px !important}
+
+/* subject grid on paper */
+.subjtile{background:var(--panel) !important;border:1px solid var(--line) !important;border-radius:4px !important;
+  box-shadow:none !important;border-top:3px solid var(--c) !important;padding:14px 14px 12px !important}
+.subjtile:hover{border-color:var(--line2) !important}
+.subjtile::before{display:none !important}
+.stname{font-family:var(--display) !important;font-weight:600 !important;color:var(--ink) !important;font-size:17px !important}
+.stmeta{color:var(--mut) !important;font-size:11.5px !important;direction:rtl !important;text-align:right !important}
+.sticon{background:transparent !important;border:1px solid var(--line) !important;border-radius:2px !important}
+.stpct{color:var(--mut) !important;font-weight:700}
+.stbar{background:var(--panel2) !important;height:4px !important;border-radius:0 !important}
+.stbar i{background:var(--c) !important;border-radius:0 !important}
+
+/* action rows */
+.qact{background:var(--panel) !important;border:1px solid var(--line) !important;border-radius:3px !important;
+  box-shadow:none !important;padding:14px 16px !important}
+.qact .t1{color:var(--ink) !important;font-weight:600 !important;font-size:15px !important}
+.qact .t2{color:var(--mut) !important;font-size:12px !important}
+.qact .ic{background:transparent !important;border:1px solid var(--line) !important;border-radius:2px !important}
+.qact .ic .ic-svg{stroke:var(--teal) !important}
+
+/* section heads: serif, small teal rule */
+.sechead h3{font-family:var(--display) !important;font-weight:600 !important;font-size:17px !important;
+  color:var(--ink) !important;letter-spacing:-.01em}
+.sechead{border-bottom:1px solid var(--line);padding-bottom:7px}
+
+/* question card as the hero */
+.qstem{font-family:var(--display) !important;font-size:19.5px !important;line-height:1.5 !important;
+  color:var(--ink) !important;font-weight:500;margin:14px 0 16px !important}
+.qhead .tag{background:transparent !important;border:1px solid var(--line) !important;color:var(--teal) !important;
+  border-radius:2px !important;font-size:10.5px !important;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.qhead .timer{color:var(--mut) !important;font-style:italic;font-variant-numeric:tabular-nums}
+.opt{background:var(--panel) !important;border:1px solid var(--line) !important;border-radius:3px !important;
+  box-shadow:none !important;padding:15px 16px !important;font-size:15px !important;color:var(--ink) !important}
+.opt .k{background:transparent !important;border:1px solid var(--line2) !important;border-radius:50% !important;
+  color:var(--mut) !important;width:26px;height:26px;font-size:12px;font-weight:700;font-family:var(--sans)}
+.opt.correct{background:#eaf3ee !important;border-color:var(--em) !important}
+.opt.correct .k{background:var(--em) !important;border-color:var(--em) !important;color:#fff !important}
+.opt.wrong{background:#f8ecea !important;border-color:var(--rose) !important}
+.opt.wrong .k{background:var(--rose) !important;border-color:var(--rose) !important;color:#fff !important}
+[data-theme="dark"] .opt.correct{background:#16281f !important}
+[data-theme="dark"] .opt.wrong{background:#2a1a18 !important}
+.expl{background:var(--panel2) !important;border:1px solid var(--line) !important;border-radius:3px !important;
+  color:var(--ink) !important;font-size:14px !important;line-height:1.7}
+
+/* buttons: one obvious primary, near-black */
+.btn{border-radius:3px !important;box-shadow:none !important;font-weight:600 !important;
+  border:1px solid var(--line) !important;background:var(--panel) !important;color:var(--ink) !important}
+.btn.primary{background:var(--ink) !important;border-color:var(--ink) !important;color:var(--paper2) !important}
+.btn.primary:hover{background:var(--royal2) !important}
+.card,.filecard,.navtile,.topicitem{background:var(--panel) !important;border:1px solid var(--line) !important;
+  border-radius:3px !important;box-shadow:none !important}
+.filecard .ft{color:var(--ink) !important}
+.filecard .fm{color:var(--mut) !important}
+.navtile{color:var(--ink) !important}
+.nticon{background:transparent !important;border:1px solid var(--line) !important;border-radius:2px !important}
+.nticon .ic-svg{stroke:var(--teal) !important}
+.chip{border-radius:2px !important;background:transparent !important;border:1px solid var(--line) !important;color:var(--mut) !important}
+.toast{background:var(--ink) !important;color:var(--paper2) !important;border-radius:3px !important}
+[data-theme="dark"] .navtile,[data-theme="dark"] .card,[data-theme="dark"] .qact,[data-theme="dark"] .subjtile,
+[data-theme="dark"] .filecard,[data-theme="dark"] .opt,[data-theme="dark"] .stat{background:var(--panel) !important;border-color:var(--line) !important}
+[data-theme="dark"] .stname,[data-theme="dark"] .qact .t1,[data-theme="dark"] .filecard .ft,[data-theme="dark"] .stat .n{color:var(--ink) !important}
+[data-theme="dark"] .stmeta,[data-theme="dark"] .qact .t2,[data-theme="dark"] .filecard .fm,[data-theme="dark"] .stat .l{color:var(--mut) !important}
 </style>
 </head>
 <body>
