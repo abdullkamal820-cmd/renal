@@ -1895,8 +1895,8 @@ const BOOKS = [
   {id:"histo", t:"Histology · Sattar & Omar", s:"histo", f:"books/histology-sattar-omar.pdf", kb:1293, kind:"pdf", mark:"SATTAR", d:"The college histology book."},
   {id:"anat", t:"Anatomy · Sattar", s:"anat", f:"books/anatomy-sattar.pdf", kb:973, kind:"pdf", mark:"SATTAR", d:"The college anatomy book."},
   {id:"micro", t:"Microbiology · Sattar & Omar", s:"micro", f:"books/microbiology-sattar-omar.pdf", kb:107, kind:"pdf", mark:"SATTAR", d:"The college microbiology book."},
-  {id:"parasito", t:"Parasitology · Sattar & Omar", s:"micro", f:"books/parasitology-sattar-omar.pdf", kb:458, kind:"pdf", mark:"SATTAR", d:"The college parasitology book."},
-  {id:"biochem", t:"Biochemistry · Sattar & Omar", s:"physio", f:"books/biochemistry-sattar-omar.pdf", kb:103, kind:"pdf", mark:"SATTAR", d:"The college biochemistry book."}
+  {id:"parasito", t:"Parasitology · Sattar & Omar", s:"parasito", f:"books/parasitology-sattar-omar.pdf", kb:458, kind:"pdf", mark:"SATTAR", d:"The college parasitology book."},
+  {id:"biochem", t:"Biochemistry · Sattar & Omar", s:"biochem", f:"books/biochemistry-sattar-omar.pdf", kb:103, kind:"pdf", mark:"SATTAR", d:"The college biochemistry book."}
 ];
 
 /* Sections group the files of a subject the way the module is taught.
