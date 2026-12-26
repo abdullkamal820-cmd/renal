@@ -1153,6 +1153,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 /* pill contrast pass 3 */
 .stat .n{color:#1c5a57 !important}
 .stat .l,.stat .n span{color:#5a6878 !important}
+
+/* long section labels stay on one line: tighter header type, count may drop below */
+.sechead{flex-wrap:wrap !important;row-gap:2px}
+.sechead h3{font-size:15px !important;letter-spacing:-.012em !important;flex:0 1 auto;min-width:0}
+.sechead > .mut2,.sechead > .link{flex:0 0 auto}
 </style>
 </head>
 <body>
