@@ -893,169 +893,7 @@ const MCQ_HISTO = EN_HISTO.map(function(x){
     c:x.c, why:x.why, diff:x.diff, shape:x.shape, cog:x.cog, fam:x.fam, src:x.src, page:x.page, sweep:!!x.sweep};
 });
 
-const NOTES_PHYSIO = [
-{id:'physio1', t:'PCT reabsorption & tubular load', en:'PCT reabsorption & tubular load', blocks:[
- {h:'Glucose and amino acid transport', li:[
-  'بروتين ناقل في <b>الفرشاة</b> يرتبط بالصوديوم + الجلوكوز/الحمض الأميني معاً ← <b>نقل مشترك (co-transport)</b> ثانوي نشط.',
-  'تراكمهما داخل الخلية ← <b>انتشار سلبي</b> عند الغشاء القاعدي للسائل البيني.',
-  'ثم ينتقلان بـ<b>التدفق الحجمي</b> إلى الشعيرات حول الأنبوبية.'
- ]},
- {h:'Hydrogen secretion and endocytosis', li:[
-  'إفراز H+ في النبيب القريب <b>نقل معاكس ثانوي نشط</b> <span class="en">(counter-transport)</span>.',
-  '<b>الالتقام</b> <span class="en">(pinocytosis)</span> آلية نشطة لإعادة امتصاص البروتينات.'
- ]},
- {h:'Tubular load and Tm', li:[
-  '<b>Tubular load</b> = كمية المادة المرشَّحة في الدقيقة = <b>GFR × تركيزها في البلازما</b>.',
-  '<b>Tm</b> = أقصى كمية تستطيع الخلايا الأنبوبية نقلها في الدقيقة.',
-  'حمل الجلوكوز = 125 مل/د × 1 مجم/مل = <b>125 مجم/دقيقة</b>.',
-  '<b>TmG = 375 مجم/دقيقة</b>.',
-  '<b>العتبة الكلوية</b> = تركيز البلازما الذي يظهر عنده الجلوكوز في البول = <b>180 مجم/دل</b>، وهي <b>أقل من TmG</b> لأن النيفرونات لا تتساوى في سعتها، فبعضها يبدأ الإخراج قبل تشبّع الآخرين.'
- ]}
-], pearls:['الحمل = GFR × تركيز البلازما.','TmG 375 مجم/د، العتبة 180 مجم/دل.','العتبة أقل من TmG بسبب تفاوت النيفرونات.']},
-
-{id:'physio2', t:'Loop of Henle', en:'Loop of Henle', blocks:[
- {h:'Thin descending limb', li:[
-  '<b>نفّاذ جداً للماء</b>: يُعاد امتصاص ~<b>20%</b> من الماء المرشَّح منه.',
-  '<b>ضعيف النفاذية للمواد المذابة</b> بما فيها الصوديوم واليوريا.'
- ]},
- {h:'Thin ascending limb', li:[
-  '<b>غير نفّاذ للماء تماماً</b>.',
-  'ينتشر <b>كلوريد الصوديوم سلبياً</b> إلى النسيج البيني للنخاع، لأن تركيزه في السائل الأنبوبي عالٍ نتيجة خروج الماء في النازل.',
-  'ينتشر بعض <b>اليوريا من النسيج البيني إلى اللمعة</b> (انتشار مرتد).'
- ]},
- {h:'Thick ascending limb', li:[
-  '<b>غير نفّاذ للماء تماماً</b> أيضاً.',
-  'يُعاد امتصاص <b>25%</b> من الحمل المرشَّح للصوديوم والبوتاسيوم والكلوريد بـ<b>نقل نشط</b>.',
-  'هذا الجزء هو مصدر التخفيف: يخرج الملح ويبقى الماء.'
- ]},
- {h:'Osmolality along the loop', li:[
-  'السائل القادم من النبيب القريب <b>متساوي التوتر</b>.',
-  'في النازل: يزداد التركيز تدريجياً حتى <b>1200 (وحتى 1400) mOsm/L</b> عند قمم الأهرام.',
-  'في الصاعد: يصبح أولاً متساوي التوتر ثم <b>منخفض التوتر</b> (hypotonic).'
- ]}
-], pearls:['نازل: ماء يخرج (20%).','صاعد رقيق: NaCl سلبياً + يوريا تدخل.','صاعد سميك: 25% Na/K/Cl نشطاً، لا ماء.']},
-
-{id:'physio3', t:'Countercurrent mechanism', en:'Countercurrent mechanism', blocks:[
- {h:'Definition and function', li:[
-  'نظام يجري فيه الداخل موازياً وعكس اتجاه الخارج وبقرب منه.',
-  'وظيفته: <b>إنشاء</b> فرط أسمولالية النسيج البيني للنخاع و<b>الحفاظ</b> عليها، وهي الأساس لتركيز البول في القناة الجامعة.'
- ]},
- {h:'The two components', li:[
-  '<b>حلقة هنلي في النيفرونات المجاورة للنخاع = مضاعف التيار المعاكس</b> <span class="en">(multiplier)</span>: تُنشئ تدرّجاً يصل إلى 1200–1400 mOsm/L عند القمة.',
-  '<b>Vasa recta = مبادل التيار المعاكس</b> <span class="en">(exchanger)</span>: يحافظ على التدرّج.'
- ]},
- {h:'Causes of medullary hyperosmolality (4)', li:[
-  '1) <b>النقل النشط</b> للصوديوم مع البوتاسيوم والكلوريد من الصاعد السميك — <b>الأهم</b>.',
-  '2) الامتصاص <b>السلبي</b> لكلوريد الصوديوم من الصاعد الرقيق.',
-  '3) النقل النشط للأيونات من القنوات الجامعة إلى النسيج البيني.',
-  '4) الانتشار الميسّر <b>لليوريا</b> من القناة الجامعة النخاعية الداخلية إلى النسيج البيني.'
- ]}
-], pearls:['الحلقة تُنشئ، vasa recta تحافظ.','الأهم في التدرّج: النقل النشط في الصاعد السميك.','4 أسباب تُحفظ بالترتيب.']},
-
-{id:'physio4', t:'Vasa recta', en:'Vasa recta', blocks:[
- {h:'Description', li:[
-  'شعيرات حول أنبوبية <b>على شكل U</b> ترافق الحلقة الطويلة.',
-  'اتجاه الدم فيها <b>معاكس</b> لاتجاه سريان الرشيح داخل الحلقة، ولهذا تعمل كمبادل تيار معاكس.'
- ]},
- {h:'Mechanism', li:[
-  'في النازل: يكتسب الدم <b>صوديوم وكلوريد</b> ويفقد بعض الماء ← يصبح فرط أسمولي.',
-  'عند قاع الحلقة: أسمولية البلازما <b>تساوي</b> أسمولية النسيج البيني (~1200).',
-  'في الصاعد: ينتشر الملح <b>خارجاً</b> للنسيج البيني ويعود الماء للوعاء.'
- ]},
- {h:'Why the gradient is preserved', li:[
-  'لأن التبادل سلبي، والتدفق <b>قليل وبطيء</b>: تُحتجز المواد المذابة في النخاع بإعادة دوران مستمرة، ويُطرد الماء الزائد.',
-  'زيادة التدفق بشدة <b>تغسل</b> المواد المذابة ← فقد القدرة على التركيز.'
- ]}
-], pearls:['قاع الحلقة = 1200 mOsm/L.','تدفق قليل وبطيء = احتجاز المذاب.','تدفق سريع = washout.']},
-
-{id:'physio5', t:'Early distal tubule', en:'Early distal tubule', blocks:[
- {h:'Properties', li:[
-  'يشبه الصاعد السميك في خواصه.',
-  'يُعاد امتصاص <b>5%</b> من الصوديوم والكلوريد والبوتاسيوم بـ<b>نقل نشط أولي</b>.',
-  'استمرار امتصاص المذاب مع عدم نفاذية الماء ← السائل يصبح <b>أكثر انخفاضاً في التوتر</b>.'
- ]},
- {h:'Why it is called the diluting segment', li:[
-  'لأنه يخفّف السائل الأنبوبي: يخرج الملح ويبقى الماء.',
-  'هو <b>آخر</b> محطة تخفيف قبل القناة الجامعة.'
- ]},
- {h:'Hydrogen secretion', li:[
-  'يفرز H+ بـ<b>نقل نشط ثانوي</b> كما في النبيب القريب.'
- ]}
-], pearls:['5% من Na/Cl/K.','diluting segment = ملح يخرج وماء يبقى.']},
-
-{id:'physio6', t:'Late distal & cortical collecting duct', en:'Late distal & cortical collecting duct', blocks:[
- {h:'The two cell types', li:[
-  '<b>الخلايا الرئيسية</b> <span class="en">(principal)</span>: تعيد امتصاص الصوديوم وتفرز البوتاسيوم، تحت تحكم <b>الألدوستيرون</b>.',
-  'خطوات إفراز البوتاسيوم: مضخة <b>Na-K ATPase</b> قاعدية تحفظ بوتاسيوم داخلي عالٍ ← ثم <b>انتشار</b> البوتاسيوم من الداخل لللمعة عبر الغشاء القمي.',
-  '<b>الخلايا البينية</b> <span class="en">(intercalated)</span>: تفرز الهيدروجين وتعيد امتصاص <b>البيكربونات والبوتاسيوم</b> بـ<b>نقل نشط أولي</b> عبر <b>H-ATPase</b>.'
- ]},
- {h:'Water and urea', li:[
-  'الماء: لا يُعاد امتصاصه إلا <b>بوجود ADH</b>؛ وبدونه الجزءان غير نفّاذين للماء.',
-  'الغشاء الأنبوبي في الجزئين <b>غير نفّاذ لليوريا تماماً</b>.'
- ]},
- {h:'Why it matters', li:[
-  'هنا يُضبط البوتاسيوم والحمض-القاعدة النهائي.',
-  'الألدوستيرون يعمل على الخلايا الرئيسية في القناة القشرية.'
- ]}
-], pearls:['Principal: Na داخل، K خارج، ألدوستيرون.','Intercalated: H+ بـH-ATPase + بيكربونات وبوتاسيوم داخل.','بدون ADH: لا ماء.']},
-
-{id:'physio7', t:'Medullary collecting duct & urea', en:'Medullary collecting duct & urea', blocks:[
- {h:'The four functions', li:[
-  'آخر موقع لمعالجة البول.',
-  '1) إعادة امتصاص الماء بدرجة عالية في وجود <b>ADH</b>.',
-  '2) إفراز الهيدروجين كما في القناة القشرية.',
-  '3) إعادة امتصاص الصوديوم بـ<b>نقل نشط أولي</b>.',
-  '4) إعادة امتصاص <b>اليوريا</b>: نفّاذة لليوريا ولها <b>ناقلات خاصة</b> تنقلها للنسيج البيني.'
- ]},
- {h:'How urea leaves', li:[
-  'إعادة امتصاص الماء تحت ADH ترفع تركيز اليوريا في القناة ← تنتشر خارجاً للنسيج البيني.',
-  'ADH أيضاً <b>ينشّط</b> أحد ناقلات اليوريا.',
-  'زيادة أسمولالية النخاع ← قدرة أعلى على التركيز.'
- ]},
- {h:'Recycling', li:[
-  'بعض اليوريا ينتشر من النسيج البيني إلى <b>الصاعد</b> في الحلقة، فيعود للنظام الأنبوبي.',
-  'النتيجة: منع <b>غسل</b> اليوريا من النخاع والحفاظ على التدرّج.'
- ]}
-], pearls:['القناة النخاعية: ADH + Na نشط + يوريا بناقلات.','إعادة التدوير تمنع washout اليوريا.']},
-
-{id:'physio8', t:'Concentration & dilution', en:'Concentration & dilution', blocks:[
- {h:'Two conditions for concentrating urine', li:[
-  '1) مستوى عالٍ من <b>ADH</b>.',
-  '2) <b>فرط أسمولالية</b> النسيج البيني للنخاع (من مضاعف التيار المعاكس) لتوفير التدرّج الأسموزي.',
-  'الماء يخرج بالأسموزية للنخاع ويُحمل بالـvasa recta للدم.'
- ]},
- {h:'Diluting the urine', li:[
-  'يحدث عند زيادة شرب الماء ← <b>نقص إفراز ADH</b>.',
-  'بدون ADH: النبيبات البعيدة والقنوات الجامعة القشرية والخارجية <b>غير نفّاذة للماء</b>، والأسمولية تنخفض نحو <b>100 mOsm/L</b>.',
-  'القناة النخاعية تمتص NaCl نشطاً ونفاذيتها للماء واليوريا <b>قليلة</b>.',
-  'البول النهائي: <b>50–150 mOsm/L</b> وحجمه قد يصل إلى <b>10% من GFR اليومي</b>.'
- ]},
- {h:'Two disease states', li:[
-  '<b>Nephrogenic diabetes insipidus</b>: ADH طبيعي لكن الكلية لا تستجيب ← بول كثير مخفّف.',
-  '<b>الفشل الكلوي المزمن</b>: تلف النخاع ونقص فرط الأسمولالية ← ضعف التركيز وبول مخفّف كثير.'
- ]}
-], pearls:['تركيز = ADH عالٍ + نخاع فرط أسمولي.','تخفيف: 50–150 mOsm/L حتى 10% من GFR.','Nephrogenic DI: ADH طبيعي ولا استجابة.']},
-
-{id:'physio9', t:'Regulation of reabsorption', en:'Regulation of reabsorption', blocks:[
- {h:'Glomerulotubular balance', li:[
-  'قدرة الأنابيب على زيادة الامتصاص عند زيادة الحمل الأنبوبي (زيادة GFR أو التدفق).',
-  '<b>آلية داخلية</b>، وأبرزها في <b>النبيب القريب</b>.',
-  'أهميتها: منع تحميل الأجزاء البعيدة فوق طاقتها، وتخفيف أثر تغيّرات GFR على البول.',
-  'الآلية: زيادة GFR ← ضغط أسموزي أعلى يخرج مع الصادر ← ضغط أسموزي أعلى في الشعيرات حول الأنبوبية ← امتصاص أكثر.'
- ]},
- {h:'Hormones', li:[
-  '<b>الألدوستيرون</b>: يزيد امتصاص الصوديوم وإفراز البوتاسيوم في الخلايا الرئيسية للقناة القشرية، بتنبيه Na-K ATPase وزيادة نفاذية الصوديوم القمية.',
-  '<b>أنجيوتنسين II</b>: <b>أقوى هرمون ممسك للصوديوم</b> بثلاث آليات: تنبيه الألدوستيرون، تقليص الشريان الصادر (يقلل الضغط الهيدروستاتيكي ويرفع الأسموزي في الشعيرات)، وتنبيه مباشر لإعادة امتصاص الصوديوم في كل الأجزاء.',
-  '<b>ADH</b>: V2 ← نقل AQP-2 للغشاء القمي بالالتقام الخلوي، وAQP-3 و AQP-4 قاعدياً لخروج الماء.',
-  '<b>ANP</b>: يثبّط امتصاص الصوديوم والماء مباشرة (خصوصاً القناة الجامعة) ويثبّط الرينين؛ يرتفع في فشل القلب.',
-  '<b>PTH</b>: يزيد امتصاص الكالسيوم (البعيد والحلقة)، ويثبّط إعادة امتصاص الفوسفات في النبيب القريب، وينشّط امتصاص المغنيسيوم في الحلقة.'
- ]},
- {h:'Sympathetic', li:[
-  'تنبيه <b>خفيف</b>: زيادة الرينين ← أنجيوتنسين II ← زيادة الامتصاص.',
-  'تنبيه <b>شديد</b>: تقليص الشرايين ← نقص GFR ← نقص إخراج الصوديوم والماء.'
- ]}
-], pearls:['GTB داخلية وبارزة في PCT.','Ang II أقوى ممسك للصوديوم.','ADH: AQP2 قمي، AQP3/4 قاعدي.','PTH: Ca أعلى، فوسفات أقل.']}
-];
+const NOTES_PHYSIO = [];
 
 const MCQ_PHYSIO_AR = [
 Q('physio1',1,'الحمل الأنبوبي لمادة = ',
@@ -1194,43 +1032,7 @@ const PHYSIO_CONCEPTS = [
   {id:"ph.sympathetic",t:"physio9",n:"Sympathetic control"}
 ];
 
-const EN_PHYSIO = [
-  {"id": "ph.load.1", "t": "physio1", "c": "ph.load", "src": "Physiology, PCT reabsorption", "page": null, "q": "The tubular load of a substance equals:", "o": ["GFR multiplied by its plasma concentration", "Urine volume multiplied by urine concentration", "Renal plasma flow multiplied by urine concentration", "GFR divided by plasma concentration"], "a": 0, "e": "Tubular load is the amount filtered each minute: GFR times plasma concentration.", "why": ["Correct: GFR x plasma concentration.", "That is the excretion rate.", "This mixes two compartments.", "Load is a product, not a division."], "diff": "medium", "shape": "formula", "cog": "apply", "fam": "formula confusion", "sweep": false},
-  {"id": "ph.glucose.3", "t": "physio1", "c": "ph.glucose", "src": "Physiology, PCT reabsorption", "page": null, "q": "A diabetic patient has a plasma glucose of 250 mg/dL. What do you expect?", "o": ["No glucose in the urine", "Reduced urine output", "Filtration stops", "Glucose in the urine with osmotic polyuria"], "a": 3, "e": "250 mg/dL is above the threshold of 180, so filtered glucose escapes and drags water with it.", "why": ["Above threshold, so glucose appears.", "Osmotic diuresis raises output.", "Filtration continues.", "Correct: glycosuria with osmotic diuresis."], "diff": "medium", "shape": "clinical vignette", "cog": "apply", "fam": "threshold application", "sweep": false},
-  {"id": "ph.hsecretion.1", "t": "physio1", "c": "ph.hsecretion", "src": "Physiology, PCT reabsorption", "page": null, "q": "How is hydrogen secreted in the proximal tubule?", "o": ["Secondary active counter-transport", "Simple diffusion", "Primary active transport by H-ATPase", "Phagocytosis"], "a": 0, "e": "In the proximal tubule hydrogen leaves by secondary active counter-transport coupled to sodium.", "why": ["Correct: secondary active counter-transport.", "Not simple diffusion.", "H-ATPase belongs to the intercalated cells.", "Phagocytosis is not a route for hydrogen."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "transport type", "sweep": false},
-  {"id": "ph.thinAsc.1", "t": "physio2", "c": "ph.thinAsc", "src": "Physiology, Loop of Henle", "page": null, "q": "How is the thin ascending limb with respect to water?", "o": ["Highly permeable", "Permeable only with ADH", "Completely impermeable", "Permeable only with aldosterone"], "a": 2, "e": "The thin ascending limb is impermeable to water, which lets salt removal dilute the fluid.", "why": ["Permeability belongs to the descending limb.", "ADH acts on the collecting duct.", "Correct: impermeable.", "Aldosterone acts on sodium."], "diff": "easy", "shape": "direct recall", "cog": "remember", "fam": "segment permeability", "sweep": false},
-  {"id": "ph.looposm.1", "t": "physio2", "c": "ph.looposm", "src": "Physiology, Loop of Henle", "page": null, "q": "During maximal concentration, what is the osmolality at the tip of the loop?", "o": ["1200-1400 mOsm/L", "300 mOsm/L", "600 mOsm/L", "50 mOsm/L"], "a": 0, "e": "At the tip the fluid reaches 1200 and up to 1400 mOsm/L.", "why": ["Correct: 1200-1400.", "300 is plasma osmolality.", "600 is halfway.", "50 is dilute urine."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "osmolality values", "sweep": false},
-  {"id": "ph.ccm.1", "t": "physio3", "c": "ph.ccm", "src": "Physiology, Countercurrent mechanism", "page": null, "q": "The loop of Henle works as a:", "o": ["Countercurrent exchanger", "Sodium pump only", "Countercurrent multiplier", "Filter"], "a": 2, "e": "The loop is the multiplier; the vasa recta is the exchanger.", "why": ["The exchanger is the vasa recta.", "It does more than pump sodium.", "Correct: multiplier.", "Filtration is in the corpuscle."], "diff": "easy", "shape": "definition", "cog": "understand", "fam": "multiplier versus exchanger", "sweep": false},
-  {"id": "ph.gradient.2", "t": "physio3", "c": "ph.gradient", "src": "Physiology, Countercurrent mechanism", "page": null, "q": "Which is NOT a cause of medullary hyperosmolarity?", "o": ["Glucose secretion in the collecting duct", "Active transport in the thick ascending limb", "Passive NaCl reabsorption in the thin ascending limb", "Facilitated diffusion of urea"], "a": 0, "e": "Glucose plays no part in the medullary gradient; the other three are the described causes.", "why": ["Correct: glucose is not part of it.", "This is the main cause.", "Passive salt reabsorption contributes.", "Urea diffusion contributes."], "diff": "medium", "shape": "negative stem", "cog": "understand", "fam": "mechanism attribution", "sweep": false},
-  {"id": "ph.vasaDesc.1", "t": "physio4", "c": "ph.vasaDesc", "src": "Physiology, Vasa recta", "page": null, "q": "What is the plasma osmolality at the bottom of the vasa recta?", "o": ["300 mOsm/L", "1200 mOsm/L", "600 mOsm/L", "50 mOsm/L"], "a": 1, "e": "At the bottom the vessel equilibrates with the interstitium at about 1200 mOsm/L.", "why": ["300 is the cortical value.", "Correct: about 1200.", "600 is halfway down.", "50 is dilute urine."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "osmolality values", "sweep": false},
-  {"id": "ph.vasaWash.1", "t": "physio4", "c": "ph.vasaWash", "src": "Physiology, Vasa recta", "page": null, "q": "As blood ascends the vasa recta, it:", "o": ["Gains salt and loses water", "Exchanges nothing", "Loses salt and gains water", "Loses both salt and water"], "a": 2, "e": "On the way up the vessel gives salt back and takes water in, which preserves the gradient.", "why": ["That is the descending direction.", "Exchange is continuous.", "Correct: loses salt, gains water.", "Water enters rather than leaves."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "direction confusion", "sweep": false},
-  {"id": "ph.vasaWash.2", "t": "physio4", "c": "ph.vasaWash", "src": "Physiology, Vasa recta", "page": null, "q": "A large increase in vasa recta blood flow would:", "o": ["Increase concentration", "Have no effect", "Increase urea only", "Wash out solute and reduce concentration"], "a": 3, "e": "High flow washes solute out of the medulla and destroys the gradient.", "why": ["More flow dilutes.", "Flow directly affects the gradient.", "Urea is washed out, not increased.", "Correct: washout."], "diff": "medium", "shape": "mechanism", "cog": "apply", "fam": "washout", "sweep": false},
-  {"id": "ph.earlyDistal.1", "t": "physio5", "c": "ph.earlyDistal", "src": "Physiology, Early distal tubule", "page": null, "q": "What percentage of sodium is reabsorbed in the early distal tubule?", "o": ["5%", "1%", "25%", "65%"], "a": 0, "e": "The early distal tubule reabsorbs about 5% of sodium by primary active transport.", "why": ["Correct: about 5%.", "Too small.", "25% is the thick limb.", "65% is the proximal tubule."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "percentage swap", "sweep": false},
-  {"id": "ph.principal.1", "t": "physio6", "c": "ph.principal", "src": "Physiology, Late distal and cortical collecting duct", "page": null, "q": "What do principal cells of the cortical collecting duct do?", "o": ["Secrete hydrogen", "Reabsorb bicarbonate", "Reabsorb sodium and secrete potassium", "Secrete renin"], "a": 2, "e": "Principal cells reabsorb sodium and secrete potassium under aldosterone.", "why": ["Hydrogen is secreted by intercalated cells.", "Bicarbonate handling is intercalated.", "Correct: sodium in, potassium out.", "Renin comes from JG cells."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "cell function", "sweep": false},
-  {"id": "ph.intercalated.1", "t": "physio6", "c": "ph.intercalated", "src": "Physiology, Late distal and cortical collecting duct", "page": null, "q": "How do intercalated cells secrete hydrogen?", "o": ["By exchange with sodium", "By simple diffusion", "By aquaporin-2", "By H-ATPase, primary active transport"], "a": 3, "e": "Intercalated cells use H-ATPase, which is primary active transport.", "why": ["The proximal tubule uses sodium exchange.", "Not simple diffusion.", "Aquaporin-2 moves water.", "Correct: H-ATPase."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "transport type", "sweep": false},
-  {"id": "ph.waterPerm.1", "t": "physio6", "c": "ph.waterPerm", "src": "Physiology, Late distal and cortical collecting duct", "page": null, "q": "Without ADH, the late distal tubule and cortical collecting duct are:", "o": ["Impermeable to water", "Permeable to water", "Permeable to urea only", "Permeable to sodium only"], "a": 0, "e": "Water needs ADH here; without it the membrane stays impermeable to water.", "why": ["Correct: impermeable without ADH.", "Permeability requires ADH.", "Urea is handled further down.", "Sodium movement is separate."], "diff": "easy", "shape": "direct recall", "cog": "remember", "fam": "ADH dependence", "sweep": false},
-  {"id": "ph.waterPerm.2", "t": "physio6", "c": "ph.waterPerm", "src": "Physiology, Late distal and cortical collecting duct", "page": null, "q": "How permeable is this segment to urea?", "o": ["Highly permeable", "Completely impermeable", "Moderately permeable", "Permeable only with ADH"], "a": 1, "e": "This segment is impermeable to urea; urea transport happens in the medullary collecting duct.", "why": ["Not here.", "Correct: impermeable.", "Not here either.", "Urea transporters appear further down, under ADH."], "diff": "hard", "shape": "direct recall", "cog": "remember", "fam": "segment permeability", "sweep": false},
-  {"id": "ph.principal.2", "t": "physio6", "c": "ph.principal", "src": "Physiology, Late distal and cortical collecting duct", "page": null, "q": "A patient takes an aldosterone antagonist. What do you expect?", "o": ["Sodium retained and potassium lost", "More acid secretion", "More sodium excreted and potassium retained", "No change"], "a": 2, "e": "Blocking aldosterone reverses its action: sodium is lost and potassium is retained.", "why": ["That is the effect of aldosterone itself.", "Acid secretion is a separate cell type.", "Correct: sodium out, potassium retained.", "Blocking a hormone changes transport."], "diff": "medium", "shape": "clinical vignette", "cog": "apply", "fam": "hormone reversal", "sweep": false},
-  {"id": "ph.medCollect.1", "t": "physio7", "c": "ph.medCollect", "src": "Physiology, Medullary collecting duct", "page": null, "q": "Sodium reabsorption in the medullary collecting duct is by:", "o": ["Simple diffusion", "Exchange with potassium only", "Nothing; it does not occur", "Primary active transport"], "a": 3, "e": "Sodium is reabsorbed here by primary active transport.", "why": ["Not simple diffusion.", "Potassium exchange is not the whole story.", "It does occur.", "Correct: primary active transport."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "transport type", "sweep": false},
-  {"id": "ph.urea.1", "t": "physio7", "c": "ph.urea", "src": "Physiology, Medullary collecting duct", "page": null, "q": "Urea transporters in the medullary collecting duct are activated by:", "o": ["ADH", "Aldosterone", "PTH", "ANP"], "a": 0, "e": "ADH activates one of the urea transporters, which is what lets urea leave for the interstitium.", "why": ["Correct: ADH.", "Aldosterone acts on sodium.", "PTH acts on calcium and phosphate.", "ANP promotes sodium loss."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "hormone attribution", "sweep": false},
-  {"id": "ph.urea.3", "t": "physio7", "c": "ph.urea", "src": "Physiology, Medullary collecting duct", "page": null, "q": "If urea could not leave the medullary collecting duct:", "o": ["Concentration would improve", "GFR would rise", "Medullary osmolality and concentrating ability would fall", "Potassium secretion would rise"], "a": 2, "e": "Urea carries a large share of the gradient, so blocking its exit weakens concentration.", "why": ["Losing urea weakens concentration.", "GFR is unaffected.", "Correct: the gradient falls.", "Potassium is unrelated here."], "diff": "medium", "shape": "mechanism", "cog": "apply", "fam": "consequence reasoning", "sweep": false},
-  {"id": "ph.concentrate.1", "t": "physio8", "c": "ph.concentrate", "src": "Physiology, Concentration and dilution", "page": null, "q": "What two conditions are needed to concentrate the urine?", "o": ["Low ADH and a hyperosmolar medulla", "High ANP and an iso-osmolar medulla", "High aldosterone alone", "High ADH and a hyperosmolar medulla"], "a": 3, "e": "Both are needed: ADH to make the duct permeable, and a hyperosmolar medulla to draw the water.", "why": ["Low ADH produces dilute urine.", "ANP promotes sodium loss.", "Aldosterone alone does not concentrate urine.", "Correct: both conditions."], "diff": "easy", "shape": "direct recall", "cog": "understand", "fam": "condition pairing", "sweep": false},
-  {"id": "ph.dilute.1", "t": "physio8", "c": "ph.dilute", "src": "Physiology, Concentration and dilution", "page": null, "q": "At maximal dilution, urine osmolality is:", "o": ["50-150 mOsm/L", "300 mOsm/L", "600 mOsm/L", "1200 mOsm/L"], "a": 0, "e": "Maximal dilution reaches 50-150 mOsm/L, with a volume up to 10% of daily GFR.", "why": ["Correct: 50-150.", "300 is plasma.", "600 is an intermediate value.", "1200 is concentrated urine."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "osmolality values", "sweep": false},
-  {"id": "ph.dilute.2", "t": "physio8", "c": "ph.dilute", "src": "Physiology, Concentration and dilution", "page": null, "q": "A patient drinks four litres of water quickly. What do you expect?", "o": ["ADH rises and concentrated urine is passed", "No change", "Aldosterone rises", "ADH falls and a large volume of dilute urine is passed"], "a": 3, "e": "Diluting the plasma switches off ADH, so the collecting duct stays impermeable and water is lost.", "why": ["Water loading lowers ADH.", "There is a clear change.", "Aldosterone responds to sodium and volume.", "Correct: ADH falls, dilute diuresis."], "diff": "medium", "shape": "clinical vignette", "cog": "apply", "fam": "ADH regulation", "sweep": false},
-  {"id": "ph.gtb.1", "t": "physio9", "c": "ph.gtb", "src": "Physiology, Regulation of reabsorption", "page": null, "q": "Glomerulotubular balance is:", "o": ["An intrinsic mechanism, most prominent in the proximal tubule", "A hormonal mechanism in the collecting duct", "A neural mechanism in the loop", "A mechanism confined to the glomerulus"], "a": 0, "e": "It is intrinsic: as the filtered load rises, the proximal tubule reabsorbs proportionally more.", "why": ["Correct: intrinsic, proximal.", "Hormonal control is separate.", "It is not neural.", "It acts on the tubule."], "diff": "medium", "shape": "definition", "cog": "understand", "fam": "mechanism type", "sweep": false},
-  {"id": "ph.hormones.1", "t": "physio9", "c": "ph.hormones", "src": "Physiology, Regulation of reabsorption", "page": null, "q": "Which is the strongest sodium-retaining hormone?", "o": ["Aldosterone", "Angiotensin II", "ADH", "ANP"], "a": 1, "e": "Angiotensin II retains sodium by three mechanisms, which makes it the strongest of the four.", "why": ["Aldosterone is one of its downstream effects.", "Correct: angiotensin II.", "ADH acts on water.", "ANP promotes sodium loss."], "diff": "medium", "shape": "direct recall", "cog": "understand", "fam": "hormone ranking", "sweep": false},
-  {"id": "ph.hormones.2", "t": "physio9", "c": "ph.hormones", "src": "Physiology, Regulation of reabsorption", "page": null, "q": "Which is NOT a way angiotensin II retains sodium?", "o": ["Stimulating aldosterone", "Constricting the efferent arteriole", "Inhibiting renin", "Directly stimulating tubular reabsorption"], "a": 2, "e": "Angiotensin II stimulates renin release rather than inhibiting it; the other three are its sodium-retaining actions.", "why": ["It does stimulate aldosterone.", "Efferent constriction is one of its actions.", "Correct: it stimulates renin.", "Direct tubular stimulation is one too."], "diff": "hard", "shape": "negative stem", "cog": "understand", "fam": "mechanism attribution", "sweep": false},
-  {"id": "ph.hormones.4", "t": "physio9", "c": "ph.hormones", "src": "Physiology, Regulation of reabsorption", "page": null, "q": "What is the effect of PTH on phosphate?", "o": ["It inhibits phosphate reabsorption in the PCT", "It increases phosphate reabsorption in the PCT", "It has no effect", "It increases phosphate secretion in the loop"], "a": 0, "e": "PTH inhibits phosphate reabsorption in the proximal tubule and stimulates calcium and magnesium reabsorption.", "why": ["Correct: it inhibits it.", "PTH lowers phosphate reabsorption.", "PTH clearly acts on phosphate.", "The action is proximal and inhibitory."], "diff": "medium", "shape": "direct recall", "cog": "remember", "fam": "hormone action", "sweep": false},
-  {"id": "ph.earlyDistal.frac", "t": "physio5", "c": "ph.earlyDistal", "src": "Physiology, Early distal tubule", "page": 53, "q": "About what fraction of the filtered sodium is reabsorbed in the early distal tubule?", "o": ["About 5%", "About 20%", "About 25%", "About 10%"], "a": 0, "e": "القناة الملتوية البعيدة المبكرة بتعيد امتصاص حوالي 5% من الصوديوم والكلور والبوتاسيوم بنقل نشط أولي، وده أقل من 25% في الجزء السميك الصاعد و20% ماء في الجزء الرقيق الهابط.", "why": ["الصح: 5%.", "20% هو نصيب الماء في الجزء الرقيق الهابط.", "25% هو نصيب الجزء السميك الصاعد.", "10% مش قيمة واردة في المصدر."], "diff": "easy", "shape": "direct recall", "cog": "remember", "fam": "numbers", "sweep": false},
-  {"id": "ph.earlyDistal.hsite", "t": "physio5", "c": "ph.earlyDistal", "src": "Physiology, Early distal tubule", "page": 53, "q": "Besides the proximal tubule, which segment secretes hydrogen by secondary active transport?", "o": ["Thin descending limb", "Thin ascending limb", "Early distal tubule", "Medullary collecting duct"], "a": 2, "e": "المصدر بيقول إن القناة البعيدة المبكرة بتفرز H+ بنقل ثانوي نشط زي القناة القريبة، أما الخلايا الرائقة في القناة الجامعة فبتفرزه بنقل نشط أولي بمضخة H-ATPase.", "why": ["الجزء الرقيق الهابط مالوش دور في إفراز H+.", "الجزء الرقيق الصاعد بيمر فيه الملح سلبياً مش بيفرز H+.", "الصح.", "القناة الجامعة بتفرز H+ بنقل نشط أولي مش ثانوي."], "diff": "medium", "shape": "site comparison", "cog": "understand", "fam": "acid secretion", "sweep": false},
-  {"id": "ph.earlyDistal.dilute", "t": "physio5", "c": "ph.earlyDistal", "src": "Physiology, Early distal tubule", "page": 53, "q": "Because it keeps reabsorbing solute while staying impermeable to water, the early distal tubule:", "o": ["Concentrates the tubular fluid", "Leaves osmolarity unchanged", "Adds urea to the fluid", "Dilutes the fluid further"], "a": 3, "e": "مع استمرار سحب المذابات والماء مش بيرجع، توتر السائل بيقل أكتر فبيبقى هيبو-توني، وعشان كده الجزء ده بيتسمى diluting segment.", "why": ["التركيز بيحصل في القناة الجامعة بـ ADH مش هنا.", "التوتر بيتغير فعلاً للأسفل.", "اليوريا مش بتضاف هنا.", "الصح: السائل بيزيد تخفيفاً."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "dilution", "sweep": false},
-  {"id": "ph.gap.1", "t": "physio2", "c": "ph.thinDesc", "src": "Physiology, pages 49-57", "page": 50, "q": "Compared with the thin descending segment, the thick ascending limb is:", "o": ["Water impermeable, salt active", "Water permeable, salt transporting", "Water impermeable, salt impermeable", "Water permeable, urea permeable"], "a": 0, "e": "الجزء الهابط نفاذ للماء وقليل النفاذية للمذابات، والجزء السميك الصاعد غير نفاذ للماء وبيسحب صوديوم وبوتاسيوم وكلور بنقل نشط.", "why": ["الصح.", "الهابط هو النفاذ للماء مش الصاعد.", "الصاعد بيسحب الملح بنقل نشط.", "الوصف ده للجزء الرقيق الهابط."], "diff": "medium", "shape": "", "cog": "understand", "fam": "", "sweep": false},
-  {"id": "ph.gap.2", "t": "physio3", "c": "ph.gradient", "src": "Physiology, pages 49-57", "page": 51, "q": "The most important cause of medullary hyperosmolarity is active transport of:", "o": ["Urea from the collecting duct", "Water from the descending limb", "Sodium, potassium and chloride", "Glucose from the proximal tubule"], "a": 2, "e": "أهم سبب هو النقل النشط للصوديوم والنقل المشترك للبوتاسيوم والكلور من الجزء السميك الصاعد للفراغ البيني النخاعي.", "why": ["اليوريا سبب رابع وأقل أهمية.", "الماء مش بيبني التوتر.", "الصح.", "الجلوكوز مش من أسباب التوتر."], "diff": "medium", "shape": "", "cog": "understand", "fam": "", "sweep": false},
-  {"id": "ph.gap.3", "t": "physio8", "c": "ph.disease", "src": "Physiology, pages 49-57", "page": 55, "q": "In nephrogenic diabetes insipidus the defect lies in the:", "o": ["Hypothalamic synthesis of ADH", "Renal response to ADH", "Posterior pituitary release", "Thirst centre in the brain"], "a": 1, "e": "مستوى الـ ADH طبيعي لكن الكلية مش بتستجيب له، فبيطلع بول مخفف بكميات كبيرة.", "why": ["المشكلة مش في التصنيع.", "الصح.", "الإفراز طبيعي في الحالة دي.", "مركز العطش مش سبب الحالة."], "diff": "medium", "shape": "", "cog": "understand", "fam": "", "sweep": false},
-  {"id": "ph.gap.4", "t": "physio8", "c": "ph.disease", "src": "Physiology, pages 49-57", "page": 55, "q": "Chronic renal failure impairs urine concentration mainly by damaging the:", "o": ["Glomerular basement membrane", "Proximal tubule brush border", "Renal pelvis and ureter", "Renal medulla"], "a": 3, "e": "الفشل المزمن بيدمّر النخاع فيقل التوتر النخاعي وقدرة التركيز بتضعف، وبيطلع بول كبير مخفف.", "why": ["الغشاء مش موقع التوتر النخاعي.", "الفرشاة في القناة القريبة.", "الحوض والحالب مش مسؤولين عن التركيز.", "الصح."], "diff": "medium", "shape": "", "cog": "understand", "fam": "", "sweep": false},
-  {"id": "ph.gap.5", "t": "physio9", "c": "ph.hormones", "src": "Physiology, pages 49-57", "page": 57, "q": "ADH increases water permeability in the late distal tubule and the:", "o": ["Collecting duct", "Proximal convoluted tubule", "Thin descending limb", "Thick ascending limb"], "a": 0, "e": "ADH بيزود نفاذية الماء في القناة البعيدة المتأخرة والقنوات الجامعة، ودي مواقع الامتصاص الاختياري.", "why": ["الصح.", "القناة القريبة امتصاصها إجباري.", "الهابط نفاذ للماء من غير ADH.", "الصاعد غير نفاذ للماء أصلاً."], "diff": "medium", "shape": "", "cog": "remember", "fam": "", "sweep": false},
-  {"id": "ph.gap.6", "t": "physio9", "c": "ph.sympathetic", "src": "Physiology, pages 49-57", "page": 57, "q": "Mild sympathetic stimulation increases sodium reabsorption by raising:", "o": ["Antidiuretic hormone release", "Atrial natriuretic peptide", "Renin secretion", "Potassium excretion"], "a": 2, "e": "التنبيه الخفيف بيزود إفراز الرينين فيتكوّن أنجيوتنسين II ويزيد امتصاص الصوديوم والماء.", "why": ["الـ ADH مش المذكور في التنبيه الخفيف.", "الـ ANP بيقلل الامتصاص.", "الصح.", "البوتاسيوم مش الميكانيزم هنا."], "diff": "medium", "shape": "", "cog": "remember", "fam": "", "sweep": false}
-];
+const EN_PHYSIO = [];
 
 const DIFF_NUM_P = {easy:1, medium:2, hard:3};
 const MCQ_PHYSIO = EN_PHYSIO.map(function(x){
@@ -2225,10 +2027,6 @@ const SEC = {
     {n:"Lower tract", en:"Ureter, bladder, urothelium", ids:["histo12"]}
   ],
   physio: [
-    {n:"Tubular handling", en:"Reabsorption and tubular load", ids:["physio1"]},
-    {n:"Loop and countercurrent", en:"Loop of Henle, countercurrent, vasa recta", ids:["physio2","physio3","physio4"]},
-    {n:"Distal nephron", en:"Early and late distal, collecting ducts", ids:["physio5","physio6","physio7"]},
-    {n:"Concentration and control", en:"Dilution, concentration, regulation", ids:["physio8","physio9"]},
     {n:"Tubular Transport · pp. 49–57", en:"65 items · 45/45 concepts", ids:["physioTT"]}
   ],
   patho: [
