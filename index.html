@@ -1980,8 +1980,8 @@ const BOOKS = [
 /* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
-  supabaseUrl: "https://rdmzjpnema.supabase.co",   /* مشروع Abdullah */
-  supabaseAnon: "",              /* ← الـ anon public key من Project Settings → API */
+  supabaseUrl: "https://rdmzjpnemahwkupvzfco.supabase.co",   /* مشروع Abdullah */
+  supabaseAnon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkbXpqcG5lbWFod2t1cHZ6ZmNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY1MTgsImV4cCI6MjExMzg2MjUxOH0.-ISw6nKtKSXzThdc-g1rT8Iczd-pZMoJK4BzjnBbHBU",   /* anon public key */
   siteName: "Mind Palace",
   version: "1.0"
 };
@@ -2056,10 +2056,18 @@ function sbHashSession(){
   return true;
 }
 function sbAnswered(x){ return x ? Object.keys(x.seenQ||{}).length : -1; }
+let SB_TABLES = null;   /* null = not checked, false = the SQL has not been run yet */
+async function sbProbe(){
+  const s = sbSession(); if(!s || !s.access_token) return SB_TABLES;
+  try{ await SB.get("/rest/v1/states?select=user_id&limit=1", s.access_token); SB_TABLES = true; }
+  catch(e){ SB_TABLES = false; }
+  return SB_TABLES;
+}
 async function sbSyncDown(){
   const s = sbSession(); if(!s || !s.access_token) return;
   let rows = [];
-  try{ rows = await SB.get("/rest/v1/states?select=data,updated_at", s.access_token) || []; }catch(e){ return; }
+  try{ rows = await SB.get("/rest/v1/states?select=data,updated_at", s.access_token) || []; SB_TABLES = true; }
+  catch(e){ SB_TABLES = false; return; }
   const remote = rows[0] && rows[0].data;
   const raw = localStorage.getItem(stateKey());
   const local = raw ? JSON.parse(raw) : null;
@@ -2077,7 +2085,9 @@ function sbPush(now){
   if(!s || !u || !u.sub) return;
   const row = [{user_id: u.sub, data: JSON.parse(JSON.stringify(S)), updated_at: new Date().toISOString()}];
   const send = function(){
-    SB.post("/rest/v1/states?on_conflict=user_id", row, s.access_token, {"Prefer":"resolution=merge-duplicates"}).catch(function(){});
+    SB.post("/rest/v1/states?on_conflict=user_id", row, s.access_token, {"Prefer":"resolution=merge-duplicates"}).catch(function(e){
+      if(e && /PGRST205|Could not find the table|relation .* does not exist/i.test(String(e.message))) SB_TABLES = false;
+    });
   };
   if(now){ send(); } else { clearTimeout(sbTimer); sbTimer = setTimeout(send, 1200); }
 }
@@ -3146,6 +3156,7 @@ function openAuth(){
   const h = ['<h3 style="font-size:17px">'+ic("user")+' Accounts</h3>'];
   if(signed){
     h.push('<div class="card tight mt"><div style="font-weight:700;font-size:14px" dir="ltr">'+esc(u.email)+'</div><div class="mut" style="font-size:12.5px">Progress saves to this account, so it follows you to another device.</div></div>');
+    if(SB_TABLES === false) h.push('<div class="disc mt">Signed in, but the progress table is not created in the project yet, so answers are still saved on this device. Run the setup SQL and this line goes away.</div>');
     h.push('<button class="btn wide mt" onclick="signOut()">Sign out</button>');
     h.push('<button class="btn wide mt" onclick="closeModal()">Keep studying</button>');
   } else if(!on){
@@ -3180,7 +3191,9 @@ async function authSubmit(){
     } else {
       await sbSignIn(e, p);
     }
-    closeModal(); paintChips(); go("home"); toast("Welcome — progress now follows this account");
+    const tables = await sbProbe();
+    closeModal(); paintChips(); go("home");
+    toast(tables === false ? "Signed in — progress table missing, saving on this device for now" : "Welcome — progress now follows this account");
   }catch(err){ toast(err && err.message ? err.message : "Sign-in failed"); }
 }
 async function authMagic(){
