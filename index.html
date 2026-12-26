@@ -2966,12 +2966,12 @@ function savedAgo(){
 function reloadState(){ S = loadState(); S.user = storedUser(); }
 
 /* ---------- data ---------- */
-const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NOTES_PATHO, micro:NOTES_MICRO};
-const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO};
+const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NOTES_PATHO, micro:NOTES_MICRO, pharm:NOTES_PHARM};
+const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO, pharm:MCQ_PHARM};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
 Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q,i){ q.s = s; q.id = s+"-"+i; }); });
 var ALLQ = [];
-function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro'].forEach(function(sid){ ALLQ = ALLQ.concat(BANK[sid]||[]); }); }
+function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro','pharm'].forEach(function(sid){ ALLQ = ALLQ.concat(BANK[sid]||[]); }); }
 const TOPICS = {}; const TOPICLIST = [];
 Object.keys(NOTES).forEach(function(s){ NOTES[s].forEach(function(t){ const o = Object.assign({s:s}, t); TOPICS[t.id] = o; TOPICLIST.push(o); }); });
 CARDS.forEach(function(c,i){ c.id = "c"+i; });
@@ -3362,6 +3362,9 @@ function openTopic(tid){
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+esc(t.en||"")+'</div></div></div>');
   h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">اختبرني ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كروت ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">اقرأ الأسئلة</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل المدرّس</button></div>');
   h.push('<div class="card">');
+  if(!(t.blocks||[]).length && !(t.pearls||[]).length){
+    h.push('<div class="mut" style="font-size:14.5px;line-height:1.7">الملف ده أسئلة بس: مفيش ملخص مكتوب ليه. اضغط «اختبرني» تبدأ الأسئلة، وكل سؤال معاه شرحه.</div>');
+  }
   (t.blocks||[]).forEach(function(b){
     h.push('<div class="block"><h4>'+b.h+'</h4><ul>');
     (b.li||[]).forEach(function(x){ h.push('<li>'+x+'</li>'); });
@@ -3518,7 +3521,7 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("check","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':'')+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("check","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':''))+esc(q.e||"")+whyHtml+'</div>');
     h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
