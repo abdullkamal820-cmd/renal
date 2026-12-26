@@ -2172,14 +2172,14 @@ function weakestTopic(){
 
 /* ---------- subjects & notes ---------- */
 function renderSubjects(){
-  const h = ['<div class="sechead"><h3>Subjects &amp; files</h3><span class="mut2" style="font-size:12px">'+TOPICLIST.length+' ملف</span></div>'];
+  const h = ['<div class="sechead"><h3>Subjects &amp; files</h3><span class="mut2 ltr" style="font-size:12px">'+TOPICLIST.length+' files</span></div>'];
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
     h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr">'+s.en+' · '+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div></div>');
     h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.acc+'% صح</div></div></div>');
   });
-  h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">بنك الأسئلة الكامل</div><div class="mut" style="font-size:12.5px">'+ALLQ.length+' سؤال بشرح لكل إجابة</div></div><button class="btn primary sm" onclick="go(\'quiz\')">افتح</button></div></div>');
+  h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">Full question bank</div><div class="mut ltr" style="font-size:12.5px">'+ALLQ.length+' questions · explanation under every one</div></div><button class="btn primary sm" onclick="go(\'quiz\')">Open</button></div></div>');
   $("view-subjects").innerHTML = h.join("");
 }
 function openSubject(sid){
