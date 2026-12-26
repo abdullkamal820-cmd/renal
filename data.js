@@ -1422,7 +1422,7 @@ const NOTES_PATHO = [
 ], pearls:['EM: subepithelial humps.','IF: granular IgG + C3.','95% أطفال يشفون؛ الأهلة تعني تقدّماً سريعاً.']}
 ];
 
-const MCQ_PATHO = [
+const MCQ_PATHO_AR = [
 Q('patho1',1,'مرض الحوض والكؤوس يُصنّف:',
  ['كأمراض كبيبية','كفئة pelvi-caliceal مستقلة','كأمراض أنبوبية بينية','كأورام مثانة'],1,'فئة مستقلة في تصنيف أمراض الكلية.'),
 Q('patho1',1,'ترتيب الطبقات من الخارج للداخل:',
@@ -1534,6 +1534,107 @@ C('patho10','الفرق الجوهري','نفروزي = بروتين ودهون�
 C('patho11','PSGN','group A، بعد 1–2 أسبوع، أطفال، diffuse >50%'),
 C('patho12','مجهر PSGN','LM مزدحمة، EM humps، IF حبيبي IgG+C3'),
 C('patho12','الأهلة','تكاثر بريتواني ← RPGN')
+];
+
+/* ============================================================
+   PATHOLOGY · English stems and options.
+   Same questions, same order, same correct answers as the Arabic
+   bank in data/patho.js; explanations stay Arabic on purpose.
+   ============================================================ */
+const MCQ_PATHO = [
+Q('patho1',1,'Pelvi-caliceal disease is classified as:',
+ ['A glomerular disease','A separate pelvi-caliceal category','A tubulointerstitial disease','A bladder tumour'],1,'فئة مستقلة في تصنيف أمراض الكلية.'),
+Q('patho1',1,'Order of the kidney layers from outside in:',
+ ['Capsule → cortex → medulla','Cortex → capsule → medulla','Medulla → cortex → capsule','Capsule → medulla → cortex'],0,'والأهرام في اللب.'),
+Q('patho1',2,'The renal pyramids drain directly into:',
+ ['The renal pelvis','The minor calyces','The ureter','The collecting duct'],1,'كأس صغير ثم كبير ثم حوض.'),
+
+Q('patho2',1,'Order of the layers of the filtration barrier:',
+ ['Endothelium → GBM → podocytes','Podocytes → endothelium → GBM','GBM → endothelium → podocytes','Endothelium → podocytes → GBM'],0,'ثم فراغ بومان.'),
+Q('patho2',2,'Mesangial cell functions include:',
+ ['Support, growth factors and phagocytosis','Renin secretion','Ultrafiltration','Albumin secretion'],0,'ليست في الحاجز مباشرة.'),
+Q('patho2',2,'Blood enters the glomerulus through the:',
+ ['Afferent arteriole','Efferent arteriole','Arcuate artery','Interlobular artery'],0,'ويخرج عبر الصادر.'),
+
+Q('patho3',1,'Subepithelial immune deposits appear as:',
+ ['Humps','A continuous line','Fibrosis','Cystic spaces'],0,'Subepithelial humps على EM.'),
+Q('patho3',1,'Which test localises the deposit?',
+ ['Light microscopy','Electron microscopy','Immunofluorescence','Gross examination'],1,'EM يحدد الموقع.'),
+Q('patho3',2,'Subendothelial deposits provoke:',
+ ['A nephritic picture with inflammation','A pure nephrotic picture','Fibrosis without inflammation','Nothing'],0,'لأنه يلامس الدم والخلايا.'),
+Q('patho3',3,'A linear immunofluorescence pattern indicates:',
+ ['Goodpasture (anti-GBM)','PSGN','IgA nephropathy','Diabetes'],0,'Linear = anti-GBM.'),
+
+Q('patho4',1,'Which disease group carries the most exam marks?',
+ ['Glomerulonephritis','Tubulointerstitial','Pelvi-caliceal','Bladder'],0,'تحمل معظم الدرجات.'),
+Q('patho4',1,'The two commonest secondary causes of glomerulonephritis:',
+ ['Diabetes and SLE','Pregnancy and hypertension','Infection and fever','Stones and obstruction'],0,'Diabetes mellitus وSLE.'),
+Q('patho4',2,'Which statement about glomeruli is true?',
+ ['They regenerate after injury','They do not regenerate, and injury becomes fibrosis','They regenerate in children only','They regenerate with steroids'],1,'Fibrosis is permanent.'),
+Q('patho4',2,'Gross examination is most useful in:',
+ ['Tumours','Glomerulonephritis','Tubulointerstitial disease','Genetic disease'],0,'لأن العضو يُستأصل كاملاً.'),
+
+Q('patho5',1,'The biopsy used in medical renal disease is:',
+ ['Needle core','Wedge','Total nephrectomy','Swab'],0,'Needle core biopsy.'),
+Q('patho5',1,'Granular immunofluorescence means:',
+ ['Immune complexes','Anti-GBM','Fibrosis','Necrosis'],0,'نقاط متناثرة.'),
+Q('patho5',2,'Hypercellularity and fibrosis are assessed by:',
+ ['Light microscopy','Electron microscopy','Immunofluorescence','Genetics'],0,'LM.'),
+
+Q('patho6',1,'Which is NOT a feature of nephrotic syndrome?',
+ ['Heavy proteinuria','Hypoalbuminaemia','Hyperlipidaemia','Oliguria'],3,'قلة البول من المتلازمة النفريتية.'),
+Q('patho6',2,'The feature that separates nephrotic from cardiac oedema:',
+ ['Periorbital morning oedema','Peripheral oedema','Dyspnoea','Hypertension'],0,'Periorbital morning oedema.'),
+Q('patho6',2,'Lipid in the urine results from:',
+ ['The liver compensating with lipoprotein production','Tubular damage alone','Aldosterone deficiency','Increased ADH'],0,'فرع الكبد في الآلية.'),
+
+Q('patho7',1,'The first event in nephrotic oedema is:',
+ ['Barrier damage with albumin loss','Sodium retention','Increased ADH','Heart failure'],0,'ثم تتالى الباقي.'),
+Q('patho7',2,'Why does the oedema worsen rather than improve?',
+ ['Fluid retention feeds the oedema through RAAS','Albumin rises','Only the pressure falls','The kidney secretes water'],0,'حلقة مغلقة.'),
+Q('patho7',2,'The correct sequence is:',
+ ['Barrier → albumin → oncotic pressure → oedema → RAAS','RAAS → oedema → albumin → barrier','Albumin → barrier → RAAS → oedema','Oedema → barrier → albumin'],0,'المنطق المطلوب حفظه.'),
+
+Q('patho8',1,'Which is NOT a feature of nephritic syndrome?',
+ ['Haematuria','Hypertension','Oliguria','Hyperlipidaemia'],3,'فرط الدهون للنفروزي.'),
+Q('patho8',2,'Smoky urine points to:',
+ ['Nephritic syndrome','Nephrotic syndrome','A stone','Cystitis'],0,'التوقيع النفريتي.'),
+Q('patho8',2,'Oedema in nephritic syndrome is:',
+ ['Mild to moderate','Severe and generalised','Completely absent','Periorbital only'],0,'ليست العنصر المميز.'),
+
+Q('patho9',1,'Cast formation in nephritic syndrome leads to:',
+ ['Tubular obstruction and oliguria','Increased urine output','Spontaneous recovery','A fall in creatinine'],0,'Casts block tubules.'),
+Q('patho9',2,'Hypertension in nephritic syndrome results from:',
+ ['A fall in GFR with RAAS activation and salt and water retention','Increased ADH alone','Aldosterone deficiency','Liver damage'],0,'سلسلة الضغط.'),
+Q('patho9',3,'Which sequence is correct?',
+ ['Capillary injury → leak → casts → obstruction → uraemia','Uraemia → obstruction → leak','Casts → injury → uraemia','Leak → uraemia → casts'],0,'سلسلة الأنبوب.'),
+
+Q('patho10',1,'In nephrotic syndrome, blood pressure is usually:',
+ ['Normal','Always raised','Low','Variable without meaning'],0,'الضغط المرتفع من النفريتي.'),
+Q('patho10',1,'In nephritic syndrome, renal function is first:',
+ ['Normal','Injured, with uraemia','Fully preserved','Not measured'],1,'يوريميا مبكرة.'),
+Q('patho10',2,'Which feature separates nephrotic from nephritic syndrome?',
+ ['Lipid in the urine','Skin colour','Fever','White cell count'],0,'فرط الدهون ودهون البول للنفروزي.'),
+
+Q('patho11',1,'PSGN follows infection with:',
+ ['Streptococcus group A','Staphylococcus aureus','E. coli','Klebsiella'],0,'بيتا-هيموليتيك مجموعة A.'),
+Q('patho11',1,'The interval between infection and PSGN symptoms is:',
+ ['Hours','1–2 weeks','One month','Three months'],1,'1–2 أسبوع.'),
+Q('patho11',2,'"Diffuse" in PSGN means:',
+ ['More than 50% of glomeruli','The whole glomerulus','A single glomerulus','The whole cortex'],0,'وGlobal = الكبيبة كلها.'),
+Q('patho11',2,'Which deposit attracts inflammatory cells?',
+ ['Subendothelial','Subepithelial','Intramembranous','Mesangial only'],0,'الملامسة للدم تُثير الخلايا.'),
+
+Q('patho12',1,'Subepithelial humps are seen with:',
+ ['Electron microscopy','Light microscopy','The naked eye','Radiography'],0,'EM فقط.'),
+Q('patho12',1,'The immunofluorescence pattern in PSGN is:',
+ ['Granular IgG and C3','Linear IgG','Negative','IgA only'],0,'Starry-sky granular.'),
+Q('patho12',2,'Red cell casts in the tubules mean:',
+ ['A glomerular source of bleeding','Bladder infection','A stone','A tumour'],0,'RBC casts = glomerular.'),
+Q('patho12',3,'Crescents form from:',
+ ['Proliferation of parietal cells and monocytes','Glomerular fibrosis','Lipid deposition','Bacterial proliferation'],0,'وضغط على الكبيبة ← RPGN.'),
+Q('patho12',3,'Recovery rate in children with PSGN:',
+ ['50%','70%','95%','100%'],2,'95% يشفون.')
 ];
 
 const NOTES_MICRO = [
@@ -1707,7 +1808,7 @@ const NOTES_MICRO = [
 ], pearls:['كل ميكروب = شكل + طبق + اختبار + مرض.','الجدول يُحفظ كصفوف لا كفقرات.']}
 ];
 
-const MCQ_MICRO = [
+const MCQ_MICRO_AR = [
 Q('micro1',1,'الحد الأدنى للبكتيريوريا المعتبرة:',
  ['10^3 CFU/ml','10^4 CFU/ml','10^5 CFU/ml','10^6 CFU/ml'],2,'100,000 CFU/ml.'),
 Q('micro1',1,'البيلة الصديدية تُعرَّف بـ:',
@@ -1829,6 +1930,116 @@ C('micro8','Enterococcus','bile esculin أسود، 6.5% NaCl، VRE'),
 C('micro9','Proteus','swarming، قاع أسود H2S، urease، حصوات'),
 C('micro10','Pseudomonas','oxidase+، فاكهية، 42°C، pyocyanin، exotoxin A'),
 C('micro10','Acinetobacter','غير متحرك، oxidase−، 44°C، منفسة')
+];
+
+/* ============================================================
+   MICROBIOLOGY · English stems and options.
+   Same questions, same order, same correct answers as the Arabic
+   bank in data/micro.js; explanations stay Arabic on purpose.
+   ============================================================ */
+const MCQ_MICRO = [
+Q('micro1',1,'The minimum significant bacteriuria is:',
+ ['10^3 CFU/ml','10^4 CFU/ml','10^5 CFU/ml','10^6 CFU/ml'],2,'100,000 CFU/ml.'),
+Q('micro1',1,'Pyuria is defined as:',
+ ['5 cells/HPF','10 cells/HPF','20 cells/HPF','50 cells/HPF'],1,'10 خلايا أو أكثر.'),
+Q('micro1',2,'When is a count of 10,000 significant?',
+ ['If the organism is Gram-negative','If it is a single Gram-positive species','Only in catheterised patients','Only in pregnancy'],1,'Gram-positive single type.'),
+Q('micro1',2,'The usual route of urinary infection is:',
+ ['Ascending','Haematogenous','Lymphatic','Direct spread'],0,'Ascending from faecal flora.'),
+Q('micro1',3,'Urine with bacteria but no pus cells means:',
+ ['Confirmed infection','A picture distinct from pyuria without growth','Confirmed tuberculosis','A stone'],1,'الاثنان صورتان مختلفتان.'),
+
+Q('micro2',1,'The most important hospital factor in urinary infection is:',
+ ['Catheterisation','Intercourse','Pregnancy','Travel'],0,'CAUTI.'),
+Q('micro2',1,'The best specimen for culture is:',
+ ['First morning urine','Midstream clean catch','Urine from a bag','Urine after catheterisation'],1,'Midstream clean catch.'),
+Q('micro2',2,'If transport is delayed, the specimen is kept at:',
+ ['37°C','4°C','-20°C','Room temperature'],1,'أو تُزرع خلال ساعة.'),
+Q('micro2',2,'A count below 10,000/ml usually means:',
+ ['Severe infection','Contamination','Tuberculosis','A stone'],1,'Contamination.'),
+
+Q('micro3',1,'Which is NOT a cause of sterile pyuria?',
+ ['Tuberculosis','Previous antibiotics','Chlamydia','E. coli'],3,'E. coli ينمو على الأطباق العادية.'),
+Q('micro3',1,'Urinary tuberculosis is diagnosed with:',
+ ['Three early-morning urine samples','One random sample','Blood only','A throat swab'],0,'صبغة ZN ثم Lowenstein-Jensen.'),
+Q('micro3',2,'The culture medium for tuberculosis is:',
+ ['MacConkey','Lowenstein-Jensen','EMB','Bile esculin'],1,'نمو بطيء.'),
+Q('micro3',2,'Pus in the urine with a negative culture: the most important diagnosis to exclude is:',
+ ['Urinary tuberculosis','A small stone','Cystitis','Diabetes'],0,'Sterile pyuria + TB.'),
+
+Q('micro4',1,'Which case counts as a complicated urinary infection?',
+ ['A young non-pregnant woman','A man with a urinary infection','Simple cystitis','Recurrent lower infection in a healthy young woman'],1,'الذكور = complicated.'),
+Q('micro4',1,'An essential part of treating a catheter infection is:',
+ ['Increasing the antibiotic','Removing the catheter','Washing out the bladder','Changing the bag only'],1,'بدون الإزالة تعود العدوى.'),
+Q('micro4',2,'The three treatment categories in the lecture are:',
+ ['Simple, complicated, pyelonephritis','Mild, moderate, severe','Oral, intravenous, intramuscular','Short, long, prophylactic'],0,'ثلاث صور سريرية.'),
+
+Q('micro5',1,'The share of E. coli in urinary infection is:',
+ ['10–20%','30–40%','60–90%','95–99%'],2,'60–90%.'),
+Q('micro5',1,'The antigen on which laboratory groups are based is:',
+ ['O','K','H','P'],0,'Somatic antigen.'),
+Q('micro5',2,'The E. coli strain linked to neonatal meningitis is:',
+ ['K1','O157:H7','H7','P pili'],0,'K1 capsule.'),
+Q('micro5',2,'Which is NOT a virulence factor of E. coli?',
+ ['Pili','Hemolysin','K capsule','Renin'],3,'الرينين ليس من الميكروب.'),
+
+Q('micro6',1,'E. coli on EMB gives:',
+ ['A green metallic sheen','A black colour','A lemon-yellow colour','A blue-green colour'],0,'Green metallic sheen.'),
+Q('micro6',1,'The IMViC result in E. coli is:',
+ ['+ + − −','− − + +','+ − + −','− + − +'],0,'Indole وMR موجبان، VP وCitrate سالبان.'),
+Q('micro6',2,'The two negative tests in E. coli are:',
+ ['VP and citrate','Indole and MR','Oxidase and catalase','Urease and nitrate'],0,'لا تخلط بينهما وبين Indole.'),
+Q('micro6',2,'E. coli with respect to urease is:',
+ ['Positive','Negative','Positive in urine only','Variable'],1,'ولهذا لا تسبب struvite.'),
+Q('micro6',3,'Which test separates E. coli from Pseudomonas?',
+ ['Oxidase','Indole','Lactose','TSI'],0,'Pseudomonas oxidase موجب، وE. coli سالب.'),
+
+Q('micro7',1,'S. saprophyticus is separated from S. epidermidis by:',
+ ['Novobiocin resistance','Coagulase test','Urease test','Gram colour'],0,'الاثنان coagulase negative وurease positive.'),
+Q('micro7',1,'S. saprophyticus is associated with:',
+ ['A healthy young woman after intercourse','A urinary catheter','A prosthetic valve','A ventilator'],0,'Community UTI في الشابات.'),
+Q('micro7',2,'S. epidermidis is associated with:',
+ ['Catheters and prosthetic valves','Intercourse','Pregnancy','Travel'],0,'Biofilm على الأجهزة.'),
+Q('micro7',2,'The colony colour of S. saprophyticus is:',
+ ['Lemon yellow','White','Blue-green','Black'],0,'Lemon yellow.'),
+
+Q('micro8',1,'Enterococcus grows in:',
+ ['6.5% NaCl','42°C only','Anaerobic conditions only','A salt-free medium'],0,'ومع bile esculin يعطي لوناً أسود.'),
+Q('micro8',1,'Enterococcus on bile esculin gives:',
+ ['Black','Pink','Green','Transparent'],0,'Bile esculin hydrolysis.'),
+Q('micro8',2,'VRE is treated with:',
+ ['Linezolid or daptomycin','Ampicillin','Ceftriaxone','Nitrofurantoin only'],0,'الدواءان المسمّيان في المحاضرة.'),
+Q('micro8',2,'Which statement about Enterococcus is true?',
+ ['A hospital organism linked to catheters','A community organism only','It does not cause urinary infection','A Gram-positive organism in chains'],0,'Hospital organism.'),
+
+Q('micro9',1,'Proteus is recognised on agar by:',
+ ['Swarming','A green sheen','A black colour on bile esculin','A fruity smell'],0,'حركة زاحفة.'),
+Q('micro9',1,'The black TSI butt in Proteus is caused by:',
+ ['H2S','Lactose','Urease','Nitrate'],0,'H2S.'),
+Q('micro9',2,'Proteus causes stones because it is:',
+ ['Urease positive, giving alkaline urine','Lactose fermenting','Toxin producing','Motile'],0,'Struvite stones.'),
+Q('micro9',3,'Weil-Felix antigens are mentioned with:',
+ ['Proteus','Pseudomonas','E. coli','Enterococcus'],0,'في المحاضرة.'),
+
+Q('micro10',1,'Pseudomonas aeruginosa is:',
+ ['Oxidase positive','Oxidase negative','Unable to grow at 42°C','Without pigments'],0,'Oxidase positive.'),
+Q('micro10',1,'The blue-green pigment of Pseudomonas is:',
+ ['Pyocyanin','Pyoverdin','Hemolysin','Exotoxin A'],0,'pyocyanin؛ pyoverdin أصفر-أخضر فلوري.'),
+Q('micro10',2,'TSI in Pseudomonas shows:',
+ ['A red butt and slant','A black butt','Yellow over yellow','Red over yellow'],0,'لا تخمّر السكريات.'),
+Q('micro10',2,'Acinetobacter is:',
+ ['Non-motile, oxidase negative, grows at 44°C','Motile and oxidase positive','A Gram-positive coccus','Unable to grow on plates'],0,'مرتبط بالمنفسة.'),
+Q('micro10',3,'A ventilated patient with a resistant urinary infection: the most likely organism is:',
+ ['Acinetobacter','S. saprophyticus','Streptococcus','Proteus'],0,'Ventilator-associated + hospital.'),
+
+Q('micro11',1,'Which organism gives a green metallic sheen on EMB?',
+ ['E. coli','Proteus','Pseudomonas','Enterococcus'],0,'EMB = E. coli.'),
+Q('micro11',1,'Which organism gives a black colour on bile esculin?',
+ ['Enterococcus','E. coli','Proteus','Acinetobacter'],0,'Group D.'),
+Q('micro11',2,'Which organism is linked to stones?',
+ ['Proteus','S. epidermidis','Acinetobacter','E. coli'],0,'Urease ← struvite.'),
+Q('micro11',2,'Which organism secretes exotoxin A?',
+ ['Pseudomonas aeruginosa','Proteus','Enterococcus','S. saprophyticus'],0,'سم في المحاضرة.')
 ];
 
 const SLIDES_ANAT=[
