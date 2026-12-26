@@ -931,7 +931,8 @@ const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NO
 const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
 Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q,i){ q.s = s; q.id = s+"-"+i; }); });
-const ALLQ = [].concat(BANK.anat, BANK.histo, BANK.physio, BANK.patho, BANK.micro);
+var ALLQ = [];
+function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro'].forEach(function(sid){ ALLQ = ALLQ.concat(BANK[sid]||[]); }); }
 const TOPICS = {}; const TOPICLIST = [];
 Object.keys(NOTES).forEach(function(s){ NOTES[s].forEach(function(t){ const o = Object.assign({s:s}, t); TOPICS[t.id] = o; TOPICLIST.push(o); }); });
 CARDS.forEach(function(c,i){ c.id = "c"+i; });
@@ -1187,6 +1188,7 @@ var BANK_HIDDEN = {patho:0, micro:0};
     BANK_HIDDEN[sid] = arr.length - keep.length;
     BANK[sid] = keep;
   });
+  rebuildAllQ();
 })();
 
 function subjectTile(s, st){
