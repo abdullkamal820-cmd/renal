@@ -1237,6 +1237,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 
 /* keep a page range on one line */
 .nw{white-space:nowrap}
+
+/* ---------- anatomy deck: group line, swipe hint ---------- */
+.fcgroup{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--teal);
+  text-transform:uppercase;margin-top:2px}
+.fchint{margin-top:10px;text-align:center;font-size:11.5px;color:var(--mut2);line-height:1.5}
+.flash{transition:transform .12s ease}
+.flash:active{transform:scale(.995)}
 </style>
 </head>
 <body>
@@ -2090,19 +2097,34 @@ function renderCards(){
   const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
   if(!c){ FC = null; renderCards(); return; }
   const h = [];
-  h.push('<div class="qhead"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
-  h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="flipCard()"><div class="inner">');
+  const tp = TOPICS[c.t] ? TOPICS[c.t].t : FC.title;
+  h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
+  h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="cardTap()" ontouchstart="swStart(event)" ontouchend="swEnd(event)"><div class="inner">');
   h.push('<div class="face"><div class="lb">سؤال</div><div class="q">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
   h.push('<div class="face back"><div class="lb">إجابة</div><div class="a">'+esc(c.b)+'</div></div>');
   h.push('</div></div>');
   if(FC.flipped){
     h.push('<div class="grid3 mt"><button class="btn" onclick="rate(0)">تاني</button><button class="btn" onclick="rate(1)">تمام</button><button class="btn primary" onclick="rate(2)">سهل</button></div>');
   } else {
-    h.push('<div class="row mt"><button class="btn wide primary" onclick="flipCard()">اعرض الإجابة</button></div>');
+    h.push('<div class="row mt"><button class="btn wide primary" onclick="cardTap()">اعرض الإجابة</button></div>');
   }
+  h.push('<div class="fchint">اضغط على الكارت يقلب · اسحب شمال لللي بعده · اسحب يمين تعيده</div>');
   box.innerHTML = h.join("");
 }
 function flipCard(){ FC.flipped = !FC.flipped; renderCards(); }
+let _swX = null, _swMoved = false;
+function cardTap(){ if(_swMoved){ _swMoved = false; return; } flipCard(); }
+function swStart(e){ try{ _swX = e.changedTouches[0].clientX; }catch(err){ _swX = null; } }
+function swEnd(e){
+  if(_swX === null) return;
+  let dx = 0;
+  try{ dx = e.changedTouches[0].clientX - _swX; }catch(err){ dx = 0; }
+  _swX = null;
+  if(Math.abs(dx) < 44 || !FC) return;
+  _swMoved = true;
+  if(!FC.flipped){ flipCard(); return; }
+  if(dx < 0) rate(1); else rate(0);
+}
 function rate(k){
   const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
   const day = 86400000;
