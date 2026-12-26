@@ -2220,7 +2220,7 @@ function renderQuiz(){
     h.push('<div class="sechead"><h3>اختار مادة</h3></div>');
     SUBJECTS.forEach(function(s){
       const st = subjStats(s.id);
-      h.push('<div class="subj" onclick="quizSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+s.icon+'</div>');
+      h.push('<div class="subj" onclick="quizSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
       h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+BANK[s.id].length+' سؤال · '+st.acc+'% صح</div></div><div class="mut2">›</div></div>');
     });
     h.push('<div class="sechead"><h3>اختار ملف (محاضرة)</h3></div>');
@@ -2340,7 +2340,7 @@ function renderCards(){
     h.push('<div class="sechead"><h3>بالمادة</h3></div>');
     SUBJECTS.forEach(function(s){
       const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
-      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+s.icon+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' كارد</div></div><div class="mut2">›</div></div>');
+      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' كارد</div></div><div class="mut2">›</div></div>');
     });
     box.innerHTML = h.join("");
     return;
