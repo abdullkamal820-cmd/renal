@@ -941,7 +941,7 @@ function qsByTopic(tid){ return ALLQ.filter(function(q){ return q.t === tid; });
 function cardsByTopic(tid){ return CARDS.filter(function(c){ return c.t === tid; }); }
 function subjStats(sid){
   const st = S.stats[sid] || {seen:0, correct:0};
-  const total = BANK[sid].length;
+  const total = (BANK[sid]||[]).length;
   return {seen:st.seen, correct:st.correct, total:total, pct: total? Math.round(st.seen/total*100):0, acc: st.seen? Math.round(st.correct/st.seen*100):0};
 }
 function mastery(){
