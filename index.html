@@ -1214,6 +1214,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .qhead .qmeta{flex-wrap:nowrap !important;min-width:0}
 .qhead .iconbtn{width:32px !important;height:32px !important}
 .qhead .tag{font-size:10px !important;padding:3px 8px !important}
+
+/* grid reads left to right in the source's own sequence */
+.pickgrid{direction:ltr}
+.pickcell{direction:rtl}
+.pickcell .pc-name{text-align:right}
+/* deliberate empty state, not a broken tile */
+.pickcell.empty{border-style:dashed;background:transparent;box-shadow:none;opacity:.72}
+.pickcell.empty .pc-name{color:var(--mut)}
+.pickcell.empty .pc-bar{display:none}
+.pickcell.empty .pc-sub{color:var(--mut2)}
+/* session: actions sit closer to the content */
+.qcard .qfoot{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1772,7 +1784,17 @@ function startPick(){
   startQuiz(ids, title, "practice");
 }
 function renderSubject(){
-  const sid = PICK.sid, s = SUB(sid), list = NOTES[sid] || [];
+  const sid = PICK.sid, s = SUB(sid);
+  let list = (NOTES[sid] || []).slice();
+  const sec = (typeof SEC !== "undefined" && SEC[sid]) ? SEC[sid] : null;
+  if(sec){
+    const order = [];
+    sec.forEach(function(g){ (g.ids||[]).forEach(function(id){ order.push(id); }); });
+    list.sort(function(a,b){
+      const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    });
+  }
   const all = BANK[sid] || [];
   const allSeen = all.filter(function(q){ return S.seenQ[q.id]; }).length;
   const h = [];
@@ -1893,9 +1915,9 @@ function renderQuiz(){
       const b = BANK[s.id] || [];
       const seen = b.filter(function(q){ return S.seenQ[q.id]; }).length;
       const pct = b.length ? Math.round(seen / b.length * 100) : 0;
-      h.push('<div class="pickcell" onclick="openSubject(\''+s.id+'\')">');
+      h.push('<div class="pickcell'+(b.length ? '' : ' empty')+'" onclick="openSubject(\''+s.id+'\')">');
       h.push('<div class="pc-name">'+esc(s.name)+'</div>');
-      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' questions' : 'coming soon')+'</div>');
+      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' questions' : 'questions coming')+'</div>');
       h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
       h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+b.length+'</span></div>');
       h.push('</div>');
