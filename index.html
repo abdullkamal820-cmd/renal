@@ -52,12 +52,12 @@ small{font-size:12.5px}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:14px 0 12px;background:var(--paper);border-bottom:2px solid var(--ink)}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .logo{width:34px;height:34px;border-radius:2px;display:grid;place-items:center;font-weight:700;font-size:18px;
   font-family:var(--serif);background:var(--teal);color:#FBF7F1;border:1px solid var(--ink)}
-.brandtxt{min-width:0}
+.brandtxt{min-width:0;flex:1}
 .bt1{font-weight:700;font-size:15.5px;font-family:var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bt2{font-size:11px;color:var(--mut2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+.bt2{font-size:10px;color:var(--mut2);white-space:normal;line-height:1.3;letter-spacing:.2px}
 .topchips{display:flex;gap:6px;flex:0 0 auto}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:2px;background:var(--panel);
   border:1px solid var(--line2);font-size:12.5px;font-weight:700;font-family:var(--mono)}
@@ -244,7 +244,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .wrongitem .q{font-size:14px;font-weight:700;margin-bottom:4px}
 .wrongitem .a{font-size:12.8px;color:var(--teal)}
 .wrongitem .e{font-size:12.4px;color:var(--mut);margin-top:4px}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:start}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
 .disc{font-size:11px;color:var(--mut2);line-height:1.6}
 .seg{display:flex;background:var(--panel2);border:1px solid var(--line2);border-radius:2px;padding:2px;gap:2px}
 .seg button{flex:1;padding:7px;border:0;background:none;color:var(--mut);font-family:var(--sans);font-weight:700;
@@ -2145,7 +2145,7 @@ function renderHome(){
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr">'+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div>');
+    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr" dir="ltr">'+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div>');
     h.push('<div class="bar" style="margin-top:6px"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
     h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.seen+'/'+st.total+'</div></div></div>');
   });
@@ -2172,14 +2172,14 @@ function weakestTopic(){
 
 /* ---------- subjects & notes ---------- */
 function renderSubjects(){
-  const h = ['<div class="sechead"><h3>Subjects &amp; files</h3><span class="mut2 ltr" style="font-size:12px">'+TOPICLIST.length+' files</span></div>'];
+  const h = ['<div class="sechead"><h3>Subjects &amp; files</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+TOPICLIST.length+' files</span></div>'];
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr">'+s.en+' · '+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div></div>');
+    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr" dir="ltr">'+s.en+' · '+NOTES[s.id].length+' files · '+BANK[s.id].length+' Qs</div></div>');
     h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.acc+'% صح</div></div></div>');
   });
-  h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">Full question bank</div><div class="mut ltr" style="font-size:12.5px">'+ALLQ.length+' questions · explanation under every one</div></div><button class="btn primary sm" onclick="go(\'quiz\')">Open</button></div></div>');
+  h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">Full question bank</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+ALLQ.length+' questions · explanation under every one</div></div><button class="btn primary sm" onclick="go(\'quiz\')">Open</button></div></div>');
   $("view-subjects").innerHTML = h.join("");
 }
 function openSubject(sid){
@@ -2266,10 +2266,10 @@ function renderQuiz(){
   const box = $("view-quiz");
   if(!QZ){
     const h = [];
-    h.push('<div class="sechead"><h3>Question bank</h3><span class="mut2 ltr" style="font-size:12px">'+ALLQ.length+' questions</span></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Mock exam</div><div class="mut ltr" style="font-size:12.5px">25 questions · 20 minutes · graded at the end</div></div><button class="btn primary" onclick="startExam()">Start</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Random test</div><div class="mut ltr" style="font-size:12.5px">20 random questions · all subjects'+(S.best?' · best '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">Start</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Quick session</div><div class="mut ltr" style="font-size:12.5px">20 random questions · instant explanations</div></div><button class="btn" onclick="startDaily()">Start</button></div></div>');
+    h.push('<div class="sechead"><h3>Question bank</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+ALLQ.length+' questions</span></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Mock exam</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">25 questions · 20 minutes · graded at the end</div></div><button class="btn primary" onclick="startExam()">Start</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Random test</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">20 random questions · all subjects'+(S.best?' · best '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">Start</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Quick session</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">20 random questions · instant explanations</div></div><button class="btn" onclick="startDaily()">Start</button></div></div>');
     h.push('<div class="card mt"><div class="field" style="margin:0"><label>Search '+ALLQ.length+' questions</label><input type="text" id="qSearch" oninput="searchBank(this.value)" placeholder="Type a word or two..." autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
     if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Favorites</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' starred questions</div></div><button class="btn" onclick="startFav()">Start</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Past exams</div><div class="mut" style="font-size:12.5px">Section ready — waiting on your college papers.</div></div><span class="tag amb">قريباً</span></div></div>');
@@ -2277,7 +2277,7 @@ function renderQuiz(){
     SUBJECTS.forEach(function(s){
       const st = subjStats(s.id);
       h.push('<div class="subj" onclick="quizSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr">'+BANK[s.id].length+' questions · '+st.acc+'% correct</div></div><div class="mut2">›</div></div>');
+      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr" dir="ltr">'+BANK[s.id].length+' questions · '+st.acc+'% correct</div></div><div class="mut2">›</div></div>');
     });
     h.push('<div class="sechead"><h3>Choose a file</h3></div>');
     TOPICLIST.forEach(function(t){
@@ -2821,12 +2821,12 @@ function renderPractical(){
   const box = $("view-practical");
   const h = [];
   const nA = SLIDES_ANAT.length, nH = SLIDES.length, nD = DRILLS.length;
-  h.push('<div class="sechead"><h3>Practical</h3><span class="mut2 ltr" style="font-size:12px">'+(nA+nH)+' images · '+nD+' drills</span></div>');
+  h.push('<div class="sechead"><h3>Practical</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+(nA+nH)+' images · '+nD+' drills</span></div>');
   h.push('<div class="grid3 mb"><div class="stat"><div class="n">'+nA+'</div><div class="l">Anatomy plates</div></div><div class="stat"><div class="n">'+nH+'</div><div class="l">Histology slides</div></div><div class="stat"><div class="n">'+nD+'</div><div class="l">Pin drills</div></div></div>');
   if(nD){
     h.push('<div class="sechead"><h3>Pin identification</h3></div>');
     DRILLS.forEach(function(d){
-      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:700">'+esc(d.t)+'</div><div class="mut2 ltr" style="font-size:12px">'+d.pins+' pins · name each structure, then reveal</div></div><button class="btn primary sm" onclick="openDrill(\''+d.id+'\')">Start</button></div></div>');
+      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:700">'+esc(d.t)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+d.pins+' pins · name each structure, then reveal</div></div><button class="btn primary sm" onclick="openDrill(\''+d.id+'\')">Start</button></div></div>');
     });
   }
   h.push('<div class="sechead"><h3>Anatomy plates</h3><span class="mut2" style="font-size:12px">'+nA+'</span></div>');
