@@ -1226,6 +1226,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .pickcell.empty .pc-sub{color:var(--mut2)}
 /* session: actions sit closer to the content */
 .qcard .qfoot{margin-top:12px}
+
+/* the page line: where the explanation lives in the book */
+.expl-page{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.02em;
+  margin:-2px 0 8px;direction:ltr;text-align:right}
 </style>
 </head>
 <body>
@@ -1969,7 +1973,7 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("close","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("close","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':'')+esc(q.e||"")+whyHtml+'</div>');
     h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
