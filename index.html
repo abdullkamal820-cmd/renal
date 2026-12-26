@@ -2193,23 +2193,23 @@ function renderHome(){
   h.push('<p>'+(name? "كل المواد، أسئلتها، كاردز، وAI — في منصة واحدة." : "بنك أسئلة كامل لموديول الرينال: تشريح، هستو، فسيو، باثو، ميكرو — مع ملخصات وشرح لكل سؤال.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
   h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut" style="font-size:12.5px">'+pct+'% خلصت — كمّل وخلّي السلسلة تكبر</div>');
-  h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">جلسة النهاردة (20 سؤال)</button></div></div></div></div>');
+  h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">Start today\'s session (20 questions)</button></div></div></div></div>');
 
   h.push('<div class="grid3 mt">');
-  h.push('<div class="stat"><div class="n">'+m.seen+'<span class="mut2" style="font-size:12px">/'+m.total+'</span></div><div class="l">أسئلة حلّيتها</div></div>');
-  h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">نسبة صح</div></div>');
-  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
+  h.push('<div class="stat"><div class="n">'+m.seen+'<span class="mut2" style="font-size:12px">/'+m.total+'</span></div><div class="l">Questions solved</div></div>');
+  h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">Accuracy</div></div>');
+  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">Day streak</div></div>');
   h.push('</div>');
 
   h.push('<div class="sechead"><h3>Continue</h3></div>');
   if(lastTopic) h.push(qact("clock","Pick up where you left off","Last opened: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
   if(S.lastQ) h.push(qact("bolt","Back to last question","سؤال "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" — كمّل من نفس المكان", "resumeQuestion()"));
-  if(weak) h.push(qact("target","أضعف نقطة عندك", esc(weak.t)+" — "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
-  if(Object.keys(S.wrong).length) h.push(qact("repeat","راجع أخطائك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "startMistakes()"));
-  h.push(qact("bot","اسأل الـAI Tutor","شرح أي فكرة أو سؤال بضغطة", "go('ai')"));
-  h.push(qact("micro","الشرائح العملية", SLIDES.length+" صورة من الهاندأوت — اكبّرها وذاكرها", "go('practical')"));
-  h.push(qact("exam","امتحان تجريبي","25 سؤال · 20 دقيقة · نتيجة في الآخر", "startExam()"));
-  h.push(qact("timer","بومودورو 25 دقيقة","مؤقت مذاكرة مع راحة", "openPomodoro()"));
+  if(weak) h.push(qact("target","Your weakest spot", esc(weak.t)+" — "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
+  if(Object.keys(S.wrong).length) h.push(qact("repeat","Review mistakes", Object.keys(S.wrong).length+" questions to revisit", "startMistakes()"));
+  h.push(qact("bot","Ask the AI Tutor","Explain any idea or question", "go('ai')"));
+  h.push(qact("micro","Practical slides", (SLIDES.length+SLIDES_ANAT.length)+" images · plates, slides and pin drills", "go('practical')"));
+  h.push(qact("exam","Mock exam","25 questions · 20 minutes · result at the end", "startExam()"));
+  h.push(qact("timer","Pomodoro 25 min","Study timer with a break", "openPomodoro()"));
 
   h.push('<div class="sechead"><h3>ملفات ملخّصة + أسئلتها</h3><span class="link" onclick="go(\'subjects\')">كل الملفات</span></div>');
   h.push('<div class="hscroll">');
