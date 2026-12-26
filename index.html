@@ -63,7 +63,6 @@ small{font-size:12.5px}
   border:1px solid var(--line2);font-size:12.5px;font-weight:700;font-family:var(--mono)}
 .chip b{font-weight:700}
 .chip.fire{border-color:var(--clay);color:var(--clay);background:#FBF1EC}
-.chip.xp{border-color:var(--gold);color:var(--gold);background:#FBF5E9}
 
 /* ---------- generic ---------- */
 .card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:18px}
@@ -209,7 +208,7 @@ small{font-size:12.5px}
 /* ---------- forms / calc ---------- */
 .field{margin-bottom:11px}
 .field label{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-bottom:5px;letter-spacing:.2px}
-input[type=number],input[type=text],input[type=password],select{width:100%;padding:10px 12px;border-radius:2px;
+input[type=number],input[type=text],input[type=password],input[type=email],select{width:100%;padding:10px 12px;border-radius:2px;
   background:var(--paper2);border:1px solid var(--line2);color:var(--ink);font-family:var(--sans);font-size:15px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px #EAF3F0}
 .out{margin-top:10px;padding:14px;border-radius:var(--r2);background:#EAF3F0;border:1px solid #B9D3CB}
@@ -267,8 +266,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 [data-theme="dark"] .nav{background:var(--paper)}
 [data-theme="dark"] .logo{background:var(--teal);color:#101815;border-color:var(--ink)}
 [data-theme="dark"] .chip.fire{background:#2A1D18;color:var(--clay)}
-[data-theme="dark"] .chip.xp{background:#2A2418;color:var(--gold)}
-[data-theme="dark"] .qact .ic,[data-theme="dark"] .out,[data-theme="dark"] .msg.me,
+[data-theme="dark"] [data-theme="dark"] .qact .ic,[data-theme="dark"] .out,[data-theme="dark"] .msg.me,
 [data-theme="dark"] .face.back,[data-theme="dark"] .opt.correct,[data-theme="dark"] .expl{background:#1B2C27;border-color:#2F4A42}
 [data-theme="dark"] .tag,[data-theme="dark"] .tag.em,[data-theme="dark"] .tag.cy{background:#1B2C27;color:var(--teal);border-color:#2F4A42}
 [data-theme="dark"] .tag.rose,[data-theme="dark"] .opt.wrong,[data-theme="dark"] .expl.bad{background:#2A1D1B;border-color:#5A3630}
@@ -293,7 +291,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .navbtn.on .ic-svg{stroke:var(--teal)}
 .chip .ic-svg{width:13px;height:13px;display:inline-block;vertical-align:-2px}
 .chip.fire .ic-svg{stroke:var(--clay)}
-.chip.xp .ic-svg{stroke:var(--gold)}
 .qact .ic .ic-svg{width:19px;height:19px;stroke:var(--teal)}
 .subj .ic .ic-svg{width:21px;height:21px;stroke:var(--teal)}
 .bigicon .ic-svg{width:44px;height:44px;margin:0 auto;stroke:var(--teal)}
@@ -302,8 +299,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .view{animation:fadeUp .18s ease}
 .qstem{animation:fadeUp .18s ease}
-@keyframes xpPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-.chip.xp.bump{animation:xpPop .35s ease}
 .opt{transition:background .15s,border-color .15s,transform .08s}
 @media (prefers-reduced-motion: reduce){.view,.qstem{animation:none}}
 
@@ -1961,7 +1956,9 @@ const WRITTEN = [
 
 /* ===================== منصة الرينال — core ===================== */
 const CFG = {
-  googleClientId: "",            /* ← ضع Client ID هنا بعد إنشاء OAuth في Google Cloud */
+  googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
+  supabaseUrl: "",               /* ← رابط مشروع Supabase، مثال https://xxxx.supabase.co */
+  supabaseAnon: "",              /* ← الـ anon public key من Project Settings → API */
   siteName: "Mind Palace",
   version: "1.0"
 };
@@ -1980,7 +1977,95 @@ const DATASTORE = {
   setUser(u){ try{ localStorage.setItem("renalPlatform.user", JSON.stringify(u)); return true; }catch(e){ return false; } },
   clearUser(){ try{ localStorage.removeItem("renalPlatform.user"); }catch(e){} }
 };
-const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}};
+/* ------------------------------------------------------------------
+   Accounts + sync. Leave supabaseUrl / supabaseAnon empty and the app
+   stays a pure guest build on localStorage. Fill them in and the same
+   DATASTORE keys are backed by the student's own row in Postgres.
+   ------------------------------------------------------------------ */
+const SBSESSION = "renalPlatform.session";
+const SB = {
+  on(){ return !!(CFG.supabaseUrl && CFG.supabaseAnon && location.protocol !== "file:"); },
+  url(p){ return String(CFG.supabaseUrl).replace(/\/+$/,"") + p; },
+  headers(tok, extra){
+    const h = {"apikey": CFG.supabaseAnon, "Content-Type": "application/json"};
+    if(tok) h.Authorization = "Bearer " + tok;
+    if(extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+    return h;
+  },
+  async req(method, path, body, tok, extra){
+    const r = await fetch(SB.url(path), {method: method, headers: SB.headers(tok, extra), body: body ? JSON.stringify(body) : undefined});
+    let j = null; try{ j = await r.json(); }catch(e){}
+    if(!r.ok){ throw new Error((j && (j.error_description || j.msg || j.message || j.error)) || ("HTTP " + r.status)); }
+    return j;
+  },
+  post(p,b,t,x){ return SB.req("POST", p, b, t, x); },
+  get(p,t){ return SB.req("GET", p, null, t); }
+};
+function sbSession(){ try{ return JSON.parse(localStorage.getItem(SBSESSION) || "null"); }catch(e){ return null; } }
+function sbSetSession(s){ try{ s ? localStorage.setItem(SBSESSION, JSON.stringify(s)) : localStorage.removeItem(SBSESSION); }catch(e){} }
+function sbUserFrom(u){ return {sub:u.id, email:u.email, name:((u.user_metadata||{}).display_name) || (u.email||"").split("@")[0], guest:false, provider:"password"}; }
+
+/* the five auth calls the client makes */
+function sbSignUp(email, pass){ return SB.post("/auth/v1/signup", {email:email, password:pass}); }
+async function sbSignIn(email, pass){ const j = await SB.post("/auth/v1/token?grant_type=password", {email:email, password:pass}); await sbAdopt(j); return j; }
+function sbMagic(email){ return SB.post("/auth/v1/otp", {email:email, create_user:true}); }
+function sbSignOutCall(tok){ return SB.post("/auth/v1/logout", {}, tok); }
+async function sbRefresh(rt){ const j = await SB.post("/auth/v1/token?grant_type=refresh_token", {refresh_token:rt}); sbSetSession({access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now()+((j.expires_in||3600)*1000)}); return j; }
+
+async function sbAdopt(j){
+  sbSetSession({access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now()+((j.expires_in||3600)*1000)});
+  DATASTORE.setUser(sbUserFrom(j.user));
+  await sbSyncDown();
+}
+function sbHashSession(){
+  const h = String(location.hash||"").replace(/^#/,"");
+  if(h.indexOf("access_token=") < 0) return false;
+  const q = new URLSearchParams(h);
+  sbSetSession({access_token:q.get("access_token"), refresh_token:q.get("refresh_token")||"", expires_at: Date.now()+(parseInt(q.get("expires_in")||"3600",10)*1000)});
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+  return true;
+}
+function sbAnswered(x){ return x ? Object.keys(x.seenQ||{}).length : -1; }
+async function sbSyncDown(){
+  const s = sbSession(); if(!s || !s.access_token) return;
+  let rows = [];
+  try{ rows = await SB.get("/rest/v1/states?select=data,updated_at", s.access_token) || []; }catch(e){ return; }
+  const remote = rows[0] && rows[0].data;
+  const raw = localStorage.getItem(stateKey());
+  const local = raw ? JSON.parse(raw) : null;
+  if(remote && sbAnswered(remote) >= sbAnswered(local)){
+    try{ localStorage.setItem(stateKey(), JSON.stringify(remote)); }catch(e){}
+  } else {
+    sbPush(true);
+  }
+  reloadState();
+}
+let sbTimer = null;
+function sbPush(now){
+  if(!SB.on()) return;
+  const s = sbSession(); const u = storedUser();
+  if(!s || !u || !u.sub) return;
+  const row = [{user_id: u.sub, data: JSON.parse(JSON.stringify(S)), updated_at: new Date().toISOString()}];
+  const send = function(){
+    SB.post("/rest/v1/states?on_conflict=user_id", row, s.access_token, {"Prefer":"resolution=merge-duplicates"}).catch(function(){});
+  };
+  if(now){ send(); } else { clearTimeout(sbTimer); sbTimer = setTimeout(send, 1200); }
+}
+async function sbRestore(){
+  if(!SB.on()) return false;
+  const s = sbSession(); if(!s) return false;
+  try{
+    if(s.expires_at && Date.now() > s.expires_at - 60000 && s.refresh_token){ await sbRefresh(s.refresh_token); }
+    if(!storedUser() || !storedUser().sub){
+      const me = await SB.get("/auth/v1/user", s.access_token);
+      if(me && me.id) DATASTORE.setUser(sbUserFrom(me));
+    }
+    await sbSyncDown();
+    return true;
+  }catch(e){ sbSetSession(null); return false; }
+}
+
+const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}};
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
@@ -1990,7 +2075,7 @@ function loadState(){
   try{ const raw = DATASTORE.getState(stateKey()); return raw ? Object.assign({}, DEF, JSON.parse(raw)) : Object.assign({}, DEF); }
   catch(e){ return Object.assign({}, DEF); }
 }
-function save(){ DATASTORE.setState(stateKey(), JSON.stringify(S)); }
+function save(){ DATASTORE.setState(stateKey(), JSON.stringify(S)); sbPush(); }
 function reloadState(){ S = loadState(); S.user = storedUser(); }
 
 /* ---------- data ---------- */
@@ -2192,7 +2277,7 @@ function renderHome(){
   h.push('<div class="hero"><h1>'+(name? "Welcome back, "+esc(name) : "Study smarter")+'</h1>');
   h.push('<p>'+(name? "All your subjects, their questions, cards and the AI tutor, in one place." : "Every renal subject: anatomy, histology, physiology, pathology and microbiology, with summaries, questions and explanations.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
-  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">Goal for today</div><div class="mut" style="font-size:12.5px">'+pct+'% done · keep the streak alive');
+  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">Goal for today</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% done · keep the streak alive');
   h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">Start today\'s session (20 questions)</button></div></div></div></div>');
 
   h.push('<div class="grid3 mt">');
@@ -2894,26 +2979,64 @@ function startPomo(){
 }
 function stopPomo(){ if(POMO){ clearInterval(POMO); POMO = null; } }
 
-/* ===================== auth (Google Identity Services) ===================== */
+/* ===================== accounts (email + password, magic link) ===================== */
+let AUTHMODE = "in";
 function openAuth(){
-  const hosted = location.protocol !== "file:";
-  const h = ['<h3 style="font-size:17px">تسجيل الدخول</h3>'];
-  if(CFG.googleClientId && hosted){
-    h.push('<p class="mut" style="font-size:13px">ادخل بجوجل عشان تقدّمك يتربط بحسابك على الجهاز ده.</p><div id="gbtn" class="center mt"></div>');
+  const on = SB.on();
+  const u = storedUser();
+  const signed = !!(u && u.email);
+  const h = ['<h3 style="font-size:17px">'+ic("user")+' Accounts</h3>'];
+  if(signed){
+    h.push('<div class="card tight mt"><div style="font-weight:700;font-size:14px" dir="ltr">'+esc(u.email)+'</div><div class="mut" style="font-size:12.5px">Progress saves to this account, so it follows you to another device.</div></div>');
+    h.push('<button class="btn wide mt" onclick="signOut()">Sign out</button>');
+    h.push('<button class="btn wide mt" onclick="closeModal()">Keep studying</button>');
+  } else if(!on){
+    h.push('<p class="mut" style="font-size:13px">Accounts switch on when the Supabase project is connected. Until then the whole platform works as a guest and your progress is saved in this browser.</p>');
+    h.push('<div class="card tight mt"><div style="font-weight:700;font-size:13.5px">What is stored now</div><div class="mut" style="font-size:12.5px">Questions answered, flashcards, written answers, study time and achievements, in this browser only. No server receives anything.</div></div>');
+    h.push('<button class="btn primary wide mt" onclick="closeModal()">Continue as guest</button>');
   } else {
-    h.push('<p class="mut" style="font-size:13.5px">الدخول بجوجل بيتفعّل بعد نشر المنصة وربطها بـ Google OAuth. دلوقتي تقدر تستخدم المنصة كزائر وتقدّمك محفوظ على الجهاز.</p>');
-    h.push('<div class="card tight mt"><div style="font-weight:700;font-size:13.5px">إيه اللي بيتخزن؟</div><div class="mut" style="font-size:12.5px">تقدّمك (الأسئلة، الكاردز، النقاط) في متصفحك فقط. مفيش سيرفر بيستقبل بياناتك.</div></div>');
+    const inMode = AUTHMODE === "in";
+    h.push('<div class="seg mt"><button class="'+(inMode?"on":"")+'" onclick="authMode(\'in\')">Sign in</button><button class="'+(inMode?"":"on")+'" onclick="authMode(\'up\')">Create account</button></div>');
+    h.push('<div class="mt"><div class="mut2" style="font-size:12px;margin-bottom:4px">Email</div><input type="email" id="auEmail" dir="ltr" autocomplete="email" placeholder="you@example.com"></div>');
+    h.push('<div class="mt"><div class="mut2" style="font-size:12px;margin-bottom:4px">Password</div><input type="password" id="auPass" dir="ltr" autocomplete="'+(inMode?"current-password":"new-password")+'" placeholder="at least 6 characters"></div>');
+    h.push('<button class="btn primary wide mt" onclick="authSubmit()">'+(inMode?"Sign in":"Create account")+'</button>');
+    h.push('<button class="btn wide mt" onclick="authMagic()">Email me a sign-in link</button>');
+    h.push('<div class="mut2 ltr" dir="ltr" style="font-size:11.5px;margin-top:8px;text-align:right">No password needed: we email a link that signs you in.</div>');
+    if(CFG.googleClientId) h.push('<div id="gbtn" class="center mt"></div>');
+    h.push('<button class="btn wide mt" onclick="closeModal()">Continue as guest</button>');
   }
-  h.push('<button class="btn wide mt" onclick="closeModal()">استخدام كزائر</button>');
   openModal(h.join(""));
-  if(CFG.googleClientId && hosted) initGoogleButton();
+  if(on && !signed && CFG.googleClientId) initGoogleButton();
+}
+function authMode(m){ AUTHMODE = m; openAuth(); }
+async function authSubmit(){
+  const e = (($("auEmail")||{}).value || "").trim();
+  const p = (($("auPass")||{}).value || "");
+  if(e.indexOf("@") < 0){ toast("Enter a valid email"); return; }
+  if(p.length < 6){ toast("Password needs at least 6 characters"); return; }
+  try{
+    if(AUTHMODE === "up"){
+      const j = await sbSignUp(e, p);
+      if(!j || !j.access_token){ closeModal(); toast("Account created — confirm the email we sent, then sign in"); return; }
+      await sbAdopt(j);
+    } else {
+      await sbSignIn(e, p);
+    }
+    closeModal(); paintChips(); go("home"); toast("Welcome — progress now follows this account");
+  }catch(err){ toast(err && err.message ? err.message : "Sign-in failed"); }
+}
+async function authMagic(){
+  const e = (($("auEmail")||{}).value || "").trim();
+  if(e.indexOf("@") < 0){ toast("Type your email first"); return; }
+  try{ await sbMagic(e); toast("Link sent — open it on this device"); }
+  catch(err){ toast(err && err.message ? err.message : "Could not send the link"); }
 }
 function initGoogleButton(){
   if(!CFG.googleClientId || location.protocol === "file:") return;
   if(window.google && google.accounts && google.accounts.id){
     const el = $("gbtn"); if(!el) return;
     google.accounts.id.initialize({client_id: CFG.googleClientId, callback: onGoogle});
-    google.accounts.id.renderButton(el, {theme:(S.theme==='dark'?'filled_black':'outline'), size:"large", shape:"pill", text:"continue_with", locale:"ar"});
+    google.accounts.id.renderButton(el, {theme:(S.theme==='dark'?'filled_black':'outline'), size:"large", shape:"pill", text:"continue_with"});
     return;
   }
   if(!window._gis){
@@ -2927,15 +3050,17 @@ function initGoogleButton(){
 function onGoogle(res){
   try{
     const p = JSON.parse(decodeURIComponent(escape(atob(res.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))));
-    const user = {name:p.name, email:p.email, picture:p.picture, sub:p.sub};
-    localStorage.setItem("renalPlatform.user", JSON.stringify(user));
-    reloadState(); closeModal(); paintChips(); go("home");
-    toast("أهلاً "+((p.given_name)||p.name));
-  }catch(e){ toast("فشل تسجيل الدخول — جرّب تاني"); }
+    const user = {sub:p.sub, email:p.email, name:p.name, guest:false, provider:"google"};
+    DATASTORE.setUser(user); reloadState(); closeModal(); paintChips(); go("home");
+    toast("Welcome, "+((p.given_name)||p.name));
+  }catch(e){ toast("Google sign-in failed — try again"); }
 }
-function signOut(){
-  localStorage.removeItem("renalPlatform.user");
-  reloadState(); go("home"); toast("خرجت — تقدّمك محفوظ في ملف الزائر");
+async function signOut(){
+  const s = sbSession();
+  if(s && s.access_token){ try{ await sbSignOutCall(s.access_token); }catch(e){} }
+  sbSetSession(null);
+  DATASTORE.clearUser(); reloadState(); paintChips(); closeModal(); go("home");
+  toast("Signed out — this device is back on the guest profile");
 }
 
 /* ===================== init ===================== */
