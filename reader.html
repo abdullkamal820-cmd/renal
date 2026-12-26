@@ -48,8 +48,12 @@ body::after{content:"";display:none;opacity:0;
 </div>
 <script>
 var BOOKS = [
-  {id:"sttar", t:"Physiology · Sattar", s:"Physiology", f:"books/sttar-physiology.pdf", kind:"pdf"},
-  {id:"histo", t:"Histology · Sattar & Omar", s:"Histology", f:"books/histology-sattar-omar.pdf", kind:"pdf"}
+  {id:"physio", t:"Physiology · Sattar", s:"Physiology", f:"books/sttar-physiology.pdf", kind:"pdf"},
+  {id:"histo", t:"Histology · Sattar & Omar", s:"Histology", f:"books/histology-sattar-omar.pdf", kind:"pdf"},
+  {id:"anat", t:"Anatomy · Sattar", s:"Anatomy", f:"books/anatomy-sattar.pdf", kind:"pdf"},
+  {id:"micro", t:"Microbiology · Sattar & Omar", s:"Microbiology", f:"books/microbiology-sattar-omar.pdf", kind:"pdf"},
+  {id:"parasito", t:"Parasitology · Sattar & Omar", s:"Parasitology", f:"books/parasitology-sattar-omar.pdf", kind:"pdf"},
+  {id:"biochem", t:"Biochemistry · Sattar & Omar", s:"Biochemistry", f:"books/biochemistry-sattar-omar.pdf", kind:"pdf"}
 ];
 var POSKEY = "mp.readPos";
 function pos(){ try{ return JSON.parse(localStorage.getItem(POSKEY)||"{}"); }catch(e){ return {}; } }
