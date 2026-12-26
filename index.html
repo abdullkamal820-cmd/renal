@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="neo-b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1250,6 +1250,355 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .flash .q{font-size:18px;line-height:1.55;font-weight:600}
 .flash .a{font-size:15.5px;line-height:1.75}
 .flash .face{min-height:250px}
+
+
+/* ============================================================
+   Neumorphic skin — two variants, selected by a class on <html>.
+   .neo-a  cream paper ground, cream raised surfaces, teal accents
+   .neo-b  cool white ground, raised white surfaces, teal accents
+   Rule followed everywhere: depth on containers, text on a flat face.
+   ============================================================ */
+
+html.neo-a{
+  --n-bg:#E8DECD; --n-surface:#F6F0E4; --n-flat:#F6F0E4;
+  --n-light:#FFFDF7; --n-dark:rgba(122,103,78,.52); --n-dark-soft:rgba(122,103,78,.34);
+  --n-gloss:rgba(255,255,255,.92);
+  --mut2:#5F6D66; --mut:#4E5C56;
+}
+html.neo-b{
+  --n-bg:#E2E7F3; --n-surface:#F1F5FC; --n-flat:#F1F5FC;
+  --n-light:#FFFFFF; --n-dark:rgba(138,156,190,.60); --n-dark-soft:rgba(138,156,190,.40);
+  --n-gloss:rgba(255,255,255,.96);
+  --mut2:#5D6A79; --mut:#4C5966;
+}
+html.neo-a, html.neo-b{ --r:18px; --r2:14px; }
+
+html.neo-a body, html.neo-a .app{ background:var(--n-bg) !important; }
+html.neo-b body, html.neo-b .app{ background:var(--n-bg) !important; background-image:none !important; }
+html.neo-a body{ background-image:repeating-linear-gradient(to bottom,
+    transparent 0, transparent 31px,
+    rgba(138,121,97,.10) 31px, rgba(138,121,97,.10) 32px) !important; }
+html.neo-b body{ background-image:none !important; }
+
+/* ---------- shared surface recipe ---------- */
+html.neo-a .card, html.neo-b .card,
+html.neo-a .pickcell, html.neo-b .pickcell,
+html.neo-a .allq, html.neo-b .allq,
+html.neo-a .qcard, html.neo-b .qcard,
+html.neo-a .opt, html.neo-b .opt,
+html.neo-a .pickbar, html.neo-b .pickbar,
+html.neo-a .btn, html.neo-b .btn,
+html.neo-a .nav, html.neo-b .nav,
+html.neo-a .qmap .qn, html.neo-b .qmap .qn,
+html.neo-a .chip, html.neo-b .chip,
+html.neo-a .topbar, html.neo-b .topbar,
+html.neo-a .qhead .iconbtn, html.neo-b .qhead .iconbtn{
+  border:0 !important;
+  background:var(--n-surface) !important;
+  box-shadow:-6px -6px 14px var(--n-light), 8px 10px 22px var(--n-dark-soft),
+             inset 0 2px 0 var(--n-gloss) !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 46%) !important;
+}
+html.neo-a .card, html.neo-b .card{ border-radius:24px !important; }
+html.neo-a .qcard, html.neo-b .qcard{ border-radius:24px !important; }
+
+/* pressed / selected inverts the depth instead of filling with colour */
+html.neo-a .pickcell.on, html.neo-b .pickcell.on,
+html.neo-a .opt.picked, html.neo-b .opt.picked,
+html.neo-a .navbtn.on, html.neo-b .navbtn.on,
+html.neo-a .qmap .qn.cur, html.neo-b .qmap .qn.cur{
+  box-shadow:inset 4px 4px 9px var(--n-dark), inset -4px -4px 9px var(--n-light) !important;
+  background:var(--n-surface) !important;
+}
+html.neo-a .pickcell.on .pc-name, html.neo-b .pickcell.on .pc-name{ color:var(--teal) }
+
+/* the tab bar floats as one raised slab */
+html.neo-a .nav, html.neo-b .nav{
+  left:10px; right:10px; bottom:10px; border-radius:26px !important;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px)) !important;
+  box-shadow:-6px -6px 14px var(--n-light), 8px 10px 22px var(--n-dark) !important;
+}
+html.neo-a .navbtn, html.neo-b .navbtn{ border-radius:18px !important; background:transparent !important; box-shadow:none !important; }
+html.neo-a .navbtn.on, html.neo-b .navbtn.on{ border-radius:18px !important; }
+
+/* top bar: no rule, just a raised strip that fades into the ground */
+html.neo-a .topbar, html.neo-b .topbar{
+  border-bottom:0 !important; box-shadow:none !important; background:transparent !important;
+  padding:14px 0 10px;
+}
+html.neo-a .logo, html.neo-b .logo{
+  border:0 !important; border-radius:12px !important;
+  background:var(--n-surface) !important; color:var(--teal) !important;
+  box-shadow:-4px -4px 9px var(--n-light), 5px 5px 12px var(--n-dark-soft) !important;
+}
+
+/* All Questions bar: raised, ink text, teal arrow */
+html.neo-a .allq, html.neo-b .allq{
+  color:var(--ink) !important; border-radius:20px !important; padding:18px 18px !important;
+  box-shadow:-6px -6px 14px var(--n-light), 8px 9px 20px var(--n-dark-soft), inset 0 1px 0 var(--n-gloss) !important;
+}
+html.neo-a .allq .aq-t, html.neo-b .allq .aq-t{ color:var(--ink) }
+html.neo-a .allq .aq-go, html.neo-b .allq .aq-go{ color:var(--teal); opacity:1 }
+html.neo-a .allq .aq-n, html.neo-b .allq .aq-n{ opacity:.85; color:var(--mut) }
+
+/* option rows: text stays on the flat face */
+html.neo-a .opt, html.neo-b .opt{ border-radius:16px !important; padding:14px 15px !important; }
+html.neo-a .opt .k, html.neo-b .opt .k{
+  border:0 !important; border-radius:10px !important; background:var(--n-surface) !important;
+  color:var(--mut) !important; box-shadow:inset 2px 2px 4px var(--n-dark-soft), inset -2px -2px 4px var(--n-light) !important;
+}
+html.neo-a .opt.correct, html.neo-b .opt.correct{
+  background:var(--n-surface) !important; color:var(--ink) !important;
+  box-shadow:-4px -4px 10px var(--n-light), 5px 6px 14px var(--n-dark-soft), inset 0 0 0 2px var(--teal) !important;
+}
+html.neo-a .opt.correct .k, html.neo-b .opt.correct .k{
+  background:var(--teal) !important; color:#fff !important; box-shadow:none !important;
+}
+html.neo-a .opt.wrong, html.neo-b .opt.wrong{
+  background:var(--n-surface) !important;
+  box-shadow:-4px -4px 10px var(--n-light), 5px 6px 14px var(--n-dark-soft), inset 0 0 0 2px var(--rose) !important;
+}
+html.neo-a .opt.wrong .k, html.neo-b .opt.wrong .k{
+  background:var(--rose) !important; color:#fff !important; box-shadow:none !important;
+}
+html.neo-a .opt.dim, html.neo-b .opt.dim{ opacity:.72 }
+
+/* buttons: raised, teal kept as ink on the face; primary stays teal-filled for contrast */
+html.neo-a .btn, html.neo-b .btn{ border-radius:16px !important; color:var(--ink) !important; }
+html.neo-a .btn.primary, html.neo-b .btn.primary{
+  background:var(--teal) !important; color:#fff !important;
+  box-shadow:-5px -5px 12px var(--n-light), 6px 8px 18px rgba(11,93,82,.34), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html.neo-a .btn:active, html.neo-b .btn:active,
+html.neo-a .btn.primary:active, html.neo-b .btn.primary:active{
+  box-shadow:inset 4px 4px 9px rgba(0,0,0,.28), inset -3px -3px 8px rgba(255,255,255,.18) !important;
+  transform:none !important;
+}
+html.neo-a .iconbtn, html.neo-b .iconbtn{
+  border:0 !important; border-radius:13px !important; background:var(--n-surface) !important;
+  box-shadow:-4px -4px 9px var(--n-light), 5px 5px 12px var(--n-dark-soft) !important;
+}
+
+/* picker bar: floating raised pill, no glass haze */
+html.neo-a .pickbar, html.neo-b .pickbar{
+  border-radius:999px !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  box-shadow:-6px -6px 14px var(--n-light), 8px 10px 20px var(--n-dark) !important;
+}
+
+/* tags and chips stay quiet: flat, no depth, so small text never sits on a shadow edge */
+html.neo-a .tag, html.neo-b .tag{
+  background:transparent !important; border:0 !important;
+  box-shadow:inset 0 0 0 1px var(--n-dark-soft) !important; border-radius:999px !important;
+}
+html.neo-a .chip, html.neo-b .chip{ border-radius:999px !important; box-shadow:inset 0 0 0 1px var(--n-dark-soft) !important; }
+
+/* map cells */
+html.neo-a .qmap .qn, html.neo-b .qmap .qn{ border-radius:13px !important; }
+html.neo-a .qmap .qn.ok, html.neo-b .qmap .qn.ok{
+  box-shadow:-3px -3px 7px var(--n-light), 4px 4px 9px var(--n-dark-soft), inset 0 0 0 2px #2F7D5B !important;
+}
+html.neo-a .qmap .qn.bad, html.neo-b .qmap .qn.bad{
+  box-shadow:-3px -3px 7px var(--n-light), 4px 4px 9px var(--n-dark-soft), inset 0 0 0 2px var(--rose) !important;
+}
+
+/* progress bars: inset track, teal fill */
+html.neo-a .pickcell .pc-bar, html.neo-b .pickcell .pc-bar,
+html.neo-a .bar, html.neo-b .bar{
+  background:var(--n-surface) !important; border-radius:999px !important;
+  box-shadow:inset 2px 2px 4px var(--n-dark-soft), inset -2px -2px 4px var(--n-light) !important;
+  height:5px !important;
+}
+html.neo-a .pickcell .pc-bar i, html.neo-b .pickcell .pc-bar i{ border-radius:999px !important; }
+
+/* explanation block: a recessed well so the text sits on a flat face */
+html.neo-a .expl, html.neo-b .expl{
+  background:var(--n-surface) !important; border:0 !important; border-radius:18px !important;
+  box-shadow:inset 4px 4px 10px var(--n-dark-soft), inset -4px -4px 10px var(--n-light) !important;
+  padding:16px 16px !important;
+}
+html.neo-a .expl.bad, html.neo-b .expl.bad{ box-shadow:inset 4px 4px 10px rgba(169,50,38,.18), inset -4px -4px 10px var(--n-light) !important; }
+html.neo-a .expl-page, html.neo-b .expl-page{ color:var(--teal) }
+
+/* headers and rules off */
+html.neo-a .sechead, html.neo-b .sechead{ border:0 !important; box-shadow:none !important; }
+html.neo-a .qhead, html.neo-b .qhead{ border:0 !important; }
+
+/* ============================================================
+   Diamond finish — a cut face, not a pillow.
+   ============================================================ */
+html.neo-a{
+  --n-spec:rgba(255,255,255,.99);
+  --n-hi-soft:rgba(255,255,255,.92);
+  --n-cool:rgba(226,240,255,.55);
+  --n-warm:rgba(112,88,60,.46);
+}
+html.neo-b{
+  --n-spec:rgba(244,250,255,.99);
+  --n-hi-soft:rgba(238,247,255,.95);
+  --n-cool:rgba(212,232,255,.65);
+  --n-warm:rgba(122,116,132,.44);
+}
+html.neo-a .pickcell, html.neo-b .pickcell,
+html.neo-a .allq, html.neo-b .allq,
+html.neo-a .card, html.neo-b .card,
+html.neo-a .qcard, html.neo-b .qcard,
+html.neo-a .opt, html.neo-b .opt,
+html.neo-a .pickbar, html.neo-b .pickbar,
+html.neo-a .nav, html.neo-b .nav,
+html.neo-a .btn, html.neo-b .btn,
+html.neo-a .qmap .qn, html.neo-b .qmap .qn{
+  background-image:linear-gradient(180deg,
+      var(--n-spec) 0,
+      var(--n-cool) 2px,
+      rgba(255,255,255,0) 15px) !important;
+  box-shadow:-6px -6px 13px var(--n-hi-soft), 8px 10px 22px var(--n-warm),
+             inset 0 1px 0 var(--n-spec) !important;
+}
+html.neo-a .pickcell.on, html.neo-b .pickcell.on{
+  background-image:linear-gradient(118deg,
+      rgba(255,255,255,.85) 0%,
+      rgba(255,255,255,.30) 18%,
+      rgba(255,255,255,0) 30%),
+    linear-gradient(180deg, var(--n-cool) 0, rgba(255,255,255,0) 15px) !important;
+  box-shadow:inset 4px 4px 10px var(--n-warm), inset -4px -4px 10px var(--n-hi-soft),
+             inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+html.neo-a .opt.picked, html.neo-b .opt.picked,
+html.neo-a .navbtn.on, html.neo-b .navbtn.on,
+html.neo-a .qmap .qn.cur, html.neo-b .qmap .qn.cur{
+  box-shadow:inset 5px 5px 11px var(--n-warm), inset -4px -4px 10px var(--n-hi-soft),
+             inset 0 1px 0 rgba(255,255,255,.55) !important;
+}
+html.neo-a .navbtn.on, html.neo-b .navbtn.on{ color:var(--teal) !important; }
+html.neo-a .navbtn.on .ic-svg, html.neo-b .navbtn.on .ic-svg{ stroke:var(--teal) !important; }
+html.neo-a .navbtn.on span, html.neo-b .navbtn.on span{ opacity:1 !important; color:var(--teal) !important }
+html.neo-a .btn.primary, html.neo-b .btn.primary{
+  background-color:var(--teal) !important;
+  background-image:linear-gradient(180deg,
+      rgba(255,255,255,.55) 0,
+      rgba(255,255,255,.10) 14%,
+      rgba(255,255,255,0) 30%),
+    linear-gradient(120deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 26%) !important;
+  box-shadow:-4px -4px 10px var(--n-hi-soft), 6px 8px 18px rgba(11,93,82,.36),
+             inset 0 1px 0 rgba(255,255,255,.55) !important;
+  color:#fff !important;
+}
+html.neo-a .qcard::after, html.neo-b .qcard::after{ display:none !important }
+html.neo-a .qcard::before{ opacity:.35 }
+html.neo-b .qcard::before{ display:none !important }
+html.neo-a .tag, html.neo-b .tag,
+html.neo-a .chip, html.neo-b .chip{
+  box-shadow:inset 0 0 0 1px var(--n-dark-soft), inset 0 1px 0 var(--n-spec) !important;
+}
+html.neo-a .logo, html.neo-b .logo{
+  background-image:linear-gradient(180deg, var(--n-spec) 0, var(--n-cool) 3px, rgba(255,255,255,0) 40%) !important;
+}
+
+/* ============================================================
+   Light fixes he asked for: readable secondary text, no smudge halo.
+   ============================================================ */
+html.neo-b{ --mut:#414E5E; --mut2:#526176; }
+
+html.neo-b .iconbtn, html.neo-a .iconbtn,
+html.neo-b .logo, html.neo-a .logo{
+  box-shadow:inset 0 1px 0 var(--n-spec), inset 0 0 0 1px rgba(255,255,255,.45),
+             -1px -1px 2px var(--n-hi-soft), 2px 3px 7px var(--n-dark-soft) !important;
+}
+html.neo-b .iconbtn, html.neo-a .iconbtn{ background-image:linear-gradient(180deg, var(--n-spec) 0, rgba(255,255,255,0) 12px) !important; }
+html.neo-b .logo, html.neo-a .logo{ background-image:linear-gradient(180deg, var(--n-spec) 0, var(--n-cool) 3px, rgba(255,255,255,0) 60%) !important; }
+
+/* ============================================================
+   Dark: the same cut stone in navy, not a flat black.
+   ============================================================ */
+html.neo-b[data-theme="dark"], html.neo-a[data-theme="dark"]{
+  --n-bg:#0A1322;
+  --n-surface:#12203A;
+  --n-flat:#12203A;
+  --n-light:rgba(126,175,255,.15);
+  --n-hi-soft:rgba(126,175,255,.12);
+  --n-dark:rgba(0,0,0,.66);
+  --n-dark-soft:rgba(0,0,0,.50);
+  --n-gloss:rgba(198,228,255,.26);
+  --n-spec:rgba(210,235,255,.46);
+  --n-cool:rgba(108,164,255,.22);
+  --n-warm:rgba(0,0,0,.62);
+  --ink:#EAF1FC; --tx:#EAF1FC;
+  --mut:#B3C3D8; --mut2:#94A7C2;
+  --paper:#0A1322; --paper2:#12203A; --panel:#12203A; --panel2:#17284a;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+  --teal:#43D2BA; --teal2:#57DFC8; --rose:#F4786D; --red:#F4786D;
+  --clay:#F0906A; --gold:#E8BE63; --em:#43D2BA; --em2:#57DFC8;
+  --cy:#57DFC8; --blu:#7FB2E8; --ind:#8FA9D8; --amb:#E8BE63;
+}
+html.neo-b[data-theme="dark"] body, html.neo-a[data-theme="dark"] body,
+html.neo-b[data-theme="dark"] .app, html.neo-a[data-theme="dark"] .app{
+  background:var(--n-bg) !important; background-image:none !important; color:var(--ink) !important;
+}
+html.neo-b[data-theme="dark"] .qstem, html.neo-b[data-theme="dark"] .pc-name,
+html.neo-b[data-theme="dark"] h1, html.neo-b[data-theme="dark"] h2, html.neo-b[data-theme="dark"] h3{
+  color:var(--ink) !important;
+}
+html.neo-b[data-theme="dark"] .mut{ color:var(--mut) !important }
+html.neo-b[data-theme="dark"] .mut2{ color:var(--mut2) !important }
+html.neo-b[data-theme="dark"] .tag{
+  background:rgba(255,255,255,.05) !important; color:var(--mut) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16) !important;
+}
+html.neo-b[data-theme="dark"] .tag.em, html.neo-b[data-theme="dark"] .tag.cy{ color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .tag.rose{ color:var(--rose) !important }
+html.neo-b[data-theme="dark"] .tag.amb{ color:var(--gold) !important }
+html.neo-b[data-theme="dark"] .opt.correct{
+  background:var(--n-surface) !important;
+  background-image:linear-gradient(180deg, rgba(67,210,186,.16), rgba(67,210,186,.05)) !important;
+  box-shadow:-4px -4px 10px var(--n-hi-soft), 5px 6px 14px var(--n-warm), inset 0 0 0 2px var(--teal) !important;
+}
+html.neo-b[data-theme="dark"] .opt.wrong{
+  background:var(--n-surface) !important;
+  background-image:linear-gradient(180deg, rgba(244,120,109,.16), rgba(244,120,109,.05)) !important;
+  box-shadow:-4px -4px 10px var(--n-hi-soft), 5px 6px 14px var(--n-warm), inset 0 0 0 2px var(--rose) !important;
+}
+html.neo-b[data-theme="dark"] .opt.dim{ opacity:.6 }
+html.neo-b[data-theme="dark"] .opt .k{
+  background:rgba(255,255,255,.06) !important; color:var(--mut) !important;
+  box-shadow:inset 1px 1px 3px rgba(0,0,0,.5), inset -1px -1px 2px rgba(150,190,255,.14) !important;
+}
+html.neo-b[data-theme="dark"] .expl{
+  background:var(--n-surface) !important;
+  box-shadow:inset 4px 4px 12px rgba(0,0,0,.55), inset -4px -4px 12px rgba(126,175,255,.10) !important;
+  color:var(--ink) !important;
+}
+html.neo-b[data-theme="dark"] .expl .h{ color:var(--rose) !important }
+html.neo-b[data-theme="dark"] .expl:not(.bad) .h{ color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .expl-page{ color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .expl .why li{ color:var(--mut) !important }
+html.neo-b[data-theme="dark"] .expl .why b{ color:var(--ink) !important }
+html.neo-b[data-theme="dark"] .qmap .qn{ color:var(--ink) !important }
+html.neo-b[data-theme="dark"] .qmap .qn.ok{ box-shadow:-3px -3px 7px var(--n-hi-soft), 4px 4px 9px var(--n-warm), inset 0 0 0 2px var(--teal) !important; color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .qmap .qn.bad{ box-shadow:-3px -3px 7px var(--n-hi-soft), 4px 4px 9px var(--n-warm), inset 0 0 0 2px var(--rose) !important; color:var(--rose) !important }
+html.neo-b[data-theme="dark"] .qmap .qn.skip{ color:var(--mut) !important }
+html.neo-b[data-theme="dark"] .btn.primary{
+  background-color:#17786C !important;
+  box-shadow:-4px -4px 10px var(--n-hi-soft), 6px 8px 18px rgba(0,0,0,.55),
+             inset 0 1px 0 rgba(210,240,255,.45) !important;
+  color:#EAFBF7 !important;
+}
+html.neo-b[data-theme="dark"] .btn{ color:var(--ink) !important }
+html.neo-b[data-theme="dark"] .navbtn{ color:var(--mut2) !important }
+html.neo-b[data-theme="dark"] .navbtn.on{ color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .navbtn.on span{ color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .navbtn .ic-svg{ stroke:var(--mut2) !important }
+html.neo-b[data-theme="dark"] .navbtn.on .ic-svg{ stroke:var(--teal) !important }
+html.neo-b[data-theme="dark"] .pickcell .pc-read{ color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .pickcell .pc-bar i{ background:var(--teal) !important }
+html.neo-b[data-theme="dark"] .allq .aq-t{ color:var(--ink) !important }
+html.neo-b[data-theme="dark"] .allq .aq-n{ color:var(--mut) !important }
+html.neo-b[data-theme="dark"] .qcount{ color:var(--rose) !important }
+html.neo-b[data-theme="dark"] .fcgroup{ color:var(--teal) !important }
+html.neo-b[data-theme="dark"] .fchint{ color:var(--mut2) !important }
+html.neo-b[data-theme="dark"] .qprior .tag{ color:var(--rose) !important }
+html.neo-b[data-theme="dark"] .flash .face{ background:var(--n-surface) !important; color:var(--ink) !important }
+html.neo-b[data-theme="dark"] .flash .q, html.neo-b[data-theme="dark"] .flash .a{ color:var(--ink) !important }
+html.neo-b[data-theme="dark"] .flash .lb{ color:var(--mut2) !important }
 </style>
 </head>
 <body>
