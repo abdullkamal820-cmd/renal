@@ -2986,7 +2986,7 @@ function renderMore(){
   const m = mastery();
   const h = [];
   h.push('<div class="card"><div class="row">');
-  const av = S.user && S.user.picture ? '<img src="'+esc(S.user.picture)+'" style="width:44px;height:44px;border-radius:50%" referrerpolicy="no-referrer">' : '<div class="logo" style="width:44px;height:44px">'+(S.user?esc((S.user.name||"?").charAt(0)):"؟")+'</div>';
+  const av = S.user && S.user.picture ? '<img src="'+esc(S.user.picture)+'" style="width:44px;height:44px;border-radius:50%" referrerpolicy="no-referrer">' : '<div class="logo" style="width:44px;height:44px">'+(S.user?esc((S.user.name||"?").charAt(0).toUpperCase()):"G")+'</div>';
   h.push(av);
   h.push('<div class="grow"><div style="font-weight:800">'+(S.user? esc(S.user.name) : "Guest")+'</div><div class="mut2" style="font-size:12px">'+(S.user? esc(S.user.email) : "Progress saved on this device")+'</div></div>');
   h.push('<button class="btn sm" onclick="'+(S.user?"signOut()":"openAuth()")+'">'+(S.user?"Sign out":"Sign in")+'</button></div>');
