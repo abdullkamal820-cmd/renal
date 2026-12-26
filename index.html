@@ -686,6 +686,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .themebtn{border-radius:999px !important;width:34px;height:34px;font-size:15px;line-height:1;
   background:rgba(255,255,255,.14) !important;color:#fff !important;border:1px solid rgba(255,255,255,.25) !important}
 .tglyph{display:block;transform:translateY(-1px)}
+.navbtn{font-size:10px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:2px !important}
+.navbtn span{max-width:100%}
+#tabrow button{font-size:12.5px !important;padding:8px 10px !important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -729,11 +732,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
   <nav class="nav" id="nav">
     <button class="navbtn" data-go="home"><span data-icon="home"></span>الرئيسية</button>
-    <button class="navbtn" data-go="subjects"><span data-icon="book"></span>Subjects</button>
+    <button class="navbtn" data-go="subjects"><span data-icon="book"></span>المواد</button>
     <button class="navbtn" data-go="quiz"><span data-icon="target"></span>بنك الأسئلة</button>
     <button class="navbtn" data-go="cards"><span data-icon="cards"></span>الكروت</button>
-    <button class="navbtn" data-go="ai"><span data-icon="bot"></span>AI</button>
-    <button class="navbtn" data-go="more"><span data-icon="more"></span>More</button>
+    <button class="navbtn" data-go="ai"><span data-icon="bot"></span>المدرّس</button>
+    <button class="navbtn" data-go="more"><span data-icon="more"></span>المزيد</button>
   </nav>
 </div>
 <div id="toast" class="toast"></div>
@@ -1178,14 +1181,14 @@ function subjectTile(s, st){
 }
 
 function renderSubjects(){
-  const h = ['<div class="sechead"><h3>Subjects &amp; files</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+TOPICLIST.length+' files</span></div>'];
+  const h = ['<div class="sechead"><h3>المواد والملفات</h3><span class="mut2" style="font-size:12px">'+TOPICLIST.length+' ملف</span></div>'];
   h.push('<div class="subjgrid">');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push(subjectTile(s, st));
   });
   h.push('</div>');
-  h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">Full question bank</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+ALLQ.length+' questions · explanation under every one</div></div><button class="btn primary sm" onclick="go(\'quiz\')">Open</button></div></div>');
+  h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">بنك الأسئلة الكامل</div><div class="mut" style="font-size:12.5px">'+ALLQ.length+' سؤال · وشرح تحت كل واحد</div></div><button class="btn primary sm" onclick="go(\'quiz\')">افتح</button></div></div>');
   $("view-subjects").innerHTML = h.join("");
 }
 function secGroups(sid, list){
