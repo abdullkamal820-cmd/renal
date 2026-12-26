@@ -2763,8 +2763,8 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="df275505";</script>
-<script src="data.js?v=df275505"></script>
+<script>window.__BUILD="b7d89ddd";</script>
+<script src="data.js?v=b7d89ddd"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -2967,8 +2967,26 @@ function savedAgo(){
 function reloadState(){ S = loadState(); S.user = storedUser(); }
 
 /* ---------- data ---------- */
-const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NOTES_PATHO, micro:NOTES_MICRO, pharm:NOTES_PHARM};
-const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO, pharm:MCQ_PHARM};
+/* microbiology is one lecture card: the notes of micro1-8 are merged into it,
+   and the questions after enterococci keep their own card */
+function mergeTopicGroup(list, id, title, en){
+  const blocks = [], pearls = [];
+  list.forEach(function(t){ (t.blocks||[]).forEach(function(b){ blocks.push(b); }); (t.pearls||[]).forEach(function(p){ pearls.push(p); }); });
+  return {id:id, t:title, en:en, blocks:blocks, pearls:pearls};
+}
+const MICRO_UTI_TOPIC = mergeTopicGroup(NOTES_MICRO.slice(0,8), "microUTI", "Urinary tract infections · pp. 109–114", "The tract, the numbers, E. coli, the staphylococci, enterococci");
+const MICRO_LATE_TOPIC = mergeTopicGroup(NOTES_MICRO.slice(8), "microLate", "Proteus & Pseudomonas · pp. 114–119", "The organisms that come after the enterococci");
+const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NOTES_PATHO, micro:[MICRO_UTI_TOPIC, MICRO_LATE_TOPIC], pharm:NOTES_PHARM};
+/* the questions that sit after the enterococci: same treatment, and each one
+   gets the page of the book its answer comes from */
+const MICRO_LATE_PAGES = [114, 115, 115, 115, 116, 116, 117, 118, 119, 112, 114, 115, 116];
+const MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","micro11"].indexOf(q.t) >= 0; }).map(function(q, i){
+  q.t = "microLate";
+  q.page = MICRO_LATE_PAGES[i];
+  q.src = "Microbiology, p. " + q.page;
+  return q;
+});
+const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
 Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q,i){ q.s = s; q.id = s+"-"+i; }); });
 var ALLQ = [];
