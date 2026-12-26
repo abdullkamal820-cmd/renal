@@ -320,7 +320,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
       </div>
     </div>
     <div class="topchips">
-      <div class="chip xp" id="chipXp" title="نقاط الخبرة"><b>0</b></div>
       <div class="chip fire" id="chipStreak" title="أيام متواصلة"><b>0</b></div>
     </div>
   </header>
@@ -1981,7 +1980,7 @@ const DATASTORE = {
   setUser(u){ try{ localStorage.setItem("renalPlatform.user", JSON.stringify(u)); return true; }catch(e){ return false; } },
   clearUser(){ try{ localStorage.removeItem("renalPlatform.user"); }catch(e){} }
 };
-const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false};
+const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}};
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
@@ -2051,7 +2050,33 @@ function addStudyTime(ms){
   save();
 }
 function todayStudyMin(){ return Math.round((S.studyMs[todayKey()] || 0) / 60000); }
-function addXp(n){ S.xp += n; bumpStreak(); save(); paintChips(); }
+const ACH = [
+  {id:"first", name:"First contact", desc:"Answer your first question", test:function(){ return Object.keys(S.seenQ).length >= 1; }},
+  {id:"hundred", name:"Century", desc:"Answer 100 questions", test:function(){ return Object.keys(S.seenQ).length >= 100; }},
+  {id:"clean", name:"Clean slate", desc:"Clear your mistakes list after 50 questions", test:function(){ return Object.keys(S.seenQ).length >= 50 && Object.keys(S.wrong).length === 0; }},
+  {id:"streak3", name:"Three in a row", desc:"Study three days running", test:function(){ return S.streak >= 3; }},
+  {id:"streak7", name:"A full week", desc:"Study seven days running", test:function(){ return S.streak >= 7; }},
+  {id:"subject", name:"Subject cleared", desc:"See every question in one subject", test:function(){ return SUBJECTS.some(function(x){ return subjStats(x.id).seen >= subjStats(x.id).total; }); }},
+  {id:"mock", name:"Mock passed", desc:"Score 60% or more in a mock exam", test:function(){ return (S.history||[]).some(function(h){ return h.mode === "exam" && h.total && (h.ok/h.total) >= 0.6; }); }},
+  {id:"cards", name:"Recall drill", desc:"Review 50 flashcards", test:function(){ return Object.keys(S.cards||{}).length >= 50; }},
+  {id:"written", name:"On paper", desc:"Mark 10 written answers as got it", test:function(){ return Object.keys(S.written||{}).filter(function(k){ return S.written[k] === 2; }).length >= 10; }},
+  {id:"deep", name:"Deep session", desc:"Finish a 20-question session without a miss", test:function(){ return (S.history||[]).some(function(h){ return h.total >= 20 && h.ok === h.total; }); }}
+];
+function checkAch(){
+  const fresh = [];
+  ACH.forEach(function(a){
+    if(S.ach[a.id]) return;
+    let ok = false; try{ ok = a.test(); }catch(e){}
+    if(ok){ S.ach[a.id] = Date.now(); fresh.push(a); }
+  });
+  if(fresh.length){ save(); fresh.forEach(function(a){ celebrate(a); }); }
+  return fresh;
+}
+function celebrate(a){
+  beep("ok"); setTimeout(function(){ beep("ok"); }, 120);
+  toast("Achievement: "+a.name);
+}
+function addXp(){ bumpStreak(); checkAch(); save(); paintChips(); }
 
 
 const ICONS = {
@@ -2120,8 +2145,7 @@ function beep(kind){
   }catch(e){}
 }
 function paintChips(){
-  const xp = $("chipXp"), st = $("chipStreak");
-  if(xp) xp.innerHTML = ic('bolt')+" <b>"+S.xp+"</b>";
+  const st = $("chipStreak");
   if(st) st.innerHTML = ic('flame')+" <b>"+S.streak+"</b>";
 }
 function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme==="dark"?"dark":"light"); }
@@ -2280,7 +2304,7 @@ function openTopic(tid){
 }
 function markRead(tid){
   S.notesRead[tid] = !S.notesRead[tid]; addXp(S.notesRead[tid]?5:0); save();
-  toast(S.notesRead[tid]? "تمام، +5 XP" : "اتشالت");
+  toast(S.notesRead[tid]? "Marked as read" : "Unmarked");
   openTopic(tid);
 }
 
@@ -2419,8 +2443,7 @@ function finishQuiz(){
   if(QZ && QZ.t0) addStudyTime(Date.now() - QZ.t0);
   const total = QZ.ids.length, ok = QZ.ok;
   const pct = Math.round(ok/total*100);
-  const xp = ok*5 + (pct>=80?20:0);
-  addXp(xp);
+  addXp();
   S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode});
   S.history = S.history.slice(0, 30);
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
@@ -2429,7 +2452,7 @@ function finishQuiz(){
   const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
   const h = [];
   h.push('<div class="hero" style="text-align:center"><div style="width:52px;height:52px;margin:0 auto;color:#34D399">'+ic(pct>=80?"trophy":pct>=50?"flame":"book")+'</div>');
-  h.push('<h1 style="font-size:20px;margin-top:6px">'+pct+'%</h1><p>'+ok+' من '+total+' صح · +'+xp+' XP</p></div>');
+  h.push('<h1 style="font-size:20px;margin-top:6px">'+pct+'%</h1><p class="ltr" dir="ltr">'+ok+' of '+total+' correct</p></div>');
   h.push('<div class="grid2 mt">');
   h.push('<div class="stat"><div class="n">'+ok+'</div><div class="l">صح</div></div>');
   h.push('<div class="stat"><div class="n">'+(total-ok)+'</div><div class="l">غلط</div></div></div>');
@@ -2716,7 +2739,15 @@ function renderMore(){
   if(!S.user) h.push('<div class="disc mt">سجّل بجوجل لتربط تقدّمك بحسابك على الجهاز — بدون أي سيرفر أو اشتراك.</div>');
   h.push('</div>');
 
-  h.push('<div class="sechead"><h3>أدوات</h3></div>');
+  const got = ACH.filter(function(a){ return S.ach[a.id]; }).length;
+  h.push('<div class="sechead"><h3>Achievements</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+got+' / '+ACH.length+'</span></div>');
+  h.push('<div class="grid2">');
+  ACH.forEach(function(a){
+    const on = !!S.ach[a.id];
+    h.push('<div class="card tight" style="'+(on?'':'opacity:.62')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic(on?'trophy':'close','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
+  });
+  h.push('</div>');
+  h.push('<div class="sechead"><h3>Tools</h3></div>');
   h.push('<div class="grid2">');
   h.push('<button class="btn" onclick="openCalc()">'+ic("calc")+' حاسبات كلوية</button>');
   h.push('<button class="btn" onclick="openPomodoro()">'+ic("timer")+' بومودورو</button>');
