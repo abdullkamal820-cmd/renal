@@ -2189,10 +2189,10 @@ function renderHome(){
   const weak = weakestTopic();
   const name = S.user && S.user.name ? S.user.name.split(" ")[0] : "";
   const h = [];
-  h.push('<div class="hero"><h1>'+(name? "أهلاً "+esc(name) : "Study smarter")+'</h1>');
-  h.push('<p>'+(name? "كل المواد، أسئلتها، كاردز، وAI — في منصة واحدة." : "بنك أسئلة كامل لموديول الرينال: تشريح، هستو، فسيو، باثو، ميكرو — مع ملخصات وشرح لكل سؤال.")+'</p>');
+  h.push('<div class="hero"><h1>'+(name? "Welcome back, "+esc(name) : "Study smarter")+'</h1>');
+  h.push('<p>'+(name? "All your subjects, their questions, cards and the AI tutor, in one place." : "Every renal subject: anatomy, histology, physiology, pathology and microbiology, with summaries, questions and explanations.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
-  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut" style="font-size:12.5px">'+pct+'% خلصت — كمّل وخلّي السلسلة تكبر</div>');
+  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">Goal for today</div><div class="mut" style="font-size:12.5px">'+pct+'% خلصت — كمّل وخلّي السلسلة تكبر</div>');
   h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">Start today\'s session (20 questions)</button></div></div></div></div>');
 
   h.push('<div class="grid3 mt">');
@@ -2203,8 +2203,8 @@ function renderHome(){
 
   h.push('<div class="sechead"><h3>Continue</h3></div>');
   if(lastTopic) h.push(qact("clock","Pick up where you left off","Last opened: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
-  if(S.lastQ) h.push(qact("bolt","Back to last question","سؤال "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" — كمّل من نفس المكان", "resumeQuestion()"));
-  if(weak) h.push(qact("target","Your weakest spot", esc(weak.t)+" — "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
+  if(S.lastQ) h.push(qact("bolt","Back to last question","Question in "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" · continue where you stopped", "resumeQuestion()"));
+  if(weak) h.push(qact("target","Your weakest spot", esc(weak.t)+" · "+weak.acc+"% correct", "quizTopic('"+weak.id+"')"));
   if(Object.keys(S.wrong).length) h.push(qact("repeat","Review mistakes", Object.keys(S.wrong).length+" questions to revisit", "startMistakes()"));
   h.push(qact("bot","Ask the AI Tutor","Explain any idea or question", "go('ai')"));
   h.push(qact("micro","Practical slides", (SLIDES.length+SLIDES_ANAT.length)+" images · plates, slides and pin drills", "go('practical')"));
