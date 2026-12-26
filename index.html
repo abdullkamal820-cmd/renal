@@ -1949,7 +1949,7 @@ const DATASTORE = {
   setUser(u){ try{ localStorage.setItem("renalPlatform.user", JSON.stringify(u)); return true; }catch(e){ return false; } },
   clearUser(){ try{ localStorage.removeItem("renalPlatform.user"); }catch(e){} }
 };
-const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null};
+const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0};
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
@@ -2266,16 +2266,17 @@ function renderQuiz(){
   if(!QZ){
     const h = [];
     h.push('<div class="sechead"><h3>Question bank</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">25 سؤال · 20 دقيقة · تصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">Start</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">20 سؤال عشوائي بشرح فوري</div></div><button class="btn" onclick="startDaily()">Start</button></div></div>');
-    h.push('<div class="card mt"><div class="field" style="margin:0"><label>ابحث في '+ALLQ.length+' سؤال</label><input type="text" id="qSearch" oninput="searchBank(this.value)" placeholder="اكتب كلمة أو حرفين..." autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
-    if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Favorites</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال علّمته بنجمة</div></div><button class="btn" onclick="startFav()">Start</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحانات سابقة</div><div class="mut" style="font-size:12.5px">قسم جاهز، وناقصه أوراق كليتك. ابعتها وأنا أرفعها.</div></div><span class="tag amb">قريباً</span></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Mock exam</div><div class="mut" style="font-size:12.5px">25 questions · 20 minutes · graded at the end</div></div><button class="btn primary" onclick="startExam()">Start</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Random test</div><div class="mut" style="font-size:12.5px">20 random questions across all five subjects'+(S.best?' · best '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">Start</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Quick session</div><div class="mut" style="font-size:12.5px">20 random questions, instant explanations</div></div><button class="btn" onclick="startDaily()">Start</button></div></div>');
+    h.push('<div class="card mt"><div class="field" style="margin:0"><label>Search '+ALLQ.length+' questions</label><input type="text" id="qSearch" oninput="searchBank(this.value)" placeholder="Type a word or two..." autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
+    if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Favorites</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' starred questions</div></div><button class="btn" onclick="startFav()">Start</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Past exams</div><div class="mut" style="font-size:12.5px">Section ready — waiting on your college papers.</div></div><span class="tag amb">قريباً</span></div></div>');
     h.push('<div class="sechead"><h3>Choose subject</h3></div>');
     SUBJECTS.forEach(function(s){
       const st = subjStats(s.id);
       h.push('<div class="subj" onclick="quizSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+BANK[s.id].length+' سؤال · '+st.acc+'% صح</div></div><div class="mut2">›</div></div>');
+      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+BANK[s.id].length+' questions · '+st.acc+'% correct</div></div><div class="mut2">›</div></div>');
     });
     h.push('<div class="sechead"><h3>Choose a file</h3></div>');
     TOPICLIST.forEach(function(t){
@@ -2356,6 +2357,7 @@ function finishQuiz(){
   S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode});
   S.history = S.history.slice(0, 30);
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
+  if(QZ.mode === "random" && pct > (S.best||0)) S.best = pct;
   save();
   const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
   const h = [];
@@ -2434,6 +2436,11 @@ function toggleFav(qid){
   if(S.fav[qid]) delete S.fav[qid]; else S.fav[qid] = 1;
   save(); toast(S.fav[qid] ? "اتضاف للمفضلة" : "اتشال من المفضلة");
   renderQuiz();
+}
+function startRandom(){
+  const pool = ALLQ.slice();
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  startQuiz(pool.slice(0,20).map(function(q){ return q.id; }), "Random test", "random");
 }
 function startFav(){
   const ids = Object.keys(S.fav||{}).filter(function(id){ return BYID[id]; });
