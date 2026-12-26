@@ -2700,6 +2700,30 @@ html.neo-b[data-theme="fire"] .stat .n span{ color:#E7C8B6 !important }
 html.neo-b[data-theme="fire"] .qcount{ color:#FFC24A !important }
 html.neo-b[data-theme="fire"] .timer,
 html.neo-b[data-theme="fire"] .stpct{ color:#FFC24A !important }
+
+/* ============================================================
+   v15 — progress you can see: last-saved line, the resume card,
+   and a plain warning when this browser will not store anything.
+   ============================================================ */
+.savedline{
+  display:flex; align-items:center; gap:7px;
+  margin-top:10px; font-size:13px; color:var(--mut2);
+}
+.savedline .dot{
+  width:7px; height:7px; border-radius:50%; flex:0 0 auto;
+  background:currentColor; opacity:.55;
+}
+.resumeq{ border:1.5px solid var(--line2) !important }
+.savewarn{
+  position:fixed; top:0; left:0; right:0; z-index:9999;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  font-size:13.5px; line-height:1.55; font-weight:600;
+  background:#F6C453; color:#2A1B02;
+  border-bottom:1px solid rgba(0,0,0,.18);
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+html.neo-b[data-theme="dark"] .savewarn{ background:#2B6BE4; color:#F2F8FF; border-bottom-color:rgba(160,205,255,.45) }
+html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; border-bottom-color:rgba(255,180,110,.45) }
 </style>
 </head>
 <body>
@@ -2922,7 +2946,23 @@ function loadState(){
   try{ const raw = DATASTORE.getState(stateKey()); return raw ? Object.assign({}, DEF, JSON.parse(raw)) : Object.assign({}, DEF); }
   catch(e){ return Object.assign({}, DEF); }
 }
-function save(){ DATASTORE.setState(stateKey(), JSON.stringify(S)); sbPush(); }
+function save(){
+  S.savedAt = Date.now();
+  const ok = DATASTORE.setState(stateKey(), JSON.stringify(S));
+  if(ok && window.__booted && !window.__savedOnce){
+    window.__savedOnce = true;
+    setTimeout(function(){ try{ toast("تم حفظ تقدمك"); }catch(e){} }, 350);
+  }
+  sbPush();
+}
+function savedAgo(){
+  if(!S.savedAt) return "لسه مفيش حفظ";
+  const d = new Date(S.savedAt);
+  let hh = d.getHours(), mm = String(d.getMinutes()).padStart(2,"0");
+  const ap = hh >= 12 ? "م" : "ص";
+  hh = hh % 12; if(hh === 0) hh = 12;
+  return "آخر حفظ: " + hh + ":" + mm + " " + ap;
+}
 function reloadState(){ S = loadState(); S.user = storedUser(); }
 
 /* ---------- data ---------- */
@@ -3125,6 +3165,7 @@ function renderHome(){
   h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">نسبة الصح</div></div>');
   h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
   h.push('</div>');
+  h.push('<div class="savedline"><span class="dot"></span>'+savedAgo()+'</div>');
 
   h.push('<div class="sechead"><h3>كمّل من حيث وقفت</h3></div>');
   if(lastTopic) h.push(qact("clock","كمّل من حيث وقفت","آخر حاجة فتحتها: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
@@ -3347,6 +3388,29 @@ function markRead(tid){
 const BYID = {}; ALLQ.forEach(function(q){ BYID[q.id] = q; });
 let QZ = null;
 
+/* ---- the running session is part of the saved progress, not just memory ---- */
+function saveQZ(){
+  if(!QZ){ return; }
+  S.quiz = {ids:QZ.ids.slice(), i:QZ.i, ok:QZ.ok, mode:QZ.mode, title:QZ.title,
+            done:QZ.done, picked:(QZ.picked===undefined?null:QZ.picked), locked:!!QZ.locked,
+            t0:QZ.t0, limit:QZ.limit||0, backTo:QZ.backTo||null};
+  save();
+}
+function restoreQZ(){
+  const z = S.quiz;
+  if(!z || !z.ids || !z.ids.length) return false;
+  if(z.i >= z.ids.length){ S.quiz = null; return false; }
+  QZ = {ids:z.ids.slice(), i:z.i||0, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
+        picked:(z.picked===undefined?null:z.picked), locked:!!z.locked, t0:z.t0||Date.now(),
+        limit:z.limit||0, done:z.done||{}, seen:{}, backTo:z.backTo||null};
+  return true;
+}
+function resumeQZ(){
+  if(restoreQZ()){ go("quiz"); return true; }
+  return false;
+}
+function dropQZ(){ S.quiz = null; save(); }
+
 function pickN(arr, n){
   const a = arr.slice();
   for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
@@ -3386,6 +3450,7 @@ function startExam(){
 function startQuiz(ids, title, mode){
   if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
   QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null};
+  saveQZ();
   go("quiz");
 }
 function renderQuiz(){
@@ -3393,6 +3458,10 @@ function renderQuiz(){
   if(!QZ){
     const h = [];
     h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
+    if(S.quiz && S.quiz.ids && S.quiz.i < S.quiz.ids.length){
+      const z = S.quiz;
+      h.push('<div class="card tight resumeq"><div class="spread"><div><div style="font-weight:800;font-size:15px">كمّل جلستك</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(z.title||"جلسة")+' · سؤال <bdi class="ltr">'+((z.i||0)+1)+'</bdi> من <bdi class="ltr">'+z.ids.length+'</bdi></div></div><button class="btn primary sm" onclick="resumeQuestion()">كمّل</button></div></div>');
+    }
     h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · كل المواد</span><span class="aq-go">›</span></button>');
     h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
@@ -3476,14 +3545,14 @@ function answer(idx){
   S.seenQ[q.id] = {n:prev.n+1, c:(good?1:0)};
   if(good){ delete S.wrong[q.id]; } else { S.wrong[q.id] = {t:Date.now()}; }
   const tk = todayKey(); S.days[tk] = (S.days[tk]||0) + 1;
-  save(); beep(good?"ok":"bad");
+  saveQZ(); beep(good?"ok":"bad");
   if(QZ.mode === "exam"){ nextQ(); return; }
   renderQuiz();
 }
 function nextQ(){
   QZ.i++; QZ.locked = false; QZ.picked = null;
   if(QZ.i >= QZ.ids.length){ finishQuiz(); return; }
-  renderQuiz();
+  saveQZ(); renderQuiz();
 }
 function tickTimer(){
   clearInterval(window._qt);
@@ -3509,6 +3578,7 @@ function finishQuiz(){
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
   if(pct >= 80) setTimeout(function(){ fx("complete"); }, 260);
   if(QZ.mode === "random" && pct > (S.best||0)) S.best = pct;
+  S.quiz = null;
   save();
   const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
   const h = [];
@@ -3641,6 +3711,7 @@ function readOnly(tid){
   openModal(h.join(""));
 }
 function resumeQuestion(){
+  if(resumeQZ()) return;
   const q = BYID[S.lastQ]; if(!q){ toast("مفيش سؤال محفوظ"); return; }
   quizTopic(q.t);
 }
@@ -3699,7 +3770,7 @@ function exitQuiz(){
 function prevQ(){
   if(!QZ || QZ.i <= 0) return;
   QZ.i--; QZ.locked = false; QZ.picked = null;
-  renderQuiz();
+  saveQZ(); renderQuiz();
 }
 function jumpQ(i){
   if(!QZ) return;
@@ -4229,6 +4300,8 @@ function renderMore(){
   h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>تصدير تقدّمي</div><button class="btn sm" onclick="exportData()">تنزيل</button></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>استرجاع تقدّم من ملف</div><button class="btn sm" onclick="importData()">استرجع</button></div>');
+  h.push('<div class="savedline mt"><span class="dot"></span>'+savedAgo()+'</div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>مسح كل التقدّم</div><button class="btn sm danger" onclick="resetAll()">مسح</button></div>');
   h.push('</div>');
 
@@ -4445,6 +4518,62 @@ async function signOut(){
   toast("Signed out — this device is back on the guest profile");
 }
 
+/* ===================== progress: restore + storage state ===================== */
+function importData(){
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = ".json,application/json";
+  inp.onchange = function(){
+    const f = inp.files && inp.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = function(){
+      let o = null;
+      try{ o = JSON.parse(String(r.result)); }catch(e){ toast("الملف مش مقروء"); return; }
+      if(!o || typeof o !== "object" || !o.seenQ){ toast("ده مش ملف تقدّم"); return; }
+      mergeState(o);
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+function mergeState(o){
+  const num = function(v){ return (typeof v === "number" && isFinite(v)) ? v : 0; };
+  Object.keys(o.seenQ||{}).forEach(function(k){ S.seenQ[k] = o.seenQ[k]; });
+  Object.keys(o.wrong||{}).forEach(function(k){ if(!S.wrong[k]) S.wrong[k] = o.wrong[k]; });
+  Object.keys(o.cards||{}).forEach(function(k){ if(!S.cards[k]) S.cards[k] = o.cards[k]; });
+  Object.keys(o.notesRead||{}).forEach(function(k){ if(!S.notesRead[k]) S.notesRead[k] = o.notesRead[k]; });
+  Object.keys(o.fav||{}).forEach(function(k){ if(!S.fav[k]) S.fav[k] = o.fav[k]; });
+  Object.keys(o.days||{}).forEach(function(k){ S.days[k] = Math.max(num(S.days[k]), num(o.days[k])); });
+  Object.keys(o.studyMs||{}).forEach(function(k){ S.studyMs[k] = Math.max(num(S.studyMs[k]), num(o.studyMs[k])); });
+  Object.keys(o.readPos||{}).forEach(function(k){ S.readPos[k] = Math.max(num(S.readPos[k]), num(o.readPos[k])); });
+  Object.keys(o.stats||{}).forEach(function(k){
+    const a = S.stats[k]||{seen:0,correct:0}, b = o.stats[k]||{seen:0,correct:0};
+    S.stats[k] = {seen:Math.max(num(a.seen), num(b.seen)), correct:Math.max(num(a.correct), num(b.correct))};
+  });
+  if(Array.isArray(o.history)){
+    const have = {};
+    S.history.forEach(function(x){ have[x.t] = 1; });
+    o.history.forEach(function(x){ if(x && x.t && !have[x.t]) S.history.push(x); });
+    S.history.sort(function(a,b){ return (b.t||0)-(a.t||0); });
+    S.history = S.history.slice(0, 40);
+  }
+  S.streak = Math.max(num(S.streak), num(o.streak));
+  S.best = Math.max(num(S.best), num(o.best));
+  if(!S.quiz && o.quiz) S.quiz = o.quiz;
+  if(!S.lastQ && o.lastQ) S.lastQ = o.lastQ;
+  save(); paintChips();
+  try{ if(typeof renderHome === "function") renderHome(); }catch(e){}
+  try{ renderMore(); }catch(e){}
+  toast("رجّعت تقدّمك");
+}
+function storageBanner(){
+  if(window.__storeOk !== false) return;
+  if(document.getElementById("saveWarn")) return;
+  const d = document.createElement("div");
+  d.id = "saveWarn"; d.className = "savewarn";
+  d.innerHTML = "المتصفح ده مش بيسمح بالحفظ هنا، فأي تقدّم هيتكتب هيتكتب في الذاكرة بس ومش هيفضل لما تقفل. افتح الرابط في متصفح عادي، أو نزّل نسخة من تقدّمك قبل ما تقفل.";
+  document.body.appendChild(d);
+}
+
 /* ===================== init ===================== */
 function boot(){
   try{
@@ -4458,6 +4587,14 @@ function boot(){
   document.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target && e.target.id === "aiIn" && !e.shiftKey){ e.preventDefault(); sendAI(); } });
   const hv = (location.hash || "").replace("#","");
   if(hv && VIEWS.indexOf(hv) >= 0){ go(hv, null, false); }
+  window.__booted = true;
+  try{
+    localStorage.setItem("__mp_probe","1"); localStorage.removeItem("__mp_probe");
+    window.__storeOk = true;
+  }catch(e){ window.__storeOk = false; }
+  storageBanner();
+  window.addEventListener("pagehide", function(){ try{ if(typeof QZ !== "undefined" && QZ) saveQZ(); else save(); }catch(e){} });
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "hidden"){ try{ if(typeof QZ !== "undefined" && QZ) saveQZ(); }catch(e){} } });
   if(SB.on()){ sbHashSession(); sbRestore().then(function(ok){ if(ok) paintChips(); }).catch(function(){}); }
   try{
     const qq = new URLSearchParams(location.search);
