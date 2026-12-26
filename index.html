@@ -1848,13 +1848,6 @@ function renderQuiz(){
   if(!QZ){
     const h = [];
     h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">٢٥ سؤال · ٢٠ دقيقة · التصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">اختبار عشوائي</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · كل المواد'+(S.best?' · أحسن '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · شرح فوري</div></div><button class="btn" onclick="startDaily()">ابدأ</button></div></div>');
-    h.push('<div class="card mt"><div class="field" style="margin:0"><label>دوّر في '+ALLQ.length+' سؤال</label><input type="text" id="qSearch" dir="ltr" oninput="searchBank(this.value)" placeholder="اكتب كلمة أو اتنين" autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
-    if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحانات سابقة</div><div class="mut" style="font-size:12.5px">القسم جاهز — مستني أوراق كليتك.</div></div><span class="tag amb">قريب</span></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
     h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">All Questions</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · all subjects</span><span class="aq-go">›</span></button>');
     h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
@@ -1869,6 +1862,13 @@ function renderQuiz(){
       h.push('</div>');
     });
     h.push('</div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">٢٥ سؤال · ٢٠ دقيقة · التصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">ابدأ</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">اختبار عشوائي</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · كل المواد'+(S.best?' · أحسن '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">ابدأ</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · شرح فوري</div></div><button class="btn" onclick="startDaily()">ابدأ</button></div></div>');
+    h.push('<div class="card mt"><div class="field" style="margin:0"><label>دوّر في '+ALLQ.length+' سؤال</label><input type="text" id="qSearch" dir="ltr" oninput="searchBank(this.value)" placeholder="اكتب كلمة أو اتنين" autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
+    if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحانات سابقة</div><div class="mut" style="font-size:12.5px">القسم جاهز — مستني أوراق كليتك.</div></div><span class="tag amb">قريب</span></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
     box.innerHTML = h.join("");
     return;
   }
