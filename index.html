@@ -1613,7 +1613,7 @@ function shelfPos(){ try{ return JSON.parse(localStorage.getItem("mp.readPos")||
 function renderReader(){
   if(ROPEN) return renderBookView();
   const h = [];
-  h.push('<div class="sechead"><h3>المكتبة</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' books</span></div>');
+  h.push('<div class="sechead"><h3>المكتبة</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' كتب</span></div>');
   h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">المراجع اللي ورا كل مادة، تتقرأ هنا من غير ما تسيب المنصة. الصفحات بتحمّل مع كل تقليبة.</p>');
   BOOKS.forEach(function(b){
     const last = shelfPos()[b.id] || (S.readPos||{})[b.id];
