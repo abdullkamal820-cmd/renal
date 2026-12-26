@@ -3044,6 +3044,211 @@ html#mp.neo-b body .hero .cta .btn{ flex:1 1 100% !important; width:100% !import
   font-size:14px !important; padding:12px 16px !important }
 html#mp.neo-b body .hero .cta .btn{ order:2 }
 html#mp.neo-b body .hero .cta .btn.primary{ order:1 }
+
+/* ============================================================
+   v4 — neumorphism on all four themes.
+   Every surface is cut from its own theme's ground colour and
+   lifted with a light shadow from the top left and a darker one
+   from the bottom right. Pressed and selected states sink in.
+   Palettes are untouched: only shadow and material change.
+   ============================================================ */
+
+/* ---------- 1. the material, per theme ---------- */
+html#mp.neo-b{
+  --nm-surf:#DEE9CF;                 /* ورق الغابة: the leaf ground, a step up */
+  --nm-hi:rgba(255,255,255,.95);
+  --nm-hi2:rgba(255,255,255,.62);
+  --nm-lo:rgba(84,106,70,.36);
+  --nm-lo2:rgba(84,106,70,.24);
+  --nm-sink:rgba(84,106,70,.30);
+  --nm-out:-6px -6px 15px var(--nm-hi), 7px 8px 19px var(--nm-lo);
+  --nm-out-s:-4px -4px 10px var(--nm-hi), 5px 6px 13px var(--nm-lo);
+  --nm-out-xs:-2px -2px 6px var(--nm-hi2), 3px 3px 8px var(--nm-lo2);
+  --nm-in:inset 5px 5px 12px var(--nm-sink), inset -5px -5px 12px var(--nm-hi2);
+  --nm-in-s:inset 3px 3px 8px var(--nm-sink), inset -3px -3px 8px var(--nm-hi2);
+}
+html#mp.neo-b[data-theme="dark"]{
+  --nm-surf:#122A57;
+  --nm-hi:rgba(126,180,255,.26);
+  --nm-hi2:rgba(126,180,255,.15);
+  --nm-lo:rgba(0,0,0,.68);
+  --nm-lo2:rgba(0,0,0,.46);
+  --nm-sink:rgba(0,0,0,.58);
+}
+html#mp.neo-b[data-theme="fire"]{
+  --nm-surf:#1E0A0C;
+  --nm-hi:rgba(255,150,80,.24);
+  --nm-hi2:rgba(255,150,80,.13);
+  --nm-lo:rgba(0,0,0,.80);
+  --nm-lo2:rgba(0,0,0,.56);
+  --nm-sink:rgba(0,0,0,.62);
+}
+html#mp.neo-b[data-theme="glassdark"]{
+  --nm-surf:#0D1526;
+  --nm-hi:rgba(142,176,246,.22);
+  --nm-hi2:rgba(142,176,246,.12);
+  --nm-lo:rgba(0,0,0,.84);
+  --nm-lo2:rgba(0,0,0,.60);
+  --nm-sink:rgba(0,0,0,.66);
+}
+
+/* ---------- 2. raised: one material, no borders ---------- */
+html#mp.neo-b body .card,
+html#mp.neo-b body .card.tight,
+html#mp.neo-b body .statrow,
+html#mp.neo-b body .stat,
+html#mp.neo-b body .qcard,
+html#mp.neo-b body .hero,
+html#mp.neo-b body .qact,
+html#mp.neo-b body .subjtile,
+html#mp.neo-b body .pickcell,
+html#mp.neo-b body .allq,
+html#mp.neo-b body .navtile,
+html#mp.neo-b body .topicitem,
+html#mp.neo-b body .filecard,
+html#mp.neo-b body .msg.bot,
+html#mp.neo-b body .face,
+html#mp.neo-b body .modal-card,
+html#mp.neo-b body .opt,
+html#mp.neo-b body .expl,
+html#mp.neo-b body .out{
+  background-color:var(--nm-surf) !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:var(--nm-out) !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+
+/* ---------- 3. buttons and small controls: shallow extrusion ---------- */
+html#mp.neo-b body .btn,
+html#mp.neo-b body .iconbtn,
+html#mp.neo-b body .chip,
+html#mp.neo-b body .pill,
+html#mp.neo-b body .tag{
+  background-color:var(--nm-surf) !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:var(--nm-out-s) !important;
+  color:var(--ink) !important;
+}
+html#mp.neo-b body .btn.primary{
+  background-color:var(--teal) !important;
+  color:var(--onacc) !important;
+  box-shadow:-3px -3px 9px var(--nm-hi2), 5px 6px 14px var(--nm-lo),
+             inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html#mp.neo-b body .logo{
+  background-color:var(--teal) !important;
+  border:0 !important;
+  box-shadow:var(--nm-out-s) !important;
+}
+
+/* ---------- 4. pressed: shadows swap, the surface sinks ---------- */
+html#mp.neo-b body .btn:active,
+html#mp.neo-b body .iconbtn:active,
+html#mp.neo-b body .qact:active,
+html#mp.neo-b body .topicitem:active,
+html#mp.neo-b body .navtile:active,
+html#mp.neo-b body .subjtile:active,
+html#mp.neo-b body .btn.primary:active{
+  box-shadow:var(--nm-in-s) !important;
+  border:0 !important;
+}
+html#mp.neo-b body .opt.picked{
+  background-color:var(--nm-surf) !important;
+  box-shadow:var(--nm-in-s), inset 0 0 0 2px var(--teal) !important;
+  border:0 !important;
+}
+html#mp.neo-b body .navbtn.on{
+  background-color:var(--nm-surf) !important;
+  box-shadow:var(--nm-in-s) !important;
+  color:var(--teal) !important;
+  border:0 !important;
+}
+html#mp.neo-b body .navbtn.on span{ color:var(--teal) !important }
+
+/* ---------- 5. answer states stay loud: tint over the material, sunk in ---------- */
+html#mp.neo-b body .opt.correct{
+  background-color:var(--nm-surf) !important;
+  background-image:linear-gradient(var(--tint),var(--tint)) !important;
+  color:var(--ink) !important;
+  box-shadow:var(--nm-in-s), inset 0 0 0 2px var(--teal) !important;
+}
+html#mp.neo-b body .opt.wrong{
+  background-color:var(--nm-surf) !important;
+  background-image:linear-gradient(var(--tintbad),var(--tintbad)) !important;
+  box-shadow:var(--nm-in-s), inset 0 0 0 2px var(--rose) !important;
+}
+html#mp.neo-b body .expl{
+  background-image:linear-gradient(var(--tint),var(--tint)) !important;
+  box-shadow:var(--nm-in) !important;
+}
+html#mp.neo-b body .expl.bad{
+  background-image:linear-gradient(var(--tintbad),var(--tintbad)) !important;
+}
+html#mp.neo-b body .opt.correct .k{ background-color:var(--teal) !important; color:var(--onacc) !important; box-shadow:none !important }
+html#mp.neo-b body .opt.wrong .k{ background-color:var(--rose) !important; color:#fff !important; box-shadow:none !important }
+html#mp.neo-b body .opt .k{
+  background-color:var(--nm-surf) !important;
+  box-shadow:var(--nm-out-xs) !important;
+  border:0 !important;
+}
+
+/* ---------- 6. the floating nav: one raised bar of the material ---------- */
+html#mp.neo-b body #nav,
+html#mp.neo-b body .nav{
+  background-color:var(--nm-surf) !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:-4px -4px 12px var(--nm-hi2), 8px 9px 22px var(--nm-lo) !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+/* the old glossy rim on the bar belongs to the bordered look */
+html#mp.neo-b body .nav::after,
+html#mp.neo-b body #nav::after{ display:none !important; content:none !important }
+
+/* ---------- 7. fields read as wells, not as cards ---------- */
+html#mp.neo-b body input,
+html#mp.neo-b body textarea,
+html#mp.neo-b body .composer textarea,
+html#mp.neo-b body select{
+  background-color:var(--nm-surf) !important;
+  border:0 !important;
+  box-shadow:var(--nm-in-s) !important;
+  color:var(--ink) !important;
+}
+html#mp.neo-b body .qbar,
+html#mp.neo-b body .qprog,
+html#mp.neo-b body .bar{
+  background-color:var(--nm-surf) !important;
+  border:0 !important;
+  box-shadow:var(--nm-in-s) !important;
+}
+html#mp.neo-b body .qbar i,
+html#mp.neo-b body .qprog i,
+html#mp.neo-b body .bar i{
+  box-shadow:0 0 8px rgba(0,0,0,.18);
+}
+
+/* ---------- 8. hairlines the shell drew are gone; dividers stay soft ---------- */
+html#mp.neo-b body .hr{ background:transparent !important; height:0 !important; margin:0 !important }
+html#mp.neo-b body .statrow .sc + .sc::before{
+  background:linear-gradient(180deg,transparent,var(--nm-sink),transparent) !important;
+  width:1px;
+}
+html#mp.neo-b body .hero .ringwrap{ border-top:0 !important }
+html#mp.neo-b body .qhead{ background:transparent !important; border:0 !important; box-shadow:none !important }
+
+/* ---------- 9. glass dark keeps its glow on the ground, not on the surfaces ---------- */
+html#mp.neo-b[data-theme="glassdark"] body .hero{
+  background-image:radial-gradient(120% 90% at 0% 0%, rgba(127,178,255,.10), rgba(0,0,0,0) 60%) !important;
+}
+html#mp.neo-b[data-theme="glassdark"] body .opt.correct{
+  background-image:linear-gradient(rgba(127,178,255,.20),rgba(127,178,255,.20)) !important;
+}
+html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
+  background-image:linear-gradient(rgba(255,154,147,.20),rgba(255,154,147,.20)) !important;
+}
 </style>
 </head>
 <body>
@@ -3084,8 +3289,8 @@ html#mp.neo-b body .hero .cta .btn.primary{ order:1 }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="44803781";</script>
-<script src="data.js?v=44803781"></script>
+<script>window.__BUILD="bc3ace5d";</script>
+<script src="data.js?v=bc3ace5d"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -4469,14 +4674,12 @@ function applyTheme(t){
   const m = document.querySelector('meta[name="theme-color"]');
   if(m) m.setAttribute('content', t === 'dark' ? '#0A1B3E' : (t === 'fire' ? '#140609' : (t === 'glassdark' ? '#070B14' : '#E7EEE1')));
   try{
+    /* the bar is painted by the sheet now: drop any inline paint left from older builds */
     var nv = document.getElementById('nav');
     if(nv){
-      var nbg = (t === 'dark') ? '#10264F' : (t === 'fire' ? '#1B0809' : (t === 'glassdark' ? 'rgba(14,20,34,.88)' : '#F1F6E9'));
-      nv.style.setProperty('background-color', nbg, 'important');
-      if(t !== 'glassdark'){
-        nv.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
-        nv.style.setProperty('backdrop-filter', 'none', 'important');
-      }
+      nv.style.removeProperty('background-color');
+      nv.style.removeProperty('-webkit-backdrop-filter');
+      nv.style.removeProperty('backdrop-filter');
     }
   }catch(e){}
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
