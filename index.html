@@ -2560,6 +2560,55 @@ html.neo-b[data-theme="fire"] .expl.bad .h{ color:#FFC24A !important }
 html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .expl .h .ic-svg, html.neo-b[data-theme="dark"] .expl .h .ic-svg, html.neo-b[data-theme="fire"] .expl .h .ic-svg{ stroke:currentColor !important }
 /* the last line of a long explanation must clear the floating nav */
 .app{ padding-bottom:calc(158px + var(--safeb)) !important }
+
+/* ============================================================
+   v12 — blue theme: the ground comes up a step so the glint can bite.
+   ============================================================ */
+html.neo-b[data-theme="dark"]{
+  --n-bg:#0A1B3E;
+  --n-surface:#10264F;
+  --n-flat:#10264F;
+  --paper:#0A1B3E; --paper2:#10264F; --panel:#10264F; --panel2:#16325F;
+  --line:rgba(140,190,255,.26); --line2:rgba(140,190,255,.36);
+}
+html.neo-b[data-theme="dark"] body{
+  background-color:#0A1B3E !important;
+  background-image:
+    radial-gradient(125% 58% at 50% -14%, rgba(110,175,255,.34), rgba(10,27,62,0) 70%),
+    radial-gradient(90% 45% at 50% 110%, rgba(70,130,255,.18), rgba(10,27,62,0) 72%) !important;
+}
+html.neo-b[data-theme="dark"] .hero,html.neo-b[data-theme="dark"] .nav,html.neo-b[data-theme="dark"] .card,html.neo-b[data-theme="dark"] .qcard,html.neo-b[data-theme="dark"] .pickcell,html.neo-b[data-theme="dark"] .allq,html.neo-b[data-theme="dark"] .pickbar,html.neo-b[data-theme="dark"] .opt,html.neo-b[data-theme="dark"] .btn,html.neo-b[data-theme="dark"] .qact,html.neo-b[data-theme="dark"] .subjtile,html.neo-b[data-theme="dark"] .subj,html.neo-b[data-theme="dark"] .topicitem,html.neo-b[data-theme="dark"] .stat,html.neo-b[data-theme="dark"] .shelfcard,html.neo-b[data-theme="dark"] .navtile,html.neo-b[data-theme="dark"] .filecard,html.neo-b[data-theme="dark"] .wrongitem,html.neo-b[data-theme="dark"] .modal-card,html.neo-b[data-theme="dark"] .msg.bot,html.neo-b[data-theme="dark"] .flash .face,html.neo-b[data-theme="dark"] .logo,html.neo-b[data-theme="dark"] .iconbtn,html.neo-b[data-theme="dark"] .chip,html.neo-b[data-theme="dark"] .composer textarea,html.neo-b[data-theme="dark"] input,html.neo-b[data-theme="dark"] select{
+  background-color:#10264F !important;
+  background-image:linear-gradient(180deg,
+      rgba(255,255,255,1) 0,
+      rgba(222,240,255,.92) 1px,
+      rgba(160,208,255,.50) 2.5px,
+      rgba(90,150,255,.16) 7px,
+      rgba(16,38,79,0) 15px) !important;
+  box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      inset 0 2px 5px rgba(175,218,255,.45),
+      inset 0 -24px 30px -24px rgba(0,4,18,.72),
+      -8px -8px 22px rgba(90,155,255,.16),
+      10px 14px 30px rgba(0,3,14,.66) !important;
+}
+html.neo-b[data-theme="dark"] .expl{
+  background-color:#0B1E42 !important;
+  background-image:linear-gradient(180deg, rgba(160,208,255,.12) 0, rgba(11,30,66,0) 22px) !important;
+  box-shadow:inset 0 2px 7px rgba(0,4,18,.7), inset 0 -1px 0 rgba(160,208,255,.24) !important;
+}
+html.neo-b[data-theme="dark"] #nav#nav{
+  background-color:#10264F !important;
+  background-image:linear-gradient(180deg,
+      rgba(255,255,255,1) 0,
+      rgba(222,240,255,.90) 1px,
+      rgba(160,208,255,.42) 3px,
+      rgba(16,38,79,0) 14px) !important;
+}
+html.neo-b[data-theme="dark"] .card, html.neo-b[data-theme="dark"] .qcard, html.neo-b[data-theme="dark"] .opt, html.neo-b[data-theme="dark"] .pickcell, html.neo-b[data-theme="dark"] .allq, html.neo-b[data-theme="dark"] .stat, html.neo-b[data-theme="dark"] .topicitem,
+html.neo-b[data-theme="dark"] .qact, html.neo-b[data-theme="dark"] .navtile, html.neo-b[data-theme="dark"] .shelfcard, html.neo-b[data-theme="dark"] .modal-card{
+  border-color:rgba(150,198,255,.40) !important;
+}
 </style>
 </head>
 <body>
