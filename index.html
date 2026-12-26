@@ -1713,6 +1713,18 @@ function secGroups(sid, list){
 let PICK = {sid:null, sel:{}};
 function pickStore(){ try{ return JSON.parse(localStorage.getItem('mp.pick')||'{}'); }catch(e){ return {}; } }
 function pickSave(){ try{ const all = pickStore(); all[PICK.sid] = PICK.sel; localStorage.setItem('mp.pick', JSON.stringify(all)); }catch(e){} }
+function interleaveIds(ids){
+  const groups = {};
+  ids.forEach(function(id){ const t = (BYID[id] || {}).t || ''; (groups[t] = groups[t] || []).push(id); });
+  Object.keys(groups).forEach(function(k){
+    const a = groups[k];
+    for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+  });
+  const keys = Object.keys(groups), out = [];
+  let more = true;
+  while(more){ more = false; keys.forEach(function(k){ if(groups[k].length){ out.push(groups[k].shift()); more = true; } }); }
+  return out;
+}
 function pickReset(sid){ if(PICK.sid !== sid){ PICK = {sid:sid, sel:(pickStore()[sid] || {})}; } }
 function togglePick(tid){ if(PICK.sel[tid]) delete PICK.sel[tid]; else PICK.sel[tid] = 1; pickSave(); renderSubject(); }
 function clearPick(){ PICK.sel = {}; pickSave(); renderSubject(); }
@@ -1727,7 +1739,7 @@ function startPick(){
   if(sel.length){ sel.forEach(function(t){ ids = ids.concat(qsByTopic(t).map(function(q){ return q.id; })); }); }
   else { ids = (BANK[PICK.sid] || []).map(function(q){ return q.id; }); }
   if(!ids.length){ toast("مفيش أسئلة في الاختيار ده"); return; }
-  for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp; }
+  ids = interleaveIds(ids);
   const title = sel.length === 1 ? TOPICS[sel[0]].t
               : (sel.length ? sel.length + " ملفات" : "كل أسئلة " + SUB(PICK.sid).name);
   startQuiz(ids, title, "practice");
