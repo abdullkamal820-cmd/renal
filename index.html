@@ -2760,16 +2760,16 @@ function addStudyTime(ms){
 }
 function todayStudyMin(){ return Math.round((S.studyMs[todayKey()] || 0) / 60000); }
 const ACH = [
-  {id:"first", name:"First contact", desc:"Answer your first question", test:function(){ return Object.keys(S.seenQ).length >= 1; }},
-  {id:"hundred", name:"Century", desc:"Answer 100 questions", test:function(){ return Object.keys(S.seenQ).length >= 100; }},
-  {id:"clean", name:"Clean slate", desc:"Clear your mistakes list after 50 questions", test:function(){ return Object.keys(S.seenQ).length >= 50 && Object.keys(S.wrong).length === 0; }},
-  {id:"streak3", name:"Three in a row", desc:"Study three days running", test:function(){ return S.streak >= 3; }},
-  {id:"streak7", name:"A full week", desc:"Study seven days running", test:function(){ return S.streak >= 7; }},
-  {id:"subject", name:"Subject cleared", desc:"See every question in one subject", test:function(){ return SUBJECTS.some(function(x){ return subjStats(x.id).seen >= subjStats(x.id).total; }); }},
-  {id:"mock", name:"Mock passed", desc:"Score 60% or more in a mock exam", test:function(){ return (S.history||[]).some(function(h){ return h.mode === "exam" && h.total && (h.ok/h.total) >= 0.6; }); }},
-  {id:"cards", name:"Recall drill", desc:"Review 50 flashcards", test:function(){ return Object.keys(S.cards||{}).length >= 50; }},
-  {id:"written", name:"On paper", desc:"Mark 10 written answers as got it", test:function(){ return Object.keys(S.written||{}).filter(function(k){ return S.written[k] === 2; }).length >= 10; }},
-  {id:"deep", name:"Deep session", desc:"Finish a 20-question session without a miss", test:function(){ return (S.history||[]).some(function(h){ return h.total >= 20 && h.ok === h.total; }); }}
+  {id:"first", name:"أول خطوة", desc:"جاوب أول سؤال", test:function(){ return Object.keys(S.seenQ).length >= 1; }},
+  {id:"hundred", name:"المئة", desc:"جاوب 100 سؤال", test:function(){ return Object.keys(S.seenQ).length >= 100; }},
+  {id:"clean", name:"صفحة بيضاء", desc:"صفّر قائمة الأخطاء بعد 50 سؤال", test:function(){ return Object.keys(S.seenQ).length >= 50 && Object.keys(S.wrong).length === 0; }},
+  {id:"streak3", name:"ثلاثة على التوالي", desc:"ذاكر 3 أيام ورا بعض", test:function(){ return S.streak >= 3; }},
+  {id:"streak7", name:"أسبوع كامل", desc:"ذاكر 7 أيام ورا بعض", test:function(){ return S.streak >= 7; }},
+  {id:"subject", name:"مادة كاملة", desc:"شوف كل أسئلة مادة واحدة", test:function(){ return SUBJECTS.some(function(x){ return subjStats(x.id).seen >= subjStats(x.id).total; }); }},
+  {id:"mock", name:"نجحت في المحاكاة", desc:"جيب 60% أو أكتر في امتحان محاكاة", test:function(){ return (S.history||[]).some(function(h){ return h.mode === "exam" && h.total && (h.ok/h.total) >= 0.6; }); }},
+  {id:"cards", name:"تمرين الاسترجاع", desc:"راجع 50 كارت", test:function(){ return Object.keys(S.cards||{}).length >= 50; }},
+  {id:"written", name:"On paper", desc:"علّم 10 إجابات مكتوبة إنك عرفتها", test:function(){ return Object.keys(S.written||{}).filter(function(k){ return S.written[k] === 2; }).length >= 10; }},
+  {id:"deep", name:"جلسة عميقة", desc:"خلّص جلسة 20 سؤال بدون غلطة", test:function(){ return (S.history||[]).some(function(h){ return h.total >= 20 && h.ok === h.total; }); }}
 ];
 function checkAch(){
   const fresh = [];
@@ -2783,7 +2783,7 @@ function checkAch(){
 }
 function celebrate(a){
   beep("ok"); setTimeout(function(){ beep("ok"); }, 120);
-  toast("Achievement: "+a.name);
+  toast("إنجاز: "+a.name);
 }
 function addXp(){ bumpStreak(); checkAch(); save(); paintChips(); }
 
@@ -3015,7 +3015,7 @@ function secGroups(sid, list){
     return {n:s.n, en:s.en, topics:topics};
   }).filter(function(g){ return g.topics.length; });
   const rest = list.filter(function(t){ return !used[t.id]; });
-  if(rest.length) out.push({n:"Other files", en:"", topics:rest});
+  if(rest.length) out.push({n:"ملفات أخرى", en:"", topics:rest});
   return out;
 }
 let PICK = {sid:null, sel:{}};
@@ -3073,7 +3073,7 @@ function renderSubject(){
   if(pruned) pickSave();
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
-  h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">All Questions</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' answered</span><span class="aq-go">›</span></button>');
+  h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' تمت الإجابة</span><span class="aq-go">›</span></button>');
   h.push('<div class="pickgrid">');
   list.forEach(function(t){
     const qs = qsByTopic(t.id);
@@ -3082,8 +3082,8 @@ function renderSubject(){
     const on = PICK.sel[t.id] ? ' on' : '';
     let _cc = {}; qs.forEach(function(q){ if(q && q.c) _cc[q.c] = 1; });
     const _nc = Object.keys(_cc).length;
-    const sub = (t.id === 'physioTT' || t.id === 'physioPre') ? (qs.length + ' items · ' + _nc + '/' + _nc + ' concepts')
-              : (qs.length ? qs.length + ' questions' : 'notes only');
+    const sub = (t.id === 'physioTT' || t.id === 'physioPre') ? (qs.length + ' عنصر · ' + _nc + '/' + _nc + ' concepts')
+              : (qs.length ? qs.length + ' questions' : 'ملاحظات فقط');
     h.push('<div class="pickcell'+on+'" onclick="togglePick(\''+t.id+'\')">');
     h.push('<div class="pc-name">'+esc(t.t).replace(/(pp\.\s*[0-9]+\s*[\u2013-]\s*[0-9]+)/, '<span class="nw">$1</span>')+'</div>');
     h.push('<div class="pc-sub ltr" dir="ltr">'+esc(sub)+'</div>');
@@ -3124,14 +3124,14 @@ function openTopic(tid){
     h.push('</ul></div>');
   }
   h.push('</div>');
-  h.push('<div class="row mt"><button class="btn wide" onclick="markRead(\''+tid+'\')">'+(S.notesRead[tid]?"Read":"Mark as read")+'</button></div>');
+  h.push('<div class="row mt"><button class="btn wide" onclick="markRead(\''+tid+'\')">'+(S.notesRead[tid]?"متعلّم كمقروء":"علّم كمقروء")+'</button></div>');
   h.push('<div class="sig">Abqareeno</div>');
   $("view-subjects").innerHTML = h.join("");
   window.scrollTo(0,0);
 }
 function markRead(tid){
   S.notesRead[tid] = !S.notesRead[tid]; addXp(S.notesRead[tid]?5:0); save();
-  toast(S.notesRead[tid]? "Marked as read" : "Unmarked");
+  toast(S.notesRead[tid]? "متعلّم كمقروء" : "اتشال التعلم");
   openTopic(tid);
 }
 
@@ -3173,7 +3173,7 @@ function startMistakes(){
   startQuiz(pickN(ids, Math.min(ids.length, 20)), "مراجعة الأخطاء", "practice");
 }
 function startExam(){
-  startQuiz(pickN(ALLQ, 25).map(function(q){return q.id;}), "Mock exam", "exam");
+  startQuiz(pickN(ALLQ, 25).map(function(q){return q.id;}), "امتحان محاكاة", "exam");
 }
 function startQuiz(ids, title, mode){
   if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
@@ -3193,7 +3193,7 @@ function renderQuiz(){
       const pct = b.length ? Math.round(seen / b.length * 100) : 0;
       h.push('<div class="pickcell'+(b.length ? '' : ' empty')+'" onclick="openSubject(\''+s.id+'\')">');
       h.push('<div class="pc-name">'+esc(s.name)+'</div>');
-      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' questions' : 'questions coming')+'</div>');
+      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' questions' : 'الأسئلة جاية')+'</div>');
       h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
       h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+b.length+'</span></div>');
       h.push('</div>');
@@ -3398,11 +3398,11 @@ function toggleFav(qid){
 function startRandom(){
   const pool = ALLQ.slice();
   for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
-  startQuiz(pool.slice(0,20).map(function(q){ return q.id; }), "Random test", "random");
+  startQuiz(pool.slice(0,20).map(function(q){ return q.id; }), "اختبار عشوائي", "random");
 }
 function startFav(){
   const ids = Object.keys(S.fav||{}).filter(function(id){ return BYID[id]; });
-  if(!ids.length){ toast("No favorites yet"); return; }
+  if(!ids.length){ toast("مفيش أسئلة محفوظة لسه"); return; }
   startQuiz(ids, "المفضلة", "practice");
 }
 function searchBank(v){
@@ -3449,8 +3449,8 @@ function openWritten(){
     h.push('<div class="mut2" style="font-size:11.5px;margin:12px 0 6px;letter-spacing:.4px">'+sub.en.toUpperCase()+'</div>');
     items.forEach(function(x){
       const g = S.written[x.i];
-      const tag = g === 2 ? ' <span class="tag em">got it</span>' : g === 1 ? ' <span class="tag amb">partial</span>' : g === 0 ? ' <span class="tag rose">missed</span>' : '';
-      h.push('<div class="topicitem" onclick="openWrittenItem('+x.i+')"><div class="num">'+(x.i+1)+'</div><div class="grow"><div class="t">'+esc(x.w.q)+'</div><div class="m">enumerate / mention</div></div>'+tag+'</div>');
+      const tag = g === 2 ? ' <span class="tag em">عرفتها</span>' : g === 1 ? ' <span class="tag amb">جزئي</span>' : g === 0 ? ' <span class="tag rose">غلط</span>' : '';
+      h.push('<div class="topicitem" onclick="openWrittenItem('+x.i+')"><div class="num">'+(x.i+1)+'</div><div class="grow"><div class="t">'+esc(x.w.q)+'</div><div class="m">اذكر / عدّد</div></div>'+tag+'</div>');
     });
   });
   openModal(h.join(""));
@@ -3458,12 +3458,12 @@ function openWritten(){
 function openWrittenItem(i){
   const w = WRITTEN[i]; if(!w) return;
   const h = [];
-  h.push('<div class="spread mb"><div class="mut2 ltr" dir="ltr" style="font-size:12px">Prompt '+(i+1)+' of '+WRITTEN.length+'</div><button class="iconbtn" onclick="openWritten()">'+ic('arrow','sm')+'</button></div>');
+  h.push('<div class="spread mb"><div class="mut2 ltr" dir="ltr" style="font-size:12px">المطلوب '+(i+1)+' of '+WRITTEN.length+'</div><button class="iconbtn" onclick="openWritten()">'+ic('arrow','sm')+'</button></div>');
   h.push('<div class="qstem" style="margin-top:0">'+esc(w.q)+'</div>');
   h.push('<div class="field"><label>Your answer</label><textarea id="wAns" rows="4" style="width:100%;padding:12px;border:1px solid var(--line2);border-radius:2px;background:var(--paper2);font-family:inherit;font-size:14.5px" placeholder="Write what you remember, then check."></textarea></div>');
-  h.push('<button class="btn primary wide" id="wShow" onclick="revealWritten('+i+')">Show model answer</button>');
+  h.push('<button class="btn primary wide" id="wShow" onclick="revealWritten('+i+')">اعرض الإجابة النموذجية</button>');
   h.push('<div id="wModel" hidden class="mt"><div class="card tight" style="background:#EAF3F0;border-color:#B9D3CB"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px">Model answer</div><div style="font-size:14px">'+esc(w.a)+'</div></div>');
-  h.push('<div class="row mt" style="gap:6px"><button class="btn sm grow" onclick="gradeWritten('+i+',2)">Got it</button><button class="btn sm grow" onclick="gradeWritten('+i+',1)">Partial</button><button class="btn sm grow" onclick="gradeWritten('+i+',0)">Missed</button></div></div>');
+  h.push('<div class="row mt" style="gap:6px"><button class="btn sm grow" onclick="gradeWritten('+i+',2)">عرفتها</button><button class="btn sm grow" onclick="gradeWritten('+i+',1)">جزئي</button><button class="btn sm grow" onclick="gradeWritten('+i+',0)">غلط</button></div></div>');
   openModal(h.join(""));
 }
 function revealWritten(i){
@@ -3475,7 +3475,7 @@ function gradeWritten(i, g){
   S.written[i] = g;
   if(g === 2) addXp(3);
   save(); beep(g === 2 ? "ok" : g === 0 ? "bad" : "ok");
-  toast(g === 2 ? "Marked: got it" : g === 1 ? "Marked: partial" : "Marked: missed");
+  toast(g === 2 ? "متعلّم: عرفتها" : g === 1 ? "متعلّم: جزئي" : "متعلّم: غلط");
   openWritten();
 }
 
@@ -3564,10 +3564,10 @@ function renderBookView(){
   h.push('<div class="backrow"><button class="iconbtn" onclick="closeBook()">→</button><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(b.t)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:11.5px" id="rnum">'+SUB(b.s).en+' · '+esc(b.d)+'</div></div></div>');
   if(b.kind === "html"){
     h.push('<div class="rframe"><iframe src="'+b.f+'" title="'+esc(b.t)+'" loading="lazy"></iframe></div>');
-    h.push('<div class="row mt"><a class="btn wide" href="'+b.f+'" target="_blank" rel="noopener">Open in a new tab</a></div>');
+    h.push('<div class="row mt"><a class="btn wide" href="'+b.f+'" target="_blank" rel="noopener">افتح في تاب جديد</a></div>');
   } else {
     h.push('<div class="rbar" dir="ltr"><button class="btn sm" onclick="rStep(-1)">‹ Prev</button><div class="grow center"><input id="rjump" class="rjump" dir="ltr" inputmode="numeric" value="'+RPAGE+'" onchange="rJumpTo(this.value)"><span class="mut2" id="rtot" dir="ltr"> / …</span></div><button class="btn sm" onclick="rStep(1)">Next ›</button></div>');
-    h.push('<div id="rpage" class="rpage"><div class="rmut" dir="ltr">Opening the book…</div></div>');
+    h.push('<div id="rpage" class="rpage"><div class="rmut" dir="ltr">بيفتح الكتاب…</div></div>');
     h.push('<div class="row mt" style="gap:8px"><button class="btn sm grow" onclick="rZoom(-1)">Smaller</button><button class="btn sm grow" onclick="rZoom(1)">Bigger</button><a class="btn sm grow" href="'+b.f+'" target="_blank" rel="noopener">New tab</a></div>');
   }
   $("view-reader").innerHTML = h.join("");
@@ -3589,7 +3589,7 @@ function loadPdf(b){
   };
   s.onerror = function(){
     const el = $("rpage");
-    if(el) el.innerHTML = '<div class="rmut">The book engine could not load. <a href="'+b.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
+    if(el) el.innerHTML = '<div class="rmut">محرّك الكتاب مش قادر يفتح. <a href="'+b.f+'" target="_blank" rel="noopener">افتح الملف مباشرة</a>.</div>';
   };
   document.head.appendChild(s);
 }
@@ -3606,7 +3606,7 @@ async function openPdf(b){
     }
     await drawPage();
   }catch(e){
-    if(el) el.innerHTML = '<div class="rmut">This book did not open. <a href="'+b.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
+    if(el) el.innerHTML = '<div class="rmut">الكتاب مش راضي يفتح. <a href="'+b.f+'" target="_blank" rel="noopener">افتح الملف مباشرة</a>.</div>';
   }
 }
 
@@ -3629,7 +3629,7 @@ async function drawPage(){
     const jump = $("rjump"); if(jump) jump.value = RPAGE;
     S.readPos = S.readPos || {}; S.readPos[ROPEN] = RPAGE; save();
   }catch(e){
-    if(cont) cont.innerHTML = '<div class="rmut">Page ' + RPAGE + ' did not render.</div>';
+    if(cont) cont.innerHTML = '<div class="rmut">صفحة ' + RPAGE + ' مطلعش.</div>';
   }
   RBUSY = false;
 }
@@ -3642,7 +3642,7 @@ function rStep(d){
 }
 function rJumpTo(v){
   const n = parseInt(v, 10);
-  if(!n || n < 1 || n > RPAGES){ toast("Page 1 to " + RPAGES); return; }
+  if(!n || n < 1 || n > RPAGES){ toast("صفحة 1 إلى " + RPAGES); return; }
   RPAGE = n; drawPage(); window.scrollTo({top:0, behavior:"instant"});
 }
 function rZoom(d){
@@ -3667,26 +3667,26 @@ function renderDash(){
   const h = [];
   h.push('<div class="hero hero-sm"><h1>Dashboard</h1><p class="ltr" dir="ltr" style="text-align:right">Everything you have done so far, in one screen.</p></div>');
   const lt = S.lastTopic ? TOPICS[S.lastTopic] : null;
-  h.push('<div class="sechead"><h3>Continue</h3></div>');
+  h.push('<div class="sechead"><h3>كمّل</h3></div>');
   if(lt || S.lastQ){
     const qn = lt ? qsByTopic(lt.id).length : 0;
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(lt ? lt.t : "Your last question")+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+(lt? esc(lt.en||"") : "")+(qn?' · '+qn+' questions':'')+'</div></div></div>');
-    h.push('<div class="row mt" style="gap:8px">'+(lt?'<button class="btn primary sm grow" onclick="openTopic(\''+lt.id+'\')">Open file</button>':'')+(S.lastQ?'<button class="btn sm grow" onclick="resumeQuestion()">Last question</button>':'')+'</div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(lt ? lt.t : "آخر سؤال ليك")+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+(lt? esc(lt.en||"") : "")+(qn?' · '+qn+' questions':'')+'</div></div></div>');
+    h.push('<div class="row mt" style="gap:8px">'+(lt?'<button class="btn primary sm grow" onclick="openTopic(\''+lt.id+'\')">افتح الملف</button>':'')+(S.lastQ?'<button class="btn sm grow" onclick="resumeQuestion()">Last question</button>':'')+'</div></div>');
   } else {
     h.push('<div class="empty">Nothing opened yet. Start with any subject and this card fills itself.</div>');
   }
   h.push('<div class="sechead"><h3>This week</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+weekTotal()+' questions</span></div>');
   h.push('<div class="grid2">');
-  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">Day streak</div></div>');
-  h.push('<div class="stat"><div class="n">'+acc+'%</div><div class="l">Accuracy</div></div>');
-  h.push('<div class="stat"><div class="n">'+m.seen+'<span>/'+m.total+'</span></div><div class="l">Solved</div></div>');
-  h.push('<div class="stat"><div class="n">'+favs+'</div><div class="l">Saved</div></div>');
-  h.push('<div class="stat"><div class="n">'+((S.days&&S.days[todayKey()])||0)+'<span>/'+(S.goal||20)+'</span></div><div class="l">Today goal</div></div>');
-  h.push('<div class="stat"><div class="n">'+(S.best||0)+'%</div><div class="l">Best test</div></div>');
+  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
+  h.push('<div class="stat"><div class="n">'+acc+'%</div><div class="l">نسبة الصح</div></div>');
+  h.push('<div class="stat"><div class="n">'+m.seen+'<span>/'+m.total+'</span></div><div class="l">محلولة</div></div>');
+  h.push('<div class="stat"><div class="n">'+favs+'</div><div class="l">محفوظة</div></div>');
+  h.push('<div class="stat"><div class="n">'+((S.days&&S.days[todayKey()])||0)+'<span>/'+(S.goal||20)+'</span></div><div class="l">هدف النهاردة</div></div>');
+  h.push('<div class="stat"><div class="n">'+(S.best||0)+'%</div><div class="l">أفضل اختبار</div></div>');
   h.push('</div>');
-  h.push('<div class="sechead"><h3>Notes</h3></div>');
+  h.push('<div class="sechead"><h3>الملاحظات</h3></div>');
   h.push('<div class="disc ltr" dir="ltr">Anatomy and histology questions are now in English with a reason under every wrong option. Physiology, pathology and microbiology follow.</div>');
-  h.push('<div class="sechead"><h3>By subject</h3></div>');
+  h.push('<div class="sechead"><h3>حسب المادة</h3></div>');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="card tight" style="margin-bottom:8px"><div class="spread mb"><div style="font-weight:700">'+s.en+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'%</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
@@ -3703,9 +3703,9 @@ function renderModules(){
   h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow ltr" dir="ltr">FINAL</div><div style="font-weight:800;font-size:16px;margin-top:4px">Final paper</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">Not added yet: his college final paper has not been shared. The bank stands in for it meanwhile.</div></div><button class="btn sm" onclick="go(\'quiz\')">Bank</button></div></div>');
   h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow ltr" dir="ltr">PRACTICAL</div><div style="font-weight:800;font-size:16px;margin-top:4px">Practical</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+prac+' images and pin drills from the anatomy plates and histology slides.</div></div><button class="btn primary sm" onclick="go(\'practical\')">Open</button></div></div>');
   h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow ltr" dir="ltr">MID</div><div style="font-weight:800;font-size:16px;margin-top:4px">Mid paper</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">Not added yet: same reason. The mock exam below is the closest honest stand-in.</div></div><button class="btn sm" onclick="startExam()">Mock exam</button></div></div>');
-  h.push('<div class="sechead"><h3>In this module</h3></div>');
+  h.push('<div class="sechead"><h3>في هذا الموديول</h3></div>');
   SUBJECTS.forEach(function(s){
-    h.push('<div class="topicitem" onclick="openSubject(\''+s.id+'\')"><div class="num">'+ic(s.icon,'sm')+'</div><div class="grow"><div class="t">'+s.en+'</div><div class="m ltr" dir="ltr">'+NOTES[s.id].length+' files · '+BANK[s.id].length+' questions</div></div><div class="mut2">›</div></div>');
+    h.push('<div class="topicitem" onclick="openSubject(\''+s.id+'\')"><div class="num">'+ic(s.icon,'sm')+'</div><div class="grow"><div class="t">'+s.en+'</div><div class="m ltr" dir="ltr">'+NOTES[s.id].length+' ملفات · '+BANK[s.id].length+' questions</div></div><div class="mut2">›</div></div>');
   });
   $("view-modules").innerHTML = h.join("");
   window.scrollTo(0,0);
@@ -3819,7 +3819,7 @@ function aiReady(){ return !!(S.aiKey && S.aiKey.trim().length > 15); }
 function renderAI(){
   const box = $("view-ai");
   const h = [];
-  h.push('<div class="sechead"><h3>AI Tutor</h3><span class="mut2" style="font-size:12px">'+(aiReady()?"متصل":"محتاج مفتاح")+'</span></div>');
+  h.push('<div class="sechead"><h3>المدرّس الذكي</h3><span class="mut2" style="font-size:12px">'+(aiReady()?"متصل":"محتاج مفتاح")+'</span></div>');
   if(!aiReady()){
     h.push('<div class="card"><div style="font-weight:800;margin-bottom:6px">'+ic('bot','sm')+' فعّل الـAI في 3 خطوات</div>');
     h.push('<ol style="padding-inline-start:20px;font-size:13.6px;color:#DCE6F5;margin:6px 0">');
@@ -3850,9 +3850,9 @@ function saveKey(){
 function changeKey(){ S.aiKey = ""; save(); renderAI(); }
 function paintChat(){
   const box = $("aiMsgs"); if(!box) return;
-  if(!S.chat.length){ box.innerHTML = '<div class="msg bot"><div class="who">AI Tutor</div>أهلاً، اسألني في أي حاجة في الرينال — أو ابعتلي سؤال من بنك الأسئلة وأنا أشرحه.</div>'; return; }
+  if(!S.chat.length){ box.innerHTML = '<div class="msg bot"><div class="who">المدرّس الذكي</div>أهلاً، اسألني في أي حاجة في الرينال — أو ابعتلي سؤال من بنك الأسئلة وأنا أشرحه.</div>'; return; }
   box.innerHTML = S.chat.map(function(m){
-    return '<div class="msg '+(m.r==="u"?"me":"bot")+'">'+(m.r==="u"?"":'<div class="who">AI Tutor</div>')+fmt(m.t)+'</div>';
+    return '<div class="msg '+(m.r==="u"?"me":"bot")+'">'+(m.r==="u"?"":'<div class="who">المدرّس الذكي</div>')+fmt(m.t)+'</div>';
   }).join("");
   box.scrollIntoView({block:"end"});
 }
@@ -3885,7 +3885,7 @@ async function runAI(){
   if(AI_BUSY) return;
   AI_BUSY = true;
   const box = $("aiMsgs");
-  if(box){ const d = document.createElement("div"); d.className="msg bot"; d.id="aiThink"; d.innerHTML='<div class="who">AI Tutor</div><span class="dots"></span>'; box.appendChild(d); box.scrollIntoView({block:"end"}); }
+  if(box){ const d = document.createElement("div"); d.className="msg bot"; d.id="aiThink"; d.innerHTML='<div class="who">المدرّس الذكي</div><span class="dots"></span>'; box.appendChild(d); box.scrollIntoView({block:"end"}); }
   try{
     const answer = await callGemini();
     S.chat.push({r:"a", t:answer}); save();
@@ -3944,14 +3944,14 @@ function renderMore(){
   h.push('</div>');
 
   const got = ACH.filter(function(a){ return S.ach[a.id]; }).length;
-  h.push('<div class="sechead"><h3>Achievements</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+got+' / '+ACH.length+'</span></div>');
+  h.push('<div class="sechead"><h3>الإنجازات</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+got+' / '+ACH.length+'</span></div>');
   h.push('<div class="grid2">');
   ACH.forEach(function(a){
     const on = !!S.ach[a.id];
     h.push('<div class="card tight" style="'+(on?'':'background-color:#EDF3E3;color:#5E7566')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic('trophy','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
   });
   h.push('</div>');
-  h.push('<div class="sechead"><h3>Tools</h3></div>');
+  h.push('<div class="sechead"><h3>أدوات</h3></div>');
   h.push('<div class="grid2">');
   h.push('<button class="btn" onclick="go(\'reader\')">'+ic("book")+' Library</button>');
   h.push('<button class="btn" onclick="openCalc()">'+ic("calc")+' حاسبات كلوية</button>');
@@ -3980,7 +3980,7 @@ function renderMore(){
   $("view-more").innerHTML = h.join("");
   if(!S.user) setTimeout(initGoogleButton, 60);
 }
-function toggleSound(){ S.muted = !S.muted; save(); renderMore(); toast(S.muted?"Sound off":"Sound on"); }
+function toggleSound(){ S.muted = !S.muted; save(); renderMore(); toast(S.muted?"الصوت مقفول":"الصوت مفتوح"); }
 function toggleTheme(){ S.theme = S.theme==="dark"?"light":"dark"; save(); applyTheme(); renderMore(); }
 function exportData(){
   const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
@@ -4220,14 +4220,14 @@ function renderPractical(){
   h.push('<div class="sechead"><h3>Practical</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+(nA+nH)+' images · '+nD+' drills</span></div>');
   h.push('<div class="grid3 mb"><div class="stat"><div class="n">'+nA+'</div><div class="l">Anatomy plates</div></div><div class="stat"><div class="n">'+nH+'</div><div class="l">Histology slides</div></div><div class="stat"><div class="n">'+nD+'</div><div class="l">Pin drills</div></div></div>');
   if(nD){
-    h.push('<div class="sechead"><h3>Pin identification</h3></div>');
+    h.push('<div class="sechead"><h3>تحديد الدبابيس</h3></div>');
     DRILLS.forEach(function(d){
       h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:700">'+esc(d.t)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+d.pins+' pins · name each structure, then reveal</div></div><button class="btn primary sm" onclick="openDrill(\''+d.id+'\')">Start</button></div></div>');
     });
   }
-  h.push('<div class="sechead"><h3>Anatomy plates</h3><span class="mut2" style="font-size:12px">'+nA+'</span></div>');
+  h.push('<div class="sechead"><h3>لوحات الأناتومي</h3><span class="mut2" style="font-size:12px">'+nA+'</span></div>');
   SLIDES_ANAT.forEach(function(sl){ h.push(slideCard(sl)); });
-  h.push('<div class="sechead"><h3>Histology slides</h3><span class="mut2" style="font-size:12px">'+nH+'</span></div>');
+  h.push('<div class="sechead"><h3>شرائح الهيستولوجي</h3><span class="mut2" style="font-size:12px">'+nH+'</span></div>');
   h.push('<div class="mut" style="font-size:12.5px;margin-bottom:10px">From Dr. Aya Abdelsattar\'s handout. Tap any image to enlarge.</div>');
   SLIDES.forEach(function(sl){ h.push(slideCard(sl)); });
   h.push('<div class="sig">Mind Palace</div>');
@@ -4247,12 +4247,12 @@ function openDrill(id){
   openModal('<div class="spread mb"><div style="font-weight:700">'+esc(d.t)+' · '+d.pins+' pins</div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>'
     + '<div class="mut2" style="font-size:12px;margin-bottom:8px">Name each numbered pin out loud, then reveal.</div>'
     + '<img id="drillImg" src="'+d.q+'" style="width:100%;height:auto;border:1px solid var(--line2)">'
-    + '<button class="btn primary wide mt" id="drillBtn" onclick="revealDrill(\''+d.id+'\')">Reveal answers</button>');
+    + '<button class="btn primary wide mt" id="drillBtn" onclick="revealDrill(\''+d.id+'\')">اكشف الإجابات</button>');
 }
 function revealDrill(id){
   const d = DRILLS.filter(function(x){ return x.id === id; })[0]; if(!d) return;
   $("drillImg").src = d.a;
-  const b = $("drillBtn"); if(b){ b.textContent = "Back to the pins"; b.onclick = function(){ openDrill(id); }; }
+  const b = $("drillBtn"); if(b){ b.textContent = "رجوع للدبابيس"; b.onclick = function(){ openDrill(id); }; }
 }
 </script>
 </body>
