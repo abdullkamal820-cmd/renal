@@ -347,6 +347,15 @@ h3{font-size:17px}
 .why li{font-size:12.5px;line-height:1.55;color:var(--mut);margin:0 0 6px;direction:ltr;text-align:left;unicode-bidi:isolate}
 .why li b{color:var(--ink);font-weight:700}
 
+/* English items inside an Arabic interface: isolate the direction of the
+   question text so punctuation and numbers stay where English puts them. */
+.qstem, .opt, .expl{ direction:ltr; text-align:left; unicode-bidi:isolate; }
+.qstem{ font-family:var(--sans); font-weight:600; font-size:16px; line-height:1.55; margin:6px 0 14px; }
+.opt{ text-align:left }
+.opt .k{ margin-inline-end:10px }
+.expl{ line-height:1.6 }
+.expl .h{ text-align:right }
+
 </style>
 </head>
 <body>
