@@ -1924,6 +1924,155 @@ html.neo-b .tag{ background:transparent !important; box-shadow:inset 0 0 0 1px r
 html.neo-b .tag.em, html.neo-b .tag.cy{ color:#0B5D52 !important }
 html.neo-b .tag.rose{ color:#A82F49 !important }
 html.neo-b .hero h1 .two{ color:#0B5D52 !important }
+
+/* ============================================================
+   v5 — the dark theme built on his own ramp:
+   deep blue base -> light blue along the lit edge -> white glint at the rim.
+   Short falloff on the top edge, long falloff on the body.
+   ============================================================ */
+html.neo-b[data-theme="dark"]{
+  --n-bg:#05122E;
+  --n-surface:#0A1C3E;
+  --n-flat:#0A1C3E;
+  --n-warm:rgba(0,6,22,.80);
+  --n-dark:rgba(0,8,26,.85);
+  --n-dark-soft:rgba(0,8,26,.62);
+  --n-light:rgba(125,185,255,.34);
+  --n-hi-soft:rgba(95,160,255,.24);
+  --n-spec:rgba(255,255,255,.95);
+  --n-cool:rgba(135,192,255,.55);
+  --n-gloss:rgba(155,205,255,.42);
+  --ink:#F3F8FF; --tx:#F3F8FF;
+  --mut:#B6CBE9; --mut2:#8CA6CB;
+  --teal:#4FF0D6; --teal2:#6BFAE3;
+  --red:#FF7C93; --rose:#FF7C93;
+  --clay:#8CC0FF; --gold:#9CC8FF; --amb:#9CC8FF;
+  --paper:#05122E; --paper2:#0A1C3E; --panel:#0A1C3E; --panel2:#102A55;
+  --line:rgba(130,185,255,.20); --line2:rgba(130,185,255,.30);
+}
+html.neo-b[data-theme="dark"] body{
+  background-color:#05122E !important;
+  background-image:
+    radial-gradient(125% 58% at 50% -14%, rgba(95,165,255,.32), rgba(5,18,46,0) 70%),
+    radial-gradient(90% 45% at 50% 110%, rgba(55,115,255,.15), rgba(5,18,46,0) 72%) !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+html.neo-b[data-theme="dark"] .app,
+html.neo-b[data-theme="dark"] .topbar{ background:transparent !important }
+
+html.neo-b[data-theme="dark"] .hero,
+html.neo-b[data-theme="dark"] .nav,
+html.neo-b[data-theme="dark"] .card,
+html.neo-b[data-theme="dark"] .qcard,
+html.neo-b[data-theme="dark"] .pickcell,
+html.neo-b[data-theme="dark"] .allq,
+html.neo-b[data-theme="dark"] .pickbar,
+html.neo-b[data-theme="dark"] .opt,
+html.neo-b[data-theme="dark"] .btn,
+html.neo-b[data-theme="dark"] .qact,
+html.neo-b[data-theme="dark"] .subjtile,
+html.neo-b[data-theme="dark"] .subj,
+html.neo-b[data-theme="dark"] .topicitem,
+html.neo-b[data-theme="dark"] .stat,
+html.neo-b[data-theme="dark"] .shelfcard,
+html.neo-b[data-theme="dark"] .navtile,
+html.neo-b[data-theme="dark"] .filecard,
+html.neo-b[data-theme="dark"] .wrongitem,
+html.neo-b[data-theme="dark"] .modal-card,
+html.neo-b[data-theme="dark"] .msg.bot,
+html.neo-b[data-theme="dark"] .flash .face,
+html.neo-b[data-theme="dark"] .logo,
+html.neo-b[data-theme="dark"] .iconbtn,
+html.neo-b[data-theme="dark"] .chip,
+html.neo-b[data-theme="dark"] .composer textarea,
+html.neo-b[data-theme="dark"] input,
+html.neo-b[data-theme="dark"] select{
+  background-color:#0A1C3E !important;
+  background-image:linear-gradient(180deg,
+      rgba(255,255,255,.94) 0,
+      rgba(198,226,255,.72) 1px,
+      rgba(130,188,255,.36) 3px,
+      rgba(72,138,255,.15) 9px,
+      rgba(10,28,62,0) 22px) !important;
+  box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 2px 6px rgba(150,202,255,.34),
+      inset 0 -24px 32px -24px rgba(0,4,18,.82),
+      -8px -8px 24px rgba(72,142,255,.15),
+      10px 14px 36px rgba(0,4,18,.78) !important;
+  color:#F3F8FF !important;
+}
+html.neo-b[data-theme="dark"] .expl{
+  background-color:#081733 !important;
+  background-image:linear-gradient(180deg, rgba(150,200,255,.10) 0, rgba(8,23,51,0) 26px) !important;
+  box-shadow:
+      inset 0 2px 7px rgba(0,4,18,.75),
+      inset 0 -1px 0 rgba(150,200,255,.20) !important;
+  color:#F3F8FF !important;
+}
+/* pressed: the same ramp read backwards, light turning away */
+html.neo-b[data-theme="dark"] .btn:active,
+html.neo-b[data-theme="dark"] .iconbtn:active,
+html.neo-b[data-theme="dark"] .opt:active,
+html.neo-b[data-theme="dark"] .navbtn:active,
+html.neo-b[data-theme="dark"] .qmap .qn:active,
+html.neo-b[data-theme="dark"] .subjtile:active,
+html.neo-b[data-theme="dark"] .subj:active,
+html.neo-b[data-theme="dark"] .navtile:active,
+html.neo-b[data-theme="dark"] .chip:active{
+  background-image:linear-gradient(180deg,
+      rgba(0,6,22,.48) 0,
+      rgba(0,6,22,.22) 7px,
+      rgba(150,202,255,.08) 55%,
+      rgba(160,210,255,.24) 100%) !important;
+  box-shadow:
+      inset 0 3px 10px rgba(0,6,22,.88),
+      inset 0 -1px 0 rgba(165,212,255,.32),
+      0 1px 0 rgba(125,185,255,.12) !important;
+}
+html.neo-b[data-theme="dark"] .opt.correct{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.90) 0, rgba(198,226,255,.60) 1px, rgba(79,240,214,.20) 6px, rgba(10,28,62,0) 22px) !important;
+  box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 2px 6px rgba(150,202,255,.30),
+      inset 0 0 0 2px var(--teal),
+      10px 14px 34px rgba(0,4,18,.78) !important;
+}
+html.neo-b[data-theme="dark"] .opt.wrong{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.90) 0, rgba(255,205,215,.55) 1px, rgba(255,124,147,.20) 6px, rgba(10,28,62,0) 22px) !important;
+  box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 2px 6px rgba(255,190,205,.28),
+      inset 0 0 0 2px var(--red),
+      10px 14px 34px rgba(0,4,18,.78) !important;
+}
+html.neo-b[data-theme="dark"] .btn.primary{
+  background-color:#0B7A6C !important;
+  background-image:linear-gradient(180deg,
+      rgba(255,255,255,.90) 0,
+      rgba(198,255,246,.50) 2px,
+      rgba(80,232,208,.22) 10px,
+      rgba(11,122,108,0) 26px) !important;
+  box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.92),
+      inset 0 2px 7px rgba(160,255,240,.36),
+      -6px -6px 20px rgba(72,142,255,.16),
+      10px 14px 30px rgba(0,6,22,.75) !important;
+  color:#F4FFFC !important;
+}
+html.neo-b[data-theme="dark"] .qmap .qn.ok{
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 2px var(--teal), 6px 8px 18px rgba(0,4,18,.7) !important;
+  color:var(--teal) !important;
+}
+html.neo-b[data-theme="dark"] .qmap .qn.bad{
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 2px var(--red), 6px 8px 18px rgba(0,4,18,.7) !important;
+  color:var(--red) !important;
+}
+html.neo-b[data-theme="dark"] .ic-svg{
+  stroke:#CFE2FF !important;
+  filter:drop-shadow(0 0 6px rgba(96,162,255,.55)) drop-shadow(0 1px 0 rgba(215,235,255,.40));
+}
 </style>
 </head>
 <body>
