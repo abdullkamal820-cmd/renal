@@ -2543,6 +2543,23 @@ html.neo-b[data-theme="fire"] .qact, html.neo-b[data-theme="fire"] .navtile, htm
   box-shadow:inset 0 1px 0 rgba(255,236,210,.45), 0 6px 18px rgba(0,0,0,.55) !important;
 }
 html.neo-b[data-theme="fire"] .expl{ border:1px solid rgba(255,150,80,.26) !important }
+
+/* v11 — one filled start button per subject page, and the correct-answer line
+   reads as correct; the red cross stays only on the option he missed. */
+.pc-start-sec{
+  background:transparent !important;
+  box-shadow:none !important;
+  border:1.5px solid currentColor !important;
+}
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .pc-start-sec{ color:#0B5D52 !important }
+html.neo-b[data-theme="dark"] .pc-start-sec{ color:#9CCBFF !important }
+html.neo-b[data-theme="fire"] .pc-start-sec{ color:#FFC24A !important }
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .expl.bad .h{ color:#0B5D52 !important }
+html.neo-b[data-theme="dark"] .expl.bad .h{ color:#9CCBFF !important }
+html.neo-b[data-theme="fire"] .expl.bad .h{ color:#FFC24A !important }
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .expl .h .ic-svg, html.neo-b[data-theme="dark"] .expl .h .ic-svg, html.neo-b[data-theme="fire"] .expl .h .ic-svg{ stroke:currentColor !important }
+/* the last line of a long explanation must clear the floating nav */
+.app{ padding-bottom:calc(158px + var(--safeb)) !important }
 </style>
 </head>
 <body>
@@ -3124,6 +3141,12 @@ function renderSubject(){
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div>'+(s.en && s.en !== s.name ? '<div class="mut2" style="font-size:13px">'+s.en+'</div>' : '')+'</div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
   h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' تمت الإجابة</span><span class="aq-go">›</span></button>');
   h.push('<div class="pickgrid">');
+  let firstNew = null;
+  list.forEach(function(t){
+    const _qs = qsByTopic(t.id);
+    if(firstNew === null && _qs.length && _qs.filter(function(q){ return S.seenQ[q.id]; }).length < _qs.length) firstNew = t.id;
+  });
+  if(firstNew === null) firstNew = (list[0] || {}).id;
   list.forEach(function(t){
     const qs = qsByTopic(t.id);
     const seen = qs.filter(function(q){ return S.seenQ[q.id]; }).length;
@@ -3139,7 +3162,7 @@ function renderSubject(){
     h.push('<div class="pc-bar"><i style="width:'+pct+'%"></i></div>');
     h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+qs.length+'</span>');
     h.push('<span class="pc-read" onclick="event.stopPropagation();openTopic(\''+t.id+'\')">اقرأ</span></div>');
-    h.push('<button class="btn primary wide pc-start" onclick="event.stopPropagation();quizTopic(\''+t.id+'\')">ابدأ</button>');
+    h.push('<button class="btn '+(t.id === firstNew ? 'primary ' : 'pc-start-sec ')+'wide pc-start" onclick="event.stopPropagation();quizTopic(\''+t.id+'\')">ابدأ</button>');
     h.push('</div>');
   });
   h.push('</div>');
@@ -3286,7 +3309,7 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("close","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':'')+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("check","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':'')+esc(q.e||"")+whyHtml+'</div>');
     h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
