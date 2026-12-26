@@ -694,6 +694,59 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .tabrow{display:flex;gap:4px;overflow:visible !important;flex-wrap:nowrap}
 .tabrow button{flex:1 1 0;min-width:0;font-size:11px !important;padding:8px 2px !important;
   white-space:nowrap;text-align:center;letter-spacing:-.2px}
+/* ============ one composed header, four destinations ============ */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px 16px 13px;background:linear-gradient(180deg,#1E3A8A,#16336B);
+  border:0;border-radius:0 0 18px 18px;box-shadow:0 6px 18px rgba(16,32,64,.16)}
+.topbar::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:1px;
+  background:linear-gradient(90deg,rgba(200,169,126,0),rgba(200,169,126,.75),rgba(200,169,126,0))}
+.topbar .logo{width:34px;height:34px;border-radius:12px;background:#fff;color:#16336B;
+  font-family:var(--serif);font-weight:800;font-size:17px;display:grid;place-items:center}
+.topbar .bt1{font-family:var(--serif);color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.2px;line-height:1.1}
+.topbar .bt2{color:#B9CBEF;font-size:11px;line-height:1.2;margin-top:2px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.topchips{display:flex;align-items:center;gap:8px}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(16,32,64,.08)}
+[data-theme="dark"] .nav{background:rgba(17,26,49,.97);border-top-color:#22304F}
+.navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:8px 4px;border:0;background:none;color:#7C8BA6;font-family:inherit;font-size:11px;font-weight:700;
+  border-radius:12px;transition:color .15s,background-color .15s,transform .12s}
+.navbtn:active{transform:scale(.94)}
+.navbtn.on{color:#16336B;background:#EDF2FF}
+[data-theme="dark"] .navbtn.on{color:#BFD3FF;background:#16223E}
+.navbtn .ic-svg{width:22px;height:22px;stroke:currentColor}
+
+/* quick destinations inside More */
+.navgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+.navtile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);
+  font-family:inherit;font-size:12px;font-weight:700;color:#0E1A33;cursor:pointer;
+  transition:transform .12s,border-color .12s}
+.navtile:active{transform:scale(.96)}
+.nticon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#EDF2FF}
+.nticon .ic-svg{width:19px;height:19px;stroke:#1E3A8A}
+[data-theme="dark"] .navtile{background:#16223E;border-color:#2E3F63;color:#EAF0FF}
+[data-theme="dark"] .nticon{background:#1E2C4A}
+[data-theme="dark"] .nticon .ic-svg{stroke:#BFD3FF}
+
+/* ============ feedback: motion that never blocks the next tap ============ */
+.view{animation:viewIn .18s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.opt.correct{animation:settle .26s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes settle{0%{transform:scale(.99)}55%{transform:scale(1.014)}100%{transform:scale(1)}}
+.opt.wrong{animation:nudge .24s ease-out}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+.bar i,.stbar i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.ring{transition:transform .3s ease-out}
+.stat .n{transition:color .2s}
+@media (prefers-reduced-motion: reduce){
+  .view,.opt.correct,.opt.wrong{animation:none !important}
+  .bar i,.stbar i{transition:none !important}
+}
 </style>
 </head>
 <body>
@@ -708,19 +761,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
     </div>
     <div class="topchips">
       <button class="iconbtn themebtn" id="themeBtn" aria-label="theme" onclick="cycleTheme()"><span class="tglyph">◐</span></button>
-      <div class="chip fire" id="chipStreak" title="أيام متواصلة"><b>0</b></div>
     </div>
   </header>
-
-  <div class="tabrow" id="tabrow">
-    <button data-go="home">الرئيسية</button>
-    <button data-go="dash">لوحة</button>
-    <button data-go="modules">موديولات</button>
-    <button data-go="quiz">بنك</button>
-    <button data-go="cards">كروت</button>
-    <button data-go="practical">عملي</button>
-    <button data-go="reader">مكتبة</button>
-  </div>
 
   <main id="main">
     <section class="view" id="view-home"></section>
@@ -737,10 +779,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
   <nav class="nav" id="nav">
     <button class="navbtn" data-go="home"><span data-icon="home"></span>الرئيسية</button>
-    <button class="navbtn" data-go="subjects"><span data-icon="book"></span>المواد</button>
-    <button class="navbtn" data-go="quiz"><span data-icon="target"></span>بنك</button>
-    <button class="navbtn" data-go="cards"><span data-icon="cards"></span>كروت</button>
-    <button class="navbtn" data-go="ai"><span data-icon="bot"></span>المدرّس</button>
+    <button class="navbtn" data-go="quiz"><span data-icon="target"></span>بنك الأسئلة</button>
+    <button class="navbtn" data-go="reader"><span data-icon="book"></span>المكتبة</button>
     <button class="navbtn" data-go="more"><span data-icon="more"></span>المزيد</button>
   </nav>
 </div>
@@ -1080,7 +1120,7 @@ function go(view, data, push){
   CURRENT = view;
   VIEWS.forEach(function(v){ const el = $("view-"+v); if(el) el.hidden = (v !== view); });
   document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
-  document.querySelectorAll("#tabrow button").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
+  document.querySelectorAll("#tabrow button, #nav .navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
   const main = $("view-"+view);
   if(view === "home") renderHome();
   else if(view === "dash") renderDash();
@@ -2017,6 +2057,13 @@ function renderMore(){
   h.push('<div class="grow"><div style="font-weight:800">'+(S.user? esc(S.user.name) : "Guest")+'</div><div class="mut2" style="font-size:12px">'+(S.user? esc(S.user.email) : "Progress saved on this device")+'</div></div>');
   h.push('<button class="btn sm" onclick="'+(S.user?"signOut()":"openAuth()")+'">'+(S.user?"Sign out":"Sign in")+'</button></div>');
   if(!S.user) h.push('<div class="disc mt">You are studying as a guest. Your progress is saved in this browser; an account keeps it when you switch devices.</div>');
+  h.push('</div>');
+
+  h.push('<div class="sechead"><h3>الانتقال السريع</h3></div>');
+  h.push('<div class="navgrid">');
+  [['dash','لوحة التقدّم','chart'],['modules','الموديولات','book'],['cards','الكروت','cards'],['practical','العملي','micro'],['subjects','المواد','anatomy'],['ai','المدرّس الذكي','bot']].forEach(function(x){
+    h.push('<button class="navtile" onclick="go(\''+x[0]+'\')"><span class="nticon">'+ic(x[2])+'</span><span class="ntlabel">'+x[1]+'</span></button>');
+  });
   h.push('</div>');
 
   const got = ACH.filter(function(a){ return S.ach[a.id]; }).length;
