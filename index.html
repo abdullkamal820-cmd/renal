@@ -501,6 +501,20 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 .sig{color:var(--mut2)}
 .toast{background:#0A1030;border:1px solid var(--teal);color:#fff}
 
+/* tab row under the header */
+.tabrow{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:9px 0 8px;
+  border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--mut);
+  font-family:var(--sans);font-weight:700;font-size:12.5px;padding:6px 11px;border-radius:0;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%)}
+.tabrow button.on{color:#04121C;background:var(--teal);border-color:var(--teal)}
+.tabrow button:hover{color:var(--teal)}
+.tabrow button.on:hover{color:#04121C}
+.hero-sm h1{font-size:26px}
+.eyebrow{font-size:10.5px;letter-spacing:1.6px;color:var(--clay);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
 </style>
 </head>
 <body>
@@ -518,6 +532,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
     </div>
   </header>
 
+  <div class="tabrow" id="tabrow">
+    <button data-go="home">Home</button>
+    <button data-go="dash">Dashboard</button>
+    <button data-go="modules">Modules</button>
+    <button data-go="quiz">Bank</button>
+    <button data-go="cards">Cards</button>
+    <button data-go="practical">Practical</button>
+    <button data-go="reader">Library</button>
+  </div>
+
   <main id="main">
     <section class="view" id="view-home"></section>
     <section class="view" id="view-subjects" hidden></section>
@@ -526,6 +550,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
     <section class="view" id="view-practical" hidden></section>
     <section class="view" id="view-reader" hidden></section>
     <section class="view" id="view-ai" hidden></section>
+    <section class="view" id="view-dash" hidden></section>
+    <section class="view" id="view-modules" hidden></section>
     <section class="view" id="view-more" hidden></section>
   </main>
 
@@ -2752,7 +2778,7 @@ function paintChips(){
 function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme==="dark"?"dark":"light"); }
 
 /* ---------- navigation ---------- */
-const VIEWS = ["home","subjects","quiz","cards","practical","reader","ai","more"];
+const VIEWS = ["home","dash","modules","subjects","quiz","cards","practical","reader","ai","more"];
 let CURRENT = "home";
 const STACK = [];
 function go(view, data, push){
@@ -2760,8 +2786,11 @@ function go(view, data, push){
   CURRENT = view;
   VIEWS.forEach(function(v){ const el = $("view-"+v); if(el) el.hidden = (v !== view); });
   document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
+  document.querySelectorAll("#tabrow button").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
   const main = $("view-"+view);
   if(view === "home") renderHome();
+  else if(view === "dash") renderDash();
+  else if(view === "modules") renderModules();
   else if(view === "subjects") renderSubjects(data);
   else if(view === "quiz") renderQuiz(data);
   else if(view === "cards") renderCards(data);
@@ -3252,13 +3281,14 @@ function gradeWritten(i, g){
 /* ===================== library + reader ===================== */
 let ROPEN = null, RPDF = null, RPAGE = 1, RPAGES = 0, RZOOM = 1, RBUSY = false;
 
+function shelfPos(){ try{ return JSON.parse(localStorage.getItem("mp.readPos")||"{}"); }catch(e){ return {}; } }
 function renderReader(){
   if(ROPEN) return renderBookView();
   const h = [];
   h.push('<div class="sechead"><h3>Library</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' books</span></div>');
   h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">The sources behind every subject, read here without leaving the platform. Pages load as you turn them.</p>');
   BOOKS.forEach(function(b){
-    const last = (S.readPos||{})[b.id];
+    const last = shelfPos()[b.id] || (S.readPos||{})[b.id];
     const size = b.kb > 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
     const meta = SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
     h.push('<div class="qact" onclick="openBook(\''+b.id+'\')"><div class="ic">'+ic(b.kind==="html"?"bolt":"book")+'</div><div class="tx"><div class="t1">'+esc(b.t)+'</div><div class="t2"><span class="ltr" dir="ltr">'+meta+'</span></div></div><div class="mut2">›</div></div>');
@@ -3271,6 +3301,7 @@ function renderReader(){
 function openBook(id){
   const b = BOOKS.filter(function(x){ return x.id === id; })[0];
   if(!b) return;
+  if(location.protocol !== "file:"){ location.href = "reader.html?book=" + encodeURIComponent(id); return; }
   ROPEN = id; RPDF = null; RPAGES = 0; RZOOM = 1;
   RPAGE = ((S.readPos||{})[id]) || 1;
   if(CURRENT !== "reader"){ go("reader"); } else { renderReader(); }
@@ -3372,6 +3403,66 @@ function rJumpTo(v){
 function rZoom(d){
   RZOOM = Math.max(0.8, Math.min(2.4, RZOOM + d * 0.2));
   drawPage();
+}
+
+/* ===================== dashboard + modules ===================== */
+function weekTotal(){
+  let n = 0; const now = new Date();
+  for(let i = 0; i < 7; i++){
+    const d = new Date(now.getTime() - i*86400000);
+    const k = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+    n += (S.days && S.days[k]) || 0;
+  }
+  return n;
+}
+function renderDash(){
+  const m = mastery();
+  const acc = accAll();
+  const favs = Object.keys(S.fav||{}).length;
+  const h = [];
+  h.push('<div class="hero hero-sm"><h1>Dashboard</h1><p class="ltr" dir="ltr" style="text-align:right">Everything you have done so far, in one screen.</p></div>');
+  const lt = S.lastTopic ? TOPICS[S.lastTopic] : null;
+  h.push('<div class="sechead"><h3>Continue</h3></div>');
+  if(lt || S.lastQ){
+    const qn = lt ? qsByTopic(lt.id).length : 0;
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(lt ? lt.t : "Your last question")+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+(lt? esc(lt.en||"") : "")+(qn?' · '+qn+' questions':'')+'</div></div></div>');
+    h.push('<div class="row mt" style="gap:8px">'+(lt?'<button class="btn primary sm grow" onclick="openTopic(\''+lt.id+'\')">Open file</button>':'')+(S.lastQ?'<button class="btn sm grow" onclick="resumeQuestion()">Last question</button>':'')+'</div></div>');
+  } else {
+    h.push('<div class="empty">Nothing opened yet. Start with any subject and this card fills itself.</div>');
+  }
+  h.push('<div class="sechead"><h3>This week</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+weekTotal()+' questions</span></div>');
+  h.push('<div class="grid2">');
+  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">Day streak</div></div>');
+  h.push('<div class="stat"><div class="n">'+acc+'%</div><div class="l">Accuracy</div></div>');
+  h.push('<div class="stat"><div class="n">'+m.seen+'<span>/'+m.total+'</span></div><div class="l">Solved</div></div>');
+  h.push('<div class="stat"><div class="n">'+favs+'</div><div class="l">Saved</div></div>');
+  h.push('<div class="stat"><div class="n">'+((S.days&&S.days[todayKey()])||0)+'<span>/'+(S.goal||20)+'</span></div><div class="l">Today goal</div></div>');
+  h.push('<div class="stat"><div class="n">'+(S.best||0)+'%</div><div class="l">Best test</div></div>');
+  h.push('</div>');
+  h.push('<div class="sechead"><h3>Notes</h3></div>');
+  h.push('<div class="disc ltr" dir="ltr">Anatomy and histology questions are now in English with a reason under every wrong option. Physiology, pathology and microbiology follow.</div>');
+  h.push('<div class="sechead"><h3>By subject</h3></div>');
+  SUBJECTS.forEach(function(s){
+    const st = subjStats(s.id);
+    h.push('<div class="card tight" style="margin-bottom:8px"><div class="spread mb"><div style="font-weight:700">'+s.en+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'%</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
+  });
+  $("view-dash").innerHTML = h.join("");
+  window.scrollTo(0,0);
+}
+
+function renderModules(){
+  const h = [];
+  h.push('<div class="hero hero-sm"><h1>Renal module</h1><p class="ltr" dir="ltr" style="text-align:right">One module, three papers. Open what exists; the rest say what they are waiting for.</p></div>');
+  const prac = SLIDES.length + SLIDES_ANAT.length;
+  h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow ltr" dir="ltr">FINAL</div><div style="font-weight:800;font-size:16px;margin-top:4px">Final paper</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">Not added yet: his college final paper has not been shared. The bank stands in for it meanwhile.</div></div><button class="btn sm" onclick="go(\'quiz\')">Bank</button></div></div>');
+  h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow ltr" dir="ltr">PRACTICAL</div><div style="font-weight:800;font-size:16px;margin-top:4px">Practical</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+prac+' images and pin drills from the anatomy plates and histology slides.</div></div><button class="btn primary sm" onclick="go(\'practical\')">Open</button></div></div>');
+  h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow ltr" dir="ltr">MID</div><div style="font-weight:800;font-size:16px;margin-top:4px">Mid paper</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">Not added yet: same reason. The mock exam below is the closest honest stand-in.</div></div><button class="btn sm" onclick="startExam()">Mock exam</button></div></div>');
+  h.push('<div class="sechead"><h3>In this module</h3></div>');
+  SUBJECTS.forEach(function(s){
+    h.push('<div class="topicitem" onclick="openSubject(\''+s.id+'\')"><div class="num">'+ic(s.icon,'sm')+'</div><div class="grow"><div class="t">'+s.en+'</div><div class="m ltr" dir="ltr">'+NOTES[s.id].length+' files · '+BANK[s.id].length+' questions</div></div><div class="mut2">›</div></div>');
+  });
+  $("view-modules").innerHTML = h.join("");
+  window.scrollTo(0,0);
 }
 
 /* ===================== AI tutor ===================== */
