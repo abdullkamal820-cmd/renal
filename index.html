@@ -1613,15 +1613,15 @@ function shelfPos(){ try{ return JSON.parse(localStorage.getItem("mp.readPos")||
 function renderReader(){
   if(ROPEN) return renderBookView();
   const h = [];
-  h.push('<div class="sechead"><h3>Library</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' books</span></div>');
-  h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">The sources behind every subject, read here without leaving the platform. Pages load as you turn them.</p>');
+  h.push('<div class="sechead"><h3>المكتبة</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' books</span></div>');
+  h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">المراجع اللي ورا كل مادة، تتقرأ هنا من غير ما تسيب المنصة. الصفحات بتحمّل مع كل تقليبة.</p>');
   BOOKS.forEach(function(b){
     const last = shelfPos()[b.id] || (S.readPos||{})[b.id];
     const size = b.kb > 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
     const meta = (b.mark ? b.mark + " · " : "") + SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
     h.push('<div class="qact" onclick="openBook(\''+b.id+'\')"><div class="ic">'+ic(b.kind==="html"?"bolt":"book")+'</div><div class="tx"><div class="t1">'+esc(b.t)+'</div><div class="t2"><span class="ltr" dir="ltr">'+meta+'</span></div></div><div class="mut2">›</div></div>');
   });
-  h.push('<div class="disc mt">These are his own course files, unchanged. The reader only displays them.</div>');
+  h.push('<div class="disc mt">دي ملفات الكورس الأصلية زي ما هي. القارئ بيعرضها بس.</div>');
   $("view-reader").innerHTML = h.join("");
   window.scrollTo(0,0);
 }
