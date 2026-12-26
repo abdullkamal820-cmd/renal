@@ -2506,16 +2506,10 @@ const WRITTEN = [
  {s:'micro', q:'Mention the two laboratory cut-offs used to define significant bacteriuria and pyuria.', a:'10^5 CFU/mL for significant bacteriuria; 10 pus cells per high-power field for pyuria.'}
 ];
 
-/* The sources behind the subjects, served as separate files next to the page. */
+/* The library: only his college books, both by Sattar. */
 const BOOKS = [
-  {id:"tubular", t:"Renal Physiology: Tubular Transport", s:"physio", f:"books/tubular-transport.pdf", kb:357, kind:"pdf", d:"Transport along the nephron, segment by segment."},
-  {id:"sttar",   t:"STTAR Physiology", s:"physio", f:"books/sttar-physiology.pdf", kb:9148, kind:"pdf", d:"The physiology handout the renal chapters come from."},
-  {id:"histo",   t:"Histology: Sattar & Omar", s:"histo", f:"books/histology-sattar-omar.pdf", kb:3943, kind:"pdf", d:"Renal histology slides with commentary."},
-  {id:"patho",   t:"Renal Pathology: Clinical Reference", s:"patho", f:"books/pathology-renal.pdf", kb:139, kind:"pdf", d:"Glomerular and tubular disease, clinically framed."},
-  {id:"micro",   t:"Urinary Tract Infection: Source", s:"micro", f:"books/micro-uti.pdf", kb:271, kind:"pdf", d:"Organisms, virulence and treatment."},
-  {id:"mcq80",   t:"Renal Physiology: 80 MCQs", s:"physio", f:"books/physiology-80-mcqs.pdf", kb:25, kind:"pdf", d:"The question set behind the physiology bank."},
-  {id:"notebook",t:"Kidney Function Notebook", s:"physio", f:"books/kidney-function-notebook.pdf", kb:246, kind:"pdf", d:"Working notes on GFR, clearance and handling."},
-  {id:"loop",    t:"Loop Anatomy Lab: Urinary System", s:"anat", f:"books/loop-anatomy-lab.html", kb:4242, kind:"html", d:"The interactive lab page, opened inside the reader."}
+  {id:"sttar", t:"Physiology · Sattar", s:"physio", f:"books/sttar-physiology.pdf", kb:936, kind:"pdf", mark:"SATTAR", d:"The college physiology book, whole."},
+  {id:"histo", t:"Histology · Sattar & Omar", s:"histo", f:"books/histology-sattar-omar.pdf", kb:1293, kind:"pdf", mark:"SATTAR", d:"The college histology book, whole."}
 ];
 
 /* Sections group the files of a subject the way the module is taught.
@@ -3390,7 +3384,7 @@ function renderReader(){
   BOOKS.forEach(function(b){
     const last = shelfPos()[b.id] || (S.readPos||{})[b.id];
     const size = b.kb > 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
-    const meta = SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
+    const meta = (b.mark ? b.mark + " · " : "") + SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
     h.push('<div class="qact" onclick="openBook(\''+b.id+'\')"><div class="ic">'+ic(b.kind==="html"?"bolt":"book")+'</div><div class="tx"><div class="t1">'+esc(b.t)+'</div><div class="t2"><span class="ltr" dir="ltr">'+meta+'</span></div></div><div class="mut2">›</div></div>');
   });
   h.push('<div class="disc mt">These are his own course files, unchanged. The reader only displays them.</div>');
