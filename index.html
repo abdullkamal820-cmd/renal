@@ -628,6 +628,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .hero .btn.primary:hover{background:#EDF2FF;color:var(--royal2)}
 .stat .n span{font-size:12px;color:var(--mut2);font-family:var(--sans);letter-spacing:0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+/* contrast fixes: stat tiles and action rows */
+.stat{background:#FFFFFF !important;border:1px solid var(--line) !important;box-shadow:var(--sh) !important}
+.stat .n{color:#16336B !important}
+.stat .l{color:#5A6780 !important;text-transform:none !important}
+.qact{background:#FFFFFF !important;border:1px solid var(--line) !important}
+.qact .t1{color:#0E1A33 !important}
+.qact .t2{color:#5A6780 !important}
+[data-theme="dark"] .stat,[data-theme="dark"] .qact{background:#16223E !important;border-color:#2E3F63 !important}
+[data-theme="dark"] .stat .n,[data-theme="dark"] .qact .t1{color:#EAF0FF !important}
+[data-theme="dark"] .stat .l,[data-theme="dark"] .qact .t2{color:#A9B8D4 !important}
 </style>
 </head>
 <body>
@@ -637,7 +648,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       <div class="logo">R</div>
       <div class="brandtxt">
         <div class="bt1">Mind Palace</div>
-        <div class="bt2">Renal Module · All subjects in one place</div>
+        <div class="bt2">موديول الرينال · كل المواد في مكان واحد</div>
       </div>
     </div>
     <div class="topchips">
@@ -646,13 +657,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   </header>
 
   <div class="tabrow" id="tabrow">
-    <button data-go="home">Home</button>
-    <button data-go="dash">Dashboard</button>
-    <button data-go="modules">Modules</button>
-    <button data-go="quiz">Bank</button>
-    <button data-go="cards">Cards</button>
-    <button data-go="practical">Practical</button>
-    <button data-go="reader">Library</button>
+    <button data-go="home">الرئيسية</button>
+    <button data-go="dash">لوحة التقدّم</button>
+    <button data-go="modules">الموديولات</button>
+    <button data-go="quiz">بنك الأسئلة</button>
+    <button data-go="cards">الكروت</button>
+    <button data-go="practical">العملي</button>
+    <button data-go="reader">المكتبة</button>
   </div>
 
   <main id="main">
@@ -669,10 +680,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   </main>
 
   <nav class="nav" id="nav">
-    <button class="navbtn" data-go="home"><span data-icon="home"></span>Home</button>
+    <button class="navbtn" data-go="home"><span data-icon="home"></span>الرئيسية</button>
     <button class="navbtn" data-go="subjects"><span data-icon="book"></span>Subjects</button>
-    <button class="navbtn" data-go="quiz"><span data-icon="target"></span>Bank</button>
-    <button class="navbtn" data-go="cards"><span data-icon="cards"></span>Cards</button>
+    <button class="navbtn" data-go="quiz"><span data-icon="target"></span>بنك الأسئلة</button>
+    <button class="navbtn" data-go="cards"><span data-icon="cards"></span>الكروت</button>
     <button class="navbtn" data-go="ai"><span data-icon="bot"></span>AI</button>
     <button class="navbtn" data-go="more"><span data-icon="more"></span>More</button>
   </nav>
@@ -1046,28 +1057,28 @@ function renderHome(){
   const weak = weakestTopic();
   const name = S.user && S.user.name ? S.user.name.split(" ")[0] : "";
   const h = [];
-  h.push('<div class="hero"><h1>'+(name? "Welcome back, "+esc(name) : "Study smarter")+'</h1>');
-  h.push('<p dir="ltr" style="text-align:right">'+(name? "All your subjects, their questions, cards and the AI tutor, in one place." : "Every renal subject: anatomy, histology, physiology, pathology and microbiology, with summaries, questions and explanations.")+'</p>');
+  h.push('<div class="hero"><h1>'+(name? "أهلاً بعودتك، "+esc(name) : "ذاكر بذكاء")+'</h1>');
+  h.push('<p dir="ltr" style="text-align:right">'+(name? "كل موادك وأسئلتها وكروتها والمدرّس الذكي في مكان واحد." : "كل مواد الرينال: التشريح والهستولوجي والفسيولوجي والباثولوجي والميكروبيولوجي، مع ملخصات وأسئلة وشرح.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
-  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">Goal for today</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% done · keep the streak alive');
-  h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">Start today\'s session (20 questions)</button></div></div></div></div>');
+  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% خلصت · حافظ على السلسلة');
+  h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">ابدأ جلسة النهاردة (٢٠ سؤال)</button></div></div></div></div>');
 
   h.push('<div class="grid3 mt">');
-  h.push('<div class="stat"><div class="n">'+m.seen+'<span class="mut2" style="font-size:12px">/'+m.total+'</span></div><div class="l">Questions solved</div></div>');
-  h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">Accuracy</div></div>');
-  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">Day streak</div></div>');
+  h.push('<div class="stat"><div class="n">'+m.seen+'<span class="mut2" style="font-size:12px">/'+m.total+'</span></div><div class="l">أسئلة محلولة</div></div>');
+  h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">نسبة الصح</div></div>');
+  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
   h.push('</div>');
 
-  h.push('<div class="sechead"><h3>Continue</h3></div>');
-  if(lastTopic) h.push(qact("clock","Pick up where you left off","Last opened: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
-  if(S.lastQ) h.push(qact("bolt","Back to last question","Question in "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" · continue where you stopped", "resumeQuestion()"));
-  if(weak) h.push(qact("target","Your weakest spot", esc(weak.t)+" · "+weak.acc+"% correct", "quizTopic('"+weak.id+"')"));
-  if(Object.keys(S.wrong).length) h.push(qact("repeat","Review mistakes", Object.keys(S.wrong).length+" questions to revisit", "startMistakes()"));
-  h.push(qact("book","Library","His own books, read inside the platform", "go('reader')"));
-  h.push(qact("bot","Ask the AI Tutor","Explain any idea or question", "go('ai')"));
-  h.push(qact("micro","Practical slides", (SLIDES.length+SLIDES_ANAT.length)+" images · plates, slides and pin drills", "go('practical')"));
-  h.push(qact("exam","Mock exam","25 questions · 20 minutes · result at the end", "startExam()"));
-  h.push(qact("timer","Pomodoro 25 min","Study timer with a break", "openPomodoro()"));
+  h.push('<div class="sechead"><h3>كمّل من حيث وقفت</h3></div>');
+  if(lastTopic) h.push(qact("clock","كمّل من حيث وقفت","آخر حاجة فتحتها: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
+  if(S.lastQ) h.push(qact("bolt","رجوع لآخر سؤال","سؤال في "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" · كمّل من مكانك", "resumeQuestion()"));
+  if(weak) h.push(qact("target","أضعف نقطة عندك", esc(weak.t)+" · "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
+  if(Object.keys(S.wrong).length) h.push(qact("repeat","راجع أخطاءك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "startMistakes()"));
+  h.push(qact("book","المكتبة","كتبه الأصلية مقروءة جوه المنصة", "go('reader')"));
+  h.push(qact("bot","اسأل المدرّس الذكي","اشرح أي فكرة أو سؤال", "go('ai')"));
+  h.push(qact("micro","سلايدات العملي", (SLIDES.length+SLIDES_ANAT.length)+" صورة · لوحات وسلايدات وتدريب", "go('practical')"));
+  h.push(qact("exam","امتحان تجريبي","٢٥ سؤال · ٢٠ دقيقة · النتيجة في الآخر", "startExam()"));
+  h.push(qact("timer","بومودورو ٢٥ دقيقة","مؤقت مذاكرة مع راحة", "openPomodoro()"));
 
   h.push('<div class="sechead"><h3>ملفات ملخّصة + أسئلتها</h3><span class="link" onclick="go(\'subjects\')">كل الملفات</span></div>');
   h.push('<div class="hscroll">');
@@ -1079,7 +1090,7 @@ function renderHome(){
   });
   h.push('</div>');
 
-  h.push('<div class="sechead"><h3>Subjects</h3><span class="link" onclick="go(\'subjects\')">الكل</span></div>');
+  h.push('<div class="sechead"><h3>المواد</h3><span class="link" onclick="go(\'subjects\')">الكل</span></div>');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
