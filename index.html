@@ -2186,7 +2186,7 @@ function openSubject(sid){
   const s = SUB(sid), list = NOTES[sid];
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div></div>');
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizSubject(\''+sid+'\')">امتحنّي في '+s.name+'</button><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">Cards</button></div>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizSubject(\''+sid+'\')">Test me</button><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">Cards</button></div>');
   list.forEach(function(t,i){
     const qn = qsByTopic(t.id).length;
     const done = S.notesRead[t.id];
