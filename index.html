@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070A18">
+<meta name="theme-color" content="#1E3A8A">
 <title>Mind Palace — Renal Module</title>
 <link rel="icon" href="data:,">
 <style>
@@ -525,6 +525,100 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 /* tab row reads left to right like the reference; empty states isolate direction */
 .tabrow{direction:ltr;justify-content:flex-start}
 .empty{direction:ltr;text-align:center}
+
+/* ============================================================
+   ROYAL BLUE SKIN (replaces the cyan/pink pass)
+   ============================================================ */
+:root{
+  --paper:#F6F8FC; --paper2:#FFFFFF; --panel:#FFFFFF; --panel2:#EEF3FB;
+  --ink:#0E1A33; --tx:#0E1A33; --mut:#4A5A78; --mut2:#7C8BA6;
+  --line:#DCE4F2; --line2:#C3D0E6;
+  --royal:#1E3A8A; --royal2:#16336B; --blue:#2563EB; --blue2:#1E7BE0;
+  --teal:#0F766E; --sand:#C8A97E;
+  --teal2:#12897F; --clay:#0F766E; --gold:#C8A97E;
+  --rose:#B42318; --blu:#2563EB; --ind:#3B5BDB; --amb:#C8A97E; --cy:#1E7BE0; --em:#0F766E; --em2:#12897F;
+  --r:16px; --r2:14px;
+  --sh:0 1px 2px rgba(16,32,64,.05),0 6px 18px rgba(16,32,64,.05);
+}
+[data-theme="dark"]{
+  --paper:#0B1224; --paper2:#111A31; --panel:#111A31; --panel2:#16223E;
+  --ink:#EAF0FF; --tx:#EAF0FF; --mut:#A9B8D4; --mut2:#7183A3;
+  --line:#22304F; --line2:#2E3F63;
+  --royal:#1E3A8A; --blue:#3B82F6; --teal:#2DD4BF; --sand:#D9BE93;
+  --sh:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.22);
+}
+body{background:var(--paper);color:var(--ink)}
+body::after{opacity:0}
+.app{background:transparent}
+.card,.qact,.topicitem,.subj,.stat,.hero,.modal-card,.btn,.opt,.iconbtn,.tabrow button,.logo,.frame,#page{
+  clip-path:none !important; border-radius:var(--r) !important}
+.card,.qact,.topicitem,.subj,.stat{background:var(--paper2);border:1px solid var(--line);box-shadow:var(--sh)}
+.card{padding:18px}
+.qact,.topicitem{padding:14px 16px}
+.hero{background:linear-gradient(160deg,var(--royal),var(--royal2));border:0;color:#fff;
+  box-shadow:0 10px 30px rgba(30,58,138,.22)}
+.hero h1{color:#fff}
+.hero p{color:#C7D6F5}
+.hero h1 em{color:#BFD3FF}
+.topbar{background:var(--royal);border-bottom:0;padding:14px 16px 12px;margin:0 -16px}
+.topbar::after{display:none}
+.bt1{color:#fff} .bt2{color:#BFD0F0}
+.logo{background:#fff;color:var(--royal);border:0;font-weight:800}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px !important}
+.chip.fire{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.chip#chipMute{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
+.tabrow{border-bottom:1px solid var(--line);padding:10px 0 9px;background:var(--paper)}
+.tabrow button{border-radius:999px !important;color:var(--mut);font-size:12.5px;padding:7px 13px}
+.tabrow button.on{background:var(--royal);color:#fff;border-color:var(--royal)}
+.btn{background:var(--paper2);border:1px solid var(--line2);color:var(--ink);border-radius:12px !important}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue2);color:#fff}
+.btn.danger{border-color:#F0C7C2;color:var(--rose)}
+.iconbtn{background:var(--paper2);border:1px solid var(--line2);color:var(--royal);border-radius:12px !important}
+.sechead{border-bottom:1px solid var(--line);margin:24px 0 10px;padding-bottom:8px}
+.sechead h3{color:var(--ink)}
+.sechead h3::before{background:var(--sand);width:14px;height:3px;border-radius:2px}
+.sechead .link{color:var(--blue)}
+.stat{background:var(--paper2)}
+.stat .n{color:var(--royal);font-size:26px}
+.stat .l{color:var(--mut2);text-transform:uppercase;letter-spacing:.6px;font-size:10.5px}
+.prog .p,.ring span{color:var(--royal)}
+.ring{background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--panel2) 0)}
+.ring::after{background:var(--paper2)}
+.bar{background:var(--panel2);height:6px}
+.bar i{background:var(--blue)}
+.qstem{color:var(--ink);font-size:18px}
+.opt{background:var(--paper2);border:1px solid var(--line2);border-radius:12px !important;color:var(--ink)}
+.opt .k{background:var(--panel2);border:1px solid var(--line2);color:var(--royal);border-radius:8px}
+.opt.correct{border-color:var(--teal);background:#E9F7F4}
+.opt.correct .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.wrong{border-color:#E9B4AE;background:#FDF1F0}
+.opt.wrong .k{background:var(--rose);border-color:var(--rose);color:#fff}
+.expl{background:#F1F6FF;border:1px solid #D6E3FA;border-radius:12px}
+.expl.bad{background:#FDF3F2;border-color:#F0CFCB}
+.expl .h{color:var(--royal)} .expl.bad .h{color:var(--rose)}
+.why li{color:var(--mut)} .why li b{color:var(--ink)}
+.tag{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px}
+.timer{color:var(--royal)}
+.nav{background:var(--paper2);border-top:1px solid var(--line)}
+.navbtn{color:var(--mut2)}
+.navbtn.on{color:var(--blue)}
+.navbtn.on::before{background:var(--blue);border-radius:2px}
+input[type=number],input[type=text],input[type=password],input[type=email],select,textarea{
+  background:var(--paper2);border:1px solid var(--line2);color:var(--ink);border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.modal{background:rgba(12,20,40,.45)}
+.modal-card{background:var(--paper2);border:1px solid var(--line);border-radius:18px !important}
+.disc{background:#EFF4FD;border:1px solid #D8E4F8;border-radius:12px;color:var(--mut)}
+.toast{background:var(--royal);border:0;color:#fff;border-radius:12px}
+.empty{border:1px dashed var(--line2);border-radius:14px;color:var(--mut)}
+.eyebrow{color:var(--blue);letter-spacing:1.4px}
+[data-theme="dark"] .opt.correct{background:#0F2E2A}
+[data-theme="dark"] .opt.wrong{background:#331A19}
+[data-theme="dark"] .expl{background:#131F3A;border-color:#24365A}
+[data-theme="dark"] .expl.bad{background:#2A1A1A;border-color:#4A2A28}
+[data-theme="dark"] .disc{background:#141F38;border-color:#243252}
 
 </style>
 </head>
@@ -2620,7 +2714,7 @@ async function sbRestore(){
   }catch(e){ sbSetSession(null); return false; }
 }
 
-const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}, theme:"dark"};
+const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}, theme:"light"};
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
