@@ -3,38 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070A18">
+<meta name="theme-color" content="#1E3A8A">
 <title>Reader · Mind Palace</title>
 <style>
-:root{--paper:#070A18;--panel:#0C1230;--panel2:#111A3F;--ink:#EAF2FF;--mut:#A6B6D6;--mut2:#6E7FA3;
-  --line:#1C2856;--line2:#2B3A70;--teal:#22D3EE;--clay:#FF2D8A;
+:root{--paper:#F6F8FC;--panel:#FFFFFF;--panel2:#EEF3FB;--ink:#0E1A33;--mut:#4A5A78;--mut2:#7C8BA6;
+  --line:#DCE4F2;--line2:#C3D0E6;--teal:#1E3A8A;--clay:#0F766E;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+body::after{content:"";display:none;opacity:0;
   background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:3px 3px}
 .rwrap{max-width:860px;margin:0 auto;padding:0 12px 90px;position:relative;z-index:1}
 .rhead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:11px 0;
-  background:rgba(7,10,24,.97);border-bottom:1px solid var(--line2)}
-.rhead .back{display:inline-flex;align-items:center;gap:7px;color:var(--teal);text-decoration:none;
+  background:#1E3A8A;border-bottom:0}
+.rhead .back{display:inline-flex;align-items:center;gap:7px;color:#fff;background:rgba(255,255,255,.14);text-decoration:none;
   font-weight:700;font-size:13px;border:1px solid var(--line2);padding:7px 11px;
-  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+  }
 .rtitle{flex:1;min-width:0}
-.rtitle .t{font-family:var(--serif);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rtitle .s{font-size:11px;color:var(--mut2);direction:ltr;text-align:right}
+.rtitle .t{color:#fff;font-family:var(--serif);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtitle .s{font-size:11px;color:#BFD0F0;direction:ltr;text-align:right}
 .rbar{display:flex;align-items:center;gap:8px;margin:12px 0}
-.rbar button,.rbar a{background:transparent;border:1px solid var(--line2);color:var(--ink);font-weight:700;
+.rbar button,.rbar a{background:#fff;border:1px solid var(--line2);color:var(--ink);border-radius:12px;font-weight:700;
   font-size:12.5px;padding:9px 12px;cursor:pointer;text-decoration:none;
-  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+  }
 .rbar button:hover,.rbar a:hover{border-color:var(--teal);color:var(--teal)}
 .rbar input{width:66px;text-align:center;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);
   padding:9px 6px;font-variant-numeric:tabular-nums}
 .rbar .sp{flex:1;text-align:center;color:var(--mut2);font-size:12px;direction:ltr}
-#page{background:#fff;border:1px solid var(--line2);min-height:220px;display:grid;place-items:center}
+#page{background:#fff;border:1px solid var(--line2);border-radius:14px;overflow:hidden;min-height:220px;display:grid;place-items:center}
 #page canvas{display:block;width:100%;height:auto}
 .msg{color:var(--mut);font-size:13px;padding:40px 16px;text-align:center;direction:ltr}
-.frame{width:100%;height:76vh;border:1px solid var(--line2);background:var(--panel)}
+.frame{width:100%;height:76vh;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
