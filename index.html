@@ -1190,6 +1190,24 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
   box-shadow:0 8px 24px rgba(36,54,75,.14)}
 .pickbar .pb-info{flex:1;font-size:12px;color:var(--mut)}
 .pickbar .pb-info b{color:var(--ink);font-family:var(--mono);font-size:12px}
+
+/* ---------- question map sheet ---------- */
+.maphead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.maphead b{font-family:var(--display);font-size:17px;color:var(--ink)}
+.qmap{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.qmap .qn{height:40px;border-radius:5px;border:1px solid var(--line2);background:var(--panel);
+  color:var(--ink);font-family:var(--mono);font-size:12.5px;font-weight:700}
+.qmap .qn.ok{background:#e7f2ec;border-color:var(--em);color:#1f6b45}
+.qmap .qn.bad{background:#f9eae7;border-color:var(--red);color:#9b3a31}
+.qmap .qn.skip{background:var(--panel2);border-style:dashed;color:var(--mut)}
+.qmap .qn.cur{box-shadow:inset 0 0 0 2px var(--teal);border-color:var(--teal)}
+[data-theme="dark"] .qmap .qn.ok{background:#16311f;color:#8fd3a8}
+[data-theme="dark"] .qmap .qn.bad{background:#331b18;color:#e79b8f}
+.mapkey{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:var(--mut)}
+.mapkey .k{width:10px;height:10px;border-radius:3px;border:1px solid var(--line2);display:inline-block}
+.mapkey .k.ok{background:#e7f2ec;border-color:var(--em)}
+.mapkey .k.bad{background:#f9eae7;border-color:var(--red)}
+.mapkey .k.skip{background:var(--panel2);border-style:dashed}
 </style>
 </head>
 <body>
@@ -1518,6 +1536,9 @@ const ICONS = {
 };
 ICONS.star = '<path d="M12 3.6l2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.8l5.8-.9z"/>';
 ICONS.starOff = '<path d="M12 3.6l2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.8l5.8-.9z"/>';
+ICONS.grid = '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>';
+ICONS.back = '<path d="M15 5l-7 7 7 7"/>';
+ICONS.exit = '<path d="M10 5H5v14h5"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/>';
 function ic(name, cls){
   const p = ICONS[name] || ICONS.more;
   return '<svg class="ic-svg '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
@@ -1852,7 +1873,7 @@ function startExam(){
 }
 function startQuiz(ids, title, mode){
   if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
-  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0};
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null};
   go("quiz");
 }
 function renderQuiz(){
@@ -1887,9 +1908,14 @@ function renderQuiz(){
   const q = BYID[QZ.ids[QZ.i]];
   if(!q){ finishQuiz(); return; }
   rememberQ(q.id);
+  QZ.seen[q.id] = 1;
+  if(QZ.done[q.id]){ QZ.locked = true; QZ.picked = QZ.done[q.id].p; }
   const h = [];
   h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+(QZ.i+1)+' / '+QZ.ids.length+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span></div>');
-  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div></div>');
+  h.push('<div class="row" style="gap:6px"><button class="iconbtn" onclick="exitQuiz()" title="خروج">'+ic('exit','sm')+'</button>');
+  h.push('<button class="iconbtn" onclick="openMap()" title="خريطة الأسئلة">'+ic('grid','sm')+'</button>');
+  if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
+  h.push('<button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   q.o.forEach(function(opt, idx){
@@ -1925,6 +1951,7 @@ function answer(idx){
   QZ.picked = idx; QZ.locked = true;
   const good = idx === q.a;
   if(good) QZ.ok++;
+  QZ.done[q.id] = {p:idx, ok:good};
   if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
   S.stats[q.s].seen++; if(good) S.stats[q.s].correct++;
   const prev = S.seenQ[q.id] || {n:0, c:0};
@@ -2125,6 +2152,45 @@ function gradeWritten(i, g){
   save(); beep(g === 2 ? "ok" : g === 0 ? "bad" : "ok");
   toast(g === 2 ? "Marked: got it" : g === 1 ? "Marked: partial" : "Marked: missed");
   openWritten();
+}
+
+
+/* ---------- session controls: exit, back a step, question map ---------- */
+function exitQuiz(){
+  clearInterval(window._qt); clearInterval(window._qe);
+  const back = QZ ? QZ.backTo : null;
+  QZ = null;
+  if(back && typeof openSubject === "function"){ openSubject(back); }
+  else { go("quiz"); renderQuiz(); }
+}
+function prevQ(){
+  if(!QZ || QZ.i <= 0) return;
+  QZ.i--; QZ.locked = false; QZ.picked = null;
+  renderQuiz();
+}
+function jumpQ(i){
+  if(!QZ) return;
+  QZ.i = i; QZ.locked = false; QZ.picked = null;
+  closeModal(); renderQuiz();
+}
+function openMap(){
+  if(!QZ) return;
+  const h = [];
+  const doneN = Object.keys(QZ.done).length;
+  h.push('<div class="maphead"><b>خريطة الأسئلة</b><span class="mut2 ltr" dir="ltr">'+doneN+' / '+QZ.ids.length+'</span></div>');
+  h.push('<div class="qmap">');
+  QZ.ids.forEach(function(id, i){
+    const d = QZ.done[id];
+    let cls = 'qn';
+    if(d) cls += d.ok ? ' ok' : ' bad';
+    else if(QZ.seen[id]) cls += ' skip';
+    if(i === QZ.i) cls += ' cur';
+    h.push('<button class="'+cls+'" onclick="jumpQ('+i+')">'+(i+1)+'</button>');
+  });
+  h.push('</div>');
+  h.push('<div class="mapkey"><span class="k ok"></span>صح <span class="k bad"></span>غلط <span class="k skip"></span>اتشاف <span class="k"></span>لسه</div>');
+  h.push('<div class="row mt"><button class="btn sm grow" onclick="closeModal()">قفل</button><button class="btn primary grow" onclick="exitQuiz()">خروج من الجلسة</button></div>');
+  openModal(h.join(""));
 }
 
 /* ===================== library + reader ===================== */
