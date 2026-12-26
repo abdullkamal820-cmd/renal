@@ -1845,7 +1845,7 @@ function cycleTheme(){
   if(typeof toast === 'function') toast('الثيم: ' + THEME_LABEL[next]);
   if(navigator.vibrate) navigator.vibrate(8);
 }
-applyTheme(currentTheme());
+try{ const qp=new URLSearchParams(location.search).get('theme'); if(qp && THEMES.indexOf(qp)>=0){ applyTheme(qp); } else { applyTheme(currentTheme()); } }catch(e){ applyTheme(currentTheme()); }
 
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
