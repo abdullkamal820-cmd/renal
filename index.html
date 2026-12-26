@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBF7F1">
 <title>Mind Palace — Renal Module</title>
+<link rel="icon" href="data:,">
 <style>
 /* ============================================================
    Abqareeno · Renal — "clinical paper" design system
@@ -1979,7 +1980,7 @@ const BOOKS = [
 /* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
-  supabaseUrl: "",               /* ← رابط مشروع Supabase، مثال https://xxxx.supabase.co */
+  supabaseUrl: "https://rdmzjpnema.supabase.co",   /* مشروع Abdullah */
   supabaseAnon: "",              /* ← الـ anon public key من Project Settings → API */
   siteName: "Mind Palace",
   version: "1.0"
@@ -2006,7 +2007,14 @@ const DATASTORE = {
    ------------------------------------------------------------------ */
 const SBSESSION = "renalPlatform.session";
 const SB = {
-  on(){ return !!(CFG.supabaseUrl && CFG.supabaseAnon && location.protocol !== "file:"); },
+  keyOk(){
+    const k = String(CFG.supabaseAnon || "");
+    if(!k) return false;
+    if(k.indexOf("sb_secret_") === 0) return false;          /* never a secret key */
+    try{ const p = JSON.parse(atob((k.split(".")[1] || ""))); if(p && p.role === "service_role") return false; }catch(e){}
+    return true;
+  },
+  on(){ return !!(CFG.supabaseUrl && SB.keyOk() && location.protocol !== "file:"); },
   url(p){ return String(CFG.supabaseUrl).replace(/\/+$/,"") + p; },
   headers(tok, extra){
     const h = {"apikey": CFG.supabaseAnon, "Content-Type": "application/json"};
