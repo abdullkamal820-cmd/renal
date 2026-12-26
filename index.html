@@ -2763,8 +2763,8 @@ html.neo-b[data-theme="fire"] .savewarn{ background:#8C2A12; color:#FFE9C9; bord
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="b7d89ddd";</script>
-<script src="data.js?v=b7d89ddd"></script>
+<script>window.__BUILD="3d69ec66";</script>
+<script src="data.js?v=3d69ec66"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -2989,6 +2989,11 @@ const MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","mic
 const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
 Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q,i){ q.s = s; q.id = s+"-"+i; }); });
+/* the microbiology bank gets cut and extended as he asks for it, so its ids follow
+   the question text instead of its position: a saved answer can never slide onto a
+   different question when the set changes size */
+function qhash(str){ let h = 2166136261; for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h>>>0).toString(36); }
+BANK.micro.forEach(function(q){ q.id = "micro-" + qhash(q.q); });
 var ALLQ = [];
 function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro','pharm'].forEach(function(sid){ ALLQ = ALLQ.concat(BANK[sid]||[]); }); }
 const TOPICS = {}; const TOPICLIST = [];
@@ -3540,7 +3545,7 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("check","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':''))+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+" صح":ic("check","sm")+" الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">Physiology, p. '+q.page+'</div>':''))+esc(q.e||"")+whyHtml+'</div>');
     h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
