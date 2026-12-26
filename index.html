@@ -2358,9 +2358,9 @@ function renderQuiz(){
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Mock exam</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">25 questions · 20 minutes · graded at the end</div></div><button class="btn primary" onclick="startExam()">Start</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Random test</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">20 random questions · all subjects'+(S.best?' · best '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">Start</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Quick session</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">20 random questions · instant explanations</div></div><button class="btn" onclick="startDaily()">Start</button></div></div>');
-    h.push('<div class="card mt"><div class="field" style="margin:0"><label>Search '+ALLQ.length+' questions</label><input type="text" id="qSearch" oninput="searchBank(this.value)" placeholder="Type a word or two..." autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
+    h.push('<div class="card mt"><div class="field" style="margin:0"><label>Search '+ALLQ.length+' questions</label><input type="text" id="qSearch" dir="ltr" oninput="searchBank(this.value)" placeholder="Type a word or two" autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
     if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Favorites</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' starred questions</div></div><button class="btn" onclick="startFav()">Start</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Past exams</div><div class="mut" style="font-size:12.5px">Section ready — waiting on your college papers.</div></div><span class="tag amb">قريباً</span></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Past exams</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">Section ready — waiting on your college papers.</div></div><span class="tag amb">Soon</span></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">Written questions</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">'+WRITTEN.length+' enumerate / mention prompts · write, then check</div></div><button class="btn" onclick="openWritten()">Open</button></div></div>');
     h.push('<div class="sechead"><h3>Choose subject</h3></div>');
     SUBJECTS.forEach(function(s){
@@ -2736,7 +2736,7 @@ function renderMore(){
   h.push(av);
   h.push('<div class="grow"><div style="font-weight:800">'+(S.user? esc(S.user.name) : "Guest")+'</div><div class="mut2" style="font-size:12px">'+(S.user? esc(S.user.email) : "Progress saved on this device")+'</div></div>');
   h.push('<button class="btn sm" onclick="'+(S.user?"signOut()":"openAuth()")+'">'+(S.user?"Sign out":"Sign in")+'</button></div>');
-  if(!S.user) h.push('<div class="disc mt">سجّل بجوجل لتربط تقدّمك بحسابك على الجهاز — بدون أي سيرفر أو اشتراك.</div>');
+  if(!S.user) h.push('<div class="disc mt">Sign in with Google to tie your progress to your account on this device. No server, no subscription.</div>');
   h.push('</div>');
 
   const got = ACH.filter(function(a){ return S.ach[a.id]; }).length;
@@ -2744,7 +2744,7 @@ function renderMore(){
   h.push('<div class="grid2">');
   ACH.forEach(function(a){
     const on = !!S.ach[a.id];
-    h.push('<div class="card tight" style="'+(on?'':'opacity:.62')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic(on?'trophy':'close','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
+    h.push('<div class="card tight" style="'+(on?'':'opacity:.62')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic('trophy','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
   });
   h.push('</div>');
   h.push('<div class="sechead"><h3>Tools</h3></div>');
