@@ -1,9 +1,9 @@
 const SUBJECTS = [
-  {id:'anat', name:'التشريح', en:'Anatomy', icon:'anatomy', color:'#6366F1'},
-  {id:'histo', name:'الهستولوجي', en:'Histology', icon:'histo', color:'#06B6D4'},
-  {id:'physio', name:'الفسيولوجي', en:'Physiology', icon:'physio', color:'#10B981'},
-  {id:'patho', name:'الباثولوجي', en:'Pathology', icon:'patho', color:'#F43F5E'},
-  {id:'micro', name:'الميكروبيولوجي', en:'Microbiology', icon:'micro', color:'#F59E0B'}
+  {id:'anat', name:'Anatomy', en:'Anatomy', icon:'anatomy', color:'#4F46E5'},
+  {id:'histo', name:'Histology', en:'Histology', icon:'histo', color:'#0E7490'},
+  {id:'physio', name:'Physiology', en:'Physiology', icon:'physio', color:'#0F766E'},
+  {id:'patho', name:'Pathology', en:'Pathology', icon:'patho', color:'#B42318'},
+  {id:'micro', name:'Microbiology', en:'Microbiology', icon:'micro', color:'#B45309'}
 ];
 const SUB = id => SUBJECTS.find(s=>s.id===id) || {id:id,name:id,en:id,icon:'•',color:'#64748B'};
 function Q(t,d,q,o,a,e){ return {t:t, d:d, q:q, o:o, a:a, e:e}; }
