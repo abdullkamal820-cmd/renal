@@ -1687,8 +1687,8 @@ function renderQuiz(){
   if(!q){ finishQuiz(); return; }
   rememberQ(q.id);
   const h = [];
-  h.push('<div class="qhead"><div class="qmeta"><span class="timer" id="qElapsed">0:00</span><span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span><span class="tag">'+(["","Recall","Understand","Apply"][q.d]||"")+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'</div>');
-  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button><div class="mut2 ltr" dir="ltr" style="font-size:12.5px">'+(QZ.i+1)+' / '+QZ.ids.length+'</div></div></div>');
+  h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+(QZ.i+1)+' / '+QZ.ids.length+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span></div>');
+  h.push('<div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   q.o.forEach(function(opt, idx){
