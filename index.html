@@ -888,6 +888,9 @@ body{background:var(--bg) !important;color:var(--ink) !important;
 [data-theme="dark"] .filecard,[data-theme="dark"] .opt,[data-theme="dark"] .stat{background:var(--panel) !important;border-color:var(--line) !important}
 [data-theme="dark"] .stname,[data-theme="dark"] .qact .t1,[data-theme="dark"] .filecard .ft,[data-theme="dark"] .stat .n{color:var(--ink) !important}
 [data-theme="dark"] .stmeta,[data-theme="dark"] .qact .t2,[data-theme="dark"] .filecard .fm,[data-theme="dark"] .stat .l{color:var(--mut) !important}
+/* eyebrow above the hero headline */
+.kicker{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:10px;direction:rtl}
 </style>
 </head>
 <body>
@@ -1295,7 +1298,8 @@ function renderHome(){
   const weak = weakestTopic();
   const name = S.user && S.user.name ? S.user.name.split(" ")[0] : "";
   const h = [];
-  h.push('<div class="hero"><h1>'+(name? "أهلاً بعودتك، "+esc(name) : "ذاكر بذكاء")+'</h1>');
+  h.push('<div class="hero"><div class="kicker">موديول الرينال · بنك الأسئلة</div>');
+  h.push('<h1>'+(name? "أهلاً بعودتك، "+esc(name)+"." : "ذاكر بذكاء.")+'<br><span class="two">وافهم الترابط.</span></h1>');
   h.push('<p dir="ltr" style="text-align:right">'+(name? "كل موادك وأسئلتها وكروتها والمدرّس الذكي في مكان واحد." : "كل مواد الرينال: التشريح والهستولوجي والفسيولوجي والباثولوجي والميكروبيولوجي، مع ملخصات وأسئلة وشرح.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
   h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% خلصت · حافظ على السلسلة');
@@ -2036,19 +2040,19 @@ function animateNumbers(root){
 }
 
 /* ---------- theme system: royal (default) / cream / dark ---------- */
-const THEMES = ['royal','cream','dark'];
-const THEME_LABEL = {royal:'الأزرق الملكي', cream:'ورقي دافئ', dark:'ليلي'};
-function currentTheme(){ try{ return localStorage.getItem('mp.theme') || 'royal'; }catch(e){ return 'royal'; } }
+const THEMES = ['paper','royal','dark'];
+const THEME_LABEL = {paper:'ورقي', royal:'ملكي', dark:'ليلي'};
+function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return (v==='royal'||v==='dark')?v:'paper'; }catch(e){ return 'paper'; } }
 function applyTheme(t){
-  if(!t){ t = window.__theme || ((typeof S !== 'undefined' && S.theme === 'dark') ? 'dark' : 'royal'); } else { window.__theme = t; }
-  if(t === 'light'){ t = 'royal'; }
+  if(!t){ t = window.__theme || ((typeof S !== 'undefined' && S.theme === 'dark') ? 'dark' : 'paper'); } else { window.__theme = t; }
+  if(t === 'light' || t === 'cream'){ t = 'paper'; }
   if(typeof S !== 'undefined'){ S.theme = (t === 'dark' ? 'dark' : 'light'); }
-  if(t === 'royal'){ document.documentElement.removeAttribute('data-theme'); }
+  if(t === 'paper'){ document.documentElement.removeAttribute('data-theme'); }
   else { document.documentElement.setAttribute('data-theme', t); }
   const g = document.querySelector('.tglyph');
-  if(g) g.textContent = t === 'dark' ? '☾' : (t === 'cream' ? '❖' : '◐');
+  if(g) g.textContent = t === 'dark' ? '☾' : (t === 'royal' ? '◈' : '◐');
   const m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', t === 'dark' ? '#0B1224' : (t === 'cream' ? '#F3EADA' : '#1E3A8A'));
+  if(m) m.setAttribute('content', t === 'dark' ? '#11151c' : (t === 'royal' ? '#1E3A8A' : '#f4efe4'));
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
 }
 function cycleTheme(){
