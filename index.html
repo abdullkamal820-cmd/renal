@@ -1353,7 +1353,8 @@ function renderQuiz(){
     SUBJECTS.forEach(function(s){
       const st = subjStats(s.id);
       h.push('<div class="subj" onclick="quizSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div>');
-      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2 ltr" dir="ltr">'+BANK[s.id].length+' questions · '+st.acc+'% correct</div></div><div class="mut2">›</div></div>');
+      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2" style="direction:rtl">'
+        + (((BANK[s.id]||[]).length) ? ((BANK[s.id].length)+' سؤال · '+st.acc+'% صح') : 'الأسئلة بتتترجم') + '</div></div><div class="mut2">›</div></div>');
     });
     h.push('<div class="sechead"><h3>Choose a file</h3></div>');
     TOPICLIST.forEach(function(t){
