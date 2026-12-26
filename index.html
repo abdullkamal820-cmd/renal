@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>منصة الرينال — Renal Module</title>
+<style>
+:root{
+  --bg:#0A1120; --bg2:#0E1728; --panel:#121D31; --panel2:#16233A;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.16);
+  --tx:#E8EFFB; --mut:#93A4BE; --mut2:#6C7E9B;
+  --em:#10B981; --em2:#059669; --blu:#3B82F6; --ind:#6366F1; --rose:#F43F5E; --amb:#F59E0B; --cy:#06B6D4;
+  --r:18px; --r2:14px;
+  --sh:0 10px 30px rgba(0,0,0,.35);
+  --safeb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(16,185,129,.12), transparent 60%),
+    var(--bg);
+  color:var(--tx);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-text-size-adjust:100%;
+  min-height:100vh;
+}
+.app{max-width:760px;margin:0 auto;padding:0 14px calc(84px + var(--safeb))}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+p{margin:.4rem 0}
+b,strong{font-weight:700}
+small{font-size:12.5px}
+.en{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;letter-spacing:.1px}
+.mut{color:var(--mut)}
+.mut2{color:var(--mut2)}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.row.wrap{flex-wrap:wrap}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grow{flex:1}
+.mt{margin-top:14px}.mt2{margin-top:22px}.mb{margin-bottom:14px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 2px 10px;background:#0A1120;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:19px;
+  background:linear-gradient(145deg,var(--em),#0EA5E9);color:#04121a;box-shadow:0 6px 18px rgba(16,185,129,.35)}
+.brandtxt{min-width:0}
+.bt1{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt2{font-size:11.5px;color:var(--mut2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topchips{display:flex;gap:6px;flex:0 0 auto}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:var(--panel);
+  border:1px solid var(--line);font-size:13px;font-weight:700}
+.chip b{font-weight:800}
+.chip.fire{border-color:rgba(244,63,94,.35);background:rgba(244,63,94,.12)}
+
+/* ---------- generic ---------- */
+.card{background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;box-shadow:var(--sh)}
+.card.tight{padding:13px}
+.card+.card{margin-top:12px}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--tx);padding:11px 15px;border-radius:13px;font-size:14.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:transform .08s ease,filter .15s ease}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:linear-gradient(140deg,var(--em),#0EA5E9);border:0;color:#04121a;font-weight:800;
+  box-shadow:0 8px 22px rgba(16,185,129,.28)}
+.btn.ghost{background:transparent}
+.btn.danger{background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.4);color:#FFB4C2}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn:disabled{opacity:.45}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:rgba(99,102,241,.16);color:#C7D2FE;border:1px solid rgba(99,102,241,.3)}
+.tag.em{background:rgba(16,185,129,.14);color:#A7F3D0;border-color:rgba(16,185,129,.32)}
+.tag.rose{background:rgba(244,63,94,.14);color:#FECDD3;border-color:rgba(244,63,94,.32)}
+.tag.amb{background:rgba(245,158,11,.14);color:#FDE68A;border-color:rgba(245,158,11,.32)}
+.tag.cy{background:rgba(6,182,212,.14);color:#A5F3FC;border-color:rgba(6,182,212,.32)}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:var(--panel2);
+  border:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--em),#38BDF8);transition:width .4s ease}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 10px}
+.sechead h3{font-size:16.5px}
+.sechead .link{font-size:12.5px;color:var(--em);font-weight:700;cursor:pointer}
+
+/* ---------- home ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;border:1px solid var(--line);
+  background:linear-gradient(150deg,#12253d,#0d1a2c 55%,#101c2f);box-shadow:var(--sh)}
+.hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(16,185,129,.35),transparent 65%)}
+.hero h1{font-size:22px;margin-bottom:4px}
+.hero p{color:var(--mut);font-size:13.5px;margin:0}
+.hero .cta{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.ringwrap{display:flex;align-items:center;gap:16px;margin-top:14px}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:conic-gradient(var(--em) calc(var(--p)*1%), rgba(255,255,255,.09) 0);position:relative}
+.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#0d1727}
+.ring span{position:relative;font-weight:800;font-size:17px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px 12px}
+.stat .n{font-size:20px;font-weight:800;line-height:1.2}
+.stat .l{font-size:11.5px;color:var(--mut2);font-weight:600}
+.qact{display:flex;align-items:center;gap:12px;padding:13px;border-radius:15px;background:var(--panel);
+  border:1px solid var(--line);cursor:pointer;transition:border-color .15s,transform .08s}
+.qact:active{transform:scale(.99)}
+.qact .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+  background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.25);flex:0 0 auto}
+.qact .tx{min-width:0}
+.qact .t1{font-weight:700;font-size:14.5px}
+.qact .t2{font-size:12px;color:var(--mut2)}
+
+/* ---------- subjects ---------- */
+.subj{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--panel);
+  border:1px solid var(--line);cursor:pointer;margin-bottom:10px}
+.subj .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:0 0 auto;
+  border:1px solid var(--line2)}
+.subj .t1{font-weight:800;font-size:15.5px}
+.subj .t2{font-size:12px;color:var(--mut2)}
+.subj .prog{width:64px;flex:0 0 auto;text-align:center}
+.subj .prog .p{font-weight:800;font-size:13.5px}
+.subj .prog .l{font-size:10.5px;color:var(--mut2)}
+
+/* ---------- notes ---------- */
+.topicitem{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:14px;background:var(--panel);
+  border:1px solid var(--line);margin-bottom:9px;cursor:pointer}
+.topicitem .num{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;
+  background:rgba(255,255,255,.07);color:var(--mut);flex:0 0 auto}
+.topicitem.done .num{background:rgba(16,185,129,.2);color:#A7F3D0}
+.topicitem .t{font-weight:700;font-size:14px}
+.topicitem .m{font-size:11.5px;color:var(--mut2)}
+.block{margin-top:16px}
+.block h4{font-size:14px;color:#BFD2EA;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.block h4:before{content:"";width:4px;height:16px;border-radius:3px;background:var(--em);display:inline-block}
+.block ul{margin:0;padding-inline-start:20px}
+.block li{margin:5px 0;font-size:14.3px;color:#DCE6F5}
+.block li b{color:#fff}
+.pearl{margin-top:16px;padding:13px;border-radius:14px;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.3)}
+.pearl h4{font-size:13px;color:#FCD34D;margin-bottom:4px}
+.pearl li{font-size:13.6px;color:#FDE9B8}
+.tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.4px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 9px;text-align:start;vertical-align:top}
+.tbl th{background:rgba(255,255,255,.05);font-weight:700;color:#CFE0F5}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.backrow{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.iconbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);
+  border:1px solid var(--line);cursor:pointer;font-size:17px;color:var(--tx);flex:0 0 auto}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.qstem{font-size:16.5px;font-weight:700;line-height:1.6;margin:10px 0 14px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:start;padding:13px;border-radius:14px;
+  background:var(--panel);border:1.5px solid var(--line);color:var(--tx);font-family:inherit;font-size:14.6px;
+  cursor:pointer;margin-bottom:9px;transition:border-color .12s,background .12s;line-height:1.55}
+.opt .k{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;
+  background:rgba(255,255,255,.08);flex:0 0 auto;margin-top:1px}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:rgba(16,185,129,.75);background:rgba(16,185,129,.14)}
+.opt.correct .k{background:var(--em);color:#04121a}
+.opt.wrong{border-color:rgba(244,63,94,.7);background:rgba(244,63,94,.12)}
+.opt.wrong .k{background:var(--rose);color:#1a0509}
+.opt.dim{opacity:.55}
+.opt.picked{box-shadow:0 0 0 2px rgba(99,102,241,.5) inset}
+.expl{margin-top:6px;padding:14px;border-radius:15px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.28);
+  font-size:14.2px;animation:pop .18s ease}
+.expl.bad{background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.3)}
+.expl .h{font-weight:800;font-size:13.5px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qfoot{display:flex;gap:9px;align-items:center;margin-top:12px}
+.timer{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:13.5px;padding:5px 10px;border-radius:10px;
+  background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3)}
+.timer.warn{background:rgba(244,63,94,.16);border-color:rgba(244,63,94,.4);color:#FECDD3}
+
+/* ---------- flashcards ---------- */
+.flash{perspective:1400px;margin:6px 0 12px}
+.flash .inner{position:relative;width:100%;min-height:270px;transition:transform .45s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;
+  padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#16253d,#101a2b);box-shadow:var(--sh);overflow:auto}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#0f2a24,#0d1a26)}
+.face .q{font-size:19px;font-weight:800;line-height:1.55}
+.face .a{font-size:15.5px;color:#CFEBDD;line-height:1.7}
+.face .lb{font-size:11.5px;color:var(--mut2);font-weight:700;letter-spacing:.4px}
+
+/* ---------- AI ---------- */
+.aiwrap{display:flex;flex-direction:column;gap:10px}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:200px}
+.msg{max-width:92%;padding:11px 13px;border-radius:16px;font-size:14.4px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-inline-start-radius:5px}
+.msg.me{align-self:flex-end;background:linear-gradient(140deg,rgba(16,185,129,.28),rgba(14,165,233,.22));
+  border:1px solid rgba(16,185,129,.35);border-bottom-inline-end-radius:5px}
+.msg .who{font-size:11px;color:var(--mut2);font-weight:700;margin-bottom:3px}
+.composer{display:flex;gap:8px;align-items:flex-end;position:static;padding-top:10px}
+.composer textarea{flex:1;min-height:46px;max-height:130px;resize:none;padding:12px;border-radius:14px;background:var(--panel);
+  border:1px solid var(--line2);color:var(--tx);font-family:inherit;font-size:14.5px;line-height:1.5}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chips .chip{cursor:pointer;white-space:nowrap;font-weight:600;font-size:12.5px}
+.dots:after{content:"•••";animation:dots 1.2s infinite}
+@keyframes dots{0%{opacity:.25}50%{opacity:1}100%{opacity:.25}}
+
+/* ---------- forms / calc ---------- */
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12.5px;color:var(--mut);font-weight:700;margin-bottom:5px}
+input[type=number],input[type=text],input[type=password],select{width:100%;padding:11px 12px;border-radius:12px;
+  background:#0d1727;border:1px solid var(--line2);color:var(--tx);font-family:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(16,185,129,.7)}
+.out{margin-top:10px;padding:13px;border-radius:14px;background:rgba(59,130,246,.09);border:1px solid rgba(59,130,246,.28)}
+.out .v{font-size:22px;font-weight:800;font-family:ui-monospace,Menlo,monospace}
+.out .d{font-size:12.8px;color:#C3D4EA;margin-top:2px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;gap:2px;
+  padding:7px 6px calc(7px + var(--safeb));background:#0A1120;;
+  border-top:1px solid var(--line)}
+.navbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mut2);
+  font-family:inherit;font-size:10.5px;font-weight:700;padding:5px 2px;border-radius:12px;cursor:pointer}
+.navbtn span{font-size:19px;line-height:1.15;filter:grayscale(.5);opacity:.85}
+.navbtn.on{color:#fff;background:rgba(255,255,255,.06)}
+.navbtn.on span{filter:none;opacity:1}
+
+/* ---------- toast & modal ---------- */
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safeb));transform:translate(-50%,20px);z-index:80;
+  background:#0f2338;border:1px solid var(--line2);color:var(--tx);padding:10px 16px;border-radius:12px;font-size:13.5px;
+  font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:var(--sh);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(4,8,16,.85);;
+  display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal-card{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line2);border-radius:20px 20px 0 0;
+  padding:18px 16px calc(20px + var(--safeb));max-height:88vh;overflow:auto;animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sig{text-align:center;color:var(--mut2);font-size:11.5px;margin:26px 0 6px;letter-spacing:.6px}
+
+/* ---------- misc ---------- */
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.8px}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:800}
+.wrongitem{padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:9px}
+.wrongitem .q{font-size:14px;font-weight:700;margin-bottom:4px}
+.wrongitem .a{font-size:13px;color:#A7F3D0}
+.wrongitem .e{font-size:12.6px;color:var(--mut);margin-top:4px}
+.disc{font-size:11.5px;color:var(--mut2);line-height:1.6}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px;border:0;background:none;color:var(--mut);font-family:inherit;font-weight:700;
+  font-size:12.5px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--panel2);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@media (max-width:360px){
+  body{font-size:15px}.qstem{font-size:15.5px}.opt{font-size:14px}
+  .navbtn{font-size:9.5px}.navbtn span{font-size:17px}
+}
+
+/* ---------- light theme ---------- */
+[data-theme="light"]{
+  --bg:#F4F7FB; --bg2:#FFFFFF; --panel:#FFFFFF; --panel2:#F1F5F9;
+  --line:rgba(15,23,42,.10); --line2:rgba(15,23,42,.18);
+  --tx:#0F172A; --mut:#475569; --mut2:#64748B;
+  --sh:0 6px 20px rgba(15,23,42,.08);
+}
+[data-theme="light"] body{
+  background:radial-gradient(900px 500px at 85% -10%, rgba(59,130,246,.10), transparent 60%),
+             radial-gradient(700px 400px at -10% 5%, rgba(16,185,129,.10), transparent 60%), var(--bg);
+}
+[data-theme="light"] .topbar{background:#F4F7FB}
+[data-theme="light"] .nav{background:#FFFFFF}
+[data-theme="light"] .hero{background:linear-gradient(150deg,#E8F1FF,#F7FAFF 60%,#EEF6FF)}
+[data-theme="light"] .ring:before{background:#fff}
+[data-theme="light"] .face{background:linear-gradient(160deg,#FFFFFF,#F4F8FE)}
+[data-theme="light"] .face.back{background:linear-gradient(160deg,#EAF7F0,#F7FCFA)}
+[data-theme="light"] .msg.bot{background:#F1F5F9}
+[data-theme="light"] .msg.me{background:linear-gradient(140deg,rgba(16,185,129,.18),rgba(14,165,233,.14))}
+[data-theme="light"] input,[data-theme="light"] select,[data-theme="light"] textarea{background:#fff;color:#0F172A}
+[data-theme="light"] .opt{background:#fff}
+[data-theme="light"] .block li,[data-theme="light"] .block li b{color:#1E293B}
+[data-theme="light"] .expl{color:#0F172A}
+[data-theme="light"] .btn{color:#0F172A}
+[data-theme="light"] .btn.primary{color:#04121a}
+[data-theme="light"] .navbtn.on{background:#E2E8F0;color:#0F172A}
+
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.filecard{flex:0 0 auto;width:212px;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.filecard .ft{font-weight:800;font-size:14px;margin-top:7px;line-height:1.4}
+.filecard .fm{font-size:11.5px;color:var(--mut2);margin-top:3px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div class="brandtxt">
+        <div class="bt1">منصة الرينال</div>
+        <div class="bt2">Renal Module · كل المواد في مكان واحد</div>
+      </div>
+    </div>
+    <div class="topchips">
+      <div class="chip xp" id="chipXp" title="نقاط الخبرة">⚡ <b>0</b></div>
+      <div class="chip fire" id="chipStreak" title="أيام متواصلة">🔥 <b>0</b></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" id="view-home"></section>
+    <section class="view" id="view-subjects" hidden></section>
+    <section class="view" id="view-quiz" hidden></section>
+    <section class="view" id="view-cards" hidden></section>
+    <section class="view" id="view-ai" hidden></section>
+    <section class="view" id="view-more" hidden></section>
+  </main>
+
+  <nav class="nav" id="nav">
+    <button class="navbtn" data-go="home"><span>🏠</span>الرئيسية</button>
+    <button class="navbtn" data-go="subjects"><span>📚</span>المواد</button>
+    <button class="navbtn" data-go="quiz"><span>🎯</span>الأسئلة</button>
+    <button class="navbtn" data-go="cards"><span>🃏</span>كاردز</button>
+    <button class="navbtn" data-go="ai"><span>🤖</span>AI</button>
+    <button class="navbtn" data-go="more"><span>⋯</span>أكتر</button>
+  </nav>
+</div>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+<script>
+const SUBJECTS = [
+  {id:'anat', name:'التشريح', en:'Anatomy', icon:'🦴', color:'#6366F1'},
+  {id:'histo', name:'الهستولوجي', en:'Histology', icon:'🔬', color:'#06B6D4'},
+  {id:'physio', name:'الفسيولوجي', en:'Physiology', icon:'⚡', color:'#10B981'},
+  {id:'patho', name:'الباثولوجي', en:'Pathology', icon:'🩺', color:'#F43F5E'},
+  {id:'micro', name:'الميكروبيولوجي', en:'Microbiology', icon:'🦠', color:'#F59E0B'}
+];
+const SUB = id => SUBJECTS.find(s=>s.id===id) || {id:id,name:id,en:id,icon:'•',color:'#64748B'};
+function Q(t,d,q,o,a,e){ return {t:t, d:d, q:q, o:o, a:a, e:e}; }
+
+const NOTES = {
+anat:[
+ {id:'anat1', t:'الكلية: الوضع والأغشية', en:'Kidney: position & coverings', blocks:[
+  {h:'الوضع (Position)', li:[
+   'عضو خلف الصفاق (<span class="en">retroperitoneal</span>) على جانبي العمود الفقري، من <b>T12</b> إلى <b>L3</b>.',
+   'الكلية اليمين أوطى قليلاً من الشمال بسبب الكبد؛ والشمال أطول وأكبر سنتيمتر تقريباً.',
+   'القياس: طول <b>11–12 سم</b>، عرض <b>5–7 سم</b>، سُمك <b>3 سم</b>، وزن ~<b>150 جم</b>.',
+   'المحور مائل: القطب العلوي أقرب للخط الناصف من السفلي (نحو الأسفل والخارج).',
+   'القطب العلوي مُغطّى بالغدة فوق الكلوية، والقطب السفلي على مسافة ~2.5 سم من الحرقفة.'
+  ]},
+  {h:'الأغشية (Coverings) من الداخل للخارج', li:[
+   '<b>المحفظة الليفية</b> <span class="en">(fibrous/true capsule)</span>: تلتصق بالكليّة وتنفصل بسهولة في الشخص السليم.',
+   '<b>الدهن حول الكلوي</b> <span class="en">(perirenal fat)</span>: داخل الحاجز الكلوي.',
+   '<b>اللفافة الكلوية</b> <span class="en">(renal fascia / Gerota)</span>: تحبس الكلية والغدة والدهن؛ لها طبقتان أمامية وخلفية.',
+   '<b>الدهن حول الحاجز</b> <span class="en">(pararenal fat)</span>: خارجه، خلفي خصوصاً.',
+   'الأهم سريرياً: <b>الخرّاج حول الكلوي</b> داخل Gerota ينتشر بحرية؛ <b>الخارج</b> يبقى محصوراً.'
+  ]},
+  {h:'السطح والحُفرة (Surface & hilum)', li:[
+   'الوجه الأمامي محدّب، الخلفي مسطّح، والحافة الجانبية محدّبة؛ الحافة الإنسية بها <b>Hilum</b>.',
+   'ترتيب محتويات السرة من الأمام للخلف: <b>وريد ← شريان ← حوض</b> <span class="en">(Vein–Artery–Pelvis)</span>.',
+   'الـ<b>Sinus</b> جوف داخل الكلية يحتوي الحوض والكؤوس والأوعية والدهن؛ الـ<b>Parenchyma</b> = قشرة + لب.',
+   'اللب: أهرام <span class="en">(pyramids)</span> قواعدها للقشرة وحلماتها للجيوب؛ القشرة تمتد بين الأهرام كأعمدة <span class="en">(columns of Bertin)</span>.',
+   'التصريف: حليمة ← كأس صغير ← كأس كبير ← حوض ← الحالب.'
+  ]},
+  {h:'العلاقات (Relations)', li:[
+   'يمين: الكبد، الجزء الثاني من الاثنا عشر، القولون الصاعد، الأمعاء الدقيقة.',
+   'شمال: الطحال، المعدة، البنكرياس، الصائم، القولون النازل.',
+   'كلاهما: الغدة فوق الكلوية أعلى، والحجاب الحاجز خلفاً (مع العصب الحجابي والجذع الودّي).',
+   '<b>المثلث الكلوي/الزاوية الضلعية</b> <span class="en">(renal angle)</span>: بين الضلع 12 والحافة الجانبية للعضلة الناصبة للفقار — نقطة الألم في التهاب الحويضة والكلية.'
+  ]}
+ ], pearls:[
+  'الكلية اليمين أوطى بـ1–2 سم من الشمال (الكبد).',
+  'الوريد الأيسر يمر بين الأبهر والشريان المساريقي العلوي (<span class="en">nutcracker</span>).',
+  'التهاب الحويضة والكلية = ألم في الزاوية الضلعية + حرارة + عسر بول.'
+ ]},
+ {id:'anat2', t:'الغدة فوق الكلوية وخلف الصفاق', en:'Suprarenal & retroperitoneum', blocks:[
+  {h:'الغدة فوق الكلوية', li:[
+   'اليمين <b>هرمية</b> <span class="en">(pyramidal)</span> فوق القطب العلوي ومباشرة على الحجاب؛ الشمال <b>هلالية</b> <span class="en">(crescentic)</span> على الحافة الإنسية.',
+   'القشرة: <span class="en">zona glomerulosa</span> (ألدوستيرون)، <span class="en">fasciculata</span> (كورتيزول)، <span class="en">reticularis</span> (أندروجين). اللب: كاتيكولامينات.',
+   '<b>الوريد الأيمن</b> قصير جداً ← الوريد الأجوف السفلي مباشرة؛ <b>الأيسر</b> ← الوريد الكلوي الأيسر. هذا يفسّر صعوبة استئصال اليمين.',
+   'الشريان: ثلاثة مصادر (علوي من الحجابي السفلي، أوسط من الأبهر، سفلي من الكلوي).'
+  ]},
+  {h:'خلف الصفاق', li:[
+   'يحتوي: الكليتين، الحالبين، الغدتين فوق الكلويتين، الأبهر، الوريد الأجوف، البنكرياس، الاثنا عشر، القولونين الصاعد والنازل.',
+   '<b>Cisterna chyli</b> أمام الفقرات L1–L2، وتصعد كـ<b>القناة الصدرية</b>.',
+   '<b>الضفيرة القطنية</b> داخل العضلة القطنية الكبرى — إصاباتها تسبب ضعف الفخذ.',
+   '<b>الجذع الودّي</b> على رؤوس الأضلاع، وليس على جسم الفقرة.'
+  ]},
+  {h:'لماذا يهمّك هذا في الامتحان', li:[
+   'ألم الكلية ينتقل إلى <b>T10–L1</b>؛ ألم الحالب إلى <b>T11–L2</b> وقد يصل للخصية أو الشفرين (L1–L2).',
+   'البنكرياس والأثنا عشر أمام الكلية اليمين — لذلك التهاب البنكرياس الحاد يسبب ألماً ظهرياً يخدعك.',
+   'استئصال الكلية اليمين أصعب بسبب قِصر الوريد فوق الكلوي الأيمن.'
+  ]}
+ ], pearls:['وريد فوق كلوي أيمن ← IVC. أيسر ← الوريد الكلوي الأيسر.','القشرة ثلاث مناطق، واللب كاتيكولامينات.']},
+ {id:'anat3', t:'أوعية الكلية', en:'Renal vessels', blocks:[
+  {h:'الشريان الكلوي', li:[
+   'من الأبهر عند <b>L1–L2</b>؛ الأيمن أطول ويمر <b>خلف</b> الوريد الأجوف السفلي.',
+   'ينقسم قبل السرة إلى فرع أمامي وفرع خلفي، ثم <b>5 شرايين قطاعية</b>: علوي، أمامي علوي، أمامي سفلي، سفلي، خلفي.',
+   '<b>مستوى Brodel</b>: بين التوزيع الأمامي والخلفي — مستوى أقل نزفاً في شق الكلية.',
+   '<b>شرايين كلوية إضافية</b> في ~30%، غالباً للحافة السفلى؛ تسبب انسداد الحوض والحالب <span class="en">(PUJ obstruction)</span> — سبب شائع لموه الكلية عند الأطفال.',
+   'لا يوجد دوران جانبي كافٍ: انسداد الشريان الكلوي = احتشاء؛ <b>80%</b> من حالات الانسدادات الرئوية... لا، بل الكلوية — احتشاء قشري.'
+  ]},
+  {h:'الوريد الكلوي', li:[
+   'الأيسر أطول، يمر أمام الأبهر، ويستقبل <b>الوريد فوق الكلوي الأيسر</b> و<b>الوريد الغُدي الأيسر</b> (الخصية/المبيض).',
+   'الأيمن قصير ويصبّ في الأجوف مباشرة، ولا يستقبل الغُدي (الغُدي الأيمن يصبّ في الأجوف).',
+   'هذا هو سبب أن سرطان الخصية ينتشر للعقد القطنية (para-aortic) على اليمين، وللأيسر أيضاً عبر الوريد الكلوي.'
+  ]},
+  {h:'اللمف والأعصاب', li:[
+   'اللمف: عقد <b>para-aortic (lumbar)</b>؛ ومنها للقناة الصدرية.',
+   'الأعصاب: ضفيرة كلوية من T10–L1 (ودّي) — <b>لا أعصاب باراسمبثاوية</b> للكلية.',
+   'الكلية عضو خلف الصفاق لذا ألمها في الظهر وليس في البطن الأمامي.'
+  ]}
+ ], pearls:['5 شرايين قطاعية، ولا anastomosis حقيقية بينها.','الوريد الأيسر يستقبل الغدة والغُدي؛ الأيمن لا.','شرايين إضافية → انسداد PUJ.']},
+ {id:'anat4', t:'الحالب', en:'Ureter', blocks:[
+  {h:'الوصف والمسار', li:[
+   'أنبوب عضلي طوله <b>25–30 سم</b>، يبدأ عند السرة وينتهي في مثلث المثانة.',
+   'الجزء البطني: على العضلة القطنية، يعبره <b>الشريان الغُدي</b> والأوعية والأعصاب الغُدية أمامه.',
+   'الجزء الحوضي: يعبر مدخل الحوض أمام الشريان الحرقفي الأصلي (عند تشعّبه)، ثم على الجدار الجانبي للحوض.',
+   'في الذكر يعبره <b>الأسهر</b> (ductus deferens) أمامه؛ في الأنثى يمر تحت الرباط العريض وتحته <b>الشريان الرحمي</b> ("ماء تحت الجسر").'
+  ]},
+  {h:'التضيّقات الثلاثة (Constrictions)', li:[
+   '<b>1) PUJ</b> عند بدايته — أكثر موقع لانحصار الحصوات الكبيرة.',
+   '<b>2) عند عبور الحافة الحوضية / الأوعية الحرقفية</b>.',
+   '<b>3) VUJ</b> عند دخوله المثانة — التضيّق الثالث والأخير.',
+   'هذه المواقع هي التي تُحتجز فيها الحصوات وتُقاس بها الأحجام في الأشعة.'
+  ]},
+  {h:'التروية والتعصيب', li:[
+   'شرايين مقسّمة: الثلث العلوي من <b>الشريان الكلوي</b>، الأوسط من <b>الغُدي</b>، السفلي من <b>المثاني العلوي</b> (والرحمي في الأنثى).',
+   'التقسيم مهم: جراحياً لا يُقطع الحالب من أكثر من مكان واحد، وإلا حدث نخر.',
+   'الأعصاب: T11–L2؛ ألم الحالب السفلي ينتقل إلى المثانة والخصية/الشفرين.'
+  ]}
+ ], pearls:['25–30 سم، 3 تضيّقات: PUJ، الحافة الحوضية، VUJ.','الشريان الرحمي تحت الحالب.','ألم الحالب السفلي ← خصية/شفرين.']},
+ {id:'anat5', t:'المثانة', en:'Urinary bladder', blocks:[
+  {h:'التشريح الوصفي', li:[
+   'عضو حوضي، سعته <b>300–500 مل</b>؛ عندما تمتلئ تصعد للبطن.',
+   'أجزاؤه: <b>قمة</b> (apex) متصلة بالحبل السرّي المتوسط <span class="en">(urachus)</span>، جسم، <b>قاعدة</b>، و<b>عنق</b> (neck) هو أدنى جزء.',
+   'الـ<b>Trigone</b>: منطقة مثلثة ناعمة بين فتحتي الحالبين وفتحة الإحليل الداخلية، لا ثنيات فيها، وتظهر أفتح لوناً بالمنظار.',
+   'العضلة: <b>Detrusor</b> ثلاث طبقات؛ وفي الذكر طبقة دائرية إضافية عند العنق = <span class="en">internal urethral sphincter</span> (يمنع ارتجاع السائل المنوي).'
+  ]},
+  {h:'العلاقات', li:[
+   'الذكر: المستقيم خلفاً، الحويصلان المنويان والبروستاتا أسفل/خلف، العانة أماماً.',
+   'الأنثى: <b>المهبل</b> خلفاً وسفلاً، الرحم أعلى، العانة أماماً — لذلك سقوط الرحم يجرّ المثانة.',
+   'الأربطة: <span class="en">puboprostatic / pubovesical</span>، والرباط السري المتوسط.',
+   'الغشاء البريتواني يغطي القمة والجزء العلوي فقط؛ الباقي <b>تحت الصفاق</b> — لذلك انفجار المثانة داخل الصفاق يصيب القمة.'
+  ]},
+  {h:'سريري', li:[
+   'ثقب المثانة: ألم أسفل البطن، عدم القدرة على التبول، دم في البول.',
+   'احتباس البول الحاد: مثانة ممتلئة تصل للسرة وتكون مؤلمة جداً.',
+   'مثلث المثانة هو المكان الأكثر إصابة بالالتهاب والأورام (urothelial carcinoma).'
+  ]}
+ ], pearls:['Trigone لا ثنيات فيه ولا يتقلّص.','القمة تحت الصفاق — انفجارها داخل الصفاق.','عنق المثانة = أدنى نقطة.']},
+ {id:'anat6', t:'الإحليل', en:'Urethra', blocks:[
+  {h:'الإحليل الذكري (20 سم)', li:[
+   '<b>1) قبل البروستاتي</b>: من عنق المثانة إلى البروستاتا.',
+   '<b>2) البروستاتي</b> (3 سم): الأوسع، به <span class="en">verumontanum</span> والفتحة الأنبوبية المنوية والـ<span class="en">prostatic utricle</span>.',
+   '<b>3) الغشائي</b> (1–1.5 سم): <b>الأضيق</b>، يخترق الغشاء العجاني، محاط بالعضلة الإحليلية — أكثر جزء عرضة للقطع في كسور الحوض.',
+   '<b>4) الإسفنجي</b> (15 سم): داخل الجسم الإسفنجي، ينتهي بـ<span class="en">navicular fossa</span>؛ به غدد <span class="en">Littré</span>.',
+   'الانحناءان: تحت العانة (subpubic) وقبل القضيب (prepubic) — يجب مراعاتهما في القسطرة.'
+  ]},
+  {h:'الإحليل الأنثوي (4 سم)', li:[
+   'قصير وواسع نسبياً، أمام المهبل وخلف الارتفاق العاني — لذلك <b>التهاب المسالك البولي شائع جداً عند النساء</b>.',
+   'فتحته الخارجية بين البظر والمهبل.',
+   'انقطاع البول المفاجئ عند النساء قد يكون ناسوراً مهبلياً (بعد الولادة أو الجراحة).'
+  ]},
+  {h:'سريري', li:[
+   'كسور الحوض → إحليل غشائي: دم من الفتحة الخارجية + احتباس بول + مثلث عجاني دموي. <b>لا تُقسطر قبل التأكد.</b>',
+   'تمزق الإحليل الإسفنجي: دم + تورّم في القضيب/كيس الصفن (butterfly hematoma).',
+   'تضيّق الإحليل شائع بعد الرضوض والالتهابات المتكررة.'
+  ]}
+ ], pearls:['الأوسع = البروستاتي، الأضيق = الغشائي.','الأنثى 4 سم — سبب UTI المتكرر.','لا قسطرة مع اشتباه قطع الإحليل.']},
+ {id:'anat7', t:'خريطة سريعة: من الكلية للمثانة', en:'Quick map', blocks:[
+  {h:'خط الأرقام', li:[
+   'مستوى الكلية: <b>T12–L3</b>؛ السرة: <b>L1</b>؛ الحالب يعبر الحافة الحوضية أمام <b>الشريان الحرقفي الأصلي</b>.',
+   'الطول: كلية 11–12 سم، حالب 25–30 سم، إحليل ذكر 20 سم، أنثى 4 سم.',
+   'التضيّقات: 3 للحالب + 1 في الإحليل الغشائي (الأضيق).'
+  ]},
+  {h:'الأوعية في سطر', li:[
+   'كلوي ← 5 قطاعية؛ فوق كلوي أيمن ← IVC، أيسر ← وريد كلوي أيسر.',
+   'حالب: ثلث علوي كلوي، أوسط غُدي، سفلي مثاني علوي.',
+   'مثانة: مثاني علوي وسفلي من الشريان الحرقفي الداخلي.'
+  ]},
+  {h:'الأسئلة الكلاسيكية', li:[
+   'أي جزء من الحالب يعبر الشريان الحرقفي؟ الحافة الحوضية.',
+   'ما العلاقة بين الحالب والشريان الرحمي؟ الشريان تحت الحالب.',
+   'ما أخطر جزء في الإحليل رضوحاً؟ الغشائي.'
+  ]}
+ ], pearls:['اربط كل رقم باسمه — الأرقام هي نصف أسئلة التشريح.']}
+],
+
+histo:[
+ {id:'histo1', t:'نظرة عامة وتنظيم الكلية', en:'General organization', blocks:[
+  {h:'الطبقات', li:[
+   '<b>المحفظة</b>: نسيج ضام كثيف ليفي رقيق.',
+   '<b>القشرة</b> <span class="en">(cortex)</span>: أجسام كلوية + أنابيب ملتوية + <b>أشعة لبّية</b> <span class="en">(medullary rays)</span> (أنابيب مستقيمة).',
+   '<b>اللب</b> <span class="en">(medulla)</span>: 8–18 هرم؛ كل هرم + القشرة فوقه = <b>فص</b> <span class="en">(lobe)</span>.',
+   'الفصيص <span class="en">(lobule)</span>: شعاع لبّي وما حوله — وحدة إفرازية تقريبية.',
+   'في الإنسان يختفي التفلّص الجنيني <span class="en">(fetal lobulation)</span> بعد الولادة.'
+  ]},
+  {h:'الوحدات', li:[
+   '<b>النيفرون</b>: جسم كلوي + PCT + loop + DCT. ~1–1.3 مليون لكل كلية.',
+   '<b>القناة الجامعة</b> ليست جزءاً من النيفرون جنينياً (تنشأ من الحالب) لكنها تُحسب وظيفياً.',
+   'نوعان من النيفرونات: <b>قشرية</b> (short loop، أغلبها) و<b>مجاورة للنخاع</b> <span class="en">(juxtamedullary)</span> (loop طويل، مهمة في تركيز البول).'
+  ]},
+  {h:'التمييز السريع تحت الميكروسكوب', li:[
+   'PCT: خلايا عالية، سيتوبلازم حمضي، <b>فرشاة</b>، لumen غير واضح.',
+   'DCT: خلايا أقل ارتفاعاً، لumen واضح، <b>بلا فرشاة</b>، نواة مركزية.',
+   'القناة الجامعة: حدود خلايا واضحة، خلايا فاتحة وداكنة.'
+  ]}
+ ], pearls:['الفص = هرم + قشرة. الفصيص = شعاع لبّي + ما حوله.','PCT حمضي بفرشاة، DCT واضح بلا فرشاة.']},
+ {id:'histo2', t:'الجسم الكلوي والحاجز الترشيحي', en:'Renal corpuscle & filtration barrier', blocks:[
+  {h:'المكوّنات', li:[
+   '<b>الكبيبة</b> <span class="en">(glomerulus)</span>: شبكة شعيرات، بطانتها <b>بطانة مثقّبة</b> <span class="en">(fenestrated)</span> بلا أغشية حاجبة.',
+   '<b>محفظة بومان</b>: طبقة جدارية بسيطة حرشفية + طبقة حشوية = <b>Podocytes</b>.',
+   '<b>الفراغ البولي</b> <span class="en">(urinary space)</span> بينهما.',
+   '<b>القطب الوعائي</b> (شريان وارد/صادر) و<b>القطب البولي</b> (بداية PCT).'
+  ]},
+  {h:'Podocytes', li:[
+   'خلايا بذيئة الأذرع <span class="en">(primary processes)</span> تنتهي بـ<b>أقدام</b> <span class="en">(pedicels)</span> على الغشاء القاعدي.',
+   'بين الأقدام <b>شقوق ترشيح</b> <span class="en">(slit pores)</span> مغطاة بـ<b>Nephrin</b> — أول ما يتأثر في الأمراض (proteinuria).',
+   'تفرز عوامل نمو وعامل نفاذية وعائي <span class="en">(VEGF)</span>.'
+  ]},
+  {h:'الحاجز الترشيحي (3 طبقات)', li:[
+   '1) بطانة مثقّبة (ثقوب 70–100 نانومتر).',
+   '2) <b>الغشاء القاعدي الكبيبي</b> <span class="en">(GBM)</span>: ثلاث طبقات (rara interna / densa / externa)، كولاجين IV، لامينين، و<b>هيباران سلفات</b> = الحاجز الشحني.',
+   '3) حجاب الشقوق <span class="en">(slit diaphragm)</span> بين أقدام الـpodocytes.',
+   'النتيجة: الماء والمواد الصغيرة تمر، <b>البروتين والدم لا</b>.'
+  ]},
+  {h:'Mesangium', li:[
+   '<b>خلايا مسراقية</b>: عضلية ملساء، بلعمية، تفرز المصفوفة وتدعم الشعيرات.',
+   'تتضخم في السكري ومرض IgA؛ لا تشارك في الحاجز الترشيحي.',
+   'الخلايا المسراقية خارج الكبيبية <span class="en">(lacis)</span> جزء من جهاز الـJG.'
+  ]}
+ ], pearls:['البروتين لا يمر: GBM + slit diaphragm + الشحنة السالبة.','نيفرين = اسم المرض = فقد البروتين.','Mesangium خارج الحاجز الترشيحي.']},
+ {id:'histo3', t:'الأنابيب: PCT و DCT والـ Loop', en:'Tubules', blocks:[
+  {h:'النبيبات الملتوية القريبة (PCT)', li:[
+   'خلايا مكعّبة <b>عالية</b>، سيتوبلازم <b>حمضي</b>، نواة قاعدية.',
+   '<b>فرشاة</b> <span class="en">(brush border)</span> = ميكروفيللي؛ ولذلك الـlumen غير واضح.',
+   'ميوتوكوندريا كثيرة + طيّات قاعدية = أساس إعادة الامتصاص.',
+   'تلتقط أغلب المُرشَّح: ~65% من الماء والصوديوم.'
+  ]},
+  {h:'حلقة هنلي', li:[
+   '<b>الفرع النازل الرقيق</b>: حرشفي بسيط — نفّاذ للماء، غير نفّاذ للأملاح.',
+   '<b>الفرع الصاعد الرقيق</b>: نفس الشكل.',
+   '<b>الفرع الصاعد السميك</b>: مكعّب، بلا فرشاة، خلايا كثيرة الميتوكوندريا — يضخّ صوديوم (Na-K-2Cl) ولا يسمح بمرور الماء = <b>الجزء المخفِّف</b>.'
+  ]},
+  {h:'النبيبات الملتوية البعيدة (DCT)', li:[
+   'أقصر وأقل ارتفاعاً، <b>بلا فرشاة</b>، lumen واضح، نواة مركزية.',
+   'تلامس القطب الوعائي عند <b>Macula densa</b> (خلايا عمودية كثيفة النوى، حسّاسة لـNaCl).',
+   'تعمل تحت الألدوستيرون (NCC → ENaC) وبالتالي التبادل Na/K.'
+  ]}
+ ], pearls:['PCT: عالي، حمضي، بفرشاة، lumen غير واضح.','Thick ascending: لا ماء، صوديوم، مخفِّف.','Macula densa في DCT عند القطب الوعائي.']},
+ {id:'histo4', t:'القناة الجامعة والخلايا البينية', en:'Collecting duct', blocks:[
+  {h:'البنية', li:[
+   'مكعّبة إلى عمودية، <b>حدود خلايا واضحة</b>، بلا فرشاة.',
+   'تنزل من القشرة لللب وتكبر تدريجياً حتى <b>قناة بلمن</b> <span class="en">(papillary duct of Bellini)</span> عند الحليمة.',
+   'لا توجد فيها نيفرونات جديدة — قناة واحدة تصرّف عدة نيفرونات.'
+  ]},
+  {h:'نوعا الخلايا', li:[
+   '<b>الخلايا الرئيسية</b> <span class="en">(principal/light)</span>: أكثر عدداً؛ تعيد امتصاص Na والماء وتفرز K — تحت <b>ADH</b> (AQP2) و<b>الألدوستيرون</b> (ENaC).',
+   '<b>الخلايا البينية</b> <span class="en">(intercalated/dark)</span>: نوع A تفرز H+ (تعيد امتصاص K)، ونوع B تفرز HCO3- وتعيد امتصاص H+.',
+   'هذه الخلايا هي بيت ضبط <b>الحمض-قاعدة</b> النهائي في البول.'
+  ]},
+  {h:'الأرقام', li:[
+   'الماء المتبقي في القناة الجامعة: 8–10% من المرشَّح؛ يُعاد امتصاص <b>~4–5%</b> فقط ليصبح البول النهائي 1%.',
+   'البول الأقصى تركيزاً <b>1200 mOsm/kg</b>، وأقصى تخفيف <b>50 mOsm/kg</b>.'
+  ]}
+ ], pearls:['Principal: Na/H2O/K. Intercalated: H+ و HCO3-.','ADH = AQP2 في الخلايا الرئيسية.']},
+ {id:'histo5', t:'الجهاز المجاور للكبيبات (JGA)', en:'Juxtaglomerular apparatus', blocks:[
+  {h:'المكوّنات الثلاثة', li:[
+   '<b>خلايا JG</b>: عضلية ملساء معدّلة في جدار الشريان الوارد، تحتوي حُبَيبات <b>الرينين</b>.',
+   '<b>Macula densa</b>: جزء من DCT ملاصق للقطب الوعائي — حسّاس لـNaCl.',
+   '<b>خلايا lacis</b> <span class="en">(extraglomerular mesangial)</span>: بينهما، تنقل الإشارة.'
+  ]},
+  {h:'الوظيفة', li:[
+   'انخفاض الضغط/الـNaCl ← إفراز الرينين ← أنجيوتنسين II ← ألدوستيرون ← احتباس صوديوم وماء.',
+   'أنجيوتنسين II يضيّق الشريان الصادر أكثر من الوارد فيرفع الضغط الكبيبي.',
+   'التغذية الراجعة الأنبوبية-الكبيبية <span class="en">(tubuloglomerular feedback)</span>: NaCl عالٍ في macula densa ← تضييق الوارد ← تقليل GFR.'
+  ]},
+  {h:'أين تجده', li:[
+   'عند القطب الوعائي للجسم الكلوي — ليس في القطب البولي.',
+   'ورم JG <span class="en">(reninoma)</span> نادر لكنه سبب قابل للعلاج لفرط ضغط الدم عند الشباب.'
+  ]}
+ ], pearls:['JG = renin، macula densa = NaCl، lacis = رسول.','قطب وعائي فقط.']},
+ {id:'histo6', t:'الأوعية والنخاع', en:'Vessels & medulla', blocks:[
+  {h:'الأوعية', li:[
+   'الشريان الوارد أكبر من الصادر؛ الصادر أضيق فيرفع الضغط داخل الكبيبة.',
+   '<b>الشعيرات حول الأنبوبية</b> <span class="en">(peritubular)</span> في القشرة: ضغط منخفض ← إعادة امتصاص.',
+   '<b>Vasa recta</b> في النخاع: على شكل حلقات <b>U</b> تعمل كمبادل تيار معاكس يحافظ على التدرّج الأسموزي.',
+   'الشرايين المستقيمة <span class="en">(arteriolae rectae)</span> تنزل من القوسية.'
+  ]},
+  {h:'التدرّج الأسموزي', li:[
+   'من <b>300</b> في القشرة إلى <b>1200 mOsm</b> عند الحليمة (في وجود ADH).',
+   'يتكوّن من: مضاعف التيار المعاكس (loop) + مبادل التيار المعاكس (vasa recta) + اليوريا.',
+   'Vasa recta لا تخلق التدرّج — بل <b>تحافظ</b> عليه.'
+  ]}
+ ], pearls:['Vasa recta تحافظ، لا تصنع.','300 → 1200 من القشرة للحليمة.']},
+ {id:'histo7', t:'الحالب والمثانة والإحليل', en:'Ureter, bladder, urethra', blocks:[
+  {h:'الظهارة الانتقالية (Urothelium)', li:[
+   'عدة صفوف من الخلايا؛ السطحية <b>Umbrella cells</b> كبيرة، ثنائية النواة، بها <b>Uroplakin</b> plaques = حاجز ضد الماء والسموم.',
+   'تسمح بالتمدّد: الخلايا السطحية تنبسط وتقل صفوف الظهارة.',
+   'في المثانة فقط توجد <b>خلايا كأسية</b> <span class="en">(goblet cells)</span> في الطبقة السطحية (تفرز mucus) — في الحالب نادرة.'
+  ]},
+  {h:'الطبقات', li:[
+   '<b>الحالب</b>: ظهارة انتقالية ← صفيحة مخصوصة ← عضلة ملساء (داخلية طولية وخارجية دائرية، عكس المثانة) ← نسيج ضام.',
+   '<b>المثانة</b>: ظهارة انتقالية ← صفيحة مخصوصة ← <b>Detrusor</b> (داخلية طولية، وسطى دائرية، خارجية طولية) ← غلالة بريتوانية على السطح العلوي فقط.',
+   '<b>الإحليل</b>: انتقالية ثم عمودية مطبقة ثم حرشفية مطبقة عند الفتحة.'
+  ]},
+  {h:'نقاط MCQ', li:[
+   'Urothelium = Transitional epithelium = urothelium (المصطلح الحديث).',
+   'Umbrella cells: لا تنقسم عادةً، لكنها تتجدد من الخلايا القاعدية.',
+   'الأورام الانتقالية تبدأ من الظهارة الانتقالية في المثانة أكثر من الحالب.'
+  ]}
+ ], pearls:['Uroplakin = الحاجز.','حالب: طولية داخلية؛ مثانة: طولية خارجية.','Detrusor ثلاث طبقات.']}
+]
+};
+
+const NOTES2 = {
+physio:[
+ {id:'physio1', t:'الترشيح الكبيبي و GFR', en:'Glomerular filtration', blocks:[
+  {h:'قوى ستارلينج', li:[
+   'الترشيح يحدث في الكبيبة فقط؛ القوة الدافعة = <b>الضغط الهيدروستاتيكي الكبيبي</b> (≈60) ناقص ضغط علبة بومان (≈18) ناقص الضغط الأسموزي الغرواني للبلازما (≈32).',
+   'النتيجة: ضغط ترشيح صافٍ ≈ <b>10 mmHg</b> فقط — لكن نفاذية عالية جداً تعوّض.',
+   '<b>GFR = Kf × Net filtration pressure</b>؛ Kf = النفاذية × مساحة السطح.',
+   'البروتينات لا تُرشَّح عملياً: <b>ضغط أسموزي غرواني 32 mmHg</b> هو ما يمنعها.'
+  ]},
+  {h:'الأرقام الأساسية', li:[
+   '<b>GFR = 125 مل/دقيقة</b> ≈ 180 لتر/يوم.',
+   '<b>حجم البلازما المرشَّح</b> = 3 لتر/ساعة؛ حجم البلازما الكلي ~3 لتر ← تُرشَّح البلازما ~60 مرة يومياً.',
+   '<b>Filtration fraction</b> = GFR ÷ RPF = 125/660 ≈ <b>0.2 (20%)</b>.',
+   'كل ضغط ترشيح يتغيّر بـ1 mmHg يغيّر GFR بنحو 12.5 مل/دقيقة (Kf ثابت).'
+  ]},
+  {h:'ما الذي يغيّر GFR', li:[
+   '<b>تضيّق الشريان الصادر</b> يرفع الضغط الكبيبي ويرفع GFR (حتى حد معين).',
+   '<b>تضيّق الشريان الوارد</b> يقلّل الضغط و GFR.',
+   'زيادة بروتين البلازما تقلل GFR؛ انخفاضه (سوء التغذية/أمراض الكبد) يرفعه قليلاً.',
+   'انسداد الحالب يرفع ضغط علبة بومان ← يقلل GFR (موه الكلية).',
+   'الأدوية: NSAIDs تقلل الترشيح عند الاعتماد على البروستاجلاندين؛ ACEi/ARB توسّع الصادر ← تقلل GFR.'
+  ]},
+  {h:'التنظيم الذاتي (Autoregulation)', li:[
+   'GFR يبقى ثابتاً تقريباً بين ضغط شرياني <b>80–180 mmHg</b>.',
+   '<b>Myogenic</b>: استجابة العضلة الملساء للشد.',
+   '<b>Tubuloglomerular feedback</b>: NaCl عالٍ في macula densa ← تضييق الوارد.',
+   'خارج هذا المدى: الضغط هو الحاكم — لذلك هبوط الضغط الشديد يسبب AKI.'
+  ]}
+ ], pearls:['Net filtration pressure ≈ 10 mmHg فقط.','GFR 125 مل/د، FF = 20%.','الضغط 80–180 = GFR ثابت.']},
+ {id:'physio2', t:'تدفق الدم والـ Clearance', en:'Renal blood flow & clearance', blocks:[
+  {h:'التدفق', li:[
+   '<b>RBF ≈ 1.1 لتر/دقيقة</b> = 20–25% من Cardiac output (أعلى عضو نسبةً لوزنه).',
+   '<b>RPF ≈ 660 مل/دقيقة</b> (RBF × (1 − Hct)).',
+   'القشرة تأخذ ~90% من التدفق؛ النخاع 1–2% فقط — لذلك النخاع عرضة للاحتشاء.',
+   'ينخفض التدفق مع: الألم، الأدرينالين، الأنجيوتنسين II، التماثل الودّي.'
+  ]},
+  {h:'مفهوم Clearance', li:[
+   '<b>Clearance</b> = حجم البلازما التي تُنقّى تماماً من المادة في الدقيقة: C = (U × V) / P.',
+   '<b>Inulin</b> = المعيار الذهبي لـGFR (يُرشَّح ولا يُفرز ولا يُعاد امتصاصه).',
+   '<b>Creatinine</b> يُستخدم عملياً: يُفرز قليلاً زيادة ← يبالغ في GFR بـ10–20%.',
+   '<b>PAH</b> يقيس RPF (يُفرَز ويُرشَّح بالكامل تقريباً).',
+   'إذا C(x) &gt; C(inulin): المادة تُفرز (PAH). إذا أقل: تُعاد امتصاصها (glucose).'
+  ]},
+  {h:'قواعد الاستخدام', li:[
+   'GFR = C(inulin) = C(creatinine) تقريبياً.',
+   'RPF = C(PAH)؛ RBF = RPF / (1 − Hct).',
+   'C(glucose) = صفر عند تركيز أقل من العتبة (إعادة امتصاص كامل).',
+   'Creatinine أعمى عن التغيّرات المبكرة: يحتاج فقدان ~50% من GFR ليرتفع.'
+  ]}
+ ], pearls:['RBF 1.1 ل/د، RPF 660 مل/د، FF 20%.','Inulin = GFR، PAH = RPF.','الكرياتينين يبالغ قليلاً في GFR.']},
+ {id:'physio3', t:'إعادة الامتصاص: PCT والجلوكوز', en:'Proximal tubule & glucose', blocks:[
+  {h:'النقل في PCT', li:[
+   '<b>65%</b> من الماء والصوديوم يُعاد امتصاصه في PCT — وهو <b>isosmotic</b> (بدون تغيير التركيز).',
+   'الصوديوم: <span class="en">Na/K ATPase</span> قاعدي + <span class="en">SGLT2</span> و<span class="en">NHE3</span> قمي.',
+   'الجلوكوز والأحماض الأمينية: نقل مشترك مع Na (secondary active).',
+   'البيكربونات: 80–90% تُعاد امتصاصها في PCT عبر <b>Carbonic anhydrase</b> (لهذا الأسيتازولاميد يعمل هنا).',
+   'الـ<b>Organic acids/bases</b> (مثل البنسلين والـ urate) تُفرز هنا ← تفسير تفاعلات الأدوية.'
+  ]},
+  {h:'الجلوكوز: العتبة و Tm', li:[
+   'إعادة الامتصاص كاملة حتى تركيز بلازما ≈ <b>180 mg/dL</b> = <b>Renal threshold</b>.',
+   '<b>Tm ≈ 375 mg/min</b> (الحد الأقصى للنقل).',
+   'بين العتبة و Tm: <b>Splay</b> — لأن النيفرونات غير متساوية في قدرتها.',
+   'فوق Tm: سكر في البول ← <b>Osmotic diuresis</b> ← بول كثير + عطش + جفاف (أعراض السكري).',
+   'SGLT2 inhibitors تقلل إعادة امتصاص الجلوكوز ← سكر في البول ← فقد سعرات (دواء سكري/قلب).'
+  ]},
+  {h:'نقلات يختبرها الامتحان', li:[
+   'PCT: Na، ماء، جلوكوز، أحماض أمينية، بيكربونات، فوسفات، يوريا (جزئياً).',
+   'لا يعيد امتصاص: الكرياتينين.',
+   'الـ<b>Fanconi syndrome</b>: خلل PCT ← فقد جلوكوز + فوسفات + أحماض أمينية + بيكربونات (RTA type 2).'
+  ]}
+ ], pearls:['65% في PCT، isosmotic.','عتبة 180، Tm 375.','Acetazolamide يعمل في PCT.']},
+ {id:'physio4', t:'حلقة هنلي ومضاعف التيار المعاكس', en:'Loop of Henle', blocks:[
+  {h:'لماذا الحلقة مهمة', li:[
+   'الفرع <b>النازل</b> الرقيق: نفّاذ للماء، غير نفّاذ للأملاح ← الماء يخرج فيزداد التركيز.',
+   'الفرع <b>الصاعد السميك</b>: غير نفّاذ للماء، يضخّ <b>Na-K-2Cl</b> (NKCC2) ← الأملاح تخرج ويصبح السائل <b>مخفّفاً</b>.',
+   'الفرع الصاعد هو <b>Diluting segment</b>؛ ولهذا يعمل عليه <b>Furosemide</b> (loop diuretics).',
+   'النتيجة: تدرّج أسموزي من 300 في القشرة إلى <b>1200</b> عند الحليمة.'
+  ]},
+  {h:'Multiplier vs Exchanger', li:[
+   '<b>Countercurrent multiplier</b> = حلقة هنلي (تُنشئ التدرّج، وتحتاج طاقة).',
+   '<b>Countercurrent exchanger</b> = vasa recta (تحافظ عليه، لا تُنشئه).',
+   '<b>Urea recycling</b> يضيف ~50% من قوة التدرّج في النخاع الداخلي.',
+   'الحلقة الطويلة (juxtamedullary) هي المسؤولة عن التركيز العالي — لذلك حيوانات الصحراء لها حلمات طويلة.'
+  ]},
+  {h:'تطبيقات سريرية', li:[
+   'Loop diuretics تكسر التدرّج ← تمنع تركيز البول ← تسبب فقد Na/K/Cl/Mg/Ca.',
+   'الفرع الصاعد السميك يعيد امتصاص <b>Ca و Mg</b> (paracellular) — لذلك furosemide يسبب نقص كالسيوم، وthiazide (في DCT) يحتفظ بالكالسيوم.',
+   'الـ<b>Vasa recta</b> إذا فقدت قدرتها على التبادل (مثل sickle cell في النخاع) ← فقد القدرة على التركيز (isosthenuria).'
+  ]}
+ ], pearls:['صاعد سميك = لا ماء + NKCC2 = مخفِّف.','الحلقة تُنشئ التدرّج، vasa recta تحافظ.','Furosemide ← نقص Ca، Thiazide ← احتباس Ca.']},
+ {id:'physio5', t:'ADH والتركيز والتخفيف', en:'ADH, concentration & dilution', blocks:[
+  {h:'ADH (Vasopressin)', li:[
+   'يُفرز من <b>النواة فوق البصرية والجانبية البطينية</b> ويُخزَّن في الفص الخلفي للغدة النخامية.',
+   'المحفّز الأساسي: <b>ارتفاع الأسمولالية</b> (>~280–290) بحسّاسات في الوطاء؛ والمحفّز الثاني: <b>نقص الحجم</b> (حتى 5–10% فقط).',
+   'يعمل على <b>V2 receptors</b> في القناة الجامعة ← cAMP ← إدخال <b>AQP2</b> ← إعادة امتصاص الماء.',
+   'النتيجة: بول قليل مركّز (حتى <b>1200 mOsm</b>)؛ وبدونه: بول كثير مخفّف (حتى <b>50 mOsm</b>).'
+  ]},
+  {h:'التركيز والتخفيف', li:[
+   'لتكوين بول مركّز تحتاج: حلقة سليمة + تدرّج نخاعي + ADH + قناة جامعة مستجيبة.',
+   '<b>Diabetes insipidus</b> (نقص ADH أو عدم استجابة) ← بولي كثيف مخفّف + عطش + hypernatremia.',
+   '<b>SIADH</b> ← ADH زائد ← بول مركّز + hyponatremia + بلازما مخفّفة.',
+   '<b>Osmotic diuresis</b> (سكري، مانيتول) ← بول كثير رغم ADH سليم.',
+   'أقصى إخراج ماء = ~20 لتر/يوم بحد أقصى للبول المخفّف.'
+  ]},
+  {h:'قياسات تفريقية', li:[
+   'بول <b>&lt;100 mOsm</b> = تخفيف جيد (ADH مكبوت).',
+   'بول <b>&gt;300 mOsm</b> = ADH فعّال.',
+   'في السكري: بول مركّز مع سكر — لأن الماء يخرج مع الجلوكوز (diuresis أسموزي).'
+  ]}
+ ], pearls:['ADH: V2 → AQP2 → ماء.','SIADH: بول مركّز + صوديوم منخفض.','DI: بول مخفّف + صوديوم مرتفع.']},
+ {id:'physio6', t:'الألدوستيرون والـ RAAS والحجم', en:'RAAS & volume', blocks:[
+  {h:'RAAS', li:[
+   'المحفّزات: نقص التدفق الكلوي، نقص Na في macula densa، β1 sympathetic.',
+   'الرينين ← أنجيوتنسين I ← (ACE في الرئة) ← أنجيوتنسين II.',
+   'أنجيوتنسين II: يضيّق الأوعية، يفرز الألدوستيرون، يزيد العطش، يفرز ADH، ويزيد إعادة امتصاص Na في PCT.',
+   '<b>الألدوستيرون</b> من zona glomerulosa: يزيد ENaC و Na/K ATPase في DCT والقناة الجامعة ← احتباس Na + فقد K + احتباس ماء.'
+  ]},
+  {h:'الأنظمة المضادة', li:[
+   '<b>ANP</b> من الأذين عند التمدّد: يوسّع الوارد، يثبّط الرينين والألدوستيرون، ويقلل Na ← يزيد إخراج الصوديوم.',
+   '<b>Prostaglandins</b> (PGE2, PGI2): توسّع الأوعية وتحافظ على GFR عند نقص الحجم — لهذا NSAIDs تسبب AKI.',
+   '<b>Dopamine</b> من DCT يزيد إخراج Na.'
+  ]},
+  {h:'الجسم والضغط', li:[
+   'الضغط الشرياني = CO × PR؛ والكلية تنظّم الحجم وهو المحدّد الطويل الأمد للضغط.',
+   '<b>Pressure natriuresis</b>: ارتفاع الضغط ← إخراج صوديوم وماء ← عودة الضغط.',
+   'تضيّق الشريان الكلوي (Goldblatt) ← رينين عالٍ ← فرط ضغط ثانوي (renovascular hypertension).',
+   'الألدوستيرونية الأولية (Conn): ضغط مرتفع + نقص K + قلوية استقلابية + رينين منخفض.'
+  ]}
+ ], pearls:['Aldosterone: Na داخل، K خارج.','NSAIDs + ACEi = وصفة AKI.','ANP = مضاد RAAS.']},
+ {id:'physio7', t:'البوتاسيوم والحمض-القاعدة', en:'K+ & acid-base', blocks:[
+  {h:'البوتاسيوم', li:[
+   '98% داخل الخلايا؛ الترشيح في الكبيبة ثم <b>إعادة امتصاص كامل تقريباً في PCT</b>.',
+   'الإفراز (وهو المهم) في <b>DCT والقناة الجامعة</b> عبر principal cells.',
+   'المحفّزات على الإفراز: ألدوستيرون، ارتفاع K، ارتفاع تدفق الأنابيب (diuretics)، ارتفاع pH.',
+   '<b>الحمضية تقلل الإفراز</b> ← hyperkalemia في الحماض؛ <b>القلوية تزيده</b> ← نقص K في القلاء.',
+   'الأنسولين و β2 agonists يدفعان K داخل الخلايا.'
+  ]},
+  {h:'الحمض-القاعدة', li:[
+   'الكلية تُخرج <b>~50–100 mmol H+</b> يومياً، وتعيد امتصاص <b>~85% من البيكربونات المرشَّحة في PCT</b>.',
+   'آليات الإخراج: <b>Na/H exchange</b>، <b>NH4+</b> (الغلوتامين ← أهم آلية تكيفية)، و<b>titratable acid</b> (فوسفات).',
+   'خلايا <b>Intercalated A</b> تفرز H+ في القناة الجامعة؛ ونوع B يفرز HCO3-.',
+   'تعويض: التنفسي سريع (دقائق) والكلوي بطيء (أيام).'
+  ]},
+  {h:'الأربعة الكبار', li:[
+   '<b>Metabolic acidosis</b>: HCO3 منخفض، pCO2 منخفض (Winters: pCO2 = 1.5×HCO3 + 8 ±2).',
+   '<b>Metabolic alkalosis</b>: HCO3 مرتفع، pCO2 مرتفع تعويضياً (يحتاج نقص Cl أو K).',
+   '<b>Respiratory acidosis</b>: pCO2 مرتفع، HCO3 يرتفع (كل 10 mmHg ← +1 حاد / +3–4 مزمن).',
+   '<b>Respiratory alkalosis</b>: pCO2 منخفض، HCO3 ينخفض (كل 10 ← −2 حاد / −4–5 مزمن).'
+  ]}
+ ], pearls:['K يُفرز في DCT/CD؛ الحماض يقلله.','85% من HCO3 في PCT.','Winters: pCO2 = 1.5×HCO3 + 8.']},
+ {id:'physio8', t:'الكالسيوم والفوسفات والمغنيسيوم', en:'Ca, PO4, Mg', blocks:[
+  {h:'الكالسيوم', li:[
+   '<b>60%</b> من كالسيوم البلازما مُرشَّح (40% مرتبط بالبروتين، 10% مركّبات).',
+   'يُعاد امتصاص ~<b>65% في PCT</b> (paracellular سلبياً) و<b>25% في الفرع الصاعد السميك</b>، و<b>5–10% في DCT</b> تحت <b>PTH</b>.',
+   'الـ<b>Thiazide</b> يزيد إعادة امتصاص Ca في DCT ← يُستخدم في حصوات الكالسيوم وهشاشة العظام.',
+   'PTH: يرفع Ca، ينزل PO4 (يزيد إفرازه)، وينشّط 1-α-hydroxylase للفيتامين D.'
+  ]},
+  {h:'الفوسفات', li:[
+   'يُرشَّح بحرية ويُعاد امتصاص <b>80–90% في PCT</b> (Na-Pi cotransporter).',
+   'PTH و <b>FGF23</b> يقللان إعادة الامتصاص ← فرط فوسفات في الفشل الكلوي.',
+   'FGF23 يحتاج <b>Klotho</b> كمساعد — ارتفاعه في CKD يسبب فرط جاردرقية ثانوي.'
+  ]},
+  {h:'المغنيسيوم', li:[
+   'يُعاد امتصاصه في <b>الفرع الصاعد السميك</b> (paracellular) و DCT (transcellular).',
+   'Loop diuretics و PPI (طويل الأمد) و cisplatin يسببون نقص Mg.',
+   'نقص Mg يسبب نقص K و Ca مقاومين للعلاج — لازم تعالجه الأول.'
+  ]}
+ ], pearls:['Thiazide يحتفظ بالكالسيوم؛ Loop يفقده.','FGF23 يحتاج Klotho.','نقص Mg = نقص K مقاوم.']},
+ {id:'physio9', t:'التبول والوظائف غير البولية', en:'Micturition & other functions', blocks:[
+  {h:'التبول', li:[
+   'المثانة: جهاز عصبي <b>باراسمبثاوي (S2–S4)</b> يقلّص الـdetrusor، وودّي (T11–L2) يرخي المثانة ويقفل العنق، و<b>جسدي (Pudendal)</b> يشدّ العضلة العاصرة الخارجية.',
+   '<b>Reflex</b>: امتلاء ~150–300 مل ← إشارات للـS2–S4 ← انقباض detrusor + ارتخاء داخلي.',
+   'المركز الأعلى (Pons) يمنع التبول إرادياً حتى ~300–400 مل.',
+   'أعراض: تعدد التبول، إلحاح، سلس، احتباس.'
+  ]},
+  {h:'وظائف أخرى', li:[
+   '<b>Erythropoietin</b> من الخلايا البينية في القشرة ← CKD يسبب أنيميا.',
+   '<b>Renin</b> (JGA)، و<b>1,25-dihydroxyvitamin D</b> (PCT) ← CKD يسبب نقص كالسيوم وهشاشة.',
+   '<b>Gluconeogenesis</b> (~30% من إنتاج الجلوكوز صائماً)، وإخراج الأدوية والسموم.',
+   'تنظيم التوازن الحمضي، والماء، والضغط، والأسمولالية.'
+  ]},
+  {h:'ما يتغيّر في CKD', li:[
+   'أول ما يتأثر: القدرة على تركيز البول (بول مخفّف) ثم الأنيميا ثم الحماض الاستقلابي ثم فرط K.',
+   'فقدان التوازن الحمضي ← حماض استقلابي مع <b>Anion gap مرتفع</b> (تراكم sulfates وphosphates).',
+   'فرط فوسفات ← نقص كالسيوم ← فرط جاردرقية ثانوي ← مرض عظمي (renal osteodystrophy).'
+  ]}
+ ], pearls:['Parasympathetic S2–S4 = تبول.','EPO + فيتامين D + رينين = وظائف كلوية تُنسى.','CKD: تركيز البول يتأثر أولاً.']}
+]
+};
+
+const NOTES3 = {
+patho:[
+ {id:'patho1', t:'مقدمة: آزوتيميا ويوريميا والمتلازمتان', en:'Intro: azotemia & syndromes', blocks:[
+  {h:'المصطلحات', li:[
+   '<b>Azotemia</b>: ارتفاع اليوريا والكرياتينين في الدم (كيميائي).',
+   '<b>Uremia</b>: آزوتيميا + أعراض سريرية (غثيان، حكّة، التهاب تاموري، اعتلال دماغي، رائحة بولية).',
+   '<b>Nephritic syndrome</b>: بيلة دموية + ارتفاع ضغط + قلة بول + آزوتيميا + بروتين قليل (&lt;3.5 جم).',
+   '<b>Nephrotic syndrome</b>: بروتين &gt;3.5 جم/يوم + ألبومين منخفض + وذمة + فرط دهون + بيلة دهنية.',
+   '<b>Asymptomatic hematuria/proteinuria</b> = أهم عرض صامت في أمراض الكبيبة.'
+  ]},
+  {h:'مؤشرات تشريحية', li:[
+   'خلل كبيبي: بروتين أو دم (كريات حمراء <b>dysmorphic</b> و<b>casts</b>).',
+   'خلل أنبوبي: فقد صوديوم/بيكربونات، بول مخفّف، <b>Muddy brown casts</b>.',
+   'خلل بيني: كثرة خلايا وحيدة في البول (sterile pyuria) في AIN.',
+   'خلل وعائي: احتشاء، ارتفاع ضغط، HUS.'
+  ]}
+ ], pearls:['Nephritic = دم + ضغط + قلة بول.','Nephrotic = بروتين + وذمة + دهون.','Casts: RBC = كبيبي، muddy brown = ATN.']},
+ {id:'patho2', t:'أمراض كبيبية: النفروزي', en:'Nephrotic diseases', blocks:[
+  {h:'الخمسة الكبار', li:[
+   '<b>Minimal change disease (MCD)</b>: أكثر سبب نفروزي عند <b>الأطفال</b>؛ ضوئي طبيعي، <b>اندماج أقدام podocytes</b> بالإلكتروني؛ يستجيب للستيرويد؛ قد يتبع Hodgkin أو NSAIDs.',
+   '<b>FSGS</b>: أكثر سبب نفروزي عند <b>البالغين السود</b> وفي HIV؛ تصلّب بؤري؛ مقاوم للستيرويد؛ بروتين أسوأ.',
+   '<b>Membranous nephropathy</b>: أكثر سبب نفروزي في <b>البالغ البيض</b>؛ سُمك GBM، PLA2R antibody؛ مرتبط بسرطانات وصلب و HCV و lupus.',
+   '<b>MPGN</b>: نمط <b>Pattern 1</b> (C3 + IgG، مرتبط بـHCV) و<b>Pattern 2</b> (C3 فقط = Dense deposit، C3 nephritic factor).',
+   '<b>Diabetic nephropathy</b>: أول تغيّر = سُمك GBM وتوسّع مسراقي؛ ثم <b>Kimmelstiel-Wilson nodules</b>؛ بروتين يبدأ microalbuminuria.',
+   '<b>Amyloidosis</b>: كبيبات كبيرة شاحبة بـ Congo red (apple-green birefringence).'
+  ]},
+  {h:'مضاعفات النفروزي', li:[
+   'عدوى (فقد IgG و properdin) — خصوصاً <b>pneumococcal</b> في الأطفال.',
+   'جلطات: فقد مضادات التخثر (antithrombin III) ← <b>renal vein thrombosis</b> خصوصاً في membranous.',
+   'تصلب عصيدي مبكر (فرط دهون).',
+   'سوء تغذية ونقص بروتين.'
+  ]}
+ ], pearls:['MCD: أطفال + ستيرويد.','Membranous: بالغ + PLA2R + جلطة وريد كلوي.','FSGS: سود + HIV + مقاوم.']},
+ {id:'patho3', t:'أمراض كبيبية: النفريتي', en:'Nephritic diseases', blocks:[
+  {h:'الأساس', li:[
+   '<b>PSGN</b>: بعد عدوى <b>streptococcus group A</b> بحلق أو جلد؛ 1–3 أسابيع؛ ↓C3؛ <b>subepithelial humps</b>؛ شفاء بالأطفال.',
+   '<b>IgA nephropathy (Berger)</b>: أكثر التهاب كبيبة أولي عالمياً؛ بيلة دموية <b>بعد التهاب حلق بيوم أو يومين</b> (synpharyngitic)؛ IgA في المسراق؛ طبيعي بالضوء.',
+   '<b>Anti-GBM (Goodpasture)</b>: خطي على GBM + نزف رئوي؛ RPGN type 1.',
+   '<b>ANCA</b>: c-ANCA (PR3) = GPA؛ p-ANCA (MPO) = MPA و EGPA؛ RPGN type 3 (pauci-immune).',
+   '<b>RPGN type 2</b> = مناعية مركّبة (lupus، IgA، PSGN شديد).'
+  ]},
+  {h:'الأشكال بالمجهر', li:[
+   'Crescent = تكاثر خلايا بريتوانية + monocytes ← ضغط على الكبيبة ← فشل سريع.',
+   'PSGN: كبيبة كبيرة <b>hypercellular</b> + neutrophilic infiltration.',
+   'IgA: توسّع مسراقي بـIgA.',
+   'Anti-GBM: IgG خطي (<span class="en">linear</span>)؛ immune complex = حُبيبي (<span class="en">granular</span>).'
+  ]}
+ ], pearls:['PSGN: ↓C3 + humps.','IgA: دم مع التهاب الحلق نفسه.','Linear = anti-GBM، Granular = complexes.']},
+ {id:'patho4', t:'الأمراض الجهازية والوعائية', en:'Systemic & vascular', blocks:[
+  {h:'الجهازية', li:[
+   '<b>Lupus nephritis</b>: أي نمط؛ الأكثر شيوعاً <b>Class IV (diffuse)</b>؛ full house immunofluorescence (IgG, IgA, IgM, C3, C1q) + wire loops.',
+   '<b>Henoch-Schönlein (IgA vasculitis)</b>: طفح + ألم بطن + ألم مفاصل + بيلة دموية.',
+   '<b>Scleroderma renal crisis</b>: ارتفاع ضغط خبيث + AKI + MAHA؛ العلاج <b>ACE inhibitors</b>.',
+   '<b>HUS</b>: بعد <b>E. coli O157:H7</b> (Shiga toxin)؛ أنيميا انحلالية + نقص صفائح + AKI؛ لا مضادات حيوية ولا نقل صفائح.',
+   '<b>TTP</b>: نقص ADAMTS13؛ عصبية أكثر.'
+  ]},
+  {h:'الضغط والوعاء', li:[
+   '<b>Benign nephrosclerosis</b>: تصلّب شرايين صغيرة + hyaline arteriolosclerosis؛ أكثر سبب CKD في المسنّين.',
+   '<b>Malignant hypertension</b>: <b>fibrinoid necrosis</b> + <b>hyperplastic (onion-skin) arteriolitis</b>.',
+   '<b>Renal artery stenosis</b>: atherosclerosis (كبار) أو fibromuscular dysplasia (نساء شابات، beading) ← نقص تروية + رينين عالٍ.',
+   '<b>Renal infarction</b>: احتشاء شاحب مثلثي؛ <b>Cortical necrosis</b> بعد إجهاض أو صدمة.'],
+   },
+  {h:'علامات تشريحية سريعة', li:[
+   'Hyaline = ضغط حميد؛ Fibrinoid = خبيث؛ Onion-skin = خبيث/تصلب.',
+   'Thrombus في الوريد الكلوي = membranous + نفروزي.',
+   'Atheroembolic disease بعد القسطرة: eosinophilia + livedo + AKI تدريجي.'
+  ]}
+ ], pearls:['Lupus IV = full house.','HUS: Shiga toxin، لا مضاد حيوي.','Scleroderma crisis = ACEi.']},
+ {id:'patho5', t:'الأنابيب والنسيج البيني', en:'Tubulointerstitial', blocks:[
+  {h:'ATN (Acute tubular necrosis)', li:[
+   'أشهر سبب AKI داخل المستشفى: <b>ischemic</b> (صدمة، جراحة) أو <b>nephrotoxic</b> (aminoglycosides، contrast، myoglobin، hemoglobin).',
+   'المجهر: نخر ظهارة أنبوبية + <b>muddy brown casts</b>؛ الغشاء القاعدي سليم (لذا الشفاء ممكن).',
+   'مراحل: initiation ← maintenance (oliguria، FeNa مرتفع) ← recovery (diuresis).'
+  ]},
+  {h:'الالتهابات', li:[
+   '<b>Acute pyelonephritis</b>: بكتيري (E. coli)؛ خراريج صغيرة، neutrophils في الأنابيب؛ مضاعفات: <b>papillary necrosis</b> (سكري، انسداد، مسكّنات).',
+   '<b>Chronic pyelonephritis</b>: ندبات غير متساوية + <b>thyroidization</b>؛ مرتبط بالارتجاع (VUR).',
+   '<b>Drug-induced interstitial nephritis</b>: NSAIDs، penicillin، rifampin، PPIs؛ rash + fever + eosinophilia + sterile pyuria.',
+   '<b>Analgesic nephropathy</b>: papillary necrosis متعدد + سرطان حالب/حوض.'
+  ]},
+  {h:'أخرى', li:[
+   '<b>Acute urate nephropathy</b> (tumor lysis) و<b>hypercalcemia</b> يسببان حصوات وتكلّساً.',
+   '<b>Xanthogranulomatous pyelonephritis</b>: مع حصوات Staghorn و Proteus.',
+   'التليف البيني يسبب فقد قدرة على التركيز وحماض أنبوبي.'
+  ]}
+ ], pearls:['Muddy brown casts = ATN.','Papillary necrosis: سكري + مسكّنات + انسداد + sickle.','AIN: rash + eosinophils + sterile pyuria.']},
+ {id:'patho6', t:'الحصوات والانسداد', en:'Stones & obstruction', blocks:[
+  {h:'أنواع الحصوات', li:[
+   '<b>Calcium oxalate</b> (~75%): أكثرها؛ راديوباك؛ أسباب: فرط كالسيوم، فرط أكسالات (Oxalobacter نقص)، سيتريت قليل.',
+   '<b>Struvite (magnesium ammonium phosphate)</b>: من <b>urease-positive</b> (Proteus) ← بول قلوي ← حصوات <b>Staghorn</b>؛ راديوباك.',
+   '<b>Uric acid</b>: <b>راديولوسنت</b>؛ حماض البول (gout، myeloproliferative)؛ تُذاب بالقلوية (potassium citrate).',
+   '<b>Cystine</b>: راديوباك خفيف؛ cystinuria؛ حصوات متكررة في الشباب.',
+   'أسباب عامة: قلة الماء، فرط جاردرقية، فرط أوكسالات، UTI متكرر، انسداد.'
+  ]},
+  {h:'الانسداد', li:[
+   '<b>Hydronephrosis</b>: توسّع الحوض والكؤوس؛ إذا طال ← ضمور القشرة.',
+   'الانسداد الحاد يرفع الضغط ← يقلل GFR؛ الانسداد المزمن ← تليف.',
+   '<b>PUJ obstruction</b> في الأطفال (شرايين إضافية) و<b>BPE</b> في الكبار.',
+   'ألم المغص الكلوي: شديد متموّج من الخاصرة للإربية — لا وضع مريح.'
+  ]}
+ ], pearls:['Struvite = Proteus + urease + staghorn.','Uric acid راديولوسنت ويُذاب بالقلوية.','Cystine في الشباب المتكرر.']},
+ {id:'patho7', t:'أورام الكلية', en:'Renal tumors', blocks:[
+  {h:'RCC', li:[
+   'من الأنابيب الملتوية القريبة؛ أكثر سرطان كلوي في البالغين (85%).',
+   '<b>Clear cell</b> (~75%): VHL، سيتوبلازم فاتح، شبكة أوعية؛ <b>Papillary</b>: MET؛ <b>Chromophobe</b>: أفضلها إنذاراً.',
+   'أعراض: <b>hematuria + flank pain + mass</b> (triad متأخرة)، حرارة، فرط كالسيوم (PTHrP)، polycythemia (EPO)، Stauffer syndrome.',
+   'ينتشر للرئة والعظم والكبد والدماغ؛ <b>renal vein ثم IVC</b>.',
+   'العلاج: استئصال؛ sunitinib في المتقدم.'
+  ]},
+  {h:'أورام أخرى', li:[
+   '<b>Wilms tumor (nephroblastoma)</b>: أكثر ورم كلوي في الأطفال (2–5 سنوات)؛ WT1؛ مركّب ثلاثي: كتلة بطن + ارتفاع ضغط + بيلة دموية؛ بلا أعراض غالباً.',
+   '<b>Angiomyolipoma</b>: حميد، مرتبط بـ<b>Tuberous sclerosis</b>؛ دهن + عضلات + أوعية؛ ينزف.',
+   '<b>Oncocytoma</b>: حميد، خلايا eosinophilic.',
+   '<b>Urothelial carcinoma</b>: من الحوض/الحالب/المثانة؛ مرتبط بالتدخين والأمينات العطرية و cyclophosphamide و Schistosoma (squamous في المثانة).'
+  ]},
+  {h:'علامات MCQ', li:[
+   'RCC يفرز EPO (polycythemia) و PTHrP (hypercalcemia) و renin (hypertension).',
+   'Wilms: كتلة بطن في طفل + hemihypertrophy + aniridia.',
+   'Schistosoma haematobium ← squamous cell carcinoma مثانة (ليس urothelial).'
+  ]}
+ ], pearls:['RCC = clear cell = VHL.','Wilms = طفل + كتلة.','AML = tuberous sclerosis.']},
+ {id:'patho8', t:'المرض الكيسي والفشل الكلوي النهائي', en:'Cystic disease & ESRD', blocks:[
+  {h:'الكيسي', li:[
+   '<b>ADPKD</b>: PKD1/PKD2؛ كليتين كبيرتين بكيسات متعددة؛ مرتبط بأم دماغية (berry aneurysm) وكيسات كبدية؛ ESRD في الأربعينات/الخمسينات.',
+   '<b>ARPKD</b>: PKDH1؛ أطفال/رضع؛ كبد متليف + كيسات قنوية؛ Potter sequence.',
+   '<b>Simple cyst</b>: شائع، بلا خطر، جدار رقيق سائل صافٍ.',
+   '<b>VHL</b>: كيسات + RCC clear cell + pheochromocytoma + hemangioblastoma.'
+  ]},
+  {h:'ESRD', li:[
+   'التليف الكلوي النهائي: كلى صغيرة متقلّصة، فقد كامل للنيفرونات.',
+   'المضاعفات: أنيميا (EPO)، حماض استقلابي، فرط K، فرط فوسفات، osteodystrophy، pericarditis، اعتلال دماغي يوريمي.',
+   '<b>Dialysis</b>: hemodialysis أو peritoneal؛ الزرع هو العلاج الأمثل.',
+   'Uremic pericarditis = دلائل على بدء الغسيل الفوري.'
+  ]}
+ ], pearls:['ADPKD: كلى كبيرة + berry aneurysm.','ARPKD: رضيع + كبد.','ESRD: كلى صغيرة.']}
+],
+
+micro:[
+ {id:'micro1', t:'عدوى المسالك البولية: الأساس', en:'UTI basics', blocks:[
+  {h:'التصنيف', li:[
+   '<b>Uncomplicated</b>: نساء شابات غير حوامل بلا تشوهات — غالباً E. coli.',
+   '<b>Complicated</b>: حمل، ذكور، قسطرة، حصوات، تشوّه، سكري، مناعة ضعيفة.',
+   '<b>Upper</b>: pyelonephritis (حرارة + ألم خاصرة + غثيان)؛ <b>Lower</b>: cystitis (عسر بول + إلحاح + تعدد).',
+   'الفاصل التشريحي: العضلة العاصرة عند VUJ والارتجاع (VUR) هو ما يرفع العدوى للكلية.'
+  ]},
+  {h:'الأعراض والفحص', li:[
+   'Cystitis: dysuria، frequency، urgency، suprapubic pain، بلا حرارة.',
+   'Pyelonephritis: حرارة + قشعريرة + flank pain + CVA tenderness.',
+   'Dipstick: <b>nitrite</b> (Gram-negative فقط) و<b>leukocyte esterase</b>.',
+   'ثقافة البول: <b>≥10^5 CFU/ml</b> = عدوى؛ في cystitis قد تكفي 10^3–10^4 في عرض نموذجي.',
+   'Sterile pyuria = TB، chlamydia، AIN، حصوة.'
+  ]},
+  {h:'متى نقلق', li:[
+   'الحمل: بكتيريا لاعرضية تُعالَج (خطر pyelonephritis وولادة مبكرة).',
+   'الذكور: UTI = complicated افتراضياً.',
+   'البيلة الدموية المتكررة بعد العلاج ← فحص مسالك وورم.'
+  ]}
+ ], pearls:['E. coli هو الأول دائماً.','10^5 CFU/ml = عدوى.','Sterile pyuria = TB أو chlamydia.']},
+ {id:'micro2', t:'E. coli المسبّبة للـ UTI', en:'Uropathogenic E. coli', blocks:[
+  {h:'عوامل الضراوة', li:[
+   '<b>P fimbriae (pyelonephritis-associated pili)</b>: تلتصق بمستقبلات Gal-Gal على ظهارة المسالك — أساس الصعود للكلية.',
+   '<b>Type 1 fimbriae</b>: التصاق بالمثانة (mannose-sensitive).',
+   '<b>Hemolysin</b> و<b>CNF1</b>: تدمير الخلايا.',
+   '<b>K antigen</b>: مقاومة البلعمة؛ <b>O serotypes</b> (O157:H7 = HUS وليس UTI).',
+   '<b>Urease negative</b> — لذلك لا تُنتج struvite (عكس Proteus).'
+  ]},
+  {h:'التشخيص', li:[
+   'Gram-negative bacillus، <b>lactose fermenter</b>، <b>indole positive</b>، <b>pink on MacConkey</b>.',
+   '<b>Oxidase negative</b>، <b>catalase positive</b>، <b>nitrate reductase positive</b> (لذا nitrite إيجابي في البول).',
+   'EMB agar: لامع أخضر معدني.'
+  ]},
+  {h:'سريري', li:[
+   'أشهر سبب لـ UTI، pyelonephritis، CAUTI، وsepsis من المسالك.',
+   'ESBL و carbapenemase أصبحت مشكلة — تُعالج حسب الحساسية.',
+   'E. coli O157:H7 (EHEC) يسبب HUS عبر Shiga toxin — لا يُعطى مضاد حيوي.'
+  ]}
+ ], pearls:['P fimbriae = صعود للكلية.','Lactose + indole + = E. coli.','O157:H7 = HUS لا UTI.']},
+ {id:'micro3', t:'الكائنات الأخرى المسبّبة', en:'Other uropathogens', blocks:[
+  {h:'المهمة', li:[
+   '<b>Proteus mirabilis</b>: <b>urease positive</b> ← بول قلوي ← <b>struvite staghorn stones</b>؛ <b>swarming</b> على الأجار.',
+   '<b>Klebsiella pneumoniae</b>: lactose fermenter، <b>capsule</b> كبيرة، لا يحرّك، mucoid colonies؛ مقاومة عالية.',
+   '<b>Staphylococcus saprophyticus</b>: <b>نساء شابات</b>، coagulase negative، novobiocin resistant.',
+   '<b>Enterococcus faecalis</b>: Gram-positive cocci in pairs، من الأمعاء، في القسطرة والمسنين؛ <b>Pyr test positive</b>.',
+   '<b>Pseudomonas aeruginosa</b>: من المستشفى، أزرق-أخضر، رائحة عنب، <b>oxidase positive</b>، مقاوم للعديد.',
+   '<b>Serratia marcescens</b>: أحمر، من القسطرة والمسالك.',
+   '<b>Candida</b>: في القسطرة والمضادات الحيوية الطويلة.'
+  ]},
+  {h:'قواعد الفرز', li:[
+   'Urease positive في المسالك = Proteus (و Ureaplasma)، وتُنتج struvite.',
+   'Oxidase positive Gram-negative = Pseudomonas.',
+   'Gram-positive في بول شابة سليمة = Saprophyticus؛ في قسطرة = Enterococcus.',
+   'Swarming = Proteus؛ Mucoid = Klebsiella.'
+  ]},
+  {h:'علاج مختصر', li:[
+   'Uncomplicated: nitrofurantoin أو TMP-SMX أو fosfomycin.',
+   'Complicated/pyelonephritis: fluoroquinolone أو cephalosporin حسب الحساسية.',
+   'Enterococcus يحتاج ampicillin/amoxicillin (لا يعمل مع cephalosporins).'
+  ]}
+ ], pearls:['Proteus = urease = staghorn.','Saprophyticus = شابة سليمة.','Pseudomonas = oxidase + قسطرة.']},
+ {id:'micro4', t:'التشخيص المختبري', en:'Lab diagnosis', blocks:[
+  {h:'جمع العينة', li:[
+   '<b>Midstream clean catch</b> هو المعيار؛ القسطرة أو suprapubic aspiration في الأطفال والحوامل.',
+   'لا تُؤخذ من كيس البول في الرضّع (تلوّث عالٍ).',
+   'تُزرع خلال ساعة أو تُحفظ في الثلاجة (4°C) حتى 24 ساعة.'
+  ]},
+  {h:'الفحص', li:[
+   'Microscopy: WBC &gt;5/HPF، بكتيريا، <b>RBC</b>، casts.',
+   'Dipstick: nitrite (Gram-negative)، leukocyte esterase (WBC)، blood، protein، glucose.',
+   'Culture: CLED أو blood agar؛ العدّ بالـcalibrated loop؛ الحساسية بالـdisk diffusion.',
+   'الـ<b>Gram stain</b> يوجّه العلاج الأولي؛ الـ<b>culture</b> يؤكّد.'
+  ]},
+  {h:'تفسير مضلّل', li:[
+   'ثقافة مختلطة متعددة الكائنات = تلوّث غالباً.',
+   'Sterile pyuria مع ثقافة سلبية = TB (3 عينات بول صباحي) أو chlamydia/gonorrhea.',
+   'Blood cultures في pyelonephritis الشديد (15–20% موجبة).'
+  ]}
+ ], pearls:['Midstream clean catch.','Sterile pyuria = TB.','ثقافة مختلطة = تلوّث.']},
+ {id:'micro5', t:'السل واللبتوسبيرا والبلهارسيا', en:'TB, Leptospira, Schistosoma', blocks:[
+  {h:'السل البولي', li:[
+   '<b>Mycobacterium tuberculosis</b>: يصيب الكلية عبر الدم ثم ينزل للحالب والمثانة.',
+   'أعراض: عسر بول، بيلة دموية، <b>sterile pyuria</b>، بلا حرارة غالباً.',
+   'التشخيص: <b>3 عينات بول صباحي</b> لـAFB، <b>PCR</b>، و<b>Lowenstein-Jensen</b> (بطيء).',
+   'المضاعفات: تضيّق حالب، <b>thimble bladder</b>، تكلّس كلوي (putty kidney).'
+  ]},
+  {h:'Leptospira', li:[
+   '<b>Leptospira interrogans</b> من بول الحيوان (فئران) في الماء الملوّث.',
+   'مرض <b>Weil</b>: يرقان + <b>AKI</b> + نزف + التهاب سحايا.',
+   'يُشخَّص بالمجهر المظلم أو PCR؛ العلاج penicillin أو doxycycline.'
+  ]},
+  {h:'Schistosoma haematobium', li:[
+   'البلهارسيا المثانية: البويضات الشوكية في ظهارة المثانة ← التهاب مزمن ← <b>squamous cell carcinoma</b>.',
+   'أعراض: بيلة دموية <b>في نهاية التبول</b> + تكلّسات مثانية وحالب.',
+   'التشخيص: بويضات في بول الظهيرة؛ العلاج praziquantel.',
+   'أكثر انتشاراً في مصر وأفريقيا — مهم جداً في امتحانك.'
+  ]}
+ ], pearls:['TB: sterile pyuria + thimble bladder.','Weil = يرقان + AKI.','S. haematobium = SCC مثانة.']},
+ {id:'micro6', t:'القسطرة والعدوى المستشفوية', en:'CAUTI', blocks:[
+  {h:'CAUTI', li:[
+   'أشهر عدوى مستشفوية مرتبطة بجهاز: <b>catheter-associated UTI</b>.',
+   'الآلية: <b>biofilm</b> على القسطرة ← مقاومة للمضادات وعدم فعالية التنظيف.',
+   'المسبّبات: E. coli، Klebsiella، Pseudomonas، Enterococcus، Candida، Serratia، Providencia.',
+   'التشخيص: علامات موضعية/جهازية + ثقافة؛ لا تُزرع القسطرة <b>بعد نزعها</b> إلا بعينة جديدة من منتصف التبول.'
+  ]},
+  {h:'الوقاية', li:[
+   'أقل مدة ممكنة للقسطرة، نظام مغلق، كيس تحت المثانة، عناية يومية.',
+   'لا تُعطى مضادات وقائية روتينية.',
+   'Catheter with antibiotic coating لم تُثبت فرقاً كبيراً في CAUTI.'
+  ]},
+  {h:'عدوى أخرى', li:[
+   'Perinephric abscess بعد pyelonephritis.',
+   'Renal carbuncle (Staph aureus عبر الدم) — شائع في مرضى السكري.',
+   'Emphysematous pyelonephritis: غاز في النسيج الكلوي، غالباً E. coli/الكبسيلة في السكري — علاج استئصال.'
+  ]}
+ ], pearls:['Biofilm = أساس CAUTI.','Emphysematous pyelonephritis = سكري + غاز.','Carbuncle = Staph aureus دموي.']},
+ {id:'micro7', t:'الفيروسات والفطريات والطفيليات', en:'Viruses & fungi', blocks:[
+  {h:'الزرع', li:[
+   '<b>BK virus (polyomavirus)</b>: التهاب كلوي بالخلايا الفيروسية (decoy cells) في مرضى الزرع ← خلل وظيفة الطعم؛ يُشخَّص بـPCR.',
+   '<b>CMV</b>: في الزرع، يسبب التهاب كلوي وطعم؛ يُعالج ganciclovir.',
+   '<b>Adenovirus</b>: cystitis نزفي عند الأطفال والزرع.',
+   '<b>HBV/HCV</b>: glomerulonephritis (membranous مع HBV، MPGN مع HCV).',
+   '<b>HIV</b>: HIVAN (FSGS collapsing).'
+  ]},
+  {h:'الفطريات', li:[
+   '<b>Candida albicans</b>: الأكثر شيوعاً؛ قسطرة + مضادات حيوية طويلة + سكري.',
+   '<b>Cryptococcus</b> و<b>Aspergillus</b> في المناعة الضعيفة.',
+   'العلاج: فلوكونازول أو أمفوتريسين B حسب الشدة.'
+  ]},
+  {h:'الطفيليات', li:[
+   '<b>Schistosoma haematobium</b> — انظر الموضوع السابق.',
+   '<b>Trichomonas vaginalis</b> و<b>Chlamydia</b> تسببان urethritis وليس UTI.',
+   '<b>Malaria</b> قد تسبب AKI عبر hemolysis وانسداد أنبوبي (blackwater fever).'
+  ]}
+ ], pearls:['BK = decoy cells في الزرع.','HIVAN = FSGS collapsing.','Candida = قسطرة + سكري.']}
+]
+};
+
+const MCQ_ANAT = [
+Q('anat1',1,'الكلية تقع خلف الصفاق على مستوى الفقرات:',
+ ['T10–T12','T12–L3','L3–L5','T8–T10'],1,'من T12 إلى L3؛ اليمين أوطى قليلاً بسبب الكبد.'),
+Q('anat1',1,'السبب الرئيسي لأن الكلية اليمين أوطى من الشمال:',
+ ['وجود الكبد فوقها','وجود الطحال','طول الوريد الكلوي الأيمن','وجود البنكرياس'],0,'الكبد يشغل مساحة فوق الكلية اليمين فينزل موضعها.'),
+Q('anat1',2,'محتويات سرة الكلية من الأمام إلى الخلف:',
+ ['شريان ← وريد ← حوض','وريد ← شريان ← حوض','حوض ← شريان ← وريد','شريان ← حوض ← وريد'],1,'V–A–P: الوريد أماماً والحوض خلفاً.'),
+Q('anat1',2,'الخرّاج المتكوّن داخل لفافة جيروتا:',
+ ['يبقى محصوراً في الحيز حول الكلوي','ينتشر بحرية في الحيز حول الكلوي','ينزل إلى الحوض مباشرة','يصعد إلى الصدر'],1,'اللفافة تحبس الدهن والكلية معاً، فالخرّاج داخل الحيز ينتشر بحرية قبل أن يخترق اللفافة.'),
+Q('anat1',3,'أي عبارة عن المحفظة الليفية للكلية صحيحة؟',
+ ['ملتصقة بالنسيج الكلوي وتنفصل بسهولة في الشخص السليم','لا تنفصل أبداً','تقع خارج لفافة جيروتا','تُغذّي الكلية'],0,'المحفظة الليفية تلتصق بالسطح وتنفصل بسهولة؛ التصاقها الشديد علامة التهاب مزمن.'),
+
+Q('anat2',1,'شكل الغدة فوق الكلوية اليمين:',
+ ['هلالية','هرمية','كروية','أسطوانية'],1,'اليمين هرمية فوق القطب العلوي، والشمال هلالية على الحافة الإنسية.'),
+Q('anat2',1,'الوريد فوق الكلوي الأيمن يصب في:',
+ ['الوريد الكلوي الأيمن','الوريد الأجوف السفلي مباشرة','الوريد البابي','الوريد الكلوي الأيسر'],1,'الأيمن قصير ويصب في IVC مباشرة؛ الأيسر يصب في الوريد الكلوي الأيسر.'),
+Q('anat2',2,'أي مما يلي ليس من محتويات خلف الصفاق؟',
+ ['البنكرياس','المعدة','الحالبين','الغدتين فوق الكلويتين'],1,'المعدة داخل الصفاق؛ البنكرياس والكليتين والحالبين خلف الصفاق.'),
+Q('anat2',2,'تقع الـ Cisterna chyli أمام الفقرات:',
+ ['T6–T8','T12–L1','L1–L2','L4–L5'],2,'Cisterna chyli أمام L1–L2 ثم تصعد كقناة صدرية.'),
+Q('anat2',3,'استئصال الكلية اليمين أصعب من اليسار أساساً بسبب:',
+ ['قِصر الوريد الكلوي الأيمن','كبر حجم الشريان الأيمن','وجود الطحال','عمق الحوض الكلوي'],0,'الوريد الأيمن قصير جداً ويصب في الأجوف مباشرة، فهامش الربط ضيق.'),
+
+Q('anat3',1,'عدد الشرايين القطاعية للكلية:',
+ ['3','4','5','7'],2,'علوي، أمامي علوي، أمامي سفلي، سفلي، خلفي.'),
+Q('anat3',2,'مستوى Brodel هو:',
+ ['مستوى شق الكلية الأقل نزفاً','مستوى دخول الشريان','مستوى خروج الحوض','مستوى الحليمة'],0,'بين التوزيع الأمامي والخلفي للشريان الكلوي — يُستخدم في شق الكلية.'),
+Q('anat3',2,'الشريان الكلوي الإضافي (accessory) الأشيع أن يسبب:',
+ ['ارتفاع ضغط','انسداد الحوض والحالب','احتشاء كلوي','سرطان'],1,'شرايين إضافية تعبر أمام الحوض/الحالب فتسبب انسداده (PUJ obstruction).'),
+Q('anat3',2,'الوريد الكلوي الأيسر يستقبل:',
+ ['الوريد فوق الكلوي الأيسر والوريد الغُدي الأيسر','الوريد فوق الكلوي الأيمن','الوريد البابي','الوريد الحرقفي'],0,'الأيسر أطول ويستقبل فوق الكلوي والغُدي الأيسر.'),
+Q('anat3',3,'اللمف الذي يصرف الكلية يصب أساساً في:',
+ ['العقد الأربية السطحية','العقد القطنية (para-aortic)','العقد الحوضية','العقد الصدرية مباشرة'],1,'اللمف يصعد للعقد القطنية حول الأبهر.'),
+
+Q('anat4',1,'طول الحالب تقريباً:',
+ ['15 سم','20 سم','25–30 سم','40 سم'],2,'من السرة إلى مثلث المثانة 25–30 سم.'),
+Q('anat4',1,'أول تضيّق في الحالب:',
+ ['عند عبور الحافة الحوضية','عند PUJ','عند VUJ','عند الحليمة'],1,'PUJ عند بداية الحالب هو التضيّق الأول.'),
+Q('anat4',2,'الحالب يعبر أمام الشريان الحرقفي الأصلي عند:',
+ ['منتصف الحالب','الحافة الحوضية','جدار المثانة','تحت العانة'],1,'عند الحافة الحوضية يمر أمام تشعّب الشريان الحرقفي الأصلي — التضيّق الثاني.'),
+Q('anat4',2,'علاقة الشريان الرحمي بالحالب في الأنثى:',
+ ['يمر فوقه','يمر تحته','لا يلتقيان','يعبر خلفه بعيداً'],1,'"الماء تحت الجسر": الشريان الرحمي تحت الحالب.'),
+Q('anat4',2,'الثلث الأوسط من الحالب يُغذّى أساساً من:',
+ ['الشريان الكلوي','الشريان الغُدي','الشريان المثاني العلوي','الشريان الحرقفي الداخلي'],1,'علوي: كلوي، أوسط: غُدي، سفلي: مثاني علوي.'),
+Q('anat4',3,'ألم حصوة في الحالب السفلي ينتقل إلى:',
+ ['الكتف','الخصية أو الشفرين','السرة فقط','الفخذ الأمامي'],1,'تعصيب T11–L2 يشمل الجلد والأعضاء التناسلية في نفس القطاع.'),
+
+Q('anat5',1,'سعة المثانة الطبيعية تقريباً:',
+ ['100–200 مل','300–500 مل','700–900 مل','1.5 لتر'],1,'300–500 مل؛ عندما تمتلئ تصعد للبطن.'),
+Q('anat5',1,'قمة المثانة تتصل بالحبل السري عبر:',
+ ['الرباط السري الإنسي','الـurachus','الرباط العجاني','الأسهر'],1,'القمة (apex) متصلة بالحبل السري المتوسط (urachus).'),
+Q('anat5',2,'مثلث المثانة يتكوّن من:',
+ ['فتحتي الحالبين وفتحة الإحليل الداخلية','فتحة الإحليل الداخلية والخارجية','قمة المثانة وقاعدتها','حويصلين منويين'],0,'Trigone: فتحتا الحالبين + فتحة الإحليل الداخلية.'),
+Q('anat5',2,'أي منطقة في المثانة تكون ناعمة بلا ثنيات؟',
+ ['الجسم','القمة','المثلث','العنق'],2,'المثلث منطقة ناعمة بلا ثنيات، لذا تظهر أفتح لوناً بالمنظار.'),
+Q('anat5',3,'تمزّق المثانة عند القمة يؤدي إلى تسرّب البول:',
+ ['خارج الصفاق فقط','داخل الصفاق','في الحوض خلف العانة فقط','في المستقيم'],1,'القمة مغطاة بالبريتوان، فتمزّقها يسبب تسرباً داخل الصفاق.'),
+
+Q('anat6',1,'أوسع جزء في الإحليل الذكري:',
+ ['الغشائي','البروستاتي','الإسفنجي','قبل البروستاتي'],1,'البروستاتي (3 سم) هو الأوسع.'),
+Q('anat6',1,'أضيق جزء في الإحليل الذكري:',
+ ['الغشائي','البروستاتي','الإسفنجي','فتحة البول'],0,'الغشائي (1–1.5 سم) الأضيق، وأكثر جزء عرضة للقطع.'),
+Q('anat6',2,'في حالة كسر الحوض مع دم من فتحة البول:',
+ ['نُقسطر فوراً','لا نُقسطر قبل استبعاد قطع الإحليل','نُقسطر بمقاس أكبر','لا نتدخل أبداً'],1,'القسطرة في قطع الإحليل قد تزيد التمزق؛ يُستبعد القطع أولاً.'),
+Q('anat6',2,'طول الإحليل الأنثوي:',
+ ['2 سم','4 سم','8 سم','12 سم'],1,'4 سم فقط، أمام المهبل — سبب شيوع UTI عند النساء.'),
+Q('anat6',3,'الانحناءان التشريحيان للإحليل الذكري هما:',
+ ['تحت العانة وقبل القضيب','أمام البروستاتا وخلفها','فوق الخصية وتحتها','داخل الحوض وخارجه'],0,'subpubic و prepubic — يجب مراعاتهما في القسطرة.'),
+
+Q('anat7',1,'مستوى السرة التشريحي:',
+ ['T10','L1','L3','L5'],1,'السرة عند L1 تقريباً — علامة سطحية مفيدة.'),
+Q('anat7',1,'عدد التضيّقات الطبيعية في الحالب:',
+ ['1','2','3','5'],2,'PUJ، الحافة الحوضية، VUJ.'),
+Q('anat7',2,'ترتيب تصريف البول من الكلية إلى الخارج:',
+ ['حليمة ← كأس صغير ← كأس كبير ← حوض ← حالب','كأس كبير ← حليمة ← حوض ← حالب','حوض ← كأس صغير ← حليمة ← حالب','حليمة ← حوض ← كأس صغير ← حالب'],0,'حليمة ثم كأس صغير ثم كبير ثم حوض ثم حالب.'),
+Q('anat7',2,'أخطر جزء في الإحليل من حيث الرضوح:',
+ ['البروستاتي','الغشائي','الإسفنجي','فتحة البول'],1,'الغشائي محصور بين الأربطة، فكسور الحوض تقطعه.'),
+Q('anat7',3,'الحالب في الحوض يعبر:',
+ ['خلف الشريان الحرقفي الداخلي','أمام الشريان الحرقفي الأصلي عند تشعّبه','داخل الرباط الإربي','خلف المستقيم'],1,'يعبر مدخل الحوض أمام تشعّب الشريان الحرقفي الأصلي.')
+];
+
+const MCQ_HISTO = [
+Q('histo1',1,'الفص (lobe) في الكلية يتكوّن من:',
+ ['هرم + القشرة فوقه','شعاع لبّي + ما حوله','نيفرون واحد','قناة جامعة واحدة'],0,'الفص = هرم لبّي + القشرة المرتبطة به؛ الفصيص = شعاع لبّي وما حوله.'),
+Q('histo1',2,'الأشعة اللبّية (medullary rays) تحتوي:',
+ ['أجسام كلوية','أنابيب مستقيمة وقنوات جامعة','خلايا مسراقية','شعيرات دموية فقط'],1,'أشعة لبّية = امتدادات من الأنابيب المستقيمة والقنوات الجامعة داخل القشرة.'),
+Q('histo1',2,'النيفرونات المجاورة للنخاع تتميّز بـ:',
+ ['حلقة هنلي قصيرة','حلقة هنلي طويلة','غياب الكبيبة','غياب PCT'],1,'الحلقات الطويلة هي المسؤولة عن تركيز البول العالي.'),
+Q('histo1',2,'أي وصف يميّز النبيبات الملتوية القريبة (PCT)؟',
+ ['خلايا منخفضة، lumen واضح، بلا فرشاة','خلايا عالية حمضية بفرشاة و lumen غير واضح','خلايا حرشفية فقط','خلايا بحدود واضحة وخلايا داكنة'],1,'PCT: عالية، حمضية، فرشاة، lumen غير واضح.'),
+Q('histo1',3,'سطح الكلية في الإنسان البالغ:',
+ ['مفصص بوضوح','أملس بعد اختفاء التفلّص الجنيني','مسنّن دائم','كروي تماماً'],1,'التفلّص الجنيني يختفي بعد الولادة؛ استمراره غير طبيعي.'),
+Q('histo1',3,'عدد أهرام الكلية الواحدة تقريباً:',
+ ['3–5','8–18','25–30','50–60'],1,'من 8 إلى 18 هرماً.'),
+Q('histo2',1,'الحاجز الترشيحي يتكوّن من كل ما يلي ما عدا:',
+ ['بطانة مثقّبة','غشاء قاعدي كبيبي','حجاب الشقوق','خلايا مسراقية'],3,'المسراقية تدعم الكبيبة ولا تشارك في حاجز الترشيح.'),
+Q('histo2',1,'بروتين Nephrin يوجد في:',
+ ['الغشاء القاعدي','حجاب شقوق الـpodocytes','البطانة المثقّبة','المسارق'],1,'Nephrin في slit diaphragm؛ فقده = بروتينية.'),
+Q('histo2',2,'البطانة الكبيبية:',
+ ['مستمرة بمواصل محكمة','مثقّبة بلا أغشية حاجبة','ظهارية مصفوفة','بلا ثقوب'],1,'Fenestrated بلا diaphragms — تسمح بالمرور الحر للماء والجزيئات الصغيرة.'),
+Q('histo2',2,'الغشاء القاعدي الكبيبي غني بـ:',
+ ['كولاجين I فقط','كولاجين IV وهيباران سلفات','إيلاستين','كيراتين'],1,'كولاجين IV + لامينين + هيباران سلفات = حاجز شحني سالب.'),
+Q('histo2',3,'أي خلايا تفرز VEGF وتدعم الشعيرات الكبيبية؟',
+ ['Podocytes','الخلايا المسراقية','خلايا macula densa','خلايا principal'],0,'الـpodocytes تفرز VEGF للحفاظ على البطانة.'),
+Q('histo2',3,'القطب الوعائي للجسم الكلوي يحتوي:',
+ ['بداية PCT','الشريان الوارد والصادر','قناة جامعة','خلايا حرشفية جدارية فقط'],1,'القطب الوعائي = الوارد والصادر؛ القطب البولي = بداية PCT.'),
+
+Q('histo3',1,'الفرشاة (brush border) ميزة أساسية لـ:',
+ ['PCT','DCT','الفرع الصاعد السميك','القناة الجامعة'],0,'الفرشاة في PCT تزيد مساحة الامتصاص.'),
+Q('histo3',1,'أي جزء من الحلقة غير نفّاذ للماء ويضخ الصوديوم؟',
+ ['الفرع النازل الرقيق','الفرع الصاعد السميك','الفرع الصاعد الرقيق','القناة الجامعة'],1,'الصاعد السميك = الجزء المخفِّف (NKCC2).'),
+Q('histo3',2,'تقع macula densa في:',
+ ['PCT','الفرع الصاعد السميك','DCT عند القطب الوعائي','القناة الجامعة'],2,'خلايا DCT الملاصقة للقطب الوعائي.'),
+Q('histo3',2,'الفرع النازل الرقيق للحلقة مبطن بـ:',
+ ['ظهارة حرشفية بسيطة','خلايا مكعبة بفرشاة','ظهارة انتقالية','ظهارة عمودية'],0,'حرشفي بسيط نفّاذ للماء.'),
+Q('histo3',3,'أي فرق يجعل تمييز DCT عن PCT سهلاً؟',
+ ['DCT له فرشاة أوضح','DCT بلا فرشاة وlumen واضح','DCT حمضي أكثر','DCT بلا نواة'],1,'DCT أقل ارتفاعاً، بلا فرشاة، lumen واضح، نواة مركزية.'),
+
+Q('histo4',1,'الخلايا الرئيسية (principal) في القناة الجامعة تستجيب لـ:',
+ ['ADH والألدوستيرون','PTH فقط','الأنسولين','الجلوكاجون'],0,'ADH يدخل AQP2، والألدوستيرون يزيد ENaC.'),
+Q('histo4',1,'خلايا intercalated نوع A تفرز:',
+ ['بيكربونات','أيون الهيدروجين','البوتاسيوم','الصوديوم'],1,'نوع A يفرز H+ ويعيد امتصاص K؛ نوع B يفرز HCO3-.'),
+Q('histo4',2,'قنوات بلمن (Bellini) تفتح عند:',
+ ['القطب البولي','قاعدة الهرم','حليمة الهرم','المحفظة'],2,'قنوات الحليمة تفتح في الكؤوس الصغيرة.'),
+Q('histo4',3,'القناة الجامعة جنينياً تنشأ من:',
+ ['الحويصلة الكلوية','برعم الحالب','المسارق','الأنبوب الأوسط'],1,'تنشأ من ureteric bud، ولهذا لا تُعدّ جزءاً من النيفرون.'),
+
+Q('histo5',1,'الرينين يُفرز من:',
+ ['خلايا macula densa','خلايا JG في جدار الشريان الوارد','خلايا lacis','خلايا principal'],1,'خلايا JG عضلية ملساء معدّلة تحتوي حُبَيبات الرينين.'),
+Q('histo5',1,'macula densa حسّاسة لـ:',
+ ['ضغط الدم','تركيز NaCl في السائل الأنبوبي','البوتاسيوم','الأسمولالية البولية'],1,'حسّاس NaCl في DCT.'),
+Q('histo5',2,'وظيفة خلايا lacis:',
+ ['إفراز الرينين','نقل الإشارة بين macula densa وخلايا JG','امتصاص الصوديوم','إفراز EPO'],1,'خلايا مسراقية خارج كبيبية تعمل كوسيط.'),
+Q('histo5',3,'زيادة NaCl عند macula densa تؤدي إلى:',
+ ['توسيع الشريان الوارد وزيادة GFR','تضييق الشريان الوارد وتقليل GFR','إفراز رينين','إفراز ADH'],1,'هذا هو tubuloglomerular feedback.'),
+
+Q('histo6',1,'Vasa recta وظيفتها الأساسية:',
+ ['إنشاء التدرّج الأسموزي','الحفاظ على التدرّج الأسموزي','إفراز الرينين','تصريف اللمف'],1,'الحلقة تُنشئ التدرّج وvasa recta تحافظ عليه كمبادل تيار معاكس.'),
+Q('histo6',1,'أي شريان أكبر قطره؟',
+ ['الشريان الوارد','الشريان الصادر','متساويان','لا يمكن التحديد'],0,'الوارد أكبر؛ الصادر أضيق فيرفع الضغط داخل الكبيبة.'),
+Q('histo6',2,'ضغط الشعيرات حول الأنبوبية:',
+ ['مرتفع مثل الكبيبة','منخفض يساعد إعادة الامتصاص','أعلى من الشريان الكلوي','متغيّر بلا تأثير'],1,'الضغط المنخفض ضروري لإعادة الامتصاص.'),
+Q('histo6',3,'أقصى تدرّج أسموزي عند الحليمة في وجود ADH:',
+ ['300 mOsm','600 mOsm','900 mOsm','1200 mOsm'],3,'من 300 في القشرة إلى 1200 عند الحليمة.'),
+
+Q('histo7',1,'الـUmbrella cells تتميّز بـ:',
+ ['أهداب متحركة','Uroplakin plaques','فرشاة دقيقة','حُبَيبات رينين'],1,'Uroplakin يشكّل حاجزاً ضد الماء والسموم.'),
+Q('histo7',1,'عضلة المثانة (detrusor) تتكوّن من:',
+ ['طبقتين','ثلاث طبقات','طبقة واحدة','ألياف مخططة'],1,'داخلية طولية، وسطى دائرية، خارجية طولية.'),
+Q('histo7',2,'ترتيب طبقات عضلة الحالب:',
+ ['داخلية طولية وخارجية دائرية','داخلية دائرية وخارجية طولية','ثلاث طبقات','بلا طبقات'],0,'عكس المثانة: الحالب طولية داخلية.'),
+Q('histo7',3,'تتغيّر ظهارة الإحليل من الداخل للخارج إلى:',
+ ['حرشفية ثم عمودية ثم انتقالية','انتقالية ثم عمودية مطبقة ثم حرشفية مطبقة','حرشفية فقط','أسطوانية مهدّبة'],1,'الانتقالية في البداية ثم عمودية ثم حرشفية عند الفتحة.')
+];
+
+const MCQ_PHYSIO = [
+Q('physio1',1,'ضغط الترشيح الصافي في الكبيبة تقريباً:',
+ ['10 mmHg','25 mmHg','40 mmHg','60 mmHg'],0,'60 − 18 − 32 ≈ 10 mmHg، والنفاذية العالية تعوّض.'),
+Q('physio1',1,'معدل الترشيح الكبيبي الطبيعي:',
+ ['25 مل/د','75 مل/د','125 مل/د','250 مل/د'],2,'125 مل/دقيقة ≈ 180 لتر/يوم.'),
+Q('physio1',2,'الكسر الترشيحي (filtration fraction) يساوي:',
+ ['GFR ÷ RPF ≈ 20%','RPF ÷ GFR ≈ 5%','GFR ÷ RBF ≈ 50%','GFR ÷ urine flow'],0,'125/660 ≈ 0.2.'),
+Q('physio1',2,'تضيّق الشريان الصادر (داخل الحدود) يؤثر على GFR بأنه:',
+ ['يرفعه','يخفضه','لا يؤثر','يوقفه'],0,'زيادة مقاومة الصادر ترفع الضغط الكبيبي فيزيد الترشيح.'),
+Q('physio1',2,'يُحافظ على ثبات GFR بين ضغوط شريانية:',
+ ['40–80 mmHg','80–180 mmHg','180–220 mmHg','في كل المدى'],1,'التنظيم الذاتي myogenic + tubuloglomerular feedback.'),
+Q('physio1',3,'مريض سوء تغذية شديد ونقص بروتين البلازما، المتوقع في GFR:',
+ ['ارتفاع طفيف','انخفاض شديد','لا تغيّر','انعدام تام'],0,'نقص الضغط الأسموزي الغرواني يقلل مقاومة الترشيح فيرفع GFR نسبياً.'),
+
+Q('physio2',1,'المادة القياسية الذهبية لقياس GFR:',
+ ['Creatinine','Inulin','PAH','Glucose'],1,'Inulin يُرشَّح ولا يُفرز ولا يُعاد امتصاصه.'),
+Q('physio2',1,'PAH تُستخدم لقياس:',
+ ['GFR','RPF','RBF','Filtration fraction'],1,'PAH يُفرَز ويُرشَّح بالكامل تقريباً ← تدفق البلازما الكلوي.'),
+Q('physio2',2,'Clearance =',
+ ['(U × V) ÷ P','(P × V) ÷ U','U ÷ (P × V)','(P × U) ÷ V'],0,'حجم البلازما المنقّاة في الدقيقة.'),
+Q('physio2',2,'تدفق الدم الكلوي تقريباً:',
+ ['0.2 ل/د','0.5 ل/د','1.1 ل/د','3 ل/د'],2,'~20–25% من Cardiac output.'),
+Q('physio2',3,'أي منطقة من الكلية تستقبل أكبر نسبة من التدفق؟',
+ ['القشرة','اللب الخارجي','اللب الداخلي','الحليمة'],0,'~90% للقشرة؛ النخاع 1–2% فقط لذلك عرضة للاحتشاء.'),
+
+Q('physio3',1,'نسبة الماء والصوديوم المُعاد امتصاصها في PCT:',
+ ['25%','45%','65%','85%'],2,'~65% و isosmotic.'),
+Q('physio3',1,'عتبة إعادة امتصاص الجلوكوز في البلازما:',
+ ['100 mg/dL','180 mg/dL','300 mg/dL','375 mg/dL'],1,'العتبة 180 و Tm 375 ملغ/دقيقة.'),
+Q('physio3',2,'معنى Tm في الجلوكوز:',
+ ['أقصى تركيز في البول','أقصى معدل نقل أنبوبي','متوسط التركيز','حد الإفراز'],1,'Tm = الحد الأقصى لمعدل النقل.'),
+Q('physio3',2,'Acetazolamide يعمل أساساً في:',
+ ['PCT (carbonic anhydrase)','الفرع الصاعد السميك','DCT','القناة الجامعة'],0,'يثبّط CA في PCT فيقلل امتصاص البيكربونات.'),
+Q('physio3',3,'مريض لديه جلوكوز وفوسفات وأحماض أمينية وبيكربونات في البول مع وظيفة كبيبية طبيعية:',
+ ['Fanconi syndrome','SIADH','PSGN','Nephrotic syndrome'],0,'خلل PCT المعمّم = Fanconi (RTA type 2).'),
+
+Q('physio4',1,'الناقل المسؤول عن الصوديوم في الفرع الصاعد السميك:',
+ ['ENaC','NCC','Na-K-2Cl (NKCC2)','SGLT2'],2,'NKCC2، وهو هدف loop diuretics.'),
+Q('physio4',1,'الجزء المخفِّف (diluting segment) في النيفرون:',
+ ['PCT','الفرع النازل الرقيق','الفرع الصاعد السميك','القناة الجامعة'],2,'يضخ الأملاح ولا يسمح بمرور الماء.'),
+Q('physio4',2,'Countercurrent multiplier هو:',
+ ['حلقة هنلي','vasa recta','PCT','القناة الجامعة'],0,'الحلقة تُنشئ التدرّج؛ vasa recta تحافظ عليه.'),
+Q('physio4',2,'Furosemide يسبب نقص كالسيوم لأن الفرع الصاعد السميك:',
+ ['يفرز كالسيوم','يعيد امتصاص كالسيوم paracellular','ينقل كالسيوم فقط عند نقص PTH','لا علاقة له بالكالسيوم'],1,'تثبيط NKCC2 يقلل إعادة امتصاص Ca و Mg.'),
+Q('physio4',3,'إذا فقد النخاع قدرته على التبادل (مثل sickle cell)، المتوقع:',
+ ['بول مركّز جداً','فقد القدرة على تركيز البول','زيادة GFR','نقص إفراز البوتاسيوم'],1,'فقد التدرّج النخاعي = isosthenuria.'),
+
+Q('physio5',1,'ADH يعمل على مستقبلات:',
+ ['V1 في الأوعية','V2 في القناة الجامعة','Alpha-1','Beta-2'],1,'V2 ← cAMP ← AQP2.'),
+Q('physio5',1,'أقوى محفّز لإفراز ADH:',
+ ['انخفاض ضغط الدم','ارتفاع أسمولالية البلازما','انخفاض البوتاسيوم','القلاء'],1,'الأسمولالية هي المحفّز الأساسي؛ نقص الحجم محفّز ثانٍ قوي.'),
+Q('physio5',2,'بول كثير مخفّف مع عطش شديد وفرط صوديوم الدم:',
+ ['SIADH','Diabetes insipidus','نقص ألدوستيرون','ATN'],1,'DI: نقص ADH أو مقاومة له.'),
+Q('physio5',2,'بول مركّز مع نقص صوديوم الدم:',
+ ['Diabetes insipidus','SIADH','Hyperaldosteronism','Diabetes mellitus'],1,'SIADH: ADH زائد ← احتباس ماء ← hyponatremia.'),
+Q('physio5',3,'أقصى تركيز للبول في الإنسان:',
+ ['300 mOsm','600 mOsm','900 mOsm','1200 mOsm'],3,'1200 mOsm/kg كأقصى، و50 كأدنى.'),
+Q('physio5',3,'مريض سكري غير مضبوط، سبب كثرة البول:',
+ ['نقص ADH','Diuresis أسموزي بالجلوكوز','زيادة ألدوستيرون','التهاب مثانة'],1,'الجلوكوز يمنع امتصاص الماء في الأنابيب.'),
+
+Q('physio6',1,'الرينين يُفرز استجابةً لـ:',
+ ['ارتفاع ضغط الكلية','نقص الصوديوم في macula densa','ارتفاع البوتاسيوم','ارتفاع ضغط الأذين'],1,'نقص التدفق/نقص NaCl/ودّي β1.'),
+Q('physio6',2,'أنجيوتنسين II يفعل كل ما يلي ما عدا:',
+ ['تضييق الأوعية','إفراز الألدوستيرون','زيادة العطش','توسيع الشريان الوارد'],3,'يضيّق الصادر أكثر من الوارد.'), 
+Q('physio6',2,'الألدوستيرون يزيد إعادة امتصاص الصوديوم عبر:',
+ ['ENaC و Na/K ATPase','SGLT2','NKCC2','AQP2'],0,'في DCT والقناة الجامعة مع زيادة إفراز البوتاسيوم.'),
+Q('physio6',3,'ANP يُفرز عند:',
+ ['تمدد الأذين','نقص الحجم','ارتفاع البوتاسيوم','الحماض'],0,'يزيد إخراج الصوديوم ويوسّع الشريان الوارد.'),
+Q('physio6',3,'مريض يتناول NSAID و ACE inhibitor معاً، أخطر ما نتوقع:',
+ ['AKI','فرط صوديوم','حماض تنفسي','نقص بوتاسيوم'],0,'NSAID يمنع توسّع الوارد وACEi يوسّع الصادر ← GFR ينهار.'),
+
+Q('physio7',1,'الإفراز النهائي للبوتاسيوم يحدث أساساً في:',
+ ['PCT','الفرع الصاعد السميك','DCT والقناة الجامعة','الحليمة'],2,'عبر principal cells.'),
+Q('physio7',2,'الحماض الاستقلابي يؤثر على البوتاسيوم بـ:',
+ ['نقص إفرازه ← فرط بوتاسيوم','زيادة إفرازه ← نقص بوتاسيوم','لا تأثير','زيادة إعادة امتصاصه فقط'],0,'تبادل H+/K+ يعكس الاتجاه.'),
+Q('physio7',2,'نسبة البيكربونات المُعاد امتصاصها في PCT:',
+ ['25%','50%','85%','100%'],2,'~80–90% عبر Carbonic anhydrase.'),
+Q('physio7',2,'أهم آلية تكيفية لإخراج الحمض في الحماض المزمن:',
+ ['Na/H exchange','إخراج NH4+ من الغلوتامين','Titratable acid فقط','إفراز HCO3-'],1,'الغلوتامين ← NH4+ هي الأهم في التكيّف.'),
+Q('physio7',3,'في حماض استقلابي، HCO3 = 12، المتوقع لـ pCO2 حسب Winters:',
+ ['20 mmHg','26 mmHg','32 mmHg','40 mmHg'],1,'1.5×12 + 8 = 26 ± 2.'),
+Q('physio7',3,'في قلاء تنفسي حاد، كل انخفاض 10 mmHg في pCO2 يقابله:',
+ ['انخفاض HCO3 ~2','ارتفاع HCO3 ~2','انخفاض HCO3 ~5','لا تغيّر'],0,'التعويض الحاد 2 لكل 10، والمزمن 4–5.'),
+
+Q('physio8',1,'أي مدر يزيد إعادة امتصاص الكالسيوم؟',
+ ['Furosemide','Thiazide','Mannitol','Acetazolamide'],1,'Thiazide في DCT يزيد Ca reabsorption.'),
+Q('physio8',2,'PTH يؤثر على الفوسفات بـ:',
+ ['زيادة إعادة امتصاصه','زيادة إفرازه','لا تأثير','زيادة امتصاصه المعوي فقط'],1,'PTH يقلل إعادة امتصاص الفوسفات في PCT.'),
+Q('physio8',3,'FGF23 يحتاج مساعداً اسمه:',
+ ['Klotho','Nephrin','Uromodulin','Podocin'],0,'Klotho ضروري لعمل FGF23 في الكلية.'),
+Q('physio8',3,'نقص مغنيسيوم مقاوم للعلاج يسبب:',
+ ['نقص بوتاسيوم وكالسيوم لا يُصلحان بلا تصحيح Mg','فرط بوتاسيوم فقط','حماض تنفسي','فرط كالسيوم'],0,'Mg ضروري لإعادة امتصاص K و Ca.'),
+
+Q('physio9',1,'التعصيب الباراسمبثاوي للمثانة يأتي من:',
+ ['T10–L2','S2–S4','C3–C5','L4–S1'],1,'S2–S4 عبر العصب الحوضي.'),
+Q('physio9',1,'الإريثروبويتين يُفرز أساساً من:',
+ ['خلايا الكبد','الخلايا البينية في قشرة الكلية','نخاع العظم','الطحال'],1,'لذلك CKD يسبب أنيميا.'),
+Q('physio9',3,'أول ما يُفقد في CKD المبكر:',
+ ['إفراز البوتاسيوم','القدرة على تركيز البول','إفراز الإريثروبويتين','امتصاص الجلوكوز'],1,'فقد القدرة على تركيز البول يظهر قبل ارتفاع الكرياتينين بوضوح.')
+];
+
+const MCQ_PATHO = [
+Q('patho1',1,'الفرق بين Azotemia و Uremia:',
+ ['الآزوتيميا أعراض واليوريميا تحاليل','الآزوتيميا كيميائية واليوريميا كيميائية + أعراض','لا فرق','اليوريميا فقط في الأطفال'],1,'Uremia = azotemia + الأعراض الجهازية.'),
+Q('patho1',1,'أي مجموعة تمثّل النفروزي؟',
+ ['بروتين >3.5 جم + ألبومين منخفض + وذمة','بيلة دموية + ارتفاع ضغط + قلة بول','بيلة دموية فقط','حرارة + ألم خاصرة'],0,'النفروزي بروتيني/وذمي، والنفريتي التهابي/دموي.'),
+Q('patho1',2,'وجود RBC casts في البول يعني:',
+ ['خلل أنبوبي','خلل كبيبي','خلل بيني','حصوة'],1,'الـcasts تتكوّن في الأنابيب لكن مصدر الدم كبيبي.'),
+Q('patho1',3,'مريض نفروزي مع حرارة وألم خاصرة ووذمة، أخطر مضاعفة معدية متوقعة:',
+ ['عدوى بالمكورات الرئوية','عدوى بالمكورات العنقودية','سل','فطريات'],0,'فقد IgG وproperdin يجعل pneumococcus الأخطر في الأطفال.'),
+
+Q('patho2',1,'أشهر سبب متلازمة نفروزية عند الأطفال:',
+ ['FSGS','Minimal change disease','Membranous','IgA'],1,'MCD: ضوئي طبيعي واندماج أقدام podocytes.'),
+Q('patho2',2,'أشهر سبب نفروزي عند البالغين السود ومريض HIV:',
+ ['MCD','FSGS','Membranous','Amyloidosis'],1,'FSGS، وغالباً مقاوم للستيرويد.'),
+Q('patho2',2,'Membranous nephropathy يرتبط بجسم مضاد ضد:',
+ ['PLA2R','Nephrin','Podocin','GBM كولاجين IV'],0,'Anti-PLA2R في ~70% من الحالات الأولية.'),
+Q('patho2',2,'أشهر مضاعفة تخثرية في membranous nephropathy:',
+ ['جلطة وريد كلوي','جلطة شريان كلوي','انسداد حالب','احتشاء معوي'],0,'فقد antithrombin III في البول.'),
+Q('patho2',3,'طفل نفروزي، ضوئي طبيعي، استجاب للستيرويد ثم عاد بعد 3 أشهر:',
+ ['FSGS','MCD','MPGN','PSGN'],1,'MCD ينتكس، وغالباً يستجيب للستيرويد مرة أخرى.'),
+Q('patho2',3,'Kimmelstiel-Wilson nodules تُرى في:',
+ ['اعتلال الكلية السكري','الذئبة','الوهن النشواني','الالتهاب الكبيبي الحاد'],0,'عقيدات مسراقية في الاعتلال السكري المتقدم.'),
+Q('patho2',3,'صبغة Congo red تُظهر:',
+ ['أخضر تفاحي مزدوج الانكسار','أحمر زاهي','أزرق','أسود'],0,'الوهن النشواني (amyloidosis).'),
+
+Q('patho3',1,'PSGN تحدث بعد عدوى بـ:',
+ ['Staph aureus','Streptococcus group A','E. coli','Klebsiella'],1,'بعد عدوى حلق أو جلد بـGAS.'),
+Q('patho3',1,'في PSGN مستوى C3:',
+ ['مرتفع','منخفض','طبيعي','متغيّر بلا قيمة'],1,'انخفاض C3 مع subepithelial humps.'),
+Q('patho3',2,'أكثر التهاب كبيبة أولي شيوعاً في العالم:',
+ ['IgA nephropathy','MCD','Membranous','MPGN'],0,'IgA (Berger) — بيلة دموية مع التهاب الحلق نفسه.'),
+Q('patho3',2,'النمط الخطي (linear) للـIgG على GBM يشير إلى:',
+ ['Anti-GBM disease','PSGN','IgA','Lupus class IV'],0,'Linear = anti-GBM؛ Granular = immune complexes.'),
+Q('patho3',2,'RPGN type 3 (pauci-immune) مرتبط بـ:',
+ ['ANCA','Anti-GBM','IgA','C3 nephritic factor'],0,'GPA و MPA و EGPA.'),
+Q('patho3',3,'مريض فشل كلوي سريع + نزف رئوي + خطي على GBM:',
+ ['Goodpasture syndrome','IgA','PSGN','HUS'],0,'anti-GBM يصيب الكلية والرئة.'),
+
+Q('patho4',1,'أكثر نمط من lupus nephritis شيوعاً:',
+ ['Class II','Class III','Class IV','Class V'],2,'Class IV منتشر، وهو الأشد.'),
+Q('patho4',1,'نمط full house في المناعة يعني:',
+ ['IgG, IgA, IgM, C3, C1q','IgG فقط','C3 فقط','IgA فقط'],0,'يرى في lupus nephritis.'),
+Q('patho4',2,'HUS بعد إسهال دموي يسببها:',
+ ['E. coli O157:H7 (Shiga toxin)','Streptococcus','Staph aureus','Proteus'],0,'لا يُعطى مضاد حيوي في هذه الحالة.'),
+Q('patho4',2,'Scleroderma renal crisis علاجها الأساسي:',
+ ['ACE inhibitors','Steroids','Cyclophosphamide','Plasmapheresis'],0,'ACEi أحدثت نقلة في الإنذار.'),
+Q('patho4',2,'Malignant hypertension يُظهر في الشرايين الصغيرة:',
+ ['Hyaline sclerosis فقط','Fibrinoid necrosis و onoin-skin','Lipohyalinosis فقط','تكلّس'],1,'fibrinoid + hyperplastic arteriolitis.'),
+Q('patho4',3,'شابة 28 سنة، ارتفاع ضغط + beading في شريان كلوي:',
+ ['Fibromuscular dysplasia','Atherosclerosis','Takayasu','Polyarteritis nodosa'],0,'FMD: "string of beads" في النساء الشابات.'),
+
+Q('patho5',1,'Muddy brown casts تشير إلى:',
+ ['ATN','Glomerulonephritis','Nephrotic syndrome','حصوة'],0,'نخر أنبوبي حاد.'),
+Q('patho5',1,'أي مما يلي ليس سبباً لـpapillary necrosis؟',
+ ['السكري','تعاطي المسكنات','الانسداد','فرط كالسيوم الدم'],3,'الأربعة: سكري، مسكنات، انسداد، sickle cell (والالتهاب الحاد).'),
+Q('patho5',2,'Thyroidization في الكلية يشير إلى:',
+ ['التهاب كلوي وحويضي مزمن','PSGN','نخر قشري','أورام'],0,'ندبات + أنابيب متضخمة تشبه الغدة الدرقية.'),
+Q('patho5',2,'مريض بدأ penicillin ثم ظهر rash وحرارة وeosinophilia وارتفاع كرياتينين:',
+ ['Acute interstitial nephritis','ATN إقفاري','PSGN','HUS'],0,'AIN دوائي؛ البول يعطي sterile pyuria.'),
+Q('patho5',3,'Analgesic nephropathy ترتبط بـ:',
+ ['سرطان الحالب والحوض','سرطان الخلية الصافية','Wilms','AML'],0,'papillary necrosis متعدد + أورام ظهارية.'),
+Q('patho5',3,'مريض لوكيميا بدأ علاجاً وظهر AKI مع uric acid عالٍ:',
+ ['Acute urate nephropathy','AIN','PSGN','Membranous'],0,'tumor lysis syndrome.'),
+
+Q('patho6',1,'أشهر أنواع حصوات الكلى:',
+ ['Calcium oxalate','Struvite','Uric acid','Cystine'],0,'~75% من الحصوات.'),
+Q('patho6',1,'حصوة Staghorn ترتبط أساساً بـ:',
+ ['Proteus (urease positive)','E. coli','Staph saprophyticus','Candida'],0,'يوريز ← أمونيا ← بول قلوي ← struvite.'),
+Q('patho6',2,'حصوة راديولوسنت:',
+ ['Calcium oxalate','Struvite','Uric acid','Cystine'],2,'uric acid شفافة بالأشعة؛ تُذاب بالقلوية.'),
+Q('patho6',2,'حصوات cystine تظهر في:',
+ ['أطفال صغار بسبب خلل أنبوبي وراثي','المسنين فقط','بعد القسطرة','مع فرط كالسيوم فقط'],0,'Cystinuria وراثي؛ حصوات متكررة مبكرة.'),
+Q('patho6',3,'الانسداد المزمن طويل الأمد يؤدي إلى:',
+ ['موه الكلية وضمور القشرة','تضخم القشرة','زيادة GFR','حصوات فقط'],0,'Hydronephrosis ثم ضمور قشري.'),
+
+Q('patho7',1,'أشهر سرطان كلوي في البالغين:',
+ ['RCC','Wilms','Urothelial','Oncocytoma'],0,'~85%؛ أصله أنابيب ملتوية قريبة.'),
+Q('patho7',1,'Clear cell RCC يرتبط بجين:',
+ ['VHL','WT1','MET','TSC1'],0,'VHL على كروموسوم 3p.'),
+Q('patho7',2,'أي مما يلي ليس من مظاهر RCC الجنبية؟',
+ ['Polycythemia','Hypercalcemia','ارتفاع ضغط','نقص سكر الدم الشديد'],3,'يفرز EPO وPTHrP ورينين.'), 
+Q('patho7',2,'Angiomyolipoma يرتبط بـ:',
+ ['Tuberous sclerosis','VHL','Von Hippel','MEN1'],0,'دهن + عضلات + أوعية؛ ينزف.'),
+Q('patho7',2,'أكثر ورم كلوي عند الأطفال:',
+ ['Wilms','RCC','Neuroblastoma','Lymphoma'],0,'2–5 سنوات؛ WT1.'),
+Q('patho7',3,'سرطان مثانة من النوع الحرشفي في مصر مرتبط بـ:',
+ ['Schistosoma haematobium','التدخين','الأمينات العطرية','HPV'],0,'البلهارسيا المثانية ← SCC (وليس urothelial).'),
+
+Q('patho8',1,'ADPKD يرتبط بـ:',
+ ['PKD1/PKD2','PKDH1','WT1','VHL'],0,'وراثة سائدة، كلى كبيرة متعددة الكيسات.'),
+Q('patho8',1,'ARPKD يظهر عادةً في:',
+ ['الرضع مع تليف كبدي','المسنين','الشباب فقط','بعد القسطرة'],0,'PKDH1؛ كبد متليف + Potter sequence.'),
+Q('patho8',2,'مضاعفة وعائية خطيرة في ADPKD:',
+ ['أم دماغية (berry aneurysm)','تسلخ أبهر فقط','جلطة وريد كلوي','احتشاء معوي'],0,'يُنصح بالكشف عند وجود تاريخ عائلي.'),
+Q('patho8',2,'في ESRD تكون الكليتان:',
+ ['كبيرتين','صغيرتين متقلّصتين','طبيعية الحجم','متضخمتين بكيسات'],1,'التليف النهائي يقلّص الكلية.'),
+Q('patho8',3,'ظهور احتكاك تاموري في مريض يوريمي يعني:',
+ ['بدء الغسيل فوراً','زيادة السوائل فقط','نقص بوتاسيوم','عدوى فيروسية'],0,'Uremic pericarditis مؤشر للغسيل العاجل.')
+];
+
+const MCQ_MICRO = [
+Q('micro1',1,'أشهر مسبّب لعدوى المسالك البولية:',
+ ['E. coli','Proteus','Klebsiella','Enterococcus'],0,'~80% من UTI غير المعقّدة.'),
+Q('micro1',1,'أي حالة تُعدّ UTI معقّدة؟',
+ ['شابة غير حامل بلا تشوهات','ذكر مصاب بعدوى بول','حالة cystitis بسيطة','عدوى متكررة عند شابة سليمة'],1,'الذكور والحمل والقسطرة والحصوات = complicated.'),
+Q('micro1',2,'عدد المستعمرات الدال على عدوى في ثقافة البول:',
+ ['10^2 CFU/ml','10^3 CFU/ml','10^4 CFU/ml','10^5 CFU/ml'],3,'≥10^5؛ وفي cystitis العرضية قد تكفي أرقام أقل.'),
+Q('micro1',2,'Sterile pyuria تشير إلى:',
+ ['عدوى بكتيرية عادية','سل أو chlamydia أو حصوة','ورم مثانة فقط','فشل كلوي'],1,'WBC في البول بلا بكتيريا.'),
+Q('micro1',3,'مريض لديه frequency وdysuria بلا حرارة، أرجح تشخيص:',
+ ['Cystitis','Pyelonephritis','حصوة حالب','HUS'],0,'الحرارة والخاصرة = pyelonephritis.'),
+
+Q('micro2',1,'أهم عامل ضراوة لصعود E. coli إلى الكلية:',
+ ['P fimbriae','K antigen','Hemolysin','Flagella'],0,'P pili ترتبط بـGal-Gal على ظهارة المسالك.'),
+Q('micro2',1,'E. coli في المختبر:',
+ ['Lactose + , Indole + , Oxidase −','Lactose − , Indole −','Oxidase +','Urease +'],0,'وهو سبب nitrite إيجابي في البول.'),
+Q('micro2',2,'سلالة E. coli التي تسبب HUS:',
+ ['O157:H7','O1','K1','ETEC'],0,'EHEC تفرز Shiga toxin.'),
+Q('micro2',2,'E. coli هل تنتج urease؟',
+ ['نعم','لا','فقط في البول','فقط في الدم'],1,'لذلك لا تسبب struvite stones (عكس Proteus).'),
+Q('micro2',3,'مريض طفل بعد برجر غير مطهو جيداً ظهر فشل كلوي وأنيميا انحلالية:',
+ ['HUS بـ E. coli O157:H7','PSGN','IgA','ATN'],0,'Shiga toxin؛ المضادات الحيوية قد تزيد الخطر.'),
+
+Q('micro3',1,'أي بكتيريا تسبب حصوات Staghorn؟',
+ ['Proteus mirabilis','E. coli','Klebsiella','Pseudomonas'],0,'urease positive ← بول قلوي ← struvite.'),
+Q('micro3',1,'الـSwarming على الأجار يميز:',
+ ['Proteus','Klebsiella','Enterococcus','Candida'],0,'حركة زاحفة على سطح الأجار.'),
+Q('micro3',2,'بكتيريا تسبب UTI في شابة سليمة غير حامل:',
+ ['Staph saprophyticus','Staph aureus','Pseudomonas','Serratia'],0,'coagulase negative، novobiocin resistant.'),
+Q('micro3',2,'Enterococcus في المسالك يرتبط بـ:',
+ ['القسطرة والمسنين','الأطفال فقط','الجماع','السفر'],0,'من الأمعاء، ويحتاج ampicillin.'),
+Q('micro3',2,'Pseudomonas aeruginosa في البول تتميّز بـ:',
+ ['Oxidase positive ورائحة عنب','Lactose positive','Urease negative فقط','Spore forming'],0,'مقاومة عالية، غالباً في القسطرة.'),
+Q('micro3',3,'مريض قسطرة، بول قلوي، حصوة كبيرة، ثقافة Proteus: العلاج يحتاج أيضاً إلى:',
+ ['إزالة الحصوة والقسطرة','مضاد حيوي فقط','غسيل كلى','ريّ كلوي'],0,'بدون إزالة الحصوة والقسطرة تستمر العدوى.'),
+
+Q('micro4',1,'أفضل عينة لثقافة البول:',
+ ['أول بول الصباح','Midstream clean catch','بول من كيس الرضيع','بول بعد القسطرة مباشرة'],1,'منتصف التبول بعينة نظيفة.'),
+Q('micro4',1,'ثقافة بول بمزيج من 3 كائنات:',
+ ['عدوى مختلطة','تلوّث غالباً','تعفّن','سل'],1,'العدوى عادةً كائن واحد.'),
+Q('micro4',2,'Sterile pyuria مع ثقافة سلبية يستدعي:',
+ ['3 عينات بول صباحي لـAFB','إعادة الثقافة على blood agar','تصوير فقط','مضاد حيوي عشوائي'],0,'بحثاً عن السل البولي.'),
+Q('micro4',3,'مريض pyelonephritis شديد، ما الفحص الإضافي المفيد؟',
+ ['Blood cultures','Bone marrow','Stool culture','Throat swab'],0,'موجبة في 15–20% من الحالات الشديدة.'),
+
+Q('micro5',1,'السل البولي يُشخَّص أساساً بـ:',
+ ['3 عينات بول صباحي وPCR','ثقافة سريعة على CLED','صبغة Gram','فحص كرياتينين'],0,'AFB أو PCR؛ Lowenstein-Jensen بطيء.'),
+Q('micro5',2,'تضيّق المثانة في السل البولي يسمى:',
+ ['Thimble bladder','Staghorn','Saccular bladder','Diverticulum'],0,'مثانة صغيرة متليفة.'),
+Q('micro5',2,'Weil disease يسببه:',
+ ['Leptospira interrogans','Borrelia','Brucella','Treponema'],0,'يرقان + AKI + نزف، من بول الفئران.'),
+Q('micro5',2,'بيلة دموية في نهاية التبول مع تاريخ في مصر توجّه إلى:',
+ ['Schistosoma haematobium','E. coli','TB','حصوة فقط'],0,'البلهارسيا المثانية ← SCC مثانة لاحقاً.'),
+Q('micro5',3,'علاج البلهارسيا:',
+ ['Praziquantel','Metronidazole','Doxycycline','Albendazole'],0,'جرعة واحدة praziquantel.'),
+
+Q('micro6',1,'أهم آلية مقاومة في CAUTI:',
+ ['Biofilm على القسطرة','Spores','Capsule','Flagella'],0,'البيوفيلم يحمي البكتيريا من المضادات.'),
+Q('micro6',2,'مريض سكري، بول يحتوي غازاً في الأشعة، حالة شديدة:',
+ ['Emphysematous pyelonephritis','AIN','PSGN','HUS'],0,'غالباً E. coli/Klebsiella، ويحتاج استئصالاً أو تصريفاً.'),
+Q('micro6',2,'Renal carbuncle عادةً ينتج من انتشار:',
+ ['Staph aureus عبر الدم','E. coli صاعداً','Proteus من الحالب','Candida'],0,'خرّاج كلوي دموي في مرضى السكري.'),
+Q('micro6',3,'أفضل وقاية من CAUTI:',
+ ['أقل مدة قسطرة ممكنة ونظام مغلق','مضاد حيوي وقائي دائم','غسل المثانة بمطهر','تبديل القسطرة يومياً'],0,'تقليل المدة هو العامل الأهم.'),
+
+Q('micro7',1,'Decoy cells في البول عند مريض زرع كلية تشير إلى:',
+ ['BK virus','CMV','Adenovirus','Candida'],0,'Polyomavirus nephropathy؛ التشخيص بـPCR.'),
+Q('micro7',2,'HIVAN يظهر نسيجياً كـ:',
+ ['FSGS collapsing','MCD','Membranous','MPGN'],0,'اعتلال كلوي مرتبط بفيروس HIV.'),
+Q('micro7',2,'Candida في البول أكثر شيوعاً مع:',
+ ['قسطرة ومضادات حيوية طويلة وسكري','حصوة فقط','حمل فقط','التدخين'],0,'عوامل الخطر: قسطرة، مضادات، سكري، مناعة ضعيفة.')
+];
+
+function C(t,f,b){return {t:t,f:f,b:b}}
+const CARDS = [
+C('anat1','الكلية تقع خلف الصفاق من مستوى...','T12 إلى L3 — واليمين أوطى بسبب الكبد'),
+C('anat1','ترتيب محتويات سرة الكلية من الأمام للخلف','وريد ← شريان ← حوض (V–A–P)'),
+C('anat1','الأغشية الكلوية من الداخل للخارج','محفظة ليفية ← دهن حول الكلوي ← لفافة جيروتا ← دهن حول الحاجز'),
+C('anat1','أهمية لفافة جيروتا سريرياً','تحبس الكلية والغدة والدهن؛ الخرّاج داخلها ينتشر بحرية'),
+C('anat1','الزاوية الكلوية (renal angle)','بين الضلع 12 والحافة الجانبية للناصبة الفقارية — نقطة ألم pyelonephritis'),
+C('anat2','شكل الغدة فوق الكلوية يمين/شمال','يمين هرمية، شمال هلالية'),
+C('anat2','الوريد فوق الكلوي الأيمن يصب في','الوريد الأجوف السفلي مباشرة (قصير جداً)'),
+C('anat2','الوريد فوق الكلوي الأيسر يصب في','الوريد الكلوي الأيسر'),
+C('anat3','عدد الشرايين القطاعية للكلية','5: علوي، أمامي علوي، أمامي سفلي، سفلي، خلفي'),
+C('anat3','مستوى Brodel','بين التوزيع الأمامي والخلفي — مستوى الشق الأقل نزفاً'),
+C('anat3','الشرايين الكلوية الإضافية تسبب','انسداد الحوض والحالب (PUJ obstruction)'),
+C('anat4','طول الحالب','25–30 سم'),
+C('anat4','تضيّقات الحالب الثلاثة','PUJ — الحافة الحوضية — VUJ'),
+C('anat4','علاقة الشريان الرحمي بالحالب','يمر تحته ("ماء تحت الجسر")'),
+C('anat4','تروية الحالب: علوي/أوسط/سفلي','كلوي / غُدي / مثاني علوي'),
+C('anat5','سعة المثانة','300–500 مل'),
+C('anat5','مثلث المثانة يتكوّن من','فتحتي الحالبين + فتحة الإحليل الداخلية'),
+C('anat5','لماذا انفجار قمة المثانة داخل الصفاق؟','لأن القمة مغطاة بالبريتوان'),
+C('anat6','أوسع وأضيق جزء في الإحليل الذكري','الأوسع: البروستاتي — الأضيق: الغشائي'),
+C('anat6','لماذا لا نُقسطر مع اشتباه قطع الإحليل؟','قد يزيد التمزق؛ نستبعد القطع أولاً'),
+C('anat6','طول الإحليل الأنثوي','4 سم — سبب شيوع UTI عند النساء'),
+C('anat7','مستوى السرة','L1'),
+C('anat7','أخطر جزء في الإحليل رضوحاً','الغشائي (في كسور الحوض)'),
+C('histo1','الفص vs الفصيص في الكلية','الفص = هرم + قشرة فوقه؛ الفصيص = شعاع لبّي + ما حوله'),
+C('histo1','الأشعة اللبّية تحتوي','أنابيب مستقيمة وقنوات جامعة'),
+C('histo1','كيف نميّز PCT عن DCT؟','PCT: عالي، حمضي، فرشاة، lumen غير واضح؛ DCT: أقل، بلا فرشاة، lumen واضح'),
+C('histo2','طبقات الحاجز الترشيحي','بطانة مثقّبة + GBM + حجاب شقوق podocytes'),
+C('histo2','أين يوجد Nephrin؟','في حجاب الشقوق بين أقدام الـpodocytes'),
+C('histo2','مكوّنات GBM المهمة','كولاجين IV + لامينين + هيباران سلفات (حاجز شحني)'),
+C('histo2','وظيفة الخلايا المسراقية','دعم، بلعمة، إفراز المصفوفة — ليست في حاجز الترشيح'),
+C('histo3','الجزء المخفِّف في النيفرون','الفرع الصاعد السميك (NKCC2، غير نفّاذ للماء)'),
+C('histo3','macula densa تقع في','DCT عند القطب الوعائي'),
+C('histo4','الخلايا الرئيسية تستجيب لـ','ADH (AQP2) والألدوستيرون (ENaC)'),
+C('histo4','خلايا intercalated نوع A vs B','A يفرز H+؛ B يفرز HCO3-'),
+C('histo5','الرينين يُفرز من','خلايا JG في جدار الشريان الوارد'),
+C('histo5','Tubuloglomerular feedback','NaCl عالٍ عند macula densa ← تضييق الوارد ← GFR أقل'),
+C('histo6','Vasa recta: تُنشئ أم تحافظ؟','تحافظ على التدرّج (مبادل تيار معاكس)'),
+C('histo6','التدرّج الأسموزي من القشرة للحليمة','300 → 1200 mOsm/kg'),
+C('histo7','Umbrella cells تتميّز بـ','Uroplakin plaques (حاجز ضد الماء والسموم)'),
+C('histo7','طبقات detrusor','داخلية طولية، وسطى دائرية، خارجية طولية'),
+C('histo7','ترتيب عضلة الحالب','داخلية طولية، خارجية دائرية (عكس المثانة)'),
+C('physio1','ضغط الترشيح الصافي','≈10 mmHg (60 − 18 − 32)'),
+C('physio1','GFR و FF','GFR 125 مل/د — FF = 125/660 ≈ 20%'),
+C('physio1','تأثير تضيّق الشريان الصادر','يرفع الضغط الكبيبي وGFR'),
+C('physio1','مدى التنظيم الذاتي لـ GFR','80–180 mmHg'),
+C('physio2','Inulin vs PAH','Inulin = GFR؛ PAH = RPF'),
+C('physio2','معادلة Clearance','C = (U × V) ÷ P'),
+C('physio2','RBF و RPF','RBF ≈ 1.1 ل/د؛ RPF ≈ 660 مل/د'),
+C('physio3','نسبة إعادة الامتصاص في PCT','65% من الماء والصوديوم، isosmotic'),
+C('physio3','عتبة الجلوكوز و Tm','عتبة 180 mg/dL، Tm 375 mg/min، وبينهما Splay'),
+C('physio3','Acetazolamide يعمل على','Carbonic anhydrase في PCT ← فقد بيكربونات'),
+C('physio4','الناقل في الفرع الصاعد السميك','Na-K-2Cl (NKCC2) — هدف furosemide'),
+C('physio4','من يُنشئ التدرّج النخاعي؟','حلقة هنلي (multiplier) + إعادة تدوير اليوريا'),
+C('physio4','لماذا furosemide ينقص الكالسيوم؟','يمنع إعادة امتصاص Ca في الصاعد السميك'),
+C('physio5','ADH: المستقبل والآلية','V2 ← cAMP ← AQP2 في القناة الجامعة'),
+C('physio5','SIADH: البول والصوديوم','بول مركّز + نقص صوديوم الدم'),
+C('physio5','Diabetes insipidus: البول والصوديوم','بول مخفّف كثير + فرط صوديوم'),
+C('physio5','أقصى وأدنى تركيز للبول','1200 / 50 mOsm/kg'),
+C('physio6','محفّزات إفراز الرينين','نقص التدفق، نقص NaCl في macula densa، β1'),
+C('physio6','أفعال أنجيوتنسين II','تضييق الأوعية، ألدوستيرون، عطش، ADH، Na في PCT'),
+C('physio6','الألدوستيرون: أين وماذا','DCT/CD: يزيد ENaC وNa/K ATPase ← احتباس Na وفقد K'),
+C('physio6','ANP','من الأذين عند التمدد: يوسّع الوارد ويزيد إخراج Na'),
+C('physio7','أين يُفرز البوتاسيوم نهائياً؟','DCT والقناة الجامعة (principal cells)'),
+C('physio7','تأثير الحماض على البوتاسيوم','يقلل الإفراز ← فرط بوتاسيوم'),
+C('physio7','نسبة إعادة امتصاص البيكربونات في PCT','80–90%'),
+C('physio7','Winters formula','pCO2 المتوقع = 1.5 × HCO3 + 8 ± 2'),
+C('physio8','أي مدر يحتفظ بالكالسيوم؟','Thiazide (DCT)؛ furosemide يفقده'),
+C('physio8','PTH وتأثيره على الفوسفات','يزيد إفراز الفوسفات ويقلل إعادة امتصاصه'),
+C('physio8','FGF23 ومساعده','يحتاج Klotho؛ يقلل فوسفات وفيتامين D النشط'),
+C('physio9','تعصيب المثانة','باراسمبثاوي S2–S4 يقلّص؛ ودّي T11–L2 يرخي؛ pudendal يشدّ'),
+C('physio9','وظائف كلوية تُنسى','EPO، رينين، فيتامين D، gluconeogenesis'),
+C('patho1','Nephritic vs Nephrotic','نفريتي: دم + ضغط + قلة بول؛ نفروزي: بروتين >3.5 + وذمة + دهون'),
+C('patho1','RBC casts تعني','مصدر كبيبي للدم'),
+C('patho2','MCD: الفئة والاستجابة','أطفال؛ ضوئي طبيعي؛ يستجيب للستيرويد'),
+C('patho2','FSGS: الفئة','بالغون سود + HIV + مقاوم للستيرويد'),
+C('patho2','Membranous: الجسم المضاد والمضاعفة','Anti-PLA2R؛ جلطة الوريد الكلوي'),
+C('patho2','MPGN pattern 2','C3 فقط + C3 nephritic factor (dense deposit)'),
+C('patho2','Amyloidosis: الصبغة','Congo red ← أخضر تفاحي'),
+C('patho3','PSGN: التوقيت والمكمل','1–3 أسابيع بعد GAS، C3 منخفض، subepithelial humps'),
+C('patho3','IgA nephropathy: التوقيت','بيلة دموية مع التهاب الحلق نفسه (synpharyngitic)'),
+C('patho3','Linear vs Granular','Linear = anti-GBM؛ Granular = immune complexes'),
+C('patho3','ANCA = أي نوع من RPGN؟','Type 3 pauci-immune (GPA/MPA/EGPA)'),
+C('patho4','Lupus nephritis الأشيع والأشد','Class IV؛ full house immunofluorescence'),
+C('patho4','HUS: السبب والممنوع','Shiga toxin (E. coli O157:H7)؛ لا مضادات حيوية ولا صفائح'),
+C('patho4','Scleroderma renal crisis: العلاج','ACE inhibitors'),
+C('patho4','Malignant hypertension: الشكل','Fibrinoid necrosis + onion-skin arteriolitis'),
+C('patho5','Muddy brown casts','ATN (نخر أنبوبي حاد)'),
+C('patho5','أسباب papillary necrosis','سكري، مسكنات، انسداد، sickle cell، التهاب حاد شديد'),
+C('patho5','Thyroidization','التهاب كلوي وحويضي مزمن'),
+C('patho5','AIN الدوائي: العلامات','rash + fever + eosinophilia + sterile pyuria'),
+C('patho6','أشهر حصوة وأكثرها راديوباك','Calcium oxalate (~75%)'),
+C('patho6','Struvite: الميكروب والنتيجة','Proteus urease+ ← بول قلوي ← Staghorn'),
+C('patho6','الحصوة الراديولوسنت','Uric acid — تُذاب بالقلوية'),
+C('patho7','RCC: الأنواع والجين','Clear cell (VHL) 75%، Papillary (MET)، Chromophobe'),
+C('patho7','أعراض RCC الجنبية','EPO → polycythemia، PTHrP → hypercalcemia، renin → HTN'),
+C('patho7','Wilms tumor','طفل 2–5 سنوات، WT1، كتلة بطن'),
+C('patho7','Angiomyolipoma','Tuberous sclerosis؛ دهن + عضلات + أوعية'),
+C('patho8','ADPKD: الجين والمضاعفة','PKD1/PKD2؛ berry aneurysm'),
+C('patho8','ARPKD','PKDH1؛ رضيع + كبد متليف'),
+C('patho8','ESRD: حجم الكلى','صغيرة متقلّصة'),
+C('micro1','أشهر مسبّب UTI','E. coli (~80%)'),
+C('micro1','حد الثقافة الدال على عدوى','≥10^5 CFU/ml'),
+C('micro1','Sterile pyuria =','TB، chlamydia، AIN، حصوة'),
+C('micro2','P fimbriae','التصاق Gal-Gal ← صعود للكلية'),
+C('micro2','E. coli: الخصائص المخبرية','Lactose+، Indole+، Oxidase−، Urease−'),
+C('micro3','Proteus','Urease+، swarming، struvite staghorn'),
+C('micro3','Staph saprophyticus','شابة سليمة، coagulase−، novobiocin resistant'),
+C('micro3','Pseudomonas','Oxidase+، رائحة عنب، قسطرة، مقاوم'),
+C('micro3','Klebsiella','Mucoid، كبسولة كبيرة، لا يحرّك'),
+C('micro5','السل البولي: التشخيص','3 عينات بول صباحي AFB/PCR؛ thimble bladder'),
+C('micro5','Weil disease','Leptospira؛ يرقان + AKI + نزف'),
+C('micro5','S. haematobium','بيلة دموية نهاية التبول ← SCC مثانة؛ praziquantel'),
+C('micro6','CAUTI: الأساس','Biofilm على القسطرة'),
+C('micro6','Emphysematous pyelonephritis','سكري + غاز في الأشعة؛ E. coli/Klebsiella'),
+C('micro7','BK virus في الزرع','Decoy cells؛ polyomavirus nephropathy'),
+C('micro7','HIVAN','FSGS collapsing')
+];
+
+/* ===================== منصة الرينال — core ===================== */
+const CFG = {
+  googleClientId: "",            /* ← ضع Client ID هنا بعد إنشاء OAuth في Google Cloud */
+  siteName: "منصة الرينال",
+  version: "1.0"
+};
+const LSKEY = "renalPlatform.v1";
+const DEF = {xp:0, streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"dark", user:null, goal:20, history:[], pomo:25};
+function storedUser(){ try{ return JSON.parse(localStorage.getItem("renalPlatform.user")||"null"); }catch(e){ return null; } }
+function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
+function stateKey(){ return LSKEY + "." + uid(); }
+let S = loadState();
+S.user = storedUser();
+function loadState(){
+  try{ const raw = localStorage.getItem(stateKey()); return raw ? Object.assign({}, DEF, JSON.parse(raw)) : Object.assign({}, DEF); }
+  catch(e){ return Object.assign({}, DEF); }
+}
+function save(){ try{ localStorage.setItem(stateKey(), JSON.stringify(S)); }catch(e){} }
+function reloadState(){ S = loadState(); S.user = storedUser(); }
+
+/* ---------- data ---------- */
+const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO};
+Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q,i){ q.s = s; q.id = s+"-"+i; }); });
+const ALLQ = [].concat(BANK.anat, BANK.histo, BANK.physio, BANK.patho, BANK.micro);
+Object.assign(NOTES, NOTES2, NOTES3);
+const TOPICS = {}; const TOPICLIST = [];
+Object.keys(NOTES).forEach(function(s){ NOTES[s].forEach(function(t){ const o = Object.assign({s:s}, t); TOPICS[t.id] = o; TOPICLIST.push(o); }); });
+CARDS.forEach(function(c,i){ c.id = "c"+i; });
+const SUBCOL = {}; SUBJECTS.forEach(function(s){ SUBCOL[s.id] = s.color; });
+
+function qsByTopic(tid){ return ALLQ.filter(function(q){ return q.t === tid; }); }
+function cardsByTopic(tid){ return CARDS.filter(function(c){ return c.t === tid; }); }
+function subjStats(sid){
+  const st = S.stats[sid] || {seen:0, correct:0};
+  const total = BANK[sid].length;
+  return {seen:st.seen, correct:st.correct, total:total, pct: total? Math.round(st.seen/total*100):0, acc: st.seen? Math.round(st.correct/st.seen*100):0};
+}
+function mastery(){
+  let seen=0, total=ALLQ.length;
+  ALLQ.forEach(function(q){ if(S.seenQ[q.id]) seen++; });
+  return {seen:seen, total:total, pct: total? Math.round(seen/total*100):0};
+}
+function todayKey(){ const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function bumpStreak(){
+  const t = todayKey();
+  if(S.lastDay === t) return;
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const yk = y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+  S.streak = (S.lastDay === yk) ? (S.streak+1) : 1;
+  S.lastDay = t;
+}
+function addXp(n){ S.xp += n; bumpStreak(); save(); paintChips(); }
+
+/* ---------- helpers ---------- */
+const $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function openModal(html){ $("modalCard").innerHTML = html; $("modal").hidden = false; }
+function closeModal(){ $("modal").hidden = true; }
+document.addEventListener("click", function(e){ if(e.target && e.target.id === "modal") closeModal(); });
+
+let AC = null;
+function beep(kind){
+  if(!S.sound) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.connect(g); g.connect(AC.destination);
+    const f = kind==="ok" ? [660, 990] : kind==="bad" ? [220, 160] : [520, 520];
+    o.type = "sine"; o.frequency.value = f[0];
+    g.gain.setValueAtTime(0.0001, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.06, AC.currentTime+0.01);
+    if(kind==="ok"||kind==="bad"){ o.frequency.setValueAtTime(f[1], AC.currentTime+0.08); }
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+0.18);
+    o.start(); o.stop(AC.currentTime+0.2);
+  }catch(e){}
+}
+function paintChips(){
+  const xp = $("chipXp"), st = $("chipStreak");
+  if(xp) xp.innerHTML = "⚡ <b>"+S.xp+"</b>";
+  if(st) st.innerHTML = "🔥 <b>"+S.streak+"</b>";
+}
+function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme||"dark"); }
+
+/* ---------- navigation ---------- */
+const VIEWS = ["home","subjects","quiz","cards","ai","more"];
+let CURRENT = "home";
+const STACK = [];
+function go(view, data, push){
+  if(push !== false && CURRENT !== view) STACK.push({v:CURRENT});
+  CURRENT = view;
+  VIEWS.forEach(function(v){ const el = $("view-"+v); if(el) el.hidden = (v !== view); });
+  document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
+  const main = $("view-"+view);
+  if(view === "home") renderHome();
+  else if(view === "subjects") renderSubjects(data);
+  else if(view === "quiz") renderQuiz(data);
+  else if(view === "cards") renderCards(data);
+  else if(view === "ai") renderAI();
+  else if(view === "more") renderMore();
+  window.scrollTo({top:0, behavior:"instant"});
+  save();
+}
+function back(){
+  const p = STACK.pop();
+  if(p) go(p.v, p.d, false); else go("home", null, false);
+}
+document.addEventListener("click", function(e){
+  const nb = e.target.closest("[data-go]");
+  if(nb){ STACK.length = 0; go(nb.dataset.go); }
+});
+
+/* ---------- home ---------- */
+function renderHome(){
+  const m = mastery();
+  const today = S.days[todayKey()] || 0;
+  const pct = Math.min(100, Math.round(today / (S.goal||20) * 100));
+  const lastTopic = S.lastTopic ? TOPICS[S.lastTopic] : null;
+  const weak = weakestTopic();
+  const name = S.user && S.user.name ? S.user.name.split(" ")[0] : "";
+  const h = [];
+  h.push('<div class="hero"><h1>'+(name? "أهلاً "+esc(name) : "ادرس الرينال بذكاء")+'</h1>');
+  h.push('<p>'+(name? "كل المواد، أسئلتها، كاردز، وAI — في منصة واحدة." : "بنك أسئلة كامل لموديول الرينال: تشريح، هستو، فسيو، باثو، ميكرو — مع ملخصات وشرح لكل سؤال.")+'</p>');
+  h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
+  h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut" style="font-size:12.5px">'+pct+'% خلصت — كمّل وخلّي السلسلة تكبر</div>');
+  h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">جلسة النهاردة (20 سؤال)</button></div></div></div></div>');
+
+  h.push('<div class="grid3 mt">');
+  h.push('<div class="stat"><div class="n">'+m.seen+'<span class="mut2" style="font-size:12px">/'+m.total+'</span></div><div class="l">أسئلة حلّيتها</div></div>');
+  h.push('<div class="stat"><div class="n">'+accAll()+'%</div><div class="l">نسبة صح</div></div>');
+  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
+  h.push('</div>');
+
+  h.push('<div class="sechead"><h3>كمّل من هنا</h3></div>');
+  if(lastTopic) h.push(qact("⏱","كمّل اللي بدأته","آخر موضوع: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
+  if(weak) h.push(qact("🎯","أضعف نقطة عندك", esc(weak.t)+" — "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
+  if(Object.keys(S.wrong).length) h.push(qact("🔁","راجع أخطائك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "startMistakes()"));
+  h.push(qact("🤖","اسأل الـAI Tutor","شرح أي فكرة أو سؤال بضغطة", "go('ai')"));
+  h.push(qact("📝","امتحان تجريبي","25 سؤال · 20 دقيقة · نتيجة في الآخر", "startExam()"));
+  h.push(qact("🍅","بومودورو 25 دقيقة","مؤقت مذاكرة مع راحة", "openPomodoro()"));
+
+  h.push('<div class="sechead"><h3>ملفات ملخّصة + أسئلتها</h3><span class="link" onclick="go(\'subjects\')">كل الملفات</span></div>');
+  h.push('<div class="hscroll">');
+  TOPICLIST.forEach(function(t,i){
+    if(i % 3 !== 0) return;
+    const qn = qsByTopic(t.id).length, c = SUB(t.s);
+    h.push('<div class="filecard" onclick="openTopic(\''+t.id+'\')"><div class="row" style="gap:6px"><span class="tag" style="background:'+c.color+'22;color:#fff;border-color:'+c.color+'55">'+c.icon+' '+c.name+'</span></div>');
+    h.push('<div class="ft">'+esc(t.t)+'</div><div class="fm">'+qn+' سؤال · '+cardsByTopic(t.id).length+' كارد</div></div>');
+  });
+  h.push('</div>');
+
+  h.push('<div class="sechead"><h3>المواد</h3><span class="link" onclick="go(\'subjects\')">الكل</span></div>');
+  SUBJECTS.forEach(function(s){
+    const st = subjStats(s.id);
+    h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+s.icon+'</div>');
+    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+NOTES[s.id].length+' ملف · '+BANK[s.id].length+' سؤال</div>');
+    h.push('<div class="bar" style="margin-top:6px"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
+    h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.seen+'/'+st.total+'</div></div></div>');
+  });
+  h.push('<div class="sig">Abqareeno · منصة الرينال</div>');
+  $("view-home").innerHTML = h.join("");
+}
+function accAll(){
+  let s=0,c=0; Object.keys(S.stats).forEach(function(k){ s += S.stats[k].seen; c += S.stats[k].correct; });
+  return s? Math.round(c/s*100) : 0;
+}
+function qact(ic,t1,t2,fn){
+  return '<div class="qact" onclick="'+fn+'"><div class="ic">'+ic+'</div><div class="tx"><div class="t1">'+t1+'</div><div class="t2">'+t2+'</div></div><div class="mut2">›</div></div>';
+}
+function weakestTopic(){
+  let best = null;
+  TOPICLIST.forEach(function(t){
+    const qs = qsByTopic(t.id); if(qs.length < 3) return;
+    let seen=0, cor=0;
+    qs.forEach(function(q){ const r = S.seenQ[q.id]; if(r){ seen++; if(r.c) cor++; } });
+    if(seen >= 2){ const acc = Math.round(cor/seen*100); if(!best || acc < best.acc) best = {id:t.id, t:t.t, acc:acc}; }
+  });
+  return best;
+}
+
+/* ---------- subjects & notes ---------- */
+function renderSubjects(){
+  const h = ['<div class="sechead"><h3>المواد والملفات</h3><span class="mut2" style="font-size:12px">'+TOPICLIST.length+' ملف</span></div>'];
+  SUBJECTS.forEach(function(s){
+    const st = subjStats(s.id);
+    h.push('<div class="subj" onclick="openSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+s.icon+'</div>');
+    h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+s.en+' · '+NOTES[s.id].length+' ملف ملخص · '+BANK[s.id].length+' سؤال</div></div>');
+    h.push('<div class="prog"><div class="p">'+st.pct+'%</div><div class="l">'+st.acc+'% صح</div></div></div>');
+  });
+  h.push('<div class="card mt"><div class="row"><div class="grow"><div style="font-weight:800">بنك الأسئلة الكامل</div><div class="mut" style="font-size:12.5px">'+ALLQ.length+' سؤال بشرح لكل إجابة</div></div><button class="btn primary sm" onclick="go(\'quiz\')">افتح</button></div></div>');
+  $("view-subjects").innerHTML = h.join("");
+}
+function openSubject(sid){
+  go("subjects");
+  const s = SUB(sid), list = NOTES[sid];
+  const h = [];
+  h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800">'+s.name+'</div><div class="mut2" style="font-size:12px">'+s.en+'</div></div></div>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizSubject(\''+sid+'\')">امتحنّي في '+s.name+'</button><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كاردز المادة</button></div>');
+  list.forEach(function(t,i){
+    const qn = qsByTopic(t.id).length;
+    const done = S.notesRead[t.id];
+    h.push('<div class="topicitem '+(done?"done":"")+'" onclick="openTopic(\''+t.id+'\')"><div class="num">'+(done?"✓":(i+1))+'</div>');
+    h.push('<div class="grow"><div class="t">'+esc(t.t)+'</div><div class="m">'+esc(t.en||"")+' · '+qn+' سؤال</div></div><div class="mut2">›</div></div>');
+  });
+  $("view-subjects").innerHTML = h.join("");
+  window.scrollTo(0,0);
+}
+function openTopic(tid){
+  go("subjects");
+  const t = TOPICS[tid]; if(!t) return;
+  S.lastTopic = tid; save();
+  const qn = qsByTopic(tid).length, cn = cardsByTopic(tid).length;
+  const h = [];
+  h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+esc(t.en||"")+'</div></div></div>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">اختبرني ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كاردز ('+cn+')</button><button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل AI</button></div>');
+  h.push('<div class="card">');
+  (t.blocks||[]).forEach(function(b){
+    h.push('<div class="block"><h4>'+b.h+'</h4><ul>');
+    (b.li||[]).forEach(function(x){ h.push('<li>'+x+'</li>'); });
+    h.push('</ul></div>');
+  });
+  if(t.pearls && t.pearls.length){
+    h.push('<div class="pearl"><h4>⚡ خلاصة تُسأل</h4><ul>');
+    t.pearls.forEach(function(p){ h.push('<li>'+p+'</li>'); });
+    h.push('</ul></div>');
+  }
+  h.push('</div>');
+  h.push('<div class="row mt"><button class="btn wide" onclick="markRead(\''+tid+'\')">'+(S.notesRead[tid]?"✓ تمت القراءة":"علّم كـ مقروء")+'</button></div>');
+  h.push('<div class="sig">Abqareeno</div>');
+  $("view-subjects").innerHTML = h.join("");
+  window.scrollTo(0,0);
+}
+function markRead(tid){
+  S.notesRead[tid] = !S.notesRead[tid]; addXp(S.notesRead[tid]?5:0); save();
+  toast(S.notesRead[tid]? "تمام، +5 XP" : "اتشالت");
+  openTopic(tid);
+}
+
+/* ===================== quiz engine ===================== */
+const BYID = {}; ALLQ.forEach(function(q){ BYID[q.id] = q; });
+let QZ = null;
+
+function pickN(arr, n){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a.slice(0, n);
+}
+function unseenFirst(list){
+  const un = list.filter(function(q){ return !S.seenQ[q.id]; });
+  const rest = list.filter(function(q){ return S.seenQ[q.id]; });
+  return un.concat(rest);
+}
+function startDaily(){
+  const pool = unseenFirst(ALLQ);
+  startQuiz(pickN(pool, 20).map(function(q){ return q.id; }), "جلسة النهاردة", "practice");
+}
+function quizSubject(sid){ startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice"); }
+function quizTopic(tid){ const l = qsByTopic(tid); startQuiz(l.map(function(q){return q.id;}), TOPICS[tid].t, "practice"); }
+function startMistakes(){
+  const ids = Object.keys(S.wrong).filter(function(id){ return BYID[id]; });
+  if(!ids.length){ toast("مفيش أخطاء مسجّلة 👌"); return; }
+  startQuiz(pickN(ids, Math.min(ids.length, 20)), "مراجعة الأخطاء", "practice");
+}
+function startExam(){
+  startQuiz(pickN(ALLQ, 25).map(function(q){return q.id;}), "امتحان تجريبي", "exam");
+}
+function startQuiz(ids, title, mode){
+  if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? 20*60*1000 : 0};
+  go("quiz");
+}
+function renderQuiz(){
+  const box = $("view-quiz");
+  if(!QZ){
+    const h = [];
+    h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">25 سؤال · 20 دقيقة · تصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">ابدأ</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">20 سؤال عشوائي بشرح فوري</div></div><button class="btn" onclick="startDaily()">ابدأ</button></div></div>');
+    h.push('<div class="sechead"><h3>اختار مادة</h3></div>');
+    SUBJECTS.forEach(function(s){
+      const st = subjStats(s.id);
+      h.push('<div class="subj" onclick="quizSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+s.icon+'</div>');
+      h.push('<div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+BANK[s.id].length+' سؤال · '+st.acc+'% صح</div></div><div class="mut2">›</div></div>');
+    });
+    h.push('<div class="sechead"><h3>اختار ملف (محاضرة)</h3></div>');
+    TOPICLIST.forEach(function(t){
+      const n = qsByTopic(t.id).length; if(!n) return;
+      h.push('<div class="topicitem" onclick="quizTopic(\''+t.id+'\')"><div class="num" style="background:'+SUBCOL[t.s]+'33;color:#fff">'+n+'</div><div class="grow"><div class="t">'+esc(t.t)+'</div><div class="m">'+SUB(t.s).name+'</div></div><div class="mut2">›</div></div>');
+    });
+    box.innerHTML = h.join("");
+    return;
+  }
+  const q = BYID[QZ.ids[QZ.i]];
+  if(!q){ finishQuiz(); return; }
+  const h = [];
+  h.push('<div class="qhead"><div class="qmeta"><span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span><span class="tag">'+(["","تذكّر","فهم","تحدٍّ"][q.d]||"")+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'</div>');
+  h.push('<div class="mut2" style="font-size:12.5px">'+(QZ.i+1)+' / '+QZ.ids.length+'</div></div>');
+  h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
+  h.push('<div class="qstem">'+esc(q.q)+'</div>');
+  q.o.forEach(function(opt, idx){
+    let cls = "opt";
+    if(QZ.locked){
+      if(idx === q.a) cls += " correct";
+      else if(idx === QZ.picked) cls += " wrong";
+      else cls += " dim";
+    }
+    h.push('<button class="'+cls+'" onclick="answer('+idx+')"><span class="k">'+["A","B","C","D","E"][idx]+'</span><span>'+esc(opt)+'</span></button>');
+  });
+  if(QZ.locked && QZ.mode !== "exam"){
+    const good = QZ.picked === q.a;
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?"✅ صح":"❌ الإجابة الصح: "+esc(q.o[q.a]))+'</div>'+esc(q.e||"")+'</div>');
+    h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">🤖 اشرحلي</button></div>');
+  } else if(QZ.locked){
+    h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
+  }
+  box.innerHTML = h.join("");
+  if(QZ.mode === "exam") tickTimer();
+}
+function tagColor(s){ return s==="anat"?"":s==="histo"?"cy":s==="physio"?"em":s==="patho"?"rose":"amb"; }
+function answer(idx){
+  if(QZ.locked) return;
+  const q = BYID[QZ.ids[QZ.i]];
+  QZ.picked = idx; QZ.locked = true;
+  const good = idx === q.a;
+  if(good) QZ.ok++;
+  if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
+  S.stats[q.s].seen++; if(good) S.stats[q.s].correct++;
+  const prev = S.seenQ[q.id] || {n:0, c:0};
+  S.seenQ[q.id] = {n:prev.n+1, c:(good?1:0)};
+  if(good){ delete S.wrong[q.id]; } else { S.wrong[q.id] = {t:Date.now()}; }
+  const tk = todayKey(); S.days[tk] = (S.days[tk]||0) + 1;
+  save(); beep(good?"ok":"bad");
+  if(QZ.mode === "exam"){ nextQ(); return; }
+  renderQuiz();
+}
+function nextQ(){
+  QZ.i++; QZ.locked = false; QZ.picked = null;
+  if(QZ.i >= QZ.ids.length){ finishQuiz(); return; }
+  renderQuiz();
+}
+function tickTimer(){
+  clearInterval(window._qt);
+  if(!QZ || QZ.mode !== "exam") return;
+  window._qt = setInterval(function(){
+    if(!QZ || QZ.mode !== "exam"){ clearInterval(window._qt); return; }
+    const left = QZ.limit - (Date.now() - QZ.t0);
+    const el = $("qTimer"); if(!el) return;
+    if(left <= 0){ clearInterval(window._qt); finishQuiz(); return; }
+    const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
+    el.textContent = m+":"+(s<10?"0":"")+s;
+    el.classList.toggle("warn", left < 120000);
+  }, 500);
+}
+function finishQuiz(){
+  clearInterval(window._qt);
+  const total = QZ.ids.length, ok = QZ.ok;
+  const pct = Math.round(ok/total*100);
+  const xp = ok*5 + (pct>=80?20:0);
+  addXp(xp);
+  S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode});
+  S.history = S.history.slice(0, 30);
+  S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
+  save();
+  const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
+  const h = [];
+  h.push('<div class="hero" style="text-align:center"><div style="font-size:44px">'+(pct>=80?"🏆":pct>=50?"💪":"📚")+'</div>');
+  h.push('<h1 style="font-size:20px;margin-top:6px">'+pct+'%</h1><p>'+ok+' من '+total+' صح · +'+xp+' XP</p></div>');
+  h.push('<div class="grid2 mt">');
+  h.push('<div class="stat"><div class="n">'+ok+'</div><div class="l">صح</div></div>');
+  h.push('<div class="stat"><div class="n">'+(total-ok)+'</div><div class="l">غلط</div></div></div>');
+  if(total-ok > 0) h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">الأسئلة اللي غلطت فيها</div>'+QZ.ids.filter(function(id){return S.wrong[id];}).slice(0,12).map(function(id){ const q=BYID[id]; return '<div class="wrongitem"><div class="q">'+esc(q.q)+'</div><div class="a">✔ '+esc(q.o[q.a])+'</div><div class="e">'+esc(q.e||"")+'</div></div>'; }).join("")+'</div>');
+  h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">راجع أخطاءك</button><button class="btn grow" onclick="QZ=null;go(\'quiz\')">جلسة تانية</button></div>');
+  h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">الرئيسية</button></div>');
+  $("view-quiz").innerHTML = h.join("");
+  QZ = null;
+}
+
+/* ===================== flashcards ===================== */
+let FC = null;
+function dueCards(){
+  const now = Date.now();
+  return CARDS.filter(function(c){ const st = S.cards[c.id]; return !st || !st.due || st.due <= now; });
+}
+function startCards(list, title){
+  if(!list.length){ toast("مفيش كاردز"); return; }
+  FC = {ids:list.map(function(c){return c.id;}), i:0, flipped:false, title:title||"كاردز", ok:0};
+  go("cards");
+}
+function cardsSubject(sid){ startCards(CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === sid; }), "كاردز "+SUB(sid).name); }
+function cardsTopic(tid){ startCards(cardsByTopic(tid), TOPICS[tid].t); }
+function renderCards(){
+  const box = $("view-cards");
+  if(!FC){
+    const due = dueCards();
+    const h = [];
+    h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+CARDS.length+' كارد</span></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة مستحقة</div><div class="mut" style="font-size:12.5px">'+due.length+' كارد جاهز للمراجعة النهاردة</div></div><button class="btn primary" onclick="startCards(dueCards(),\'مراجعة مستحقة\')">ابدأ</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">كل الكاردز</div><div class="mut" style="font-size:12.5px">'+CARDS.length+' كارد عشوائي</div></div><button class="btn" onclick="startCards(CARDS.slice(),\'كل الكاردز\')">ابدأ</button></div></div>');
+    h.push('<div class="sechead"><h3>بالمادة</h3></div>');
+    SUBJECTS.forEach(function(s){
+      const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
+      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+s.icon+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' كارد</div></div><div class="mut2">›</div></div>');
+    });
+    box.innerHTML = h.join("");
+    return;
+  }
+  const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
+  if(!c){ FC = null; renderCards(); return; }
+  const h = [];
+  h.push('<div class="qhead"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><button class="iconbtn" onclick="FC=null;renderCards()">✕</button></div>');
+  h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="flipCard()"><div class="inner">');
+  h.push('<div class="face"><div class="lb">سؤال</div><div class="q">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
+  h.push('<div class="face back"><div class="lb">إجابة</div><div class="a">'+esc(c.b)+'</div></div>');
+  h.push('</div></div>');
+  if(FC.flipped){
+    h.push('<div class="grid3 mt"><button class="btn" onclick="rate(0)">تاني</button><button class="btn" onclick="rate(1)">تمام</button><button class="btn primary" onclick="rate(2)">سهل</button></div>');
+  } else {
+    h.push('<div class="row mt"><button class="btn wide primary" onclick="flipCard()">اعرض الإجابة</button></div>');
+  }
+  box.innerHTML = h.join("");
+}
+function flipCard(){ FC.flipped = !FC.flipped; renderCards(); }
+function rate(k){
+  const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
+  const day = 86400000;
+  const ivl = k===0 ? 0.02 : k===1 ? 1 : 3;
+  S.cards[c.id] = {due: Date.now() + ivl*day, ease: k};
+  addXp(k===0?1:3); save(); beep(k===0?"bad":"ok");
+  FC.i++; FC.flipped = false;
+  if(FC.i >= FC.ids.length){ toast("خلصت الكاردز 👌"); FC = null; renderCards(); return; }
+  renderCards();
+}
+
+/* ===================== AI tutor ===================== */
+const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
+let AI_BUSY = false;
+
+function aiReady(){ return !!(S.aiKey && S.aiKey.trim().length > 15); }
+function renderAI(){
+  const box = $("view-ai");
+  const h = [];
+  h.push('<div class="sechead"><h3>AI Tutor</h3><span class="mut2" style="font-size:12px">'+(aiReady()?"متصل":"محتاج مفتاح")+'</span></div>');
+  if(!aiReady()){
+    h.push('<div class="card"><div style="font-weight:800;margin-bottom:6px">🤖 فعّل الـAI في 3 خطوات</div>');
+    h.push('<ol style="padding-inline-start:20px;font-size:13.6px;color:#DCE6F5;margin:6px 0">');
+    h.push('<li>افتح <span class="en">aistudio.google.com/apikey</span> وسجّل بجوجل.</li>');
+    h.push('<li>اضغط <b>Create API key</b> وانسخ المفتاح.</li>');
+    h.push('<li>الصقه هنا واضغط حفظ — بيتخزّن على جهازك بس.</li></ol>');
+    h.push('<div class="field mt"><label>Gemini API Key</label><input type="password" id="aiKeyIn" placeholder="AIza..." autocomplete="off"></div>');
+    h.push('<div class="row"><button class="btn primary grow" onclick="saveKey()">حفظ المفتاح</button><button class="btn" onclick="openModal(\'<h3 style=&quot;font-size:16px&quot;>ليه محتاج مفتاح؟</h3><p class=&quot;mut&quot; style=&quot;font-size:13.5px&quot;>الـAI بيشتغل من المتصفح مباشرة على حسابك المجاني في Google AI Studio. مفيش سيرفر بيشوف مفتاحك، ومفيش أي بيانات بتتبعت لحد. المفتاح بيتخزّن في متصفحك فقط، ولو مسحت بيانات الموقع هيتمسح.</p><button class=&quot;btn wide mt&quot; onclick=&quot;closeModal()&quot;>تمام</button>\')">ليه؟</button></div>');
+    h.push('<div class="disc mt">المجاني من Google بيكفي الاستخدام الشخصي. لو خلص الحد اليومي، استنى أو استخدم مفتاح تاني.</div></div>');
+  }
+  h.push('<div class="aiwrap mt"><div class="msgs" id="aiMsgs"></div>');
+  h.push('<div class="chips" id="aiChips">');
+  ["اشرحلي الفرق بين nephritic و nephrotic","اعمللي ٥ أسئلة على ADH","ليه thiazide بيحتفظ بالكالسيوم؟","لخّصلي tubular transport في ١٠ نقط"].forEach(function(c){
+    h.push('<span class="chip" onclick="quickAsk(this.textContent)">'+c+'</span>');
+  });
+  h.push('</div>');
+  h.push('<div class="composer"><textarea id="aiIn" rows="1" placeholder="اسأل أي حاجة في الرينال…"></textarea><button class="btn primary" onclick="sendAI()">➤</button></div>');
+  if(aiReady()) h.push('<div class="row mt"><button class="btn sm ghost" onclick="clearChat()">مسح المحادثة</button><button class="btn sm ghost" onclick="changeKey()">تغيير المفتاح</button></div>');
+  h.push('</div>');
+  box.innerHTML = h.join("");
+  paintChat();
+}
+function saveKey(){
+  const v = ($("aiKeyIn")||{}).value || "";
+  if(v.trim().length < 15){ toast("المفتاح قصير — انسخه كامل"); return; }
+  S.aiKey = v.trim(); save(); toast("تمام، الـAI شغال"); renderAI();
+}
+function changeKey(){ S.aiKey = ""; save(); renderAI(); }
+function paintChat(){
+  const box = $("aiMsgs"); if(!box) return;
+  if(!S.chat.length){ box.innerHTML = '<div class="msg bot"><div class="who">AI Tutor</div>أهلاً 👋 اسألني في أي حاجة في الرينال — أو ابعتلي سؤال من بنك الأسئلة وأنا أشرحه.</div>'; return; }
+  box.innerHTML = S.chat.map(function(m){
+    return '<div class="msg '+(m.r==="u"?"me":"bot")+'">'+(m.r==="u"?"":'<div class="who">AI Tutor</div>')+fmt(m.t)+'</div>';
+  }).join("");
+  box.scrollIntoView({block:"end"});
+}
+function fmt(t){
+  return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+}
+function quickAsk(t){ const el = $("aiIn"); if(el) el.value = t; sendAI(); }
+function clearChat(){ S.chat = []; save(); paintChat(); }
+function askAIAbout(tid){
+  const t = TOPICS[tid]; if(!t) return;
+  const txt = "اشرحلي موضوع «"+t.t+"» باختصار مركّز على اللي بيتسأل في الامتحان.";
+  S.chat.push({r:"u", t:txt}); save(); go("ai");
+  setTimeout(function(){ runAI(); }, 150);
+}
+function askAIQuestion(){
+  if(!QZ) return;
+  const q = BYID[QZ.ids[QZ.i]]; if(!q) return;
+  const txt = "سؤال MCQ: "+q.q+"\nالاختيارات: "+q.o.join(" | ")+"\nالإجابة الصح: "+q.o[q.a]+"\nاشرحلي ليه دي الصح وليه الباقي غلط، وأي معلومة إضافية بتتسأل.";
+  S.chat.push({r:"u", t:txt}); save(); go("ai");
+  setTimeout(function(){ runAI(); }, 150);
+}
+function sendAI(){
+  const el = $("aiIn"); if(!el) return;
+  const v = el.value.trim(); if(!v) return;
+  if(!aiReady()){ toast("افتح المفتاح الأول"); return; }
+  el.value = "";
+  S.chat.push({r:"u", t:v}); save(); paintChat(); runAI();
+}
+async function runAI(){
+  if(AI_BUSY) return;
+  AI_BUSY = true;
+  const box = $("aiMsgs");
+  if(box){ const d = document.createElement("div"); d.className="msg bot"; d.id="aiThink"; d.innerHTML='<div class="who">AI Tutor</div><span class="dots"></span>'; box.appendChild(d); box.scrollIntoView({block:"end"}); }
+  try{
+    const answer = await callGemini();
+    S.chat.push({r:"a", t:answer}); save();
+  }catch(err){
+    S.chat.push({r:"a", t:"⚠️ "+err.message}); save();
+  }
+  AI_BUSY = false;
+  const th = $("aiThink"); if(th) th.remove();
+  paintChat();
+}
+async function callGemini(){
+  const models = [S.aiModel || "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+  const seen = {};
+  const hist = S.chat.slice(-12);
+  const contents = hist.map(function(m){ return {role: m.r==="u"?"user":"model", parts:[{text:m.t}]}; });
+  let lastErr = "مشكلة في الاتصال";
+  for(const m of models){
+    if(seen[m]) continue; seen[m] = 1;
+    let r;
+    try{
+      r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent", {
+        method:"POST",
+        headers:{"Content-Type":"application/json","x-goog-api-key":S.aiKey.trim()},
+        body: JSON.stringify({systemInstruction:{parts:[{text:SYS_BASE}]}, contents:contents, generationConfig:{temperature:0.4, maxOutputTokens:1400}})
+      });
+    }catch(e){ throw new Error("مفيش اتصال بالإنترنت أو المتصفح منع الطلب."); }
+    if(r.ok){
+      const j = await r.json();
+      const c = j.candidates && j.candidates[0];
+      const txt = c && c.content && c.content.parts ? c.content.parts.map(function(p){return p.text||"";}).join("") : "";
+      if(txt) return txt;
+      throw new Error("الرد فاضي — جرّب تعيد السؤال.");
+    }
+    if(r.status === 404){ lastErr = "الموديل غير متاح"; continue; }
+    if(r.status === 400 || r.status === 403){ throw new Error("المفتاح غير صحيح أو غير مفعّل. اعمل مفتاح جديد من AI Studio."); }
+    if(r.status === 429){ throw new Error("خلصت الحصة المجانية مؤقتاً — استنى شوية وجرّب تاني."); }
+    lastErr = "خطأ "+r.status;
+  }
+  throw new Error(lastErr);
+}
+
+/* ===================== more / tools / settings ===================== */
+function renderMore(){
+  const m = mastery();
+  const h = [];
+  h.push('<div class="card"><div class="row">');
+  const av = S.user && S.user.picture ? '<img src="'+esc(S.user.picture)+'" style="width:44px;height:44px;border-radius:50%" referrerpolicy="no-referrer">' : '<div class="logo" style="width:44px;height:44px">'+(S.user?esc((S.user.name||"?").charAt(0)):"؟")+'</div>';
+  h.push(av);
+  h.push('<div class="grow"><div style="font-weight:800">'+(S.user? esc(S.user.name) : "زائر")+'</div><div class="mut2" style="font-size:12px">'+(S.user? esc(S.user.email) : "تقدّمك محفوظ على الجهاز ده")+'</div></div>');
+  h.push('<button class="btn sm" onclick="'+(S.user?"signOut()":"openAuth()")+'">'+(S.user?"خروج":"دخول")+'</button></div>');
+  if(!S.user) h.push('<div class="disc mt">سجّل بجوجل لتربط تقدّمك بحسابك على الجهاز — بدون أي سيرفر أو اشتراك.</div>');
+  h.push('</div>');
+
+  h.push('<div class="sechead"><h3>أدوات</h3></div>');
+  h.push('<div class="grid2">');
+  h.push('<button class="btn" onclick="openCalc()">🧮 حاسبات كلوية</button>');
+  h.push('<button class="btn" onclick="openPomodoro()">🍅 بومودورو</button>');
+  h.push('<button class="btn" onclick="showResults()">📊 نتائجي</button>');
+  h.push('<button class="btn" onclick="showStats()">🎯 تقدّمي</button>');
+  h.push('</div>');
+
+  h.push('<div class="sechead"><h3>الإعدادات</h3></div>');
+  h.push('<div class="card tight">');
+  h.push('<div class="row" style="justify-content:space-between"><div>الصوت</div><button class="btn sm" onclick="toggleSound()">'+(S.sound?"مفعّل 🔊":"مقفول 🔇")+'</button></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>الوضع</div><button class="btn sm" onclick="toggleTheme()">'+(S.theme==="dark"?"ليلي 🌙":"نهاري ☀️")+'</button></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>تصدير تقدّمي</div><button class="btn sm" onclick="exportData()">تنزيل</button></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>مسح كل التقدّم</div><button class="btn sm danger" onclick="resetAll()">مسح</button></div>');
+  h.push('</div>');
+
+  h.push('<div class="sechead"><h3>عن المنصة</h3></div>');
+  h.push('<div class="card tight"><div style="font-size:13.5px;line-height:1.8">منصة مذاكرة لموديول الرينال: '+TOPICLIST.length+' ملف ملخص، '+ALLQ.length+' سؤال بشرح، '+CARDS.length+' فلاش كارد، AI Tutor، وحاسبات كلوية. شغالة على أي متصفح بدون تسجيل إجباري.</div>');
+  h.push('<div class="disc mt">المحتوى تعليمي لطلبة الطب، وليس بديلاً عن المراجع الرسمية أو استشارة طبية. الحقوق محفوظة لأصحاب المصادر الأصلية.</div>');
+  h.push('<div class="sig">Abqareeno · v'+CFG.version+'</div></div>');
+  $("view-more").innerHTML = h.join("");
+  if(!S.user) setTimeout(initGoogleButton, 60);
+}
+function toggleSound(){ S.sound = !S.sound; save(); beep("ok"); renderMore(); }
+function toggleTheme(){ S.theme = S.theme==="dark"?"light":"dark"; save(); applyTheme(); renderMore(); }
+function exportData(){
+  const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "renal-progress.json"; a.click();
+  toast("اتنزّل ملف تقدّمك");
+}
+function resetAll(){
+  openModal('<h3 style="font-size:16px">مسح كل التقدّم؟</h3><p class="mut" style="font-size:13.5px">هيتمسح كل الأسئلة المحلولة والكاردز والإحصاءات على الجهاز ده. لا يمكن التراجع.</p><div class="row mt"><button class="btn grow" onclick="closeModal()">إلغاء</button><button class="btn danger grow" onclick="doReset()">امسح</button></div>');
+}
+function doReset(){
+  S = Object.assign({}, DEF, {user:S.user, aiKey:S.aiKey, theme:S.theme, sound:S.sound});
+  save(); closeModal(); paintChips(); go("home"); toast("اتمسح");
+}
+function showResults(){
+  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">نتائجي</div></div>'];
+  if(!S.history.length) h.push('<div class="card center mut">لسه محلتش أي جلسة.</div>');
+  S.history.forEach(function(r){
+    h.push('<div class="card tight"><div class="row"><div class="grow"><div style="font-weight:700;font-size:14px">'+esc(r.title)+'</div><div class="mut2" style="font-size:11.5px">'+new Date(r.t).toLocaleDateString("ar-EG")+' · '+(r.mode==="exam"?"امتحان":"تدريب")+'</div></div><div style="font-weight:800;color:'+(r.ok/r.total>=0.7?"#34D399":"#FB7185")+'">'+r.ok+'/'+r.total+'</div></div></div>');
+  });
+  STACK.push({v:"more"}); CURRENT = "more";
+  $("view-more").innerHTML = h.join(""); window.scrollTo(0,0);
+}
+function showStats(){
+  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">تقدّمي</div></div>'];
+  const m = mastery();
+  h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">'+m.seen+' / '+m.total+' سؤال</div><div class="mut2" style="font-size:12px">'+m.pct+'% من البنك</div></div><div class="ring" style="--p:'+m.pct+'"><span>'+m.pct+'%</span></div></div></div>');
+  SUBJECTS.forEach(function(s){
+    const st = subjStats(s.id);
+    h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700">'+s.icon+' '+s.name+'</div><div class="mut2" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'% صح</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
+  });
+  h.push('<div class="card tight"><div class="spread"><div style="font-weight:700">أخطاء محتاجة مراجعة</div><button class="btn sm" onclick="startMistakes()">راجع</button></div><div class="mut2" style="font-size:12px;margin-top:4px">'+Object.keys(S.wrong).length+' سؤال</div></div>');
+  STACK.push({v:"more"}); CURRENT = "more";
+  $("view-more").innerHTML = h.join(""); window.scrollTo(0,0);
+}
+
+/* ===================== calculators ===================== */
+const CALCS = {
+  egfr: {n:"eGFR (CKD-EPI 2021)", f:[["age","العمر"],["scr","Creatinine mg/dL"],["sex","الجنس (m/f)"]], run:function(v){
+    const age=+v.age, scr=+v.scr, f=(v.sex||"m").toLowerCase().charAt(0)==="f";
+    const k = f?0.7:0.9, a = f?-0.241:-0.302;
+    const e = 142*Math.pow(Math.min(scr/k,1),a)*Math.pow(Math.max(scr/k,1),-1.200)*Math.pow(0.9938,age)*(f?1.012:1);
+    const st = e>=90?"طبيعي / G1":e>=60?"G2 — انخفاض طفيف":e>=45?"G3a":e>=30?"G3b":e>=15?"G4":"G5 — فشل كلوي";
+    return [e.toFixed(0)+" mL/min/1.73m²", st];
+  }},
+  cg: {n:"Creatinine Clearance (Cockcroft-Gault)", f:[["age","العمر"],["wt","الوزن (kg)"],["scr","Creatinine mg/dL"],["sex","الجنس (m/f)"]], run:function(v){
+    const f=(v.sex||"m").toLowerCase().charAt(0)==="f";
+    const c = ((140-(+v.age))*(+v.wt)*(f?0.85:1))/(72*(+v.scr));
+    return [c.toFixed(0)+" mL/min", c<30?"جرعة الأدوية تُعدّل":c<60?"قصور متوسط":"داخل المدى"];
+  }},
+  fena: {n:"FENa", f:[["sna","Na في الدم (mEq/L)"],["scr","Creatinine في الدم (mg/dL)"],["una","Na في البول (mEq/L)"],["ucr","Creatinine في البول (mg/dL)"]], run:function(v){
+    const r = ((+v.una)*(+v.scr))/((+v.sna)*(+v.ucr))*100;
+    return [r.toFixed(2)+" %", r<1?"قبل الكلوي (pre-renal)":r>2?"كلوي داخلي (ATN)":"منطقة رمادية"];
+  }},
+  ag: {n:"Anion Gap + Delta", f:[["na","Na"],["cl","Cl"],["hco3","HCO3"],["alb","Albumin (اختياري)"]], run:function(v){
+    let ag = (+v.na)-(+v.cl)-(+v.hco3);
+    if(v.alb) ag = ag + 2.5*(4-(+v.alb));
+    const d = ((ag-12)/(24-(+v.hco3))).toFixed(2);
+    return [ag.toFixed(1)+" mEq/L", (ag>12?"مرتفع (MUDPILES)":"طبيعي")+" · Delta ratio "+d];
+  }},
+  osm: {n:"Osmolality المحسوبة", f:[["na","Na"],["glu","Glucose mg/dL"],["bun","BUN mg/dL"]], run:function(v){
+    const o = 2*(+v.na)+(+v.glu)/18+(+v.bun)/2.8;
+    return [o.toFixed(0)+" mOsm/kg", o>295?"فرط أسمولالية":o<275?"نقص أسمولالية":"طبيعي"];
+  }},
+  na: {n:"Na المصحّح للجلوكوز", f:[["na","Na المقاس"],["glu","Glucose mg/dL"]], run:function(v){
+    const c = (+v.na) + 1.6*((+v.glu)-100)/100;
+    return [c.toFixed(1)+" mEq/L", c<135?"نقص صوديوم حقيقي":c>145?"فرط صوديوم":"طبيعي"];
+  }},
+  fwd: {n:"Free Water Deficit", f:[["na","Na الحالي"],["wt","الوزن (kg)"]], run:function(v){
+    const d = 0.6*(+v.wt)*((+v.na)/140 - 1);
+    return [d.toFixed(2)+" لتر", "نقص الماء الحر — صحّح ببطء (≤10 mEq/L/24h)"];
+  }},
+  winters: {n:"Winters (تعويض pCO2)", f:[["hco3","HCO3"]], run:function(v){
+    const e = 1.5*(+v.hco3)+8;
+    return ["pCO2 متوقع "+(e-2).toFixed(0)+"–"+(e+2).toFixed(0), "لو المقاس أعلى = حماض تنفسي مصاحب؛ أقل = قلاء تنفسي مصاحب"];
+  }}
+};
+let CALCKEY = "egfr";
+function openCalc(){
+  const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">حاسبات كلوية</div></div>'];
+  h.push('<div class="chips mb">');
+  Object.keys(CALCS).forEach(function(k){ h.push('<span class="chip" style="'+(k===CALCKEY?"border-color:#10B981;color:#A7F3D0":"")+'" onclick="CALCKEY=\''+k+'\';openCalc()">'+CALCS[k].n+'</span>'); });
+  h.push('</div>');
+  const c = CALCS[CALCKEY];
+  h.push('<div class="card"><div style="font-weight:800;margin-bottom:8px">'+c.n+'</div>');
+  c.f.forEach(function(f){ h.push('<div class="field"><label>'+f[1]+'</label><input id="cf_'+f[0]+'" inputmode="decimal"></div>'); });
+  h.push('<button class="btn primary wide mt" onclick="doCalc()">احسب</button><div id="calcOut"></div></div>');
+  STACK.push({v:"more"}); CURRENT = "more";
+  $("view-more").innerHTML = h.join(""); window.scrollTo(0,0);
+}
+function doCalc(){
+  const c = CALCS[CALCKEY]; const v = {};
+  c.f.forEach(function(f){ v[f[0]] = ($("cf_"+f[0])||{}).value || ""; });
+  try{
+    const r = c.run(v);
+    $("calcOut").innerHTML = '<div class="out"><div class="v">'+esc(r[0])+'</div><div class="d">'+esc(r[1])+'</div></div>';
+    beep("ok");
+  }catch(e){ toast("كمّل الأرقام الأول"); }
+}
+
+/* ===================== pomodoro ===================== */
+let POMO = null;
+function openPomodoro(){
+  const mins = S.pomo || 25;
+  openModal('<h3 style="font-size:17px">🍅 بومودورو</h3><p class="mut" style="font-size:13px">'+mins+' دقيقة تركيز، وبعدها راحة 5 دقائق.</p><div class="center" id="pomoT" style="font-size:44px;font-weight:800;font-family:ui-monospace,monospace;margin:12px 0">'+mins+':00</div><div class="row"><button class="btn primary grow" onclick="startPomo()">ابدأ</button><button class="btn grow" onclick="stopPomo()">إيقاف</button></div>');
+}
+function startPomo(){
+  stopPomo();
+  const mins = S.pomo || 25;
+  let left = mins*60;
+  POMO = setInterval(function(){
+    left--;
+    const el = $("pomoT"); if(el) el.textContent = Math.floor(left/60)+":"+(left%60<10?"0":"")+(left%60);
+    if(left <= 0){ stopPomo(); beep("ok"); beep("ok"); toast("خلصت البومودورو — خد راحة ٥ دقايق"); }
+  }, 1000);
+  toast("يلا بينا 🍅");
+}
+function stopPomo(){ if(POMO){ clearInterval(POMO); POMO = null; } }
+
+/* ===================== auth (Google Identity Services) ===================== */
+function openAuth(){
+  const hosted = location.protocol !== "file:";
+  const h = ['<h3 style="font-size:17px">تسجيل الدخول</h3>'];
+  if(CFG.googleClientId && hosted){
+    h.push('<p class="mut" style="font-size:13px">ادخل بجوجل عشان تقدّمك يتربط بحسابك على الجهاز ده.</p><div id="gbtn" class="center mt"></div>');
+  } else {
+    h.push('<p class="mut" style="font-size:13.5px">الدخول بجوجل بيتفعّل بعد نشر المنصة وربطها بـ Google OAuth. دلوقتي تقدر تستخدم المنصة كزائر وتقدّمك محفوظ على الجهاز.</p>');
+    h.push('<div class="card tight mt"><div style="font-weight:700;font-size:13.5px">إيه اللي بيتخزن؟</div><div class="mut" style="font-size:12.5px">تقدّمك (الأسئلة، الكاردز، النقاط) في متصفحك فقط. مفيش سيرفر بيستقبل بياناتك.</div></div>');
+  }
+  h.push('<button class="btn wide mt" onclick="closeModal()">استخدام كزائر</button>');
+  openModal(h.join(""));
+  if(CFG.googleClientId && hosted) initGoogleButton();
+}
+function initGoogleButton(){
+  if(!CFG.googleClientId || location.protocol === "file:") return;
+  if(window.google && google.accounts && google.accounts.id){
+    const el = $("gbtn"); if(!el) return;
+    google.accounts.id.initialize({client_id: CFG.googleClientId, callback: onGoogle});
+    google.accounts.id.renderButton(el, {theme:"filled_black", size:"large", shape:"pill", text:"continue_with", locale:"ar"});
+    return;
+  }
+  if(!window._gis){
+    window._gis = document.createElement("script");
+    window._gis.src = "https://accounts.google.com/gsi/client";
+    window._gis.async = true; window._gis.defer = true;
+    window._gis.onload = function(){ initGoogleButton(); };
+    document.head.appendChild(window._gis);
+  }
+}
+function onGoogle(res){
+  try{
+    const p = JSON.parse(decodeURIComponent(escape(atob(res.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))));
+    const user = {name:p.name, email:p.email, picture:p.picture, sub:p.sub};
+    localStorage.setItem("renalPlatform.user", JSON.stringify(user));
+    reloadState(); closeModal(); paintChips(); go("home");
+    toast("أهلاً "+((p.given_name)||p.name));
+  }catch(e){ toast("فشل تسجيل الدخول — جرّب تاني"); }
+}
+function signOut(){
+  localStorage.removeItem("renalPlatform.user");
+  reloadState(); go("home"); toast("خرجت — تقدّمك محفوظ في ملف الزائر");
+}
+
+/* ===================== init ===================== */
+function boot(){
+  applyTheme(); paintChips();
+  document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === "home"); });
+  renderHome();
+  document.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target && e.target.id === "aiIn" && !e.shiftKey){ e.preventDefault(); sendAI(); } });
+}
+boot();
+
+</script>
+</body>
+</html>
