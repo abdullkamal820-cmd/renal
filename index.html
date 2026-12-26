@@ -3554,6 +3554,15 @@ function applyTheme(t){
   if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : '◐');
   const m = document.querySelector('meta[name="theme-color"]');
   if(m) m.setAttribute('content', t === 'dark' ? '#05122E' : (t === 'fire' ? '#140609' : '#E7EEE1'));
+  try{
+    var nv = document.getElementById('nav');
+    if(nv){
+      var nbg = (t === 'dark') ? '#0A1C3E' : (t === 'fire' ? '#1B0809' : '#F1F6E9');
+      nv.style.setProperty('background-color', nbg, 'important');
+      nv.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+      nv.style.setProperty('backdrop-filter', 'none', 'important');
+    }
+  }catch(e){}
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
 }
 function cycleTheme(){
