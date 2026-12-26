@@ -41,7 +41,7 @@ body::after{content:"";display:none;opacity:0;
 <body>
 <div class="rwrap">
   <div class="rhead">
-    <a class="back" id="back" href="index.html#reader">← Library</a>
+    <a class="back" id="back" href="index.html#reader">← المكتبة</a>
     <div class="rtitle"><div class="t" id="ttl">Reader</div><div class="s" id="sub"></div></div>
   </div>
   <div id="body"><div class="msg">Loading…</div></div>
@@ -61,7 +61,7 @@ function savePos(id, p){ try{ var m = pos(); m[id] = p; localStorage.setItem(POS
 var id = new URLSearchParams(location.search).get("book");
 var book = BOOKS.filter(function(b){ return b.id === id; })[0];
 var doc = null, page = 1, pages = 0, zoom = 1, busy = false;
-document.getElementById("ttl").textContent = book ? book.t : "Library";
+document.getElementById("ttl").textContent = book ? book.t : "المكتبة";
 document.getElementById("sub").textContent = book ? book.s : "";
 if(!book){ location.replace("index.html#reader"); }
 else if(book.kind === "html"){ frame(); } else { loadEngine(); }
@@ -87,11 +87,11 @@ function fail(){
 }
 function shell(){
   document.getElementById("body").innerHTML =
-    '<div class="rbar" dir="ltr"><button id="prev">‹ Prev</button>' +
+    '<div class="rbar" dir="ltr"><button id="prev">‹ السابق</button>' +
     '<div class="sp"><input id="jump" inputmode="numeric" value="'+page+'"><span id="tot"> / …</span></div>' +
-    '<button id="next">Next ›</button></div>' +
-    '<div id="page"><div class="msg" dir="ltr">Opening the book…</div></div>' +
-    '<div class="rbar" dir="ltr"><button id="zin">Bigger</button><button id="zout">Smaller</button><a href="'+book.f+'" target="_blank" rel="noopener">New tab</a></div>';
+    '<button id="next">التالي ›</button></div>' +
+    '<div id="page"><div class="msg" dir="ltr">بيفتح الكتاب…</div></div>' +
+    '<div class="rbar" dir="ltr"><button id="zin">أكبر</button><button id="zout">أصغر</button><a href="'+book.f+'" target="_blank" rel="noopener">تاب جديد</a></div>';
   document.getElementById("prev").onclick = function(){ step(-1); };
   document.getElementById("next").onclick = function(){ step(1); };
   document.getElementById("zin").onclick = function(){ zoom = Math.min(2.4, zoom + 0.2); draw(); };
@@ -128,7 +128,7 @@ async function draw(){
     savePos(book.id, page);
     try{ localStorage.setItem("mp.muted", localStorage.getItem("mp.muted") || "0"); }catch(e){}
   }catch(e){
-    host.innerHTML = '<div class="msg">Page ' + page + ' did not render.</div>';
+    host.innerHTML = '<div class="msg">الصفحة ' + page + ' مش ظاهرة.</div>';
   }
   busy = false;
 }
