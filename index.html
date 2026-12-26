@@ -2823,7 +2823,7 @@ function renderMore(){
   h.push(av);
   h.push('<div class="grow"><div style="font-weight:800">'+(S.user? esc(S.user.name) : "Guest")+'</div><div class="mut2" style="font-size:12px">'+(S.user? esc(S.user.email) : "Progress saved on this device")+'</div></div>');
   h.push('<button class="btn sm" onclick="'+(S.user?"signOut()":"openAuth()")+'">'+(S.user?"Sign out":"Sign in")+'</button></div>');
-  if(!S.user) h.push('<div class="disc mt">Sign in with Google to tie your progress to your account on this device. No server, no subscription.</div>');
+  if(!S.user) h.push('<div class="disc mt">You are studying as a guest. Your progress is saved in this browser; an account keeps it when you switch devices.</div>');
   h.push('</div>');
 
   const got = ACH.filter(function(a){ return S.ach[a.id]; }).length;
@@ -3076,6 +3076,8 @@ function boot(){
   document.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target && e.target.id === "aiIn" && !e.shiftKey){ e.preventDefault(); sendAI(); } });
   const hv = (location.hash || "").replace("#","");
   if(hv && VIEWS.indexOf(hv) >= 0){ go(hv, null, false); }
+  if(SB.on()){ sbHashSession(); sbRestore().then(function(ok){ if(ok) paintChips(); }).catch(function(){}); }
+  try{ if(new URLSearchParams(location.search).get("auth") === "1") setTimeout(openAuth, 250); }catch(e){}
 }
 boot();
 
