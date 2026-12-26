@@ -2494,6 +2494,55 @@ html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) body{
   background-size: auto, 1600px auto, 1600px auto, auto, auto, auto, auto !important;
   background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed !important;
 }
+
+/* ============================================================
+   v10 — readability pass: bigger type, one clear primary,
+   borders over shadows, the trees dropped to texture.
+   ============================================================ */
+body{ font-size:17px !important }
+/* the same Arabic face everywhere, including anything that set its own stack */
+button, input, select, textarea, .btn, .opt, .tag, .chip, .navbtn, .pickcell,
+.card, .hero, .stat, .qact, .topicitem, .allq, .subj, .subjtile, .navtile,
+.aq-t, .aq-n, .pc-name, .pc-sub, .pc-foot, .pc-read, .qstem, .expl, .mut, .mut2,
+.sechead h3, .stat .l, .stat .n{
+  font-family:'PlexAr', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+h1, h2, h3, h4, .hero h1, .sechead h3{ font-family:var(--display, var(--serif)) !important }
+.stat .n{ font-size:24px !important; font-weight:800 !important }
+.stat .l{ font-size:14px !important }
+.pc-name{ font-size:17.5px !important }
+.pc-sub, .pc-foot, .aq-n{ font-size:13.5px !important }
+.aq-t{ font-size:17px !important }
+.qcount{ font-size:13.5px !important }
+.expl-page{ font-size:14px !important }
+.tag, .chip{ font-size:13px !important; padding:4px 9px !important }
+.navbtn{ font-size:13px !important }
+.navbtn .ic-svg{ width:22px !important; height:22px !important }
+.fcgroup, .fchint{ font-size:13.5px !important }
+/* subject page: one card per row, wide start button inside each card */
+.pickgrid{ display:block !important }
+.pickcell{ width:100% !important; margin:0 0 12px !important; padding:16px 16px 14px !important }
+.pc-start{ display:block !important; width:100% !important; margin-top:12px !important; padding:12px 14px !important; font-size:16px !important }
+/* borders carry the structure; shadows stay as a light lift */
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .card, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .qcard, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .opt, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .pickcell, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .allq, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .stat, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .topicitem,
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .qact, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .navtile, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .shelfcard, html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .modal-card{
+  border:1px solid rgba(34,66,42,.34) !important;
+  box-shadow:0 2px 8px rgba(30,52,36,.10) !important;
+}
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .qcard{ border-width:1.5px !important }
+html.neo-b:not([data-theme="dark"]):not([data-theme="fire"]) .expl{ border:1px solid rgba(34,66,42,.24) !important; box-shadow:none !important }
+html.neo-b[data-theme="dark"] .card, html.neo-b[data-theme="dark"] .qcard, html.neo-b[data-theme="dark"] .opt, html.neo-b[data-theme="dark"] .pickcell, html.neo-b[data-theme="dark"] .allq, html.neo-b[data-theme="dark"] .stat, html.neo-b[data-theme="dark"] .topicitem,
+html.neo-b[data-theme="dark"] .qact, html.neo-b[data-theme="dark"] .navtile, html.neo-b[data-theme="dark"] .shelfcard, html.neo-b[data-theme="dark"] .modal-card{
+  border:1px solid rgba(140,190,255,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 6px 18px rgba(0,6,22,.55) !important;
+}
+html.neo-b[data-theme="dark"] .expl{ border:1px solid rgba(140,190,255,.26) !important; box-shadow:inset 0 2px 8px rgba(0,4,18,.6) !important }
+html.neo-b[data-theme="fire"] .card, html.neo-b[data-theme="fire"] .qcard, html.neo-b[data-theme="fire"] .opt, html.neo-b[data-theme="fire"] .pickcell, html.neo-b[data-theme="fire"] .allq, html.neo-b[data-theme="fire"] .stat, html.neo-b[data-theme="fire"] .topicitem,
+html.neo-b[data-theme="fire"] .qact, html.neo-b[data-theme="fire"] .navtile, html.neo-b[data-theme="fire"] .shelfcard, html.neo-b[data-theme="fire"] .modal-card{
+  border:1px solid rgba(255,150,80,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,236,210,.45), 0 6px 18px rgba(0,0,0,.55) !important;
+}
+html.neo-b[data-theme="fire"] .expl{ border:1px solid rgba(255,150,80,.26) !important }
 </style>
 </head>
 <body>
@@ -2912,7 +2961,7 @@ function renderHome(){
   h.push('<p dir="ltr" style="text-align:right">'+(name? "كل موادك وأسئلتها وكروتها والمدرّس الذكي في مكان واحد." : "كل مواد الرينال: التشريح والهستولوجي والفسيولوجي والباثولوجي والميكروبيولوجي، مع ملخصات وأسئلة وشرح.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
   h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% خلصت · حافظ على السلسلة');
-  h.push('<div class="cta"><button class="btn primary" onclick="startDaily()">ابدأ جلسة النهاردة (٢٠ سؤال)</button></div></div></div></div>');
+  h.push('<div class="cta"><button class="btn primary" onclick="'+(S.lastQ?"resumeQuestion()":"startDaily()")+'">كمّل من حيث وقفت</button><button class="btn wide mt" onclick="startDaily()">جلسة النهاردة (٢٠ سؤال)</button></div></div></div></div>');
 
   h.push('<div class="grid3 mt">');
   h.push('<div class="stat"><div class="n">'+m.seen+'</div><div class="l">أسئلة محلولة من '+m.total+'</div></div>');
@@ -3082,7 +3131,7 @@ function renderSubject(){
     const on = PICK.sel[t.id] ? ' on' : '';
     let _cc = {}; qs.forEach(function(q){ if(q && q.c) _cc[q.c] = 1; });
     const _nc = Object.keys(_cc).length;
-    const sub = (t.id === 'physioTT' || t.id === 'physioPre') ? (qs.length + ' عنصر · ' + _nc + '/' + _nc + ' concepts')
+    const sub = (t.id === 'physioTT' || t.id === 'physioPre') ? (qs.length + ' عنصر · ' + _nc + '/' + _nc + ' مفاهيم')
               : (qs.length ? qs.length + ' سؤال' : 'ملاحظات فقط');
     h.push('<div class="pickcell'+on+'" onclick="togglePick(\''+t.id+'\')">');
     h.push('<div class="pc-name">'+esc(t.t).replace(/(pp\.\s*[0-9]+\s*[\u2013-]\s*[0-9]+)/, '<span class="nw">$1</span>')+'</div>');
@@ -3090,6 +3139,7 @@ function renderSubject(){
     h.push('<div class="pc-bar"><i style="width:'+pct+'%"></i></div>');
     h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+qs.length+'</span>');
     h.push('<span class="pc-read" onclick="event.stopPropagation();openTopic(\''+t.id+'\')">اقرأ</span></div>');
+    h.push('<button class="btn primary wide pc-start" onclick="event.stopPropagation();quizTopic(\''+t.id+'\')">ابدأ</button>');
     h.push('</div>');
   });
   h.push('</div>');
@@ -3098,7 +3148,7 @@ function renderSubject(){
   h.push('<div class="pickbar">');
   h.push('<div class="pb-info"><b>'+(sel.length ? sel.length+' ملف · '+selCount+' سؤال' : 'كل الملفات · '+all.length+' سؤال')+'</b></div>');
   if(sel.length) h.push('<button class="btn sm" onclick="clearPick()">مسح</button>');
-  h.push('<button class="btn primary" onclick="startPick()">ابدأ</button>');
+  h.push('<button class="btn" onclick="startPick()">ابدأ المختار</button>');
   h.push('</div>');
   $("view-subjects").innerHTML = h.join("");
   window.scrollTo(0,0);
@@ -3810,6 +3860,57 @@ function cycleTheme(){
   if(navigator.vibrate) navigator.vibrate(8);
 }
 try{ const qp=new URLSearchParams(location.search).get('theme'); if(qp && THEMES.indexOf(qp)>=0){ applyTheme(qp); } else { applyTheme(currentTheme()); } }catch(e){ applyTheme(currentTheme()); }
+
+/* ---------- reading hygiene: keep Latin runs intact, enforce the size floor ---------- */
+(function(){
+  var AR = /[\u0600-\u06FF]/;
+  var LAT = /[A-Za-z0-9][A-Za-z0-9%.,:+\/\-]*/;
+  var SKIP = {SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SVG:1,PATH:1,CODE:1,PRE:1,BDI:1};
+  var busy = false;
+  function wrapText(tn){
+    var t = tn.nodeValue;
+    if(!t || !AR.test(t) || !LAT.test(t)) return;
+    var parts = t.split(/([A-Za-z0-9][A-Za-z0-9%.,:+\/\-]*)/);
+    if(parts.length < 2) return;
+    var frag = document.createDocumentFragment(), changed = false;
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i]; if(!p) continue;
+      if(i % 2 === 1){ var b = document.createElement('bdi'); b.textContent = p; frag.appendChild(b); changed = true; }
+      else frag.appendChild(document.createTextNode(p));
+    }
+    if(changed) tn.parentNode.replaceChild(frag, tn);
+  }
+  function sizeFloor(el){
+    try{
+      var fs = parseFloat(getComputedStyle(el).fontSize);
+      if(fs && fs < 13){ el.style.setProperty('font-size','13px','important'); }
+    }catch(e){}
+  }
+  function walk(node){
+    if(!node) return;
+    if(node.nodeType === 3){ var p = node.parentNode; if(p && !SKIP[p.nodeName]) wrapText(node); return; }
+    if(node.nodeType !== 1) return;
+    if(SKIP[node.nodeName]) return;
+    sizeFloor(node);
+    var kids = Array.prototype.slice.call(node.childNodes);
+    for(var i=0;i<kids.length;i++) walk(kids[i]);
+  }
+  function boot(){
+    var app = document.querySelector('.app') || document.body;
+    walk(app);
+    var mo = new MutationObserver(function(muts){
+      if(busy) return;
+      busy = true;
+      for(var i=0;i<muts.length;i++){
+        var added = muts[i].addedNodes;
+        for(var k=0;k<added.length;k++) walk(added[k]);
+      }
+      setTimeout(function(){ busy = false; }, 0);
+    });
+    mo.observe(app, {childList:true, subtree:true});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
 
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
