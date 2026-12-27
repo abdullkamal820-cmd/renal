@@ -2633,40 +2633,48 @@ html[data-theme] .xpchip{ color:#FFC46A; }
 .lvwrap{
   position:fixed; inset:0; z-index:90; pointer-events:none;
   display:grid; place-items:center; overflow:hidden;
-  background:radial-gradient(64% 42% at 50% 40%, rgba(255,150,40,.34), rgba(60,24,4,.72) 46%, rgba(0,0,0,.86) 78%);
+  background:
+    radial-gradient(58% 34% at 50% 44%, rgba(255,158,48,.26), rgba(255,120,30,.06) 52%, rgba(0,0,0,0) 74%),
+    radial-gradient(120% 120% at 50% 50%, rgba(8,4,2,.90), rgba(4,2,1,.965) 60%, rgba(2,1,0,.985));
   animation:lvfade .26s ease forwards;
 }
 .lvwrap.out{ animation:lvout .30s ease forwards; }
-.lvbox{ position:relative; text-align:center; padding:26px 30px 24px; transform:translateY(-2%);
-  border-radius:60px;
-  background:radial-gradient(58% 46% at 50% 44%, rgba(26,10,2,.88), rgba(16,7,2,.52) 58%, rgba(10,4,1,.10) 84%, rgba(0,0,0,0) 100%);
+.lvbox{ position:relative; text-align:center; padding:30px 26px 28px; transform:translateY(-2%);
+  border-radius:60px; display:flex; flex-direction:column; align-items:center;
+  background:radial-gradient(56% 44% at 50% 46%, rgba(22,9,2,.94), rgba(12,5,1,.72) 62%, rgba(6,2,0,.18) 88%, rgba(0,0,0,0) 100%);
 }
 .lvk{ font-size:11.5px; font-weight:800; letter-spacing:.34em; text-transform:uppercase;
-  color:#FFE7BE; animation:lvup .5s .06s ease both; }
-.lvk:after{ content:""; display:block; width:44px; height:1px; margin:8px auto 0;
+  color:#FFE7BE; line-height:1; margin:0 0 4px;
+  animation:lvup .5s .06s ease both; }
+.lvk:after{ content:""; display:block; width:44px; height:1px; margin:14px auto 0;
   background:linear-gradient(90deg,transparent,#FFB648,transparent); }
 .lvnum{
   font-family:var(--serif); font-weight:800; line-height:.9;
-  font-size:128px; letter-spacing:-.02em;
+  font-size:clamp(84px,26vw,128px); line-height:.86; letter-spacing:-.02em; margin:0; position:relative;
   background:linear-gradient(180deg,#FFFDF6 6%,#FFE0A8 34%,#FFA733 68%,#FF6A0F);
   -webkit-background-clip:text; background-clip:text; color:transparent;
   filter:drop-shadow(0 10px 34px rgba(255,110,20,.55)) drop-shadow(0 2px 2px rgba(0,0,0,.65));
   animation:lvpop .62s cubic-bezier(.16,1.5,.4,1) both;
 }
-.lvt{ font-family:var(--serif); font-size:21px; font-weight:700; color:#FFF8EC; margin-top:6px;
+.lvt{ font-family:var(--serif); font-size:clamp(17px,5vw,21px); font-weight:700; color:#FFF8EC;
+  margin:20px 0 0; line-height:1.25; max-width:88vw;
   animation:lvup .5s .16s ease both; }
-.lvs{ font-size:12.5px; color:#FFE0B4; opacity:.88; margin-top:7px; letter-spacing:.02em;
+.lvs{ font-size:12.5px; color:#FFE0B4; opacity:.88; margin:14px 0 0; line-height:1.35; max-width:84vw; letter-spacing:.02em;
   animation:lvup .5s .22s ease both; }
+.lvnwrap{ position:relative; display:flex; align-items:center; justify-content:center;
+  margin:18px 0 0; width:min(60vw,180px); height:min(60vw,180px); }
 .lvring{
-  position:absolute; left:50%; top:50%; width:200px; height:200px; margin:-100px 0 0 -100px;
+  position:absolute; left:50%; top:50%; width:min(60vw,180px); height:min(60vw,180px);
+  margin:calc(min(60vw,180px) / -2) 0 0 calc(min(60vw,180px) / -2);
   border-radius:50%; border:2px solid rgba(255,180,80,.55);
   animation:lvring .95s cubic-bezier(.2,.8,.2,1) forwards;
 }
 .lvring.two{ animation-delay:.14s; border-color:rgba(255,220,150,.35); }
-.lvflame{ position:absolute; left:50%; top:52%; width:330px; height:330px; margin:-165px 0 0 -165px;
-  color:#FF7A18; opacity:.10; z-index:-1; animation:lvflame .9s ease-in-out infinite alternate; }
+.lvflame{ position:absolute; left:50%; top:50%; width:min(84vw,330px); height:min(84vw,330px);
+  margin:calc(min(84vw,330px) / -2) 0 0 calc(min(84vw,330px) / -2);
+  color:#FF7A18; opacity:.09; z-index:-1; animation:lvflame .9s ease-in-out infinite alternate; }
 .lvspark{
-  position:absolute; left:50%; top:50%; width:5px; height:5px; border-radius:50%;
+  position:absolute; left:50%; top:50%; z-index:2; width:5px; height:5px; border-radius:50%;
   background:#FFC46A; box-shadow:0 0 10px rgba(255,180,80,.9); opacity:0;
   animation:lvspark 1.05s ease-out forwards;
 }
@@ -2761,8 +2769,8 @@ html[data-theme] .xpchip{ color:#FFC46A; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="a470347f";</script>
-<script src="data.js?v=a470347f"></script>
+<script>window.__BUILD="b6bf4f70";</script>
+<script src="data.js?v=b6bf4f70"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -4648,10 +4656,9 @@ const MOMENT = (function(){
     node.className = "lvwrap";
     node.innerHTML = '<div class="lvbox">'
       + '<span class="lvflame">' + (typeof ic === "function" ? ic("flame") : "🔥") + '</span>'
-      + '<span class="lvring"></span><span class="lvring two"></span>'
-      + sparks(14)
       + '<div class="lvk">level up</div>'
-      + '<div class="lvnum">' + n + '</div>'
+      + '<div class="lvnwrap"><span class="lvring"></span><span class="lvring two"></span>'
+      + sparks(14) + '<div class="lvnum">' + n + '</div></div>'
       + '<div class="lvt">المستوى ' + n + ' · ' + (ttl || title()) + '</div>'
       + '<div class="lvs">كمّل · XP بيتحسب على كل إجابة صح</div>'
       + '</div>';
