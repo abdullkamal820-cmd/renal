@@ -2883,6 +2883,78 @@ html#mp.neo-b[data-theme="fire"] body{
     radial-gradient(80% 46% at 50% 106%, rgba(0,0,0,.88), rgba(0,0,0,0) 66%),
     linear-gradient(180deg,#120508 0%,#060203 100%) !important;
 }
+
+/* ---------- forest / paper, second pass: the light theme at the tiles' strength ----------
+   Still paper, not dark: the ground drops a step, the cards lift off it on the same
+   shadow scale the other three use, and the tile's own deep green and gold carry the
+   accent. Text sizes, spacing, components and data untouched. */
+html#mp:not([data-theme]),
+html#mp[data-theme="forest"],
+html#mp.neo-a[data-theme="forest"],
+html#mp.neo-b[data-theme="forest"]{
+  --paper:#C7D6BC; --paper2:#BCCDAF; --panel:#F3F8EE; --panel2:#FAFCF6;
+  --ink:#0F1D16; --tx:#0F1D16; --mut:#3B5145; --mut2:#5C7062;
+  --line:rgba(16,38,26,.17); --line2:rgba(16,38,26,.26);
+  --teal:#12563A; --teal2:#1B6E4A; --gold:#A9803A; --amb:#8A6A1E;
+  --onacc:#F4F9F0;
+  --nm-surf:#F3F8EE;
+  --nm-hi:rgba(255,255,255,.90);
+  --nm-hi2:rgba(255,255,255,.55);
+  --nm-lo:rgba(16,38,26,.22);
+  --nm-lo2:rgba(16,38,26,.14);
+  --nm-sink:rgba(16,38,26,.26);
+  --sh:0 16px 34px rgba(16,38,26,.22); --sh2:0 5px 14px rgba(16,38,26,.16);
+  --track:rgba(16,38,26,.20);
+  --navbg:rgba(243,248,238,.92); --navon:rgba(18,86,58,.14); --ringin:#F3F8EE;
+}
+html#mp:not([data-theme]) body,
+html#mp[data-theme="forest"] body,
+html#mp.neo-a[data-theme="forest"] body,
+html#mp.neo-b[data-theme="forest"] body{
+  background-color:#C7D6BC !important;
+  background-image:
+    radial-gradient(56% 38% at 6% -10%, rgba(255,253,240,.95), rgba(255,253,240,0) 60%),
+    radial-gradient(44% 32% at 102% 0%, rgba(169,128,58,.14), rgba(169,128,58,0) 64%),
+    radial-gradient(78% 44% at 50% 108%, rgba(18,86,58,.16), rgba(18,86,58,0) 66%),
+    linear-gradient(180deg,#D3E0C8 0%,#B9CBA9 100%) !important;
+}
+/* the cards sit clearly above the ground, on the shared shadow scale */
+html#mp:not([data-theme]) body .card,
+html#mp:not([data-theme]) body .card.tight,
+html#mp:not([data-theme]) body .stat,
+html#mp:not([data-theme]) body .statrow,
+html#mp:not([data-theme]) body .qcard,
+html#mp:not([data-theme]) body .hero,
+html#mp:not([data-theme]) body .qact,
+html#mp:not([data-theme]) body .subjtile,
+html#mp:not([data-theme]) body .pickcell,
+html#mp:not([data-theme]) body .allq,
+html#mp:not([data-theme]) body .navtile,
+html#mp:not([data-theme]) body .topicitem,
+html#mp:not([data-theme]) body .filecard,
+html#mp:not([data-theme]) body .msg.bot,
+html#mp:not([data-theme]) body .face,
+html#mp:not([data-theme]) body .modal-card,
+html#mp:not([data-theme]) body .opt,
+html#mp:not([data-theme]) body .expl,
+html#mp[data-theme="forest"] body .card,
+html#mp[data-theme="forest"] body .pickcell,
+html#mp[data-theme="forest"] body .opt,
+html#mp[data-theme="forest"] body .hero,
+html#mp[data-theme="forest"] body .qcard,
+html#mp[data-theme="forest"] body .expl{
+  background-color:#F3F8EE !important;
+  box-shadow:0 16px 34px rgba(16,38,26,.20), 0 2px 6px rgba(16,38,26,.10), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+/* the tile's green carries progress fills and the chosen tab; the tile's gold draws the rules */
+html#mp:not([data-theme]) .pickcell .pc-bar i,
+html#mp[data-theme="forest"] .pickcell .pc-bar i,
+html#mp:not([data-theme]) .bar i,
+html#mp[data-theme="forest"] .bar i{ background:var(--teal) !important }
+html#mp:not([data-theme]) .navbtn.on,
+html#mp[data-theme="forest"] .navbtn.on{ color:var(--teal) !important }
+html#mp:not([data-theme]) .srcline,
+html#mp[data-theme="forest"] .srcline{ border-left-color:var(--gold) }
 </style>
 </head>
 <body>
@@ -2924,8 +2996,8 @@ html#mp.neo-b[data-theme="fire"] body{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="bced6141";</script>
-<script src="data.js?v=bced6141"></script>
+<script>window.__BUILD="220cb46c";</script>
+<script src="data.js?v=220cb46c"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
