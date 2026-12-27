@@ -13168,14 +13168,14 @@ const BOOKS = [
 
 /* Sections group the files of a subject the way the module is taught.
    Each section lists topic ids in source order; status is computed from the
-   student's own answers, never stored separately. */
+   student's own answers, never stored separately.
+
+   The subject screen shows one card per section: the lecture, its real page
+   range, and how many questions it holds. Anatomy and pathology are one
+   lecture each in his material, so they are one card each. */
 const SEC = {
   anat: [
-    {n:"The kidney", en:"Position, coverings, inside, relations", ids:["anat1","anat2","anat3","anat4","anat5"]},
-    {n:"Vessels and segments", en:"Arteries, veins, segmental supply", ids:["anat6"]},
-    {n:"Ureter and bladder", en:"Course, parts, wall", ids:["anat7","anat8"]},
-    {n:"Micturition and urethra", en:"Muscles, nerves, urethral parts", ids:["anat9","anat10"]},
-    {n:"Development", en:"Embryology of kidney and lower tract", ids:["anat11","anat12"]}
+    {n:"Anatomy · slides 1–22", en:"Position, coverings, inside, relations, vessels, segments, ureter, bladder, development", ids:["anat1","anat2","anat3","anat4","anat5","anat6","anat7","anat8","anat9","anat10","anat11","anat12"]}
   ],
   histo: [
     {n:"Urinary system · Lecture 1 (pp. 22–29)", en:"Kidney, corpuscle, barrier, tubules, JGA", ids:["histo1","histo2","histo3","histo4","histo5","histo6","histo7","histo8","histo9"]},
@@ -13186,9 +13186,7 @@ const SEC = {
     {n:"Tubular Transport · pp. 49⁠–⁠57", en:"65 items · 45/45 concepts", ids:["physioTT"]}
   ],
   patho: [
-    {n:"Structure and injury", en:"Normal kidney, barrier, complexes, classification, LM/EM/IF", ids:["patho1","patho2","patho3","patho4","patho5"]},
-    {n:"The two syndromes", en:"Nephrotic, nephritic, and the contrast", ids:["patho6","patho7","patho8","patho9","patho10"]},
-    {n:"PSGN", en:"Microscopy, course, crescents", ids:["patho11","patho12"]}
+    {n:"Principles of renal pathology · pp. 1–22", en:"Normal kidney, barrier, complexes, classification, LM/EM/IF, nephrotic and nephritic, PSGN", ids:["patho1","patho2","patho3","patho4","patho5","patho6","patho7","patho8","patho9","patho10","patho11","patho12"]}
   ],
   micro: [
     {n:"Urinary tract infections · pp. 109–114", en:"The tract, the numbers, E. coli, the staphylococci, enterococci", ids:["microUTI"]},
@@ -13199,7 +13197,6 @@ const SEC = {
     {n:"Diuretics · pp. 128–140", en:"Loop, thiazide and thiazide-like, potassium-sparing, osmotic", ids:["pharmDiuretics"]}
   ]
 };
-
 
 /* past-year renal questions, 142 items from the nine Qena papers.
    The answer of every scored item is the one the past-year file gives, taken from his own books.
