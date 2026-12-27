@@ -3631,8 +3631,8 @@ html#mp body .srcline{ text-align:left; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="aa0b73a9";</script>
-<script src="data.js?v=aa0b73a9"></script>
+<script>window.__BUILD="b1162e1e";</script>
+<script src="data.js?v=b1162e1e"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -5174,9 +5174,9 @@ function openWrittenItem(i){
   const h = [];
   h.push('<div class="spread mb"><div class="mut2" style="font-size:12px">المطلوب <bdi dir="rtl">'+(i+1)+'</bdi> من '+WRITTEN.length+'</div><button class="iconbtn" onclick="openWritten()">'+ic('arrow','sm')+'</button></div>');
   h.push('<div class="qstem" style="margin-top:0">'+esc(w.q)+'</div>');
-  h.push('<div class="field"><label>Your answer</label><textarea id="wAns" rows="4" style="width:100%;padding:12px;border:1px solid var(--line2);border-radius:2px;background:var(--paper2);font-family:inherit;font-size:14.5px" placeholder="Write what you remember, then check."></textarea></div>');
+  h.push('<div class="field"><label>Your answer</label><textarea id="wAns" dir="ltr" rows="4" style="width:100%;padding:12px;border:1px solid var(--line2);border-radius:2px;background:var(--paper2);font-family:inherit;font-size:14.5px" placeholder="Write what you remember, then check."></textarea></div>');
   h.push('<button class="btn primary wide" id="wShow" onclick="revealWritten('+i+')">اعرض الإجابة النموذجية</button>');
-  h.push('<div id="wModel" hidden class="mt"><div class="card tight" style="background:#EAF3F0;border-color:#B9D3CB"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px">Model answer</div><div style="font-size:14px">'+esc(w.a)+'</div>'
+  h.push('<div id="wModel" hidden class="mt"><div class="card tight" style="background:#EAF3F0;border-color:#B9D3CB"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px">Model answer</div><div style="font-size:14px" dir="ltr">'+esc(w.a)+'</div>'
     +(w.src?'<div class="expl-page" style="margin-top:8px">'+esc(w.src)+'</div>':'')
     +quoteHtml(w.quote?{quote:w.quote}:w)+'</div>');
   h.push('<div class="row mt" style="gap:6px"><button class="btn sm grow" onclick="gradeWritten('+i+',2)">عرفتها</button><button class="btn sm grow" onclick="gradeWritten('+i+',1)">جزئي</button><button class="btn sm grow" onclick="gradeWritten('+i+',0)">غلط</button></div></div>');
