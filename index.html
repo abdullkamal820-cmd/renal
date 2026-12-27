@@ -3537,8 +3537,8 @@ html#mp[data-theme="glassdark"] body .app::before{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="0a3fbe43";</script>
-<script src="data.js?v=0a3fbe43"></script>
+<script>window.__BUILD="0618882d";</script>
+<script src="data.js?v=0618882d"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3723,6 +3723,20 @@ function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
 let S = loadState();
 S.user = storedUser();
+/* One-time reset he chose on 27 Dec: the anatomy bank was rebuilt from his own
+   lecture deck, so every saved anatomy answer belonged to a question that no
+   longer exists. Wipe the anatomy progress once, and leave the level and the
+   XP exactly where they are. The flag keeps it from ever running again. */
+(function anatomyFreshStart(){
+  if(S.anatFresh) return;
+  ["seenQ","wrong","fav"].forEach(function(k){
+    if(!S[k]) return;
+    Object.keys(S[k]).forEach(function(id){ if(/^anat-/.test(id)) delete S[k][id]; });
+  });
+  if(S.stats && S.stats.anat) S.stats.anat = {seen:0, correct:0};
+  S.anatFresh = true;
+  try{ DATASTORE.setState(stateKey(), JSON.stringify(S)); }catch(e){}
+})();
 function loadState(){
   try{ const raw = DATASTORE.getState(stateKey()); return raw ? Object.assign({}, DEF, JSON.parse(raw)) : Object.assign({}, DEF); }
   catch(e){ return Object.assign({}, DEF); }
