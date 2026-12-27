@@ -2769,8 +2769,8 @@ html[data-theme] .xpchip{ color:#FFC46A; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="b6bf4f70";</script>
-<script src="data.js?v=b6bf4f70"></script>
+<script>window.__BUILD="89d4d780";</script>
+<script src="data.js?v=89d4d780"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3121,7 +3121,7 @@ document.addEventListener("click", function(e){ if(e.target && e.target.id === "
 
 let AC = null;
 function beep(kind){
-  if(!S.sound) return;
+  if(!S.sound || S.muted) return;
   try{
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     const o = AC.createOscillator(), g = AC.createGain();
@@ -3641,13 +3641,21 @@ function unseenFirst(list){
   const rest = list.filter(function(q){ return S.seenQ[q.id]; });
   return un.concat(rest);
 }
+function pickUnseen(list, n){
+  /* the unattempted come first and stay first: the old path shuffled the two
+     piles together again, so a "new" session could be mostly questions he had
+     already done. Top up with seen ones only when the unseen run out. */
+  const un = pickN(list.filter(function(q){ return !S.seenQ[q.id]; }), n);
+  if(un.length >= n) return un;
+  const rest = pickN(list.filter(function(q){ return S.seenQ[q.id]; }), n - un.length);
+  return un.concat(rest);
+}
 function startDaily(){
-  const pool = unseenFirst(ALLQ);
-  startQuiz(pickN(pool, 20).map(function(q){ return q.id; }), "جلسة النهاردة", "practice");
+  startQuiz(pickUnseen(ALLQ, 20).map(function(q){ return q.id; }), "جلسة النهاردة", "practice");
 }
 function quizSubject(sid){
   if(!(BANK[sid]||[]).length){ toast("أسئلة المادة دي لسه بتتترجم للإنجليزي"); return; }
-  startRun(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice", "subj:"+sid);
+  startRun(pickUnseen(BANK[sid], 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice", "subj:"+sid);
 }
 function quizTopic(tid, fresh){
   const key = "topic:" + tid;
@@ -3708,12 +3716,17 @@ function renderMistakes(){
   }
   box.innerHTML = h.join("");
 }
+function examMeta(){ return {n:25, minutes:20}; }
 function startExam(){
-  startQuiz(pickN(ALLQ, 25).map(function(q){return q.id;}), "امتحان محاكاة", "exam");
+  const m = examMeta();
+  startQuiz(pickN(ALLQ, m.n).map(function(q){return q.id;}), "امتحان محاكاة", "exam", null, m.minutes*60000);
 }
-function startQuiz(ids, title, mode, key){
+function startQuiz(ids, title, mode, key, limitMs){
   if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
-  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null};
+  /* a question can reach a session twice (mistakes, favourites, a mixed pick).
+     One row per question, or the score and the counts both double. */
+  ids = ids.filter(function(v, i, a){ return a.indexOf(v) === i; });
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null};
   saveQZ();
   go("quiz");
 }
@@ -3741,7 +3754,7 @@ function renderQuiz(){
       h.push('</div>');
     });
     h.push('</div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">٢٥ سؤال · ٢٠ دقيقة · التصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">ابدأ</button></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">'+examMeta().n+' سؤال · '+examMeta().minutes+' دقيقة · التصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">اختبار عشوائي</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · كل المواد'+(S.best?' · أحسن '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · شرح فوري</div></div><button class="btn" onclick="startDaily()">ابدأ</button></div></div>');
     h.push('<div class="card mt"><div class="field" style="margin:0"><label>دوّر في '+ALLQ.length+' سؤال</label><input type="text" id="qSearch" dir="ltr" oninput="searchBank(this.value)" placeholder="اكتب كلمة أو اتنين" autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
@@ -3828,21 +3841,19 @@ function priorPill(q){
   return '<span class="tag ' + (p.c ? 'em' : 'rose') + '">' + (p.c ? 'آخر مرة: صح' : 'آخر مرة: غلط') + '</span>';
 }
 function tagColor(s){ return s==="anat"?"":s==="histo"?"cy":s==="physio"?"em":s==="patho"?"rose":"amb"; }
-function answer(idx){
-  if(QZ.locked) return;
-  const q = BYID[QZ.ids[QZ.i]];
-  QZ.picked = idx; QZ.locked = true;
-  const good = idx === q.a;
-  if(good) QZ.ok++;
-  QZ.done[q.id] = {p:idx, ok:good};
-  /* xp and the streak are counted in the run he is in, and xp is kept with his progress */
-  if(good){
-    QZ.streak = (QZ.streak||0) + 1;
-    const gain = 10 + (QZ.streak % 5 === 0 ? 10 : 0);
-    S.xp = (S.xp||0) + gain;
-    xpPop(gain);
-    if(QZ.streak % 5 === 0) celebrateStreak(QZ.streak);
-  } else { QZ.streak = 0; }
+function recordAnswer(q, good, idx, noXp){
+  /* one attempt is recorded once, however many times he moves his answer:
+     xp, the subject counters, the seen map and the mistake all belong to the
+     attempt, not to every tap on an option */
+  if(!noXp){
+    if(good){
+      QZ.streak = (QZ.streak||0) + 1;
+      const gain = 10 + (QZ.streak % 5 === 0 ? 10 : 0);
+      S.xp = (S.xp||0) + gain;
+      xpPop(gain);
+      if(QZ.streak % 5 === 0) celebrateStreak(QZ.streak);
+    } else { QZ.streak = 0; }
+  }
   try{ if(window.GAME) GAME.afterAnswer(good, QZ.streak||0); }catch(e){}
   try{ if(window.MOMENT) MOMENT.watch(); }catch(e){}
   /* past-year items keep their own section, so they do not move the subject counters */
@@ -3860,11 +3871,51 @@ function answer(idx){
     S.wrong[q.id] = {t:Date.now(), s:q.s, sec:(TOPICS[q.t]||{}).t||"", pick:idx, page:pageLine(q), n:(pw.n||0)+1};
   }
   const tk = todayKey(); S.days[tk] = (S.days[tk]||0) + 1;
+}
+function recount(){
+  /* the running count is the answer he is holding right now on each question,
+     so changing an answer moves the count instead of adding to it */
+  QZ.ok = QZ.ids.filter(function(id){
+    const d = QZ.done[id], q = BYID[id];
+    return !!(d && q && d.p === q.a);
+  }).length;
+}
+function remarkAnswer(q, good, idx){
+  /* he changed his mind before submitting: the mistake follows the answer he
+     ends up with, and the attempt itself is not counted a second time */
+  if(good){ delete S.wrong[q.id]; }
+  else {
+    const pw = S.wrong[q.id] || {};
+    S.wrong[q.id] = {t:Date.now(), s:q.s, sec:(TOPICS[q.t]||{}).t||"", pick:idx, page:pageLine(q), n:(pw.n||0)+1};
+  }
+  const rec = S.seenQ[q.id];
+  if(rec) rec.c = good ? 1 : 0;
+}
+function answer(idx){
+  const q = BYID[QZ.ids[QZ.i]];
+  if(!q) return;
+  /* an exam is his to change until he submits: picking again moves the answer */
+  if(QZ.mode === "exam"){
+    const first = !QZ.done[q.id];
+    const good = idx === q.a;
+    QZ.picked = idx; QZ.locked = false;
+    QZ.done[q.id] = {p:idx, ok:good};
+    if(first) recordAnswer(q, good, idx, true); else remarkAnswer(q, good, idx);
+    recount();
+    saveQZ(); beep(first ? (good?"ok":"bad") : "ok"); renderQuiz();
+    return;
+  }
+  if(QZ.locked) return;
+  QZ.picked = idx; QZ.locked = true;
+  const good = idx === q.a;
+  QZ.done[q.id] = {p:idx, ok:good};
+  recordAnswer(q, good, idx);
+  recount();
   saveQZ(); beep(good?"ok":"bad");
-  if(QZ.mode === "exam"){ nextQ(); return; }
   renderQuiz();
 }
 function nextQ(){
+  if(!QZ) return;
   QZ.i++; QZ.locked = false; QZ.picked = null;
   if(QZ.i >= QZ.ids.length){ finishQuiz(); return; }
   saveQZ(); renderQuiz();
@@ -3885,7 +3936,16 @@ function tickTimer(){
 function finishQuiz(){
   clearInterval(window._qt); clearInterval(window._qe);
   if(QZ && QZ.t0) addStudyTime(Date.now() - QZ.t0);
-  const total = QZ.ids.length, ok = QZ.ok;
+  /* the score is read from the answer he ends up with on each question, so
+     changing an answer before submitting moves the score instead of adding to it */
+  const total = QZ.ids.length;
+  const ok = QZ.ids.filter(function(id){
+    const d = QZ.done[id], q = BYID[id];
+    return !!(d && q && d.p === q.a);
+  }).length;
+  /* an exam earns its xp at submission, from the answers he ended with:
+     moving an answer can neither farm xp nor lose it */
+  if(QZ.mode === "exam") S.xp = (S.xp||0) + ok*10;
   const pct = Math.round(ok/total*100);
   addXp();
   try{ if(window.GAME) GAME.afterSet(pct); }catch(e){}
