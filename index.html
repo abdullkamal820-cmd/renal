@@ -2544,8 +2544,8 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="4e68e829";</script>
-<script src="data.js?v=4e68e829"></script>
+<script>window.__BUILD="b22aaf28";</script>
+<script src="data.js?v=b22aaf28"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -2718,7 +2718,7 @@ async function sbRestore(){
   }catch(e){ sbSetSession(null); return false; }
 }
 
-const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}, theme:"light"};
+const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, runs:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}, theme:"light"};
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
@@ -3092,12 +3092,14 @@ function interleaveIds(ids){
 function pickReset(sid){ if(PICK.sid !== sid){ PICK = {sid:sid, sel:(pickStore()[sid] || {})}; } }
 function togglePick(tid){ if(PICK.sel[tid]) delete PICK.sel[tid]; else PICK.sel[tid] = 1; pickSave(); renderSubject(); }
 function clearPick(){ PICK.sel = {}; pickSave(); renderSubject(); }
-function quizAll(sid){
+function quizAll(sid, fresh){
   const b = BANK[sid] || [];
   if(!b.length){ toast("أسئلة المادة دي لسه بتتترجم للإنجليزي"); return; }
-  startQuiz(b.map(function(q){ return q.id; }), "كل أسئلة " + SUB(sid).name, "practice");
+  const key = "subj:" + sid;
+  if(!fresh && resumeRun(key)) return;
+  startRun(b.map(function(q){ return q.id; }), "كل أسئلة " + SUB(sid).name, "practice", key);
 }
-function startPick(){
+function startPick(fresh){
   const sel = Object.keys(PICK.sel).filter(function(t){ return qsByTopic(t).length > 0; });
   let ids = [];
   if(sel.length){ sel.forEach(function(t){ ids = ids.concat(qsByTopic(t).map(function(q){ return q.id; })); }); }
@@ -3106,7 +3108,9 @@ function startPick(){
   ids = interleaveIds(ids);
   const title = sel.length === 1 ? TOPICS[sel[0]].t
               : (sel.length ? sel.length + " ملفات" : "كل أسئلة " + SUB(PICK.sid).name);
-  startQuiz(ids, title, "practice");
+  const key = sel.length ? "pick:" + PICK.sid + ":" + sel.slice().sort().join("|") : "subj:" + PICK.sid;
+  if(!fresh && resumeRun(key)) return;
+  startRun(ids, title, "practice", key);
 }
 function renderSubject(){
   const sid = PICK.sid, s = SUB(sid);
@@ -3152,7 +3156,9 @@ function renderSubject(){
     h.push('<div class="pc-bar"><i style="width:'+pct+'%"></i></div>');
     h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+qs.length+'</span>');
     h.push('<span class="pc-read" onclick="event.stopPropagation();openTopic(\''+t.id+'\')">اقرأ</span></div>');
-    h.push('<button class="btn '+(t.id === firstNew ? 'primary ' : 'pc-start-sec ')+'wide pc-start" onclick="event.stopPropagation();quizTopic(\''+t.id+'\')">ابدأ</button>');
+    const _ri = (typeof runInfo === "function") ? runInfo("topic:"+t.id) : null;
+    h.push('<button class="btn '+((_ri || t.id === firstNew) ? 'primary ' : 'pc-start-sec ')+'wide pc-start" onclick="event.stopPropagation();quizTopic(\''+t.id+'\')">'+(_ri ? 'كمّل · سؤال '+(_ri.i+1)+' من '+_ri.n : 'ابدأ')+'</button>');
+    if(_ri) h.push('<button class="btn sm wide" style="margin-top:6px" onclick="event.stopPropagation();quizTopic(\''+t.id+'\', true)">من الأول</button>');
     h.push('</div>');
   });
   h.push('</div>');
@@ -3169,7 +3175,9 @@ function openTopic(tid){
   const qn = qsByTopic(tid).length, cn = cardsByTopic(tid).length;
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+esc(t.en||"")+'</div></div></div>');
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">اختبرني ('+qn+')</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كروت ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">اقرأ الأسئلة</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل المدرّس</button></div>');
+  const _tr = (typeof runInfo === "function") ? runInfo("topic:"+tid) : null;
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">'+(_tr ? 'كمّل ('+(_tr.i+1)+'/'+_tr.n+')' : 'اختبرني ('+qn+')')+'</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كروت ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">اقرأ الأسئلة</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل المدرّس</button>');
+  if(_tr) h.push('<button class="btn sm" onclick="quizTopic(\''+tid+'\', true)">من الأول</button>');
   h.push('<div class="card">');
   if(!(t.blocks||[]).length && !(t.pearls||[]).length){
     h.push('<div class="mut" style="font-size:14.5px;line-height:1.7">الملف ده أسئلة بس: مفيش ملخص مكتوب ليه. اضغط «اختبرني» تبدأ الأسئلة، وكل سؤال معاه شرحه.</div>');
@@ -3206,6 +3214,13 @@ function saveQZ(){
   S.quiz = {ids:QZ.ids.slice(), i:QZ.i, ok:QZ.ok, mode:QZ.mode, title:QZ.title,
             done:QZ.done, picked:(QZ.picked===undefined?null:QZ.picked), locked:!!QZ.locked,
             t0:QZ.t0, limit:QZ.limit||0, backTo:QZ.backTo||null};
+  /* every set he opens keeps its own place: opening a subject again lands on the
+     question he stopped at, not on the first one */
+  if(QZ.key && QZ.mode !== "exam"){
+    if(!S.runs) S.runs = {};
+    S.runs[QZ.key] = {ids:QZ.ids.slice(), i:QZ.i, ok:QZ.ok, mode:QZ.mode, title:QZ.title,
+                      done:QZ.done, t0:QZ.t0, backTo:QZ.backTo||null, at:Date.now()};
+  }
   save();
 }
 function restoreQZ(){
@@ -3223,6 +3238,27 @@ function resumeQZ(){
 }
 function dropQZ(){ S.quiz = null; save(); }
 
+/* ---------- per-set resume: what he stopped at, inside each set ---------- */
+function runInfo(key){
+  const z = (S.runs||{})[key];
+  if(!z || !z.ids || !z.ids.length) return null;
+  if(z.i >= z.ids.length) return null;
+  return {i:z.i||0, n:z.ids.length, title:z.title||"جلسة"};
+}
+function resumeRun(key){
+  const z = (S.runs||{})[key];
+  if(!z || !z.ids || !z.ids.length) return false;
+  const ids = z.ids.filter(function(id){ return !!BYID[id]; });
+  if(!ids.length) return false;
+  const i = Math.max(0, Math.min(z.i||0, ids.length-1));
+  QZ = {ids:ids, i:i, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
+        picked:null, locked:false, t0:z.t0||Date.now(), limit:z.limit||0,
+        done:z.done||{}, seen:{}, backTo:z.backTo||null, key:key};
+  saveQZ(); go("quiz"); return true;
+}
+function clearRun(key){ if(key && S.runs && S.runs[key]){ delete S.runs[key]; save(); } }
+function startRun(ids, title, mode, key){ clearRun(key); startQuiz(ids, title, mode, key); }
+
 function pickN(arr, n){
   const a = arr.slice();
   for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
@@ -3239,9 +3275,14 @@ function startDaily(){
 }
 function quizSubject(sid){
   if(!(BANK[sid]||[]).length){ toast("أسئلة المادة دي لسه بتتترجم للإنجليزي"); return; }
-  startQuiz(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice");
+  startRun(pickN(unseenFirst(BANK[sid]), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice", "subj:"+sid);
 }
-function quizTopic(tid){ const l = qsByTopic(tid); startQuiz(l.map(function(q){return q.id;}), TOPICS[tid].t, "practice"); }
+function quizTopic(tid, fresh){
+  const key = "topic:" + tid;
+  if(!fresh && resumeRun(key)) return;
+  const l = qsByTopic(tid);
+  startRun(l.map(function(q){return q.id;}), TOPICS[tid].t, "practice", key);
+}
 function startElapsed(){
   clearInterval(window._qe);
   window._qe = setInterval(function(){
@@ -3298,9 +3339,9 @@ function renderMistakes(){
 function startExam(){
   startQuiz(pickN(ALLQ, 25).map(function(q){return q.id;}), "امتحان محاكاة", "exam");
 }
-function startQuiz(ids, title, mode){
+function startQuiz(ids, title, mode, key){
   if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
-  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null};
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? ids.length*66*1000 : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null};
   saveQZ();
   go("quiz");
 }
@@ -3442,6 +3483,8 @@ function finishQuiz(){
   if(pct >= 80) setTimeout(function(){ fx("complete"); }, 260);
   if(QZ.mode === "random" && pct > (S.best||0)) S.best = pct;
   S.quiz = null;
+  /* the set is finished, so its place is cleared: next time he opens it he starts at the top */
+  if(QZ && QZ.key){ if(!S.runs) S.runs = {}; delete S.runs[QZ.key]; }
   save();
   const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
   const h = [];
@@ -3687,10 +3730,12 @@ const PAST_ORDER = ['physio', 'patho', 'anat', 'histo', 'micro', 'pharm'];
 function pastScoredOf(subj){ return PAST_SCORED.filter(function(q){ return q.subj === subj; }); }
 function pastParkedOf(subj){ return PAST_PARKED.filter(function(q){ return q.subj === subj; }); }
 
-function startPast(subj){
+function startPast(subj, fresh){
+  const key = "past:" + subj;
+  if(!fresh && resumeRun(key)) return;
   const list = pastScoredOf(subj);
   if(!list.length){ toast('مفيش أسئلة محسومة في المادة دي'); return; }
-  startQuiz(list.map(function(q){ return q.id; }), 'سنين سابقة · ' + SUB(subj).name, 'practice');
+  startRun(list.map(function(q){ return q.id; }), 'سنين سابقة · ' + SUB(subj).name, 'practice', key);
 }
 
 let PASTOPEN = {};
