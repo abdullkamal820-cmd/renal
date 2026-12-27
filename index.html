@@ -2796,8 +2796,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="9cd3a29a";</script>
-<script src="data.js?v=9cd3a29a"></script>
+<script>window.__BUILD="f9cabadb";</script>
+<script src="data.js?v=f9cabadb"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -5421,40 +5421,34 @@ try{ window.PLAN = {card: planCard, steps: planSteps}; }catch(e){}
 
 const PRAC = {run:null, timer:null, zoom:1};
 
-/* a slide whose title is only a page number cannot be an answer: those stay in the
-   gallery until they are named from the handout. Nothing is named from outside it. */
-function pracNamed(t){
-  return !!t && !/^[A-Za-z]+ - p\.\d+$/.test(t);
-}
+/* An item exists only where the source names the thing the figure shows. PRAC_IDS holds
+   those items; every one is a histology slide whose own labels name the structure.
+   Images with no such name stay in the gallery and the pin drills, never in the exam. */
 function pracPool(set){
   const out = [];
-  if(set === "anat" || set === "both"){
-    SLIDES_ANAT.forEach(function(s){ if(pracNamed(s.t)) out.push({key:"anat-"+s.p, t:s.t, img:s.img, set:"anat", p:s.p}); });
-  }
   if(set === "histo" || set === "both"){
-    SLIDES.forEach(function(s){ if(pracNamed(s.t)) out.push({key:"histo-"+s.p, t:s.t, img:s.img, set:"histo", p:s.p}); });
+    PRAC_IDS.forEach(function(it){
+      const sl = SLIDES[it.n - 1];
+      if(!sl) return;
+      out.push({key:"histo-"+it.n, n:it.n, q:it.q, a:it.a, d:it.d, img:sl.img, set:"histo", p:it.n});
+    });
   }
   return out;
 }
-function pracUnnamed(){
-  return SLIDES.concat(SLIDES_ANAT).filter(function(s){ return !pracNamed(s.t); }).length;
+function pracNoItem(){
+  return SLIDES.length + SLIDES_ANAT.length - PRAC_IDS.length;
 }
 
-/* the same image always gets the same four letters: no shuffling of options */
-function pracOptions(item, pool){
-  const others = [];
-  const at = pool.indexOf(item);
-  for(let d = 1; others.length < 3 && d <= pool.length; d++){
-    const cands = [pool[(at + d) % pool.length], pool[(at - d + pool.length) % pool.length]];
-    cands.forEach(function(c){
-      if(!c || others.length >= 3) return;
-      if(c.t === item.t) return;
-      if(others.some(function(o){ return o.t === c.t; })) return;
-      others.push(c);
-    });
+/* the same image always gets the same four letters: the correct one sits at n % 4 */
+function pracOptions(item){
+  const slot = item.n % 4;
+  const opts = [];
+  let di = 0;
+  for(let i = 0; i < 4; i++){
+    if(i === slot) opts.push(item.a);
+    else opts.push(item.d[di++]);
   }
-  const list = others.concat([item]).sort(function(a, b){ return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
-  return {opts: list.map(function(x){ return x.t; }), idx: list.indexOf(item)};
+  return {opts: opts, idx: slot};
 }
 
 function pracSetName(set){
@@ -5485,8 +5479,8 @@ function pracHome(){
     + '<button class="btn sm" onclick="startPrac(\'anat\',10,false)">أناتومي بس</button>'
     + (pracPool("histo").length ? '<button class="btn sm" onclick="startPrac(\'histo\',10,false)">هيستولوجي بس</button>' : '')
     + '</div>'
-    + '<div class="mut2" style="font-size:11.5px;margin-top:8px">'+nQ+' صورة ليها اسم في المصدر، وهي اللي بتتحوّل سؤال. '
-    + (pracUnnamed() ? pracUnnamed()+' صورة في المكتبة لسه من غير اسم في المصدر، فبتتعرض للمراجعة بس ومش بتدخل الامتحان.' : '')
+    + '<div class="mut2" style="font-size:11.5px;margin-top:8px">'+nQ+' سؤال تعرّف من شرائح الهيستولوجي، كل واحد ليه إجابة حقيقية من الملزمة وتلات اختيارات من نفس النوع. '
+    + pracNoItem()+' صورة تانية في المعرض وتمارين الدبابيس بس، لأن المصدر مش مسمّي فيها تركيب معيّن.'
     + '</div></div>');
 
   if(runs.length){
@@ -5537,9 +5531,11 @@ function pracPaint(){
   if(!r) return pracHome();
   if(r.done) return pracResult();
   const it = r.items[r.i];
-  const o = pracOptions(it, pracPool(it.set));
+  const o = pracOptions(it);
   const ans = r.answers[r.i];
-  const prompt = it.set === "histo" ? "إيه العضو أو النسيج اللي في الصورة؟" : "إيه التركيب اللي في الصورة؟";
+  const prompt = it.q === "organ" ? "إيه العضو اللي في الصورة؟"
+    : it.q === "figure" ? "إيه اللي بيوضحه الشكل ده؟"
+    : "إيه التركيب اللي في الصورة؟";
   const h = [];
   h.push('<div class="spread mb"><button class="iconbtn" onclick="quitPrac()">'+ic("close","sm")+'</button>'
     + '<div class="mut2" style="font-size:12px">صورة '+(r.i + 1)+' من '+r.items.length+'</div>'
@@ -5559,8 +5555,8 @@ function pracPaint(){
     const ok = ans.pick === o.idx;
     h.push('<div class="card tight mt" style="border-color:'+(ok ? "var(--teal)" : "#C2410C")+'">'
       + '<div style="font-weight:800;font-size:13.5px">'+(ok ? "صح" : "غلط")+'</div>'
-      + '<div class="mut" style="font-size:12.5px;margin-top:3px">الصح: <bdi dir="ltr">'+esc(it.t)+'</bdi></div>'
-      + '<div class="mut2" style="font-size:11.5px;margin-top:3px">'+(it.set === "histo" ? "شريحة هيستولوجي" : "لوحة أناتومي")+' · صفحة '+it.p+'</div></div>');
+      + '<div class="mut" style="font-size:12.5px;margin-top:3px">الصح: '+esc(it.a)+'</div>'
+      + '<div class="mut2" style="font-size:11.5px;margin-top:3px">شريحة هيستولوجي من الملزمة</div></div>');
     h.push('<button class="btn primary wide mt" onclick="pracNext()">'+(r.i + 1 < r.items.length ? "الصورة اللي بعدها" : "شوف النتيجة")+'</button>');
   }
   box.innerHTML = h.join("");
@@ -5593,7 +5589,7 @@ function pracAnswer(idx){
   const r = PRAC.run;
   if(!r || r.answers[r.i]) return;
   const it = r.items[r.i];
-  const o = pracOptions(it, pracPool(it.set));
+  const o = pracOptions(it);
   r.answers[r.i] = {pick:idx, ok:idx === o.idx};
   pracPaint();
 }
@@ -5635,9 +5631,9 @@ function pracResult(){
   r.items.forEach(function(it, i){
     const a = r.answers[i];
     const ok = a && a.ok;
-    const o = pracOptions(it, pracPool(it.set));
+    const o = pracOptions(it);
     h.push('<div class="card tight" style="margin-bottom:8px"><div class="spread mb"><span class="mut2" style="font-size:11.5px">'+(it.set === "histo" ? "هيستولوجي" : "أناتومي")+' · صفحة '+it.p+'</span><span style="font-weight:800;font-size:12px;color:'+(ok ? "var(--teal)" : "#C2410C")+'">'+(a ? (ok ? "صح" : "غلط") : "متسابة")+'</span></div>'
-      + '<div style="font-weight:700;font-size:13px" class="ltr">'+esc(it.t)+'</div>'
+      + '<div style="font-weight:700;font-size:13px">'+esc(it.a)+'</div>'
       + (a && !ok ? '<div class="mut2" style="font-size:11.5px;margin-top:2px">اخترت: <bdi dir="ltr">'+esc(o.opts[a.pick] || "")+'</bdi></div>' : "")
       + '<img src="'+it.img+'" alt="slide" style="width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--line2);margin-top:6px" onclick="pracZoomImg(\''+it.key+'\')"></div>');
   });
@@ -5657,12 +5653,14 @@ function pracZoomOpen(){
   pracZoomImg(r.items[r.i].key);
 }
 function pracZoomImg(key){
-  const all = pracPool("both");
-  const it = all.filter(function(x){ return x.key === key; })[0];
-  if(!it) return;
+  const it = pracPool("both").filter(function(x){ return x.key === key; })[0];
+  const sl = it ? null : SLIDES.concat(SLIDES_ANAT).filter(function(s){ return (s.s + "-" + s.p) === key; })[0];
+  if(!it && !sl) return;
+  const imgSrc = it ? it.img : sl.img;
+  const cap = it ? it.a : sl.t;
   PRAC.zoom = 1;
-  openModal('<div class="spread mb"><div style="font-weight:700;font-size:13px" class="ltr">'+esc(it.t)+'</div><button class="iconbtn" onclick="closeModal()">'+ic("close","sm")+'</button></div>'
-    + '<div id="pracZoomBox" style="overflow:auto;max-height:70vh;border:1px solid var(--line2);border-radius:4px"><img id="pracZoomImg" src="'+it.img+'" style="width:100%;height:auto;display:block;transition:width .12s"></div>'
+  openModal('<div class="spread mb"><div style="font-weight:700;font-size:13px">'+esc(cap)+'</div><button class="iconbtn" onclick="closeModal()">'+ic("close","sm")+'</button></div>'
+    + '<div id="pracZoomBox" style="overflow:auto;max-height:70vh;border:1px solid var(--line2);border-radius:4px"><img id="pracZoomImg" src="'+imgSrc+'" style="width:100%;height:auto;display:block;transition:width .12s"></div>'
     + '<div class="row mt" style="gap:8px;justify-content:center"><button class="btn sm" onclick="pracZoomBy(-0.5)">−</button><button class="btn sm" onclick="pracZoomBy(0.5)">+</button><button class="btn sm" onclick="pracZoomBy(0)">الحجم الأصلي</button></div>');
 }
 function pracZoomBy(d){
