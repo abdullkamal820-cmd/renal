@@ -495,7 +495,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "kidney → ureter → urinary bladder → urethra."
+  "quote": "Urinary system: organs and pathway Urine pathway: kidney → ureter → urinary bladder → urethra."
  },
  {
   "id": "anat.A-01.b",
@@ -524,7 +524,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "kidney → ureter → urinary bladder → urethra."
+  "quote": "Urinary system: organs and pathway Urine pathway: kidney → ureter → urinary bladder → urethra."
  },
  {
   "id": "anat.A-02.s",
@@ -553,7 +553,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "filteration ➔ regulate Ph and osmolarity"
+  "quote": "Kidneys: form urine ➔ waste product of blood filteration ➔ regulate Ph and osmolarity Ureters: muscular tubes carrying urine from the renal pelvis to the bladder."
  },
  {
   "id": "anat.A-03.s",
@@ -582,7 +582,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Ureters: muscular tubes carrying urine from the renal"
+  "quote": "Kidneys: form urine ➔ waste product of blood filteration ➔ regulate Ph and osmolarity Ureters: muscular tubes carrying urine from the renal pelvis to the bladder."
  },
  {
   "id": "anat.A-04.s",
@@ -640,7 +640,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Urethra: fibromuscular tube transmitting urine from"
+  "quote": "Urethra: fibromuscular tube transmitting urine from the bladder."
  },
  {
   "id": "anat.A-06.s",
@@ -959,7 +959,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Two horizontal lines are drawn posteriorly at the"
+  "quote": "Surface anatomy: Morris parallelogram Two horizontal lines are drawn posteriorly at the levels of the T11 and L3 spines."
  },
  {
   "id": "anat.A-11.b",
@@ -988,7 +988,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Two horizontal lines are drawn posteriorly at the"
+  "quote": "Surface anatomy: Morris parallelogram Two horizontal lines are drawn posteriorly at the levels of the T11 and L3 spines."
  },
  {
   "id": "anat.A-12.s",
@@ -1017,7 +1017,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Two vertical lines are 2.5 cm and 9 cm from the"
+  "quote": "Two vertical lines are 2.5 cm and 9 cm from the midline, respectively."
  },
  {
   "id": "anat.A-12.b",
@@ -1046,7 +1046,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Two vertical lines are 2.5 cm and 9 cm from the"
+  "quote": "Two vertical lines are 2.5 cm and 9 cm from the midline, respectively."
  },
  {
   "id": "anat.A-13.s",
@@ -1075,7 +1075,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "The resulting outline is known as the Morris"
+  "quote": "The resulting outline is known as the Morris parallelogram."
  },
  {
   "id": "anat.A-13.b",
@@ -1104,7 +1104,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "The resulting outline is known as the Morris"
+  "quote": "The resulting outline is known as the Morris parallelogram."
  },
  {
   "id": "anat.A-14.s",
@@ -1133,7 +1133,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "The upper pole is broad and contacts the suprarenal"
+  "quote": "The upper pole is broad and contacts the suprarenal gland."
  },
  {
   "id": "anat.A-14.b",
@@ -1162,7 +1162,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "The upper pole is broad and contacts the suprarenal"
+  "quote": "The upper pole is broad and contacts the suprarenal gland."
  },
  {
   "id": "anat.A-15.s",
@@ -1191,7 +1191,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "The medial border is convex above and below, but"
+  "quote": "The medial border is convex above and below, but concave centrally to form the hilum that opens into dilated area called renal sinus Two surfaces: anterior and posterior."
  },
  {
   "id": "anat.A-16.s",
@@ -1220,7 +1220,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "dilated area called renal sinus"
+  "quote": "The medial border is convex above and below, but concave centrally to form the hilum that opens into dilated area called renal sinus Two surfaces: anterior and posterior."
  },
  {
   "id": "anat.A-16.b",
@@ -1249,7 +1249,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "dilated area called renal sinus"
+  "quote": "The medial border is convex above and below, but concave centrally to form the hilum that opens into dilated area called renal sinus Two surfaces: anterior and posterior."
  },
  {
   "id": "anat.A-17.s",
@@ -1278,7 +1278,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "The hilum transmits (from the front backward) the"
+  "quote": "The hilum transmits (from the front backward) the renal vein, two branches of the renal artery, the ureter, and the third branch of the renal artery (VAUA)."
  },
  {
   "id": "anat.A-17.b",
@@ -1307,7 +1307,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "The hilum transmits (from the front backward) the"
+  "quote": "The hilum transmits (from the front backward) the renal vein, two branches of the renal artery, the ureter, and the third branch of the renal artery (VAUA)."
  },
  {
   "id": "anat.A-18.s",
@@ -1336,7 +1336,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Lymph vessels and sympathetic fibers also pass"
+  "quote": "Lymph vessels and sympathetic fibers also pass through the hilum."
  },
  {
   "id": "anat.A-18.b",
@@ -1365,7 +1365,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Lymph vessels and sympathetic fibers also pass"
+  "quote": "Lymph vessels and sympathetic fibers also pass through the hilum."
  },
  {
   "id": "anat.A-19.s",
@@ -1394,7 +1394,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Renal capsule: tough fibrous capsule directly covering"
+  "quote": "Coverings of the kidney Renal capsule: tough fibrous capsule directly covering the kidney."
  },
  {
   "id": "anat.A-19.b",
@@ -1423,7 +1423,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Renal capsule: tough fibrous capsule directly covering"
+  "quote": "Coverings of the kidney Renal capsule: tough fibrous capsule directly covering the kidney."
  },
  {
   "id": "anat.A-20.s",
@@ -1597,7 +1597,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "The last three layers contribute importantly to"
+  "quote": "The last three layers contribute importantly to maintaining the kidney in position."
  },
  {
   "id": "anat.A-23.b",
@@ -1626,7 +1626,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "The last three layers contribute importantly to"
+  "quote": "The last three layers contribute importantly to maintaining the kidney in position."
  },
  {
   "id": "anat.A-24.s",
@@ -1713,7 +1713,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Cortical tissue called renal columns extends into the"
+  "quote": "Cortical tissue called renal columns extends into the medulla and separates it into triangular renal pyramids."
  },
  {
   "id": "anat.A-25.b",
@@ -1742,7 +1742,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Cortical tissue called renal columns extends into the"
+  "quote": "Cortical tissue called renal columns extends into the medulla and separates it into triangular renal pyramids."
  },
  {
   "id": "anat.A-26.s",
@@ -1887,7 +1887,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Several minor calices unite to form a major calyx; major"
+  "quote": "Several minor calices unite to form a major calyx; major calices drain into the renal pelvis."
  },
  {
   "id": "anat.A-28.b",
@@ -1916,7 +1916,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Several minor calices unite to form a major calyx; major"
+  "quote": "Several minor calices unite to form a major calyx; major calices drain into the renal pelvis."
  },
  {
   "id": "anat.A-29.s",
@@ -1945,7 +1945,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Right colic flexure Left colic flexure"
+  "quote": "Relations of the kidneys: anterior Right kidney Left kidney Suprarenal gland Suprarenal gland Right colic flexure Left colic flexure Liver Spleen Duodenum Stomach - Pancreas - Jejunum 10"
  },
  {
   "id": "anat.A-29.b",
@@ -1974,7 +1974,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Right colic flexure Left colic flexure"
+  "quote": "Relations of the kidneys: anterior Right kidney Left kidney Suprarenal gland Suprarenal gland Right colic flexure Left colic flexure Liver Spleen Duodenum Stomach - Pancreas - Jejunum 10"
  },
  {
   "id": "anat.A-30.s",
@@ -2003,7 +2003,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Right colic flexure Left colic flexure"
+  "quote": "Relations of the kidneys: anterior Right kidney Left kidney Suprarenal gland Suprarenal gland Right colic flexure Left colic flexure Liver Spleen Duodenum Stomach - Pancreas - Jejunum 10"
  },
  {
   "id": "anat.A-31.s",
@@ -2322,7 +2322,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "posterior divisions → segmental arteries → interlobar arteries"
+  "quote": "Arterial sequence in the source: renal artery → anterior and posterior divisions → segmental arteries → interlobar arteries → arcuate arteries → interlobular arteries → afferent arterioles."
  },
  {
   "id": "anat.A-36.b",
@@ -2351,7 +2351,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "posterior divisions → segmental arteries → interlobar arteries"
+  "quote": "Arterial sequence in the source: renal artery → anterior and posterior divisions → segmental arteries → interlobar arteries → arcuate arteries → interlobular arteries → afferent arterioles."
  },
  {
   "id": "anat.A-37.s",
@@ -2438,7 +2438,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Each kidney is divided into five vascular"
+  "quote": "Each kidney is divided into five vascular segments, each with a separate blood supply: Apical Superior Inferior Middle Inferior"
  },
  {
   "id": "anat.A-38.b",
@@ -2467,7 +2467,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Each kidney is divided into five vascular"
+  "quote": "Each kidney is divided into five vascular segments, each with a separate blood supply: Apical Superior Inferior Middle Inferior"
  },
  {
   "id": "anat.A-39.s",
@@ -2496,7 +2496,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "A thick muscular tube carrying urine from the kidney to"
+  "quote": "Ureter: definition, course and dimensions A thick muscular tube carrying urine from the kidney to the urinary bladder."
  },
  {
   "id": "anat.A-39.b",
@@ -2525,7 +2525,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "A thick muscular tube carrying urine from the kidney to"
+  "quote": "Ureter: definition, course and dimensions A thick muscular tube carrying urine from the kidney to the urinary bladder."
  },
  {
   "id": "anat.A-40.s",
@@ -2612,7 +2612,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "posterosuperior angle of the bladder."
+  "quote": "Extends from the renal pelvis (approximately L1) to the posterosuperior angle of the bladder."
  },
  {
   "id": "anat.A-41.b",
@@ -2641,7 +2641,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "posterosuperior angle of the bladder."
+  "quote": "Extends from the renal pelvis (approximately L1) to the posterosuperior angle of the bladder."
  },
  {
   "id": "anat.A-42.s",
@@ -3047,7 +3047,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "The ureter passes anterior to vessels along the lateral"
+  "quote": "Pelvic ureter: important relations The ureter passes anterior to vessels along the lateral pelvic wall."
  },
  {
   "id": "anat.A-52.s",
@@ -3134,7 +3134,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "In females, the uterine artery passes in front of the"
+  "quote": "In females, the uterine artery passes in front of the ureter."
  },
  {
   "id": "anat.A-53.b",
@@ -3163,7 +3163,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "In females, the uterine artery passes in front of the"
+  "quote": "In females, the uterine artery passes in front of the ureter."
  },
  {
   "id": "anat.A-54.s",
@@ -3192,7 +3192,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "1. Ureteropelvic junction: approximately 5 cm from the"
+  "quote": "Ureteropelvic junction: approximately 5 cm from the renal hilum."
  },
  {
   "id": "anat.A-54.b",
@@ -3221,7 +3221,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "1. Ureteropelvic junction: approximately 5 cm from the"
+  "quote": "Ureteropelvic junction: approximately 5 cm from the renal hilum."
  },
  {
   "id": "anat.A-55.s",
@@ -3250,7 +3250,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "2. Pelvic brim: where the ureter crosses the common"
+  "quote": "Pelvic brim: where the ureter crosses the common iliac artery."
  },
  {
   "id": "anat.A-56.s",
@@ -3279,7 +3279,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "3. Ureterovesical junction: where the ureter enters the"
+  "quote": "Ureterovesical junction: where the ureter enters the bladder."
  },
  {
   "id": "anat.A-56.b",
@@ -3308,7 +3308,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "3. Ureterovesical junction: where the ureter enters the"
+  "quote": "Ureterovesical junction: where the ureter enters the bladder."
  },
  {
   "id": "anat.A-57.s",
@@ -3337,7 +3337,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "These are the narrowest points of the ureteric lumen and"
+  "quote": "These are the narrowest points of the ureteric lumen and are potential sites where stones may become impacted."
  },
  {
   "id": "anat.A-57.b",
@@ -3366,7 +3366,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "These are the narrowest points of the ureteric lumen and"
+  "quote": "These are the narrowest points of the ureteric lumen and are potential sites where stones may become impacted."
  },
  {
   "id": "anat.A-58.s",
@@ -3395,7 +3395,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "into the spinal cord at segments T11 and 12 and L1 and 2."
+  "quote": "Renal Colic The renal pelvis and the ureter send their afferent nerves into the spinal cord at segments T11 and 12 and L1 and 2."
  },
  {
   "id": "anat.A-58.b",
@@ -3424,7 +3424,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "into the spinal cord at segments T11 and 12 and L1 and 2."
+  "quote": "Renal Colic The renal pelvis and the ureter send their afferent nerves into the spinal cord at segments T11 and 12 and L1 and 2."
  },
  {
   "id": "anat.A-59.s",
@@ -3453,7 +3453,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Located in the pelvis, above and behind the pubic"
+  "quote": "Located in the pelvis, above and behind the pubic bone."
  },
  {
   "id": "anat.A-60.s",
@@ -3482,7 +3482,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Capacity stated in the source: 120-300 mL; it can"
+  "quote": "Capacity stated in the source: 120-300 mL; it can accommodate approximately 500 Ml ."
  },
  {
   "id": "anat.A-60.b",
@@ -3511,7 +3511,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Capacity stated in the source: 120-300 mL; it can"
+  "quote": "Capacity stated in the source: 120-300 mL; it can accommodate approximately 500 Ml ."
  },
  {
   "id": "anat.A-61.s",
@@ -3627,7 +3627,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "connected to the umbilicus by the median umbilical"
+  "quote": "Urinary bladder: parts Apex: directed anteriorly, behind the pubic symphysis; connected to the umbilicus by the median umbilical ligament."
  },
  {
   "id": "anat.A-63.b",
@@ -3656,7 +3656,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "connected to the umbilicus by the median umbilical"
+  "quote": "Urinary bladder: parts Apex: directed anteriorly, behind the pubic symphysis; connected to the umbilicus by the median umbilical ligament."
  },
  {
   "id": "anat.A-64.s",
@@ -3685,7 +3685,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Fundus (base): directed posteriorly and triangular in"
+  "quote": "Fundus (base): directed posteriorly and triangular in shape."
  },
  {
   "id": "anat.A-64.b",
@@ -3714,7 +3714,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Fundus (base): directed posteriorly and triangular in"
+  "quote": "Fundus (base): directed posteriorly and triangular in shape."
  },
  {
   "id": "anat.A-65.s",
@@ -3743,7 +3743,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "continuous with the urethra."
+  "quote": "Neck: directed downwards; formed by convergence of the fundus and the two inferolateral surfaces; continuous with the urethra."
  },
  {
   "id": "anat.A-65.b",
@@ -3772,7 +3772,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "continuous with the urethra."
+  "quote": "Neck: directed downwards; formed by convergence of the fundus and the two inferolateral surfaces; continuous with the urethra."
  },
  {
   "id": "anat.A-66.s",
@@ -4033,7 +4033,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Present only in males (as described in the source)."
+  "quote": "Bladder sphincters Internal urethral sphincter: Present only in males (as described in the source)."
  },
  {
   "id": "anat.A-72.b",
@@ -4062,7 +4062,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Present only in males (as described in the source)."
+  "quote": "Bladder sphincters Internal urethral sphincter: Present only in males (as described in the source)."
  },
  {
   "id": "anat.A-73.s",
@@ -4091,7 +4091,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Present in both sexes; skeletal muscle under voluntary"
+  "quote": "External urethral sphincter: Present in both sexes; skeletal muscle under voluntary control."
  },
  {
   "id": "anat.A-74.s",
@@ -4120,7 +4120,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Arterial supply: superior and inferior vesical arteries."
+  "quote": "Bladder: blood supply and venous drainage Arterial supply: superior and inferior vesical arteries."
  },
  {
   "id": "anat.A-74.b",
@@ -4149,7 +4149,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Arterial supply: superior and inferior vesical arteries."
+  "quote": "Bladder: blood supply and venous drainage Arterial supply: superior and inferior vesical arteries."
  },
  {
   "id": "anat.A-75.s",
@@ -4236,7 +4236,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Venous drainage: vesical venous plexus → internal iliac"
+  "quote": "Venous drainage: vesical venous plexus → internal iliac veins."
  },
  {
   "id": "anat.A-76.b",
@@ -4265,7 +4265,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Venous drainage: vesical venous plexus → internal iliac"
+  "quote": "Venous drainage: vesical venous plexus → internal iliac veins."
  },
  {
   "id": "anat.A-77.s",
@@ -4816,7 +4816,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "anterior to the vaginal opening."
+  "quote": "The external urethral opening is anterior to the vaginal opening."
  },
  {
   "id": "anat.A-89.s",
@@ -4932,7 +4932,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Three kidney systems develop"
+  "quote": "Three kidney systems develop within the nephrogenic cord over a few weeks."
  },
  {
   "id": "anat.A-92.s",
@@ -5135,7 +5135,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "abdomen (between weeks 6 and 9) as the embryo"
+  "quote": "Ascent, Rotation, and Vascularization Ascent: The metanephros begins low in the pelvis and ascends to its final retroperitoneal position in the lumbar abdomen (between weeks 6 and 9) as the embryo elongates."
  },
  {
   "id": "anat.A-97.s",
@@ -5164,7 +5164,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Rotation: As the kidneys move upward, they rotate 90"
+  "quote": "Rotation: As the kidneys move upward, they rotate 90 degrees medially, shifting the hilum from facing anteriorly (forward) to facing medially (inward)."
  },
  {
   "id": "anat.A-97.b",
@@ -5193,7 +5193,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Rotation: As the kidneys move upward, they rotate 90"
+  "quote": "Rotation: As the kidneys move upward, they rotate 90 degrees medially, shifting the hilum from facing anteriorly (forward) to facing medially (inward)."
  },
  {
   "id": "anat.A-98.s",
@@ -5222,7 +5222,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "receive temporary blood supply from progressively higher"
+  "quote": "Blood Supply: During their upward migration, the kidneys receive temporary blood supply from progressively higher branches of the aorta."
  },
  {
   "id": "anat.A-99.s",
@@ -5570,7 +5570,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Urogenital sinus (anterior)."
+  "quote": "The uro-rectal septum divides the cloaca into: Urogenital sinus (anterior)."
  },
  {
   "id": "anat.A-109.b",
@@ -5599,7 +5599,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "Urogenital sinus (anterior)."
+  "quote": "The uro-rectal septum divides the cloaca into: Urogenital sinus (anterior)."
  },
  {
   "id": "anat.A-110.s",
@@ -5831,7 +5831,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "outgrowths of the mesonephric"
+  "quote": "The ureters develop as outgrowths of the mesonephric ducts."
  },
  {
   "id": "anat.A-116.b",
@@ -5860,7 +5860,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": false,
-  "quote": "outgrowths of the mesonephric"
+  "quote": "The ureters develop as outgrowths of the mesonephric ducts."
  },
  {
   "id": "anat.A-117.s",
@@ -5889,7 +5889,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Protrusion of the urinary bladder through the abdominal wall."
+  "quote": "Congenital anomaly of the bladder Bladder exstrophy: Protrusion of the urinary bladder through the abdominal wall."
  },
  {
   "id": "anat.A-118.s",
