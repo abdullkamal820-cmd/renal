@@ -2747,6 +2747,9 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 .qstem, .expl .ans, .mist-key span, .mist-pick span{
   direction:ltr; text-align:left; unicode-bidi:isolate;
 }
+
+/* every Latin run inside an Arabic line stays one block, in its own order */
+bdi{ unicode-bidi:isolate; }
 </style>
 </head>
 <body>
@@ -2788,8 +2791,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="909d673d";</script>
-<script src="data.js?v=909d673d"></script>
+<script>window.__BUILD="57624271";</script>
+<script src="data.js?v=57624271"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3043,7 +3046,8 @@ function qsByTopic(tid){ return ALLQ.filter(function(q){ return q.t === tid; });
 function cardsByTopic(tid){ return CARDS.filter(function(c){ return c.t === tid; }); }
 function subjStats(sid){
   const st = S.stats[sid] || {seen:0, correct:0};
-  const total = (BANK[sid]||[]).length;
+  /* the sweep set is its own thing: it never inflates a subject's total */
+  const total = (BANK[sid]||[]).filter(function(q){ return !q.sweep; }).length;
   return {seen:st.seen, correct:st.correct, total:total, pct: total? Math.round(st.seen/total*100):0, acc: st.seen? Math.round(st.correct/st.seen*100):0};
 }
 function mastery(){
@@ -4745,18 +4749,20 @@ try{ const qp=new URLSearchParams(location.search).get('theme'); if(qp && THEMES
 /* ---------- reading hygiene: keep Latin runs intact, enforce the size floor ---------- */
 (function(){
   var AR = /[\u0600-\u06FF]/;
-  var LAT = /[A-Za-z0-9][A-Za-z0-9%.,:+\/\-]*/;
+  /* a whole Latin run is one block, not one word at a time: wrapping single words
+     let the browser reorder them inside an Arabic line */
+  var LAT = /([A-Za-z0-9][A-Za-z0-9%.,:+\/\-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9%.,:+\/\-]*)*)/;
   var SKIP = {SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SVG:1,PATH:1,CODE:1,PRE:1,BDI:1};
   var busy = false;
   function wrapText(tn){
     var t = tn.nodeValue;
     if(!t || !AR.test(t) || !LAT.test(t)) return;
-    var parts = t.split(/([A-Za-z0-9][A-Za-z0-9%.,:+\/\-]*)/);
+    var parts = t.split(LAT);
     if(parts.length < 2) return;
     var frag = document.createDocumentFragment(), changed = false;
     for(var i=0;i<parts.length;i++){
       var p = parts[i]; if(!p) continue;
-      if(i % 2 === 1){ var b = document.createElement('bdi'); b.textContent = p; frag.appendChild(b); changed = true; }
+      if(i % 2 === 1){ var b = document.createElement('bdi'); b.setAttribute('dir','ltr'); b.textContent = p; frag.appendChild(b); changed = true; }
       else frag.appendChild(document.createTextNode(p));
     }
     if(changed) tn.parentNode.replaceChild(frag, tn);
