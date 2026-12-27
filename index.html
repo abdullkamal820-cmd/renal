@@ -2609,6 +2609,117 @@ html#mp.neo-b[data-theme="fire"] .xpchip{
 @media (prefers-reduced-motion: reduce){
   .xpfloat,.excbar{ animation-duration:.01s !important; }
 }
+
+/* ============================================================
+   14. the moment layer: xp that moves, a level-up that lands.
+   Overlays only. Same palette, same type, no new screen furniture:
+   everything here is drawn on top of the app, never inside a screen.
+   ============================================================ */
+.xpchip{
+  display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+  font-size:11.5px; font-weight:800; letter-spacing:.02em;
+  padding:3px 9px; border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,196,90,.24),rgba(255,150,40,.12));
+  color:#8A5A12; border:1px solid rgba(255,170,60,.38);
+  transition:transform .18s ease, box-shadow .18s ease;
+  font-variant-numeric:tabular-nums;
+}
+html[data-theme] .xpchip{ color:#FFC46A; }
+.xpchip.bump{ transform:scale(1.12); box-shadow:0 0 0 3px rgba(255,190,80,.20), 0 0 18px rgba(255,150,40,.28); }
+.xpbar i{ transition:width .42s cubic-bezier(.2,.9,.2,1); }
+.xpbar.hot i{ box-shadow:0 0 12px rgba(255,170,60,.55); }
+
+/* ---------- level up: full screen, one beat, never in the way ---------- */
+.lvwrap{
+  position:fixed; inset:0; z-index:90; pointer-events:none;
+  display:grid; place-items:center; overflow:hidden;
+  background:radial-gradient(64% 42% at 50% 40%, rgba(255,150,40,.34), rgba(60,24,4,.72) 46%, rgba(0,0,0,.86) 78%);
+  animation:lvfade .26s ease forwards;
+}
+.lvwrap.out{ animation:lvout .30s ease forwards; }
+.lvbox{ position:relative; text-align:center; padding:26px 30px 24px; transform:translateY(-2%);
+  border-radius:60px;
+  background:radial-gradient(58% 46% at 50% 44%, rgba(26,10,2,.88), rgba(16,7,2,.52) 58%, rgba(10,4,1,.10) 84%, rgba(0,0,0,0) 100%);
+}
+.lvk{ font-size:11.5px; font-weight:800; letter-spacing:.34em; text-transform:uppercase;
+  color:#FFE7BE; animation:lvup .5s .06s ease both; }
+.lvk:after{ content:""; display:block; width:44px; height:1px; margin:8px auto 0;
+  background:linear-gradient(90deg,transparent,#FFB648,transparent); }
+.lvnum{
+  font-family:var(--serif); font-weight:800; line-height:.9;
+  font-size:128px; letter-spacing:-.02em;
+  background:linear-gradient(180deg,#FFFDF6 6%,#FFE0A8 34%,#FFA733 68%,#FF6A0F);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 10px 34px rgba(255,110,20,.55)) drop-shadow(0 2px 2px rgba(0,0,0,.65));
+  animation:lvpop .62s cubic-bezier(.16,1.5,.4,1) both;
+}
+.lvt{ font-family:var(--serif); font-size:21px; font-weight:700; color:#FFF8EC; margin-top:6px;
+  animation:lvup .5s .16s ease both; }
+.lvs{ font-size:12.5px; color:#FFE0B4; opacity:.88; margin-top:7px; letter-spacing:.02em;
+  animation:lvup .5s .22s ease both; }
+.lvring{
+  position:absolute; left:50%; top:50%; width:200px; height:200px; margin:-100px 0 0 -100px;
+  border-radius:50%; border:2px solid rgba(255,180,80,.55);
+  animation:lvring .95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.lvring.two{ animation-delay:.14s; border-color:rgba(255,220,150,.35); }
+.lvflame{ position:absolute; left:50%; top:52%; width:330px; height:330px; margin:-165px 0 0 -165px;
+  color:#FF7A18; opacity:.10; z-index:-1; animation:lvflame .9s ease-in-out infinite alternate; }
+.lvspark{
+  position:absolute; left:50%; top:50%; width:5px; height:5px; border-radius:50%;
+  background:#FFC46A; box-shadow:0 0 10px rgba(255,180,80,.9); opacity:0;
+  animation:lvspark 1.05s ease-out forwards;
+}
+@keyframes lvfade{ from{ opacity:0 } to{ opacity:1 } }
+@keyframes lvout{ to{ opacity:0 } }
+@keyframes lvpop{
+  0%{ transform:scale(.55); opacity:0 }
+  55%{ transform:scale(1.12); opacity:1 }
+  100%{ transform:scale(1); opacity:1 }
+}
+@keyframes lvup{ from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:translateY(0) } }
+@keyframes lvring{
+  0%{ transform:scale(.35); opacity:.9 }
+  100%{ transform:scale(2.1); opacity:0 }
+}
+@keyframes lvflame{ from{ transform:scale(.94); opacity:.08 } to{ transform:scale(1.08); opacity:.15 } }
+@keyframes lvspark{
+  0%{ opacity:0; transform:translate(0,0) scale(.6) }
+  20%{ opacity:1 }
+  100%{ opacity:0; transform:translate(var(--dx,0),var(--dy,-120px)) scale(1) }
+}
+
+/* ---------- badge and quest: a card that lands, not a toast ---------- */
+.mcard{
+  position:fixed; left:50%; top:10%; transform:translate(-50%,-14px) scale(.94);
+  z-index:88; pointer-events:none; min-width:220px; max-width:86vw;
+  display:flex; align-items:center; gap:10px;
+  padding:11px 14px; border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,180,70,.97),rgba(240,110,30,.97));
+  color:#FFF8EE; box-shadow:0 16px 40px rgba(230,100,20,.34), inset 0 1px 0 rgba(255,240,214,.6);
+  animation:mcin .34s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+.mcard.out{ animation:mcout .34s ease forwards; }
+.mcard .mi{ font-size:22px; line-height:1; filter:drop-shadow(0 2px 6px rgba(120,50,0,.35)); }
+.mcard .mt{ font-size:13.5px; font-weight:800; letter-spacing:.01em; }
+.mcard .ms{ font-size:11.5px; opacity:.92; margin-top:1px; font-variant-numeric:tabular-nums; }
+@keyframes mcin{ 0%{ opacity:0; transform:translate(-50%,-16px) scale(.9) } 100%{ opacity:1; transform:translate(-50%,0) scale(1) } }
+@keyframes mcout{ to{ opacity:0; transform:translate(-50%,-14px) scale(.96) } }
+
+/* ---------- the streak, with weight ---------- */
+.excbar.big{
+  padding:16px 26px; border-radius:20px;
+  box-shadow:0 22px 60px rgba(255,90,20,.45), 0 0 0 1px rgba(255,210,160,.35) inset;
+}
+.excbar.big b{ font-size:27px; letter-spacing:.01em; text-shadow:0 3px 16px rgba(120,40,0,.4); }
+.excbar.big span{ font-size:13px; margin-top:4px; }
+.excbar.big em{ display:block; font-style:normal; font-size:34px; font-weight:900; line-height:1;
+  margin-bottom:2px; text-shadow:0 4px 18px rgba(120,40,0,.45); }
+
+@media (prefers-reduced-motion: reduce){
+  .lvwrap,.lvwrap.out,.lvnum,.lvk,.lvt,.lvs,.lvring,.lvflame,.lvspark,.mcard,.mcard.out{ animation-duration:.01s !important; }
+  .xpbar i{ transition:none; }
+}
 </style>
 </head>
 <body>
@@ -2650,8 +2761,8 @@ html#mp.neo-b[data-theme="fire"] .xpchip{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="8e407d3e";</script>
-<script src="data.js?v=8e407d3e"></script>
+<script>window.__BUILD="a470347f";</script>
+<script src="data.js?v=a470347f"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3371,7 +3482,10 @@ const GAME = (function(){
     if(!S.ach) S.ach = {};
     S.ach[id] = Date.now();
     const b = BADGES.filter(function(x){ return x.id === id; })[0];
-    if(b && typeof toast === "function") toast("شارة جديدة: " + b.t);
+    if(b){
+      if(window.MOMENT) MOMENT.pop("badge", "شارة جديدة", b.t);
+      else if(typeof toast === "function") toast("شارة جديدة: " + b.t);
+    }
     if(typeof fx === "function") fx("unlock");
     save();
   }
@@ -3394,7 +3508,8 @@ const GAME = (function(){
       if(!d.done[q.id] && q.of(d) >= q.need){
         d.done[q.id] = 1;
         S.xp = (S.xp||0) + q.xp;
-        if(typeof toast === "function") toast("مهمة خلصت: " + q.t + " · +" + q.xp + " XP");
+        if(window.MOMENT) MOMENT.pop("quest", "مهمة خلصت · +" + q.xp + " XP", q.t);
+        else if(typeof toast === "function") toast("مهمة خلصت: " + q.t + " · +" + q.xp + " XP");
         if(typeof fx === "function") fx("unlock");
       }
     });
@@ -3642,7 +3757,10 @@ function renderQuiz(){
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
-  if(window.GAME){ var _L=GAME.level(); h.push('<div class="xprow">'+GAME.pill()+'<div class="grow">'+GAME.bar(Math.round(_L.into/_L.need*100))+'</div></div>'); }
+  if(window.GAME){ var _L=GAME.level();
+    h.push('<div class="xprow"><span class="xpchip" id="xpChip" dir="ltr">Lv '+_L.n+' · '+(S.xp||0)+' XP</span>'
+      +'<div class="grow"><div class="bar xpbar"><i id="xpFill" style="width:'+Math.round(_L.into/_L.need*100)+'%"></i></div></div></div>');
+    try{ if(window.MOMENT){ setTimeout(function(){ MOMENT.xpTo(S.xp||0); }, 30); } }catch(e){} }
   if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   if(S.seenQ && S.seenQ[q.id]) h.push('<div class="qprior">'+priorPill(q)+'</div>');
@@ -3685,6 +3803,7 @@ function xpPop(gain){
   fx('xp');
 }
 function celebrateStreak(n){
+  if(window.MOMENT){ try{ MOMENT.streak(n); return; }catch(e){} }
   try{
     const el = document.createElement('div');
     el.className = 'excbar';
@@ -3717,6 +3836,7 @@ function answer(idx){
     if(QZ.streak % 5 === 0) celebrateStreak(QZ.streak);
   } else { QZ.streak = 0; }
   try{ if(window.GAME) GAME.afterAnswer(good, QZ.streak||0); }catch(e){}
+  try{ if(window.MOMENT) MOMENT.watch(); }catch(e){}
   /* past-year items keep their own section, so they do not move the subject counters */
   if(!q.past){
     if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
@@ -3761,6 +3881,7 @@ function finishQuiz(){
   const pct = Math.round(ok/total*100);
   addXp();
   try{ if(window.GAME) GAME.afterSet(pct); }catch(e){}
+  try{ if(window.MOMENT) MOMENT.watch(); }catch(e){}
   S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode});
   S.history = S.history.slice(0, 30);
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
@@ -4318,6 +4439,14 @@ const FX = (function(){
     complete(){ tone(392, 0.18, "sine", 0.06); tone(587, 0.26, "sine", 0.06, 0.14); haptic(16); },
     page(){ tone(880, 0.04, "sine", 0.04); haptic(5); },
     xp(){ tone(880, 0.06, "sine", 0.05); tone(1320, 0.09, "sine", 0.045, 0.05); },
+    level(){ tone(196, 0.5, "sine", 0.10); tone(392, 0.42, "triangle", 0.07, 0.02);
+      tone(523, 0.20, "triangle", 0.07, 0.14); tone(659, 0.20, "triangle", 0.07, 0.24);
+      tone(784, 0.22, "triangle", 0.08, 0.34); tone(1046, 0.40, "sine", 0.09, 0.44);
+      tone(1568, 0.30, "sine", 0.04, 0.50); haptic([0,30,50,80]); },
+    badge(){ tone(880, 0.10, "triangle", 0.07); tone(1320, 0.16, "triangle", 0.07, 0.08);
+      tone(1760, 0.24, "sine", 0.05, 0.16); haptic([12,30,16]); },
+    quest(){ tone(587, 0.12, "triangle", 0.07); tone(880, 0.12, "triangle", 0.07, 0.10);
+      tone(1174, 0.26, "sine", 0.06, 0.20); haptic([12,26,14]); },
     excellent(){ tone(523, 0.10, "triangle", 0.07); tone(659, 0.10, "triangle", 0.07, 0.09); tone(784, 0.10, "triangle", 0.07, 0.18); tone(1046, 0.22, "triangle", 0.08, 0.27); haptic([10,30,14]); }
   };
   function play(name){ try{ const v = voices[name]; if(v && on()) v(); }catch(e){} }
@@ -4438,6 +4567,159 @@ try{ const qp=new URLSearchParams(location.search).get('theme'); if(qp && THEMES
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* ===================== the moment layer =====================
+   The big beats: a level-up that fills the screen for one beat,
+   xp that counts up while he answers, and badges and quests that
+   land as a card instead of a toast.
+
+   Two rules, both from him:
+   - it has to feel earned: the number rises, the ring goes out,
+     the sound is a chord, not a beep;
+   - it never blocks: every overlay here is pointer-events:none,
+     it closes itself in about a beat, and a tap closes it early
+     without swallowing the tap. Fast beats impressive.
+   ========================================================== */
+const MOMENT = (function(){
+  let shownXp = null;          /* what the chip is showing right now */
+  let timer = null, el = null;
+
+  function reduce(){
+    try{ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    catch(e){ return false; }
+  }
+  function xpv(){ return (typeof S !== "undefined" && S.xp) ? S.xp : 0; }
+  function lvn(){ return typeof GAME !== "undefined" ? GAME.level().n : 1; }
+  function title(){ try{ return GAME.level().title || ""; }catch(e){ return ""; } }
+  function persist(){ try{ if(typeof save === "function") save(); }catch(e){} }
+
+  /* ---------- the chip: counts up, bumps, and lights the bar ---------- */
+  function xpTo(v){
+    const chip = document.getElementById("xpChip") || document.querySelector(".xpchip");
+    const fill = document.getElementById("xpFill");
+    const from = (shownXp === null) ? v : shownXp;
+    shownXp = v;
+    if(chip){
+      const set = function(val){
+        const n = lvn();
+        chip.textContent = "Lv " + n + " · " + val + " XP";
+      };
+      if(reduce() || from === v){ set(v); }
+      else {
+        const t0 = performance.now(), span = Math.max(1, v - from);
+        (function step(now){
+          const k = Math.min(1, (now - t0) / 420);
+          set(Math.round(from + span * (1 - Math.pow(1 - k, 3))));
+          if(k < 1) requestAnimationFrame(step);
+          else { set(v); chip.classList.add("bump"); setTimeout(function(){ chip.classList.remove("bump"); }, 380); }
+        })(t0);
+      }
+    }
+    if(fill){
+      try{
+        const L = GAME.level();
+        fill.style.width = Math.round(L.into / L.need * 100) + "%";
+        const bar = fill.parentNode;
+        if(bar){ bar.classList.add("hot"); setTimeout(function(){ bar.classList.remove("hot"); }, 900); }
+      }catch(e){}
+    }
+  }
+
+  /* ---------- level up ---------- */
+  function sparks(n){
+    const out = [];
+    for(let i=0;i<(reduce()?0:n);i++){
+      const a = (Math.PI * 2 * i / n) + Math.random() * .4;
+      const r = 70 + Math.random() * 90;
+      const dx = Math.round(Math.cos(a) * r), dy = Math.round(Math.sin(a) * r - 40);
+      out.push('<span class="lvspark" style="--dx:' + dx + 'px;--dy:' + dy + 'px;animation-delay:' + (Math.random()*.28).toFixed(2) + 's"></span>');
+    }
+    return out.join("");
+  }
+  function close(){
+    if(!el) return;
+    const node = el; el = null;
+    try{ node.classList.add("out"); }catch(e){}
+    setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 340);
+  }
+  function levelUp(n, ttl){
+    close();
+    const node = document.createElement("div");
+    node.className = "lvwrap";
+    node.innerHTML = '<div class="lvbox">'
+      + '<span class="lvflame">' + (typeof ic === "function" ? ic("flame") : "🔥") + '</span>'
+      + '<span class="lvring"></span><span class="lvring two"></span>'
+      + sparks(14)
+      + '<div class="lvk">level up</div>'
+      + '<div class="lvnum">' + n + '</div>'
+      + '<div class="lvt">المستوى ' + n + ' · ' + (ttl || title()) + '</div>'
+      + '<div class="lvs">كمّل · XP بيتحسب على كل إجابة صح</div>'
+      + '</div>';
+    document.body.appendChild(node);
+    el = node;
+    fx("level");
+    try{ if(navigator.vibrate && FX && FX.on && FX.on()) navigator.vibrate([0,26,40,60]); }catch(e){}
+    clearTimeout(timer);
+    timer = setTimeout(close, reduce() ? 700 : 1500);
+  }
+
+  /* ---------- badge and quest: a card, not a toast ---------- */
+  let ctimers = [];
+  function pop(kind, ttl, sub){
+    try{
+      const node = document.createElement("div");
+      node.className = "mcard";
+      node.innerHTML = '<span class="mi">' + (kind === "badge" ? "★" : "◆") + '</span>'
+        + '<span><span class="mt">' + ttl + '</span><span class="ms">' + (sub || "") + '</span></span>';
+      document.body.appendChild(node);
+      fx(kind === "badge" ? "badge" : "quest");
+      const t1 = setTimeout(function(){ node.classList.add("out"); }, 1350);
+      const t2 = setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 1720);
+      ctimers.push(t1, t2);
+      if(ctimers.length > 12) ctimers = ctimers.slice(-6);
+    }catch(e){}
+  }
+
+  /* ---------- the streak ---------- */
+  function streak(n){
+    try{
+      const node = document.createElement("div");
+      node.className = "excbar big";
+      node.innerHTML = '<em>' + n + '</em><b>Excellent</b><span>' + n + ' صح على التوالي</span>';
+      document.body.appendChild(node);
+      fx("excellent");
+      setTimeout(function(){ node.classList.add("out"); }, 1150);
+      setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 1700);
+    }catch(e){}
+  }
+
+  /* ---------- the one call the quiz makes after every answer ---------- */
+  function watch(){
+    const v = xpv();
+    xpTo(v);
+    let seen = (typeof S !== "undefined") ? S.lvSeen : null;
+    const n = lvn();
+    if(seen === null || seen === undefined){
+      S.lvSeen = n;                 /* first run: no moment for a level he already had */
+      shownXp = v;
+      persist();
+      return;
+    }
+    if(n > seen){
+      S.lvSeen = n;
+      persist();
+      levelUp(n);
+    }
+  }
+
+  /* a tap anywhere closes the overlay early, and the tap still lands */
+  document.addEventListener("pointerdown", function(){
+    if(el) close();
+  }, {passive:true, capture:true});
+
+  return {watch:watch, levelUp:levelUp, pop:pop, streak:streak, xpTo:xpTo};
+})();
+try{ window.MOMENT = MOMENT; }catch(e){}
 
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
