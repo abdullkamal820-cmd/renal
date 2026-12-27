@@ -2544,8 +2544,8 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="a583ec9d";</script>
-<script src="data.js?v=a583ec9d"></script>
+<script>window.__BUILD="4e68e829";</script>
+<script src="data.js?v=4e68e829"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -2763,8 +2763,9 @@ const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NO
 const MICRO_LATE_PAGES = [114, 115, 115, 115, 116, 116, 117, 118, 119, 112, 114, 115, 116];
 const MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","micro11"].indexOf(q.t) >= 0; }).map(function(q, i){
   q.t = "microLate";
-  q.page = MICRO_LATE_PAGES[i];
-  q.src = "Microbiology, p. " + q.page;
+  /* the page travels in the data now; the fallback only fills an item that arrives without one */
+  if(!q.page) q.page = MICRO_LATE_PAGES[i];
+  if(!q.src) q.src = "Microbiology, p. " + q.page;
   return q;
 });
 const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
