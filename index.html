@@ -3537,8 +3537,8 @@ html#mp[data-theme="glassdark"] body .app::before{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="08038578";</script>
-<script src="data.js?v=08038578"></script>
+<script>window.__BUILD="2b92f0ba";</script>
+<script src="data.js?v=2b92f0ba"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -5050,7 +5050,9 @@ function openWrittenItem(i){
   h.push('<div class="qstem" style="margin-top:0">'+esc(w.q)+'</div>');
   h.push('<div class="field"><label>Your answer</label><textarea id="wAns" rows="4" style="width:100%;padding:12px;border:1px solid var(--line2);border-radius:2px;background:var(--paper2);font-family:inherit;font-size:14.5px" placeholder="Write what you remember, then check."></textarea></div>');
   h.push('<button class="btn primary wide" id="wShow" onclick="revealWritten('+i+')">اعرض الإجابة النموذجية</button>');
-  h.push('<div id="wModel" hidden class="mt"><div class="card tight" style="background:#EAF3F0;border-color:#B9D3CB"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px">Model answer</div><div style="font-size:14px">'+esc(w.a)+'</div></div>');
+  h.push('<div id="wModel" hidden class="mt"><div class="card tight" style="background:#EAF3F0;border-color:#B9D3CB"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px">Model answer</div><div style="font-size:14px">'+esc(w.a)+'</div>'
+    +(w.src?'<div class="expl-page" style="margin-top:8px">'+esc(w.src)+'</div>':'')
+    +quoteHtml(w.quote?{quote:w.quote}:w)+'</div>');
   h.push('<div class="row mt" style="gap:6px"><button class="btn sm grow" onclick="gradeWritten('+i+',2)">عرفتها</button><button class="btn sm grow" onclick="gradeWritten('+i+',1)">جزئي</button><button class="btn sm grow" onclick="gradeWritten('+i+',0)">غلط</button></div></div>');
   openModal(h.join(""));
 }
