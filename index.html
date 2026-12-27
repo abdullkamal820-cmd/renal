@@ -2788,8 +2788,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="22913a34";</script>
-<script src="data.js?v=22913a34"></script>
+<script>window.__BUILD="b5f5dd0c";</script>
+<script src="data.js?v=b5f5dd0c"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3233,6 +3233,7 @@ function renderHome(){
   h.push('<div class="savedline"><span class="dot"></span>'+savedAgo()+'</div>');
 
   if(window.GAME) h.push(GAME.card());
+  if(window.PLAN) h.push(PLAN.card());
   h.push('<div class="sechead"><h3>كمّل من حيث وقفت</h3></div>');
   if(lastTopic) h.push(qact("clock","كمّل من حيث وقفت","آخر حاجة فتحتها: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
   if(S.lastQ) h.push(qact("bolt","رجوع لآخر سؤال","سؤال في "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" · كمّل من مكانك", "resumeQuestion()"));
@@ -5302,6 +5303,43 @@ function renderCards(){
   h.push('<div class="fchint">اضغط على الكارت يقلب · اسحب شمال لللي بعده · اسحب يمين تعيده</div>');
   box.innerHTML = h.join("");
 }
+
+/* ===================== the plan for today =====================
+   One card that answers "what should I study next?" from what the app
+   actually recorded: cards that are due, the weakest topic, questions
+   never attempted, open mistakes, then a short mixed set.
+   ============================================================== */
+function planSteps(){
+  const b = (typeof cardBuckets === "function") ? cardBuckets() : {due:0};
+  const unseen = ALLQ.filter(function(q){ return !q.sweep && !S.seenQ[q.id]; }).length;
+  const wrong = Object.keys(S.wrong || {}).length;
+  const acc = (typeof anTopics === "function") ? anTopics().filter(function(t){ return t.uniq >= 2; }) : [];
+  const weak = acc.length ? acc.slice().sort(function(x,y){ return x.acc - y.acc; })[0] : null;
+  const steps = [
+    {n:1, t:"راجع الكروت المستحقة", c:b.due ? b.due+" كارد" : "مفيش مستحق", on:!!b.due, go:"startBucket('due')"},
+    {n:2, t:"راجع أضعف موضوع", c: weak ? (weak.name+" · "+weak.acc+"%") : "لسه مفيش بيانات", on:!!weak, go: weak ? "quizTopic('"+weak.t+"')" : ""},
+    {n:3, t:"حل أسئلة ما اتحلتش", c: unseen ? unseen+" سؤال" : "خلصت البنك", on:!!unseen, go:"startMode('coverage')"},
+    {n:4, t:"راجع أخطاءك", c: wrong ? wrong+" سؤال" : "مفيش أخطاء", on:!!wrong, go:"openMistakes()"},
+    {n:5, t:"اختبار قصير مختلط", c:"٢٠ سؤال · شرح فوري", on:true, go:"startMode('mixed')"}
+  ];
+  return steps;
+}
+function planCard(){
+  const steps = planSteps();
+  const open = steps.filter(function(s){ return s.on; }).length;
+  const h = [];
+  h.push('<div class="card"><div class="spread mb"><div><div style="font-weight:800">خطة النهاردة</div><div class="mut2" style="font-size:12px">'+open+' خطوة من '+steps.length+' مستنية</div></div></div>');
+  steps.forEach(function(s){
+    h.push('<div class="row" style="justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line)">'
+      + '<div class="row" style="gap:8px;align-items:center"><span class="tag'+(s.on?' amb':'')+'" style="min-width:22px;justify-content:center">'+s.n+'</span>'
+      + '<span class="'+(s.on?'':'mut2')+'" style="font-size:13px;font-weight:700">'+esc(s.t)+'</span></div>'
+      + (s.on ? '<button class="btn sm" onclick="'+s.go+'">ابدأ</button>' : '<span class="mut2" style="font-size:11.5px">'+esc(s.c)+'</span>')
+      + '</div>');
+  });
+  h.push('</div>');
+  return h.join("");
+}
+try{ window.PLAN = {card: planCard, steps: planSteps}; }catch(e){}
 
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
