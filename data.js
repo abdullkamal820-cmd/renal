@@ -462,119 +462,5533 @@ const CARD_ANAT = [
 ];
 
 /* ============================================================
-   ANATOMY · English bank rebuild (in progress)
-   Concepts come from the block headings of his own anatomy file;
-   every item is answerable from that file alone. English only.
-   Items are added here and swapped into the app when the subject
-   is complete, so the live app never shows a half-translated bank.
+   ANATOMY - rebuilt from his own lecture (Dr. Ahmed Esmat, 45 slides).
+   Every item carries the deck's printed slide number and the deck's own
+   sentence, pulled out of the PDF text, never retyped. Bank and sweep are
+   separate sets: the sweep proves coverage, one item per concept, deck order.
    ============================================================ */
-
-/* Concept inventory: what the revision sweep will be built from. */
-const ANAT_CONCEPTS = [
-  {id:"anat.position",   t:"anat1", n:"Retroperitoneal position, T12–L3"},
-  {id:"anat.size",       t:"anat1", n:"Dimensions and weight"},
-  {id:"anat.morris",     t:"anat1", n:"Morris' parallelogram and its lines"},
-  {id:"anat.rightlower", t:"anat1", n:"Why the right kidney sits lower"},
-  {id:"anat.poles",      t:"anat2", n:"Poles, surfaces and borders"},
-  {id:"anat.hilumorder", t:"anat2", n:"Hilar contents, anterior to posterior"},
-  {id:"anat.hilumsinus", t:"anat2", n:"Hilum versus sinus"},
-  {id:"anat.hilarother", t:"anat2", n:"Non-vascular structures at the hilum"},
-  {id:"anat.coverings",  t:"anat3", n:"The four coverings in order"},
-  {id:"anat.perirenal",  t:"anat3", n:"Perirenal versus pararenal fat"},
-  {id:"anat.fascia",     t:"anat3", n:"Renal fascia and fixation"},
-  {id:"anat.columns",    t:"anat4", n:"Cortex, medulla and renal columns"},
-  {id:"anat.drainage",   t:"anat4", n:"Papilla to ureter: the drainage order"},
-  {id:"anat.pelvicalyx", t:"anat4", n:"Pelvi-caliceal disease as a category"},
-  {id:"anat.relationsA", t:"anat5", n:"Anterior relations"},
-  {id:"anat.relationsP", t:"anat5", n:"Posterior relations"},
-  {id:"anat.whyrel",     t:"anat5", n:"Why the relations are asked"},
-  {id:"anat.artery",     t:"anat6", n:"Renal artery and its branches"},
-  {id:"anat.vein",       t:"anat6", n:"Renal vein, left versus right"},
-  {id:"anat.segments",   t:"anat6", n:"Renal segments and their vessels"},
-  {id:"anat.uretercourse",t:"anat7", n:"Ureter: course and numbers"},
-  {id:"anat.ureternarrow",t:"anat7", n:"The three constrictions"},
-  {id:"anat.ureterrel",  t:"anat7", n:"Ureteric relations and blood supply"},
-  {id:"anat.bladderdesc",t:"anat8", n:"Bladder: shape, parts, capacity"},
-  {id:"anat.bladderrel", t:"anat8", n:"Bladder relations"},
-  {id:"anat.bladdersupply",t:"anat8", n:"Bladder supply and innervation"},
-  {id:"anat.sphincters", t:"anat9", n:"Sphincters of micturition"},
-  {id:"anat.nerves",     t:"anat9", n:"The three sets of nerves"},
-  {id:"anat.micturitionbase",t:"anat9", n:"What the micturition question asks"},
-  {id:"anat.urethramale",t:"anat10", n:"Male urethra: the three parts"},
-  {id:"anat.urethratraps",t:"anat10", n:"The two urethral traps"},
-  {id:"anat.urethrafemale",t:"anat10", n:"Female urethra"},
-  {id:"anat.embryo3",    t:"anat11", n:"The three kidneys in order"},
-  {id:"anat.ascent",     t:"anat11", n:"Ascent of the kidney"},
-  {id:"anat.embryodefects",t:"anat11", n:"Congenital renal defects"},
-  {id:"anat.cloaca",     t:"anat12", n:"Dividing the cloaca"},
-  {id:"anat.allantois",  t:"anat12", n:"Allantois and urachus"},
-  {id:"anat.lowerdefects",t:"anat12", n:"Congenital lower tract defects"}
-];
-
-/* Items: English stem, English options, English explanation, per-distractor note. */
 const EN_ANAT = [
-  {"id":"anat.position.1","t":"anat1","c":"anat.position","src":"Anatomy file, Kidney: position & size","page":null,"q":"The kidney lies retroperitoneal on the posterior abdominal wall at which level?","o":["T12–L3","T10–T12","L3–L5","T8–T10"],"a":0,"e":"The kidney spans T12 to L3; the right one sits slightly lower because the liver occupies the space above it.","why":["Correct: T12 to L3, with the right kidney lower.","T10–T12 is the lower thorax, above the upper pole.","L3–L5 lies below the kidney.","T8–T10 is too high by a full segment."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"vertebral level","sweep":false},
-  {"id":"anat.size.1","t":"anat1","c":"anat.size","src":"Anatomy file, Kidney: position & size","page":null,"q":"In the lecture, the normal thickness of the kidney is:","o":["1 cm","3 cm","6 cm","9 cm"],"a":1,"e":"The kidney measures 11 × 6 × 3 cm (length × width × thickness), so the thickness is 3 cm.","why":["Too thin; 1 cm is closer to the capsule.","Correct: 3 cm of thickness.","6 cm is the width, not the thickness.","9 cm is not a renal dimension; it appears only in the Morris measurement."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"dimension swap","sweep":false},
-  {"id":"anat.morris.1","t":"anat1","c":"anat.morris","src":"Anatomy file, Morris' parallelogram","page":null,"q":"How far apart are the two vertical lines of Morris' parallelogram?","o":["2.5 cm","4.5 cm","6.5 cm","9 cm","11 cm"],"a":2,"e":"The lines are drawn 9 cm and 2.5 cm from the same midline, so the distance between them is 6.5 cm.","why":["2.5 cm is the distance of one line from the midline.","4.5 cm is not used anywhere in the construction.","Correct: 9 minus 2.5 equals 6.5 cm.","9 cm is the other line's distance from the midline.","11 cm is the length of the kidney."],"diff":"medium","shape":"calculation","cog":"apply","fam":"measurement confusion","sweep":false},
-  {"id":"anat.rightlower.1","t":"anat1","c":"anat.rightlower","src":"Anatomy file, Kidney: position & size","page":null,"q":"Which structure explains why the right kidney lies lower than the left?","o":["The spleen","The length of the right renal vein","The pancreas","The liver"],"a":3,"e":"The liver occupies the space above the right kidney and pushes it down; the spleen sits above the left kidney without lowering it.","why":["The spleen is on the left and does not lower that kidney.","A short right renal vein is a surgical point, not the cause of the level.","The pancreas lies across the front, not above either kidney.","Correct: the liver is the mass above the right kidney."],"diff":"easy","shape":"direct recall","cog":"understand","fam":"laterality","sweep":false},
-  {"id":"anat.hilumorder.1","t":"anat2","c":"anat.hilumorder","src":"Anatomy file, Poles, surfaces & hilum","page":null,"q":"Order the contents of the renal hilum from anterior to posterior:","o":["Vein, artery, pelvis","Artery, vein, pelvis","Pelvis, artery, vein","Artery, pelvis, vein"],"a":0,"e":"From front to back the order is vein, artery, pelvis (V–A–P); the pelvis is the most posterior structure.","why":["Correct: V–A–P.","Artery first is the common reversal of the order.","The pelvis is posterior, not anterior.","This puts the pelvis in the middle, which is wrong."],"diff":"medium","shape":"ordering","cog":"remember","fam":"order reversal","sweep":false},
-  {"id":"anat.poles.1","t":"anat2","c":"anat.poles","src":"Anatomy file, Poles, surfaces & hilum","page":null,"q":"Which pole of the kidney is broad and capped by the suprarenal gland?","o":["The lower pole","The upper pole","The lateral border","The medial border"],"a":1,"e":"The upper pole is broad and is capped by the suprarenal gland; the lower pole is pointed.","why":["The lower pole is pointed and free.","Correct: broad upper pole, capped by the gland.","The lateral border is convex, not a pole.","The medial border is concave and carries the hilum."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"pole confusion","sweep":false},
-  {"id":"anat.hilumsinus.1","t":"anat2","c":"anat.hilumsinus","src":"Anatomy file, Poles, surfaces & hilum","page":null,"q":"What is the difference between the renal hilum and the renal sinus?","o":["The hilum is inside; the sinus is on the surface","They are two names for the same thing","The hilum is a surface opening; the sinus is a cavity inside","The hilum exists only on the left kidney"],"a":2,"e":"The hilum is the slit on the medial surface; the sinus is the space inside the kidney that holds the pelvis, calyces and fat.","why":["This is the reverse of the truth.","They are different structures, not synonyms.","Correct: opening versus cavity.","The hilum is present on both sides."],"diff":"medium","shape":"contrast","cog":"understand","fam":"term confusion","sweep":false},
-  {"id":"anat.hilarother.1","t":"anat2","c":"anat.hilarother","src":"Anatomy file, Poles, surfaces & hilum","page":null,"q":"Apart from blood vessels, which structures pass through the renal hilum?","o":["The thoracic duct","The phrenic nerve","The superior mesenteric artery","Lymphatics and sympathetic fibres"],"a":3,"e":"Lymphatic vessels and sympathetic nerve fibres cross the hilum with the vessels.","why":["The thoracic duct is in the thorax and lower neck.","The phrenic nerve supplies the diaphragm.","The superior mesenteric artery arises from the aorta well below.","Correct: lymphatics and sympathetic fibres."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"unrelated structure","sweep":false},
-  {"id":"anat.coverings.1","t":"anat3","c":"anat.coverings","src":"Anatomy file, The four coverings","page":null,"q":"Order the coverings of the kidney from innermost to outermost:","o":["Capsule, perirenal fat, renal fascia, pararenal fat","Renal fascia, capsule, perirenal fat, pararenal fat","Perirenal fat, capsule, renal fascia, pararenal fat","Capsule, renal fascia, perirenal fat, pararenal fat"],"a":0,"e":"From the kidney outwards: fibrous capsule, perirenal fat, renal fascia (Gerota), then pararenal fat.","why":["Correct: capsule, perirenal, fascia, pararenal.","The fascia is the third layer, not the first.","Fat never lies directly on the kidney.","Perirenal fat sits inside the fascia, so it comes before it."],"diff":"medium","shape":"ordering","cog":"remember","fam":"layer order","sweep":false},
-  {"id":"anat.perirenal.1","t":"anat3","c":"anat.perirenal","src":"Anatomy file, The four coverings","page":null,"q":"The fat lying between the renal capsule and the renal fascia is called:","o":["Pararenal fat","Perirenal fat","Sinus fat","Pelvic fat"],"a":1,"e":"Perirenal fat lies between the capsule and Gerota's fascia; pararenal fat lies outside the fascia.","why":["Pararenal fat is outside the fascia.","Correct: perirenal fat is inside the fascia.","Sinus fat is inside the kidney, around the pelvis.","Pelvic fat is in the pelvis, not around the kidney."],"diff":"medium","shape":"definition","cog":"understand","fam":"perirenal versus pararenal","sweep":false},
-  {"id":"anat.fascia.1","t":"anat3","c":"anat.fascia","src":"Anatomy file, The four coverings","page":null,"q":"Which layer, together with the fat, holds the kidney in position?","o":["The peritoneum","The diaphragm","The renal fascia (Gerota)","The capsule alone"],"a":2,"e":"Gerota's fascia encloses the kidney and the perirenal fat and is the layer credited with fixing the kidney in place.","why":["The peritoneum covers the front only and does not fix the kidney.","The diaphragm lies above and does not enclose the kidney.","Correct: the renal fascia.","The capsule alone is too thin to fix the organ."],"diff":"easy","shape":"direct recall","cog":"understand","fam":"structure role","sweep":false},
-  {"id":"anat.columns.1","t":"anat4","c":"anat.columns","src":"Anatomy file, Inside the kidney","page":null,"q":"Extensions of cortex that pass between the pyramids are called:","o":["Medullary rays","Papillae","Calyces","Renal columns"],"a":3,"e":"Renal columns (columns of Bertin) are cortical tissue between the pyramids.","why":["Medullary rays are striations within the cortex itself.","A papilla is the apex of a pyramid.","A calyx is part of the collecting system.","Correct: renal columns."],"diff":"easy","shape":"definition","cog":"remember","fam":"structural terms","sweep":false},
-  {"id":"anat.drainage.1","t":"anat4","c":"anat.drainage","src":"Anatomy file, Inside the kidney","page":null,"q":"What is the correct order of urine drainage from the papilla?","o":["Papilla, minor calyx, major calyx, pelvis","Pelvis, papilla, minor calyx, major calyx","Major calyx, papilla, pelvis, minor calyx","Papilla, pelvis, minor calyx, major calyx"],"a":0,"e":"Urine leaves a papilla into a minor calyx, the minor calyces join into a major calyx, and the major calyces form the pelvis.","why":["Correct order.","The pelvis is the last collecting structure, not the first.","A papilla drains before any calyx.","The pelvis comes after the calyces, not before them."],"diff":"easy","shape":"ordering","cog":"remember","fam":"sequence","sweep":false},
-  {"id":"anat.pelvicalyx.1","t":"anat4","c":"anat.pelvicalyx","src":"Anatomy file, Inside the kidney","page":null,"q":"Disease of the renal pelvis and calyces is classified as:","o":["Glomerular disease","A separate pelvi-caliceal category","Tubular disease","Tumours only"],"a":1,"e":"Pelvi-caliceal disease is its own category in the pathology classification, separate from glomerular and tubular disease.","why":["Glomerular disease affects the corpuscles.","Correct: a separate category.","Tubular disease affects the tubules, not the collecting system.","The category covers more than tumours."],"diff":"medium","shape":"classification","cog":"understand","fam":"category confusion","sweep":false},
-  {"id":"anat.relationsA.1","t":"anat5","c":"anat.relationsA","src":"Anatomy file, Anterior & posterior relations","page":null,"q":"Which structures lie anterior to the right kidney?","o":["The spleen and the stomach","The pancreas and the jejunum","The liver and the second part of the duodenum","The descending colon and the spleen"],"a":2,"e":"On the right the anterior relations are the liver, the second part of the duodenum and the ascending colon.","why":["Both are left-sided relations.","Both are left-sided relations.","Correct: liver and second part of the duodenum.","Both are left-sided relations."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"laterality","sweep":false},
-  {"id":"anat.relationsP.1","t":"anat5","c":"anat.relationsP","src":"Anatomy file, Anterior & posterior relations","page":null,"q":"Which rib is related to the left kidney only?","o":["The twelfth rib","The tenth rib","The ninth rib","The eleventh rib"],"a":3,"e":"The twelfth rib is related to both kidneys; the eleventh rib is related to the left kidney only.","why":["The twelfth rib is shared by both kidneys.","The tenth rib does not reach the kidney.","The ninth rib is well above the kidney.","Correct: the eleventh rib, left side only."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"rib confusion","sweep":false},
-  {"id":"anat.whyrel.1","t":"anat5","c":"anat.whyrel","src":"Anatomy file, Anterior & posterior relations","page":null,"q":"Pancreatitis can be mistaken for renal pain because the pancreas lies:","o":["Anterior to the left kidney","Posterior to the left kidney","Lateral to the left kidney","Inferior to the left kidney"],"a":0,"e":"The pancreas is an anterior relation of the left kidney, so inflammation there produces pain that points to the renal area.","why":["Correct: anterior relation of the left kidney.","The posterior relations are muscle and rib.","The kidney has no lateral organ relation of this kind.","The pancreas crosses the front of the kidney, not below it."],"diff":"medium","shape":"clinical vignette","cog":"apply","fam":"anatomical basis","sweep":false},
-  {"id":"anat.artery.1","t":"anat6","c":"anat.artery","src":"Anatomy file, Renal vessels & segments","page":null,"q":"At which level does the renal artery arise?","o":["L1, above the superior mesenteric artery","L2, below the superior mesenteric artery","L3, at the aortic bifurcation","L4, below the inferior mesenteric artery"],"a":1,"e":"The renal artery arises at L2, below the origin of the superior mesenteric artery.","why":["L1 is above the renal artery's origin.","Correct: L2, below the SMA.","L3 is lower than the origin.","L4 is well below the renal arteries."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"vertebral level","sweep":false},
-  {"id":"anat.artery.2","t":"anat6","c":"anat.artery","src":"Anatomy file, Renal vessels & segments","page":null,"q":"Order the arterial path from the renal artery to the afferent arteriole:","o":["Arcuate, interlobar, afferent, interlobular","Interlobular, interlobar, arcuate, afferent","Interlobar, arcuate, interlobular, afferent","Interlobar, interlobular, arcuate, afferent"],"a":2,"e":"The sequence is renal artery, interlobar, arcuate, interlobular, then the afferent arteriole.","why":["Arcuate comes after interlobar.","Interlobular is the last branch, not the first.","Correct sequence.","Arcuate precedes interlobular."],"diff":"medium","shape":"ordering","cog":"remember","fam":"sequence","sweep":false},
-  {"id":"anat.vein.1","t":"anat6","c":"anat.vein","src":"Anatomy file, Renal vessels & segments","page":null,"q":"Which renal vein is longer and receives the suprarenal and gonadal veins?","o":["The right","Both equally","Neither; they drain separately","The left"],"a":3,"e":"The left renal vein is longer and receives the left suprarenal and left gonadal veins; the right is short.","why":["The right renal vein is short and receives neither.","The two are not equal.","Both drain to the inferior vena cava directly.","Correct: the left."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"laterality","sweep":false},
-  {"id":"anat.segments.1","t":"anat6","c":"anat.segments","src":"Anatomy file, Renal vessels & segments","page":null,"q":"How many vascular segments has the kidney, and what follows from their supply?","o":["Five segments with little anastomosis, so occlusion infarcts one segment","Three segments with rich anastomosis","Two segments with a shared pedicle","Five segments with free anastomosis between them"],"a":0,"e":"There are five segments (apical, upper, middle, lower, posterior), each fed by its own branch with little anastomosis, which is why occlusion infarcts a segment and why partial nephrectomy is possible.","why":["Correct: five segments, poor anastomosis.","There are five segments, not three.","There are five, and each has its own branch.","Free anastomosis would protect against segmental infarct, which is not the case."],"diff":"hard","shape":"concept","cog":"apply","fam":"segment count","sweep":false},
-  {"id":"anat.uretercourse.1","t":"anat7","c":"anat.uretercourse","src":"Anatomy file, Ureter","page":null,"q":"What is the length and the width of the ureter?","o":["15–20 cm long, about 6 mm wide","25–30 cm long, about 3 mm wide","35–40 cm long, about 3 mm wide","25–30 cm long, about 10 mm wide"],"a":1,"e":"The ureter is 25–30 cm long and about 3 mm wide, and it ends at the trigone of the bladder.","why":["Too short and too wide.","Correct: 25–30 cm and 3 mm.","Too long for the ureter.","The length is right but 10 mm is far too wide."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"measurement confusion","sweep":false},
-  {"id":"anat.ureternarrow.1","t":"anat7","c":"anat.ureternarrow","src":"Anatomy file, Ureter","page":null,"q":"Where are the three constrictions of the ureter, from above downwards?","o":["At the hilum, mid-ureter and bladder dome","At the pelvi-ureteric junction, the aortic bifurcation and the urethra","At the pelvi-ureteric junction, the pelvic brim and the vesico-ureteric junction","At the renal pelvis, the obturator foramen and the trigone"],"a":2,"e":"The three narrow points are the pelvi-ureteric junction (about 5 cm from the hilum), the pelvic brim at the common iliac artery, and the vesico-ureteric junction.","why":["These are not the described constrictions.","The aortic bifurcation is not the landmark; the common iliac artery is.","Correct: UPJ, pelvic brim, VUJ.","The trigone is the end point, but the other two are wrong."],"diff":"medium","shape":"ordering","cog":"remember","fam":"landmark confusion","sweep":false},
-  {"id":"anat.ureterrel.1","t":"anat7","c":"anat.ureterrel","src":"Anatomy file, Ureter","page":null,"q":"In the female pelvis, which artery passes below the ureter?","o":["The obturator artery","The superior gluteal artery","The internal iliac vein","The uterine artery"],"a":3,"e":"The uterine artery crosses below the ureter in the female pelvis, the relationship the lecture singles out.","why":["The obturator artery is on the lateral pelvic wall.","The superior gluteal artery passes above the pelvic floor.","A vein is not the vessel asked about here.","Correct: the uterine artery runs below the ureter."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"vessel relation","sweep":false},
-  {"id":"anat.bladderdesc.1","t":"anat8","c":"anat.bladderdesc","src":"Anatomy file, Urinary bladder","page":null,"q":"What is the normal capacity of the urinary bladder?","o":["120–300 mL, with a maximum near 500 mL","50–100 mL, with a maximum near 200 mL","500–700 mL, with a maximum near 900 mL","800–1000 mL, with no maximum"],"a":0,"e":"The usual range is 120–300 mL, and the bladder can hold up to about 500 mL.","why":["Correct: 120–300 mL, maximum about 500 mL.","Too small for an adult bladder.","Too large; that is beyond the stated range.","Far beyond the stated capacity."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"capacity range","sweep":false},
-  {"id":"anat.bladderdesc.2","t":"anat8","c":"anat.bladderdesc","src":"Anatomy file, Urinary bladder","page":null,"q":"The apex of the bladder is connected to the umbilicus by which structure?","o":["Two medial umbilical ligaments, remnants of arteries","The median umbilical ligament, the remnant of the urachus","The round ligament of the uterus","The lateral umbilical ligament"],"a":1,"e":"The apex continues to the umbilicus as the median umbilical ligament, the remnant of the urachus; the two medial ligaments are arterial remnants.","why":["The medial ligaments are paired and arterial, not the midline urachus remnant.","Correct: median umbilical ligament from the urachus.","That ligament belongs to the uterus, not the bladder apex.","There is no lateral umbilical ligament from the bladder apex."],"diff":"medium","shape":"definition","cog":"understand","fam":"ligament confusion","sweep":false},
-  {"id":"anat.bladderrel.1","t":"anat8","c":"anat.bladderrel","src":"Anatomy file, Urinary bladder","page":null,"q":"Which structures lie on the posterior base of the bladder in the male?","o":["The rectum and the anal canal","The prostate and the membranous urethra","The ductus deferens and the seminal vesicles","The pubic symphysis and the prostate"],"a":2,"e":"In the male the base carries the ductus deferens and the seminal vesicles, with the rectum behind them.","why":["The rectum lies behind the base, not on it.","The prostate lies below, around the neck.","Correct: deferens and seminal vesicles.","The symphysis lies in front, above the prostate."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"relation confusion","sweep":false},
-  {"id":"anat.nerves.1","t":"anat9","c":"anat.nerves","src":"Anatomy file, Micturition","page":null,"q":"Which nerve relaxes the bladder muscle and so promotes storage?","o":["The pelvic nerve, parasympathetic, S2–S4","The pudendal nerve, somatic, S2–S4","The obturator nerve, L2–L4","The hypogastric nerve, sympathetic, T12–L2"],"a":3,"e":"The hypogastric sympathetic supply relaxes the detrusor, which allows filling; the pelvic parasympathetic contracts it.","why":["The pelvic nerve contracts the bladder.","The pudendal nerve controls the external sphincter.","The obturator nerve supplies the thigh adductors.","Correct: hypogastric, sympathetic, T12–L2."],"diff":"medium","shape":"direct recall","cog":"understand","fam":"autonomic confusion","sweep":false},
-  {"id":"anat.nerves.2","t":"anat9","c":"anat.nerves","src":"Anatomy file, Micturition","page":null,"q":"Contraction of the bladder muscle during micturition is driven by:","o":["The pelvic nerve, parasympathetic, S2–S4","The hypogastric nerve, sympathetic, T12–L2","The pudendal nerve, somatic, S2–S4","The lumbar splanchnic nerves"],"a":0,"e":"The pelvic parasympathetic outflow from S2–S4 contracts the detrusor and drives voiding.","why":["Correct: pelvic nerve, S2–S4.","The hypogastric supply relaxes the muscle instead.","The pudendal nerve acts on the sphincter, not the muscle.","Lumbar splanchnics are sympathetic and do not contract the bladder."],"diff":"easy","shape":"direct recall","cog":"understand","fam":"autonomic confusion","sweep":false},
-  {"id":"anat.sphincters.1","t":"anat9","c":"anat.sphincters","src":"Anatomy file, Micturition","page":null,"q":"Voluntary control of the external urethral sphincter is carried by:","o":["The pelvic nerve","The pudendal nerve, S2–S4","The hypogastric nerve","The obturator nerve"],"a":1,"e":"The external sphincter is striated muscle under voluntary control through the pudendal nerve (S2–S4).","why":["The pelvic nerve is autonomic and acts on the detrusor.","Correct: pudendal nerve, S2–S4.","The hypogastric nerve is sympathetic.","The obturator nerve supplies the thigh."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"somatic versus autonomic","sweep":false},
-  {"id":"anat.urethramale.1","t":"anat10","c":"anat.urethramale","src":"Anatomy file, Urethra","page":null,"q":"Which part of the male urethra is the widest and about 3 cm long?","o":["The spongy part","The prostatic part","The membranous part","The navicular fossa"],"a":1,"e":"The prostatic urethra is about 3 cm and is the widest part; the membranous part is the shortest and narrowest, the spongy part the longest.","why":["The spongy part is the longest, about 15–16 cm.","Correct: the prostatic part, about 3 cm and widest.","The membranous part is the shortest and narrowest.","The navicular fossa is only the dilated end of the spongy part."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"part confusion","sweep":false},
-  {"id":"anat.urethratraps.1","t":"anat10","c":"anat.urethratraps","src":"Anatomy file, Urethra","page":null,"q":"Where do the bulbourethral (Cowper) glands lie, and where do they open?","o":["They lie and open in the prostatic part","They lie in the spongy part but open at the membranous part","They lie in the prostatic part but open at the navicular fossa","They lie at the membranous part but open into the spongy part"],"a":3,"e":"Cowper's glands sit at the membranous part, but their ducts open into the spongy part: position is not the same as the opening.","why":["Their position is membranous, not prostatic.","This is the reverse of the trap.","Both position and opening are wrong here.","Correct: they sit at the membranous part and open into the spongy part."],"diff":"hard","shape":"contrast","cog":"understand","fam":"position versus opening","sweep":false},
-  {"id":"anat.urethrafemale.1","t":"anat10","c":"anat.urethrafemale","src":"Anatomy file, Urethra","page":null,"q":"What is the length of the female urethra and where does it open?","o":["About 4 cm, in the vestibule in front of the vaginal opening","About 2 cm, behind the vaginal opening","About 8 cm, at the clitoris","About 4 cm, behind the vaginal opening"],"a":0,"e":"The female urethra is about 4 cm long and opens in the vestibule, in front of the vaginal opening.","why":["Correct: about 4 cm, in front of the vagina.","Too short for the stated length.","Far too long for the female urethra.","The length is right but the position is behind, not in front."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"position confusion","sweep":false},
-  {"id":"anat.embryo3.1","t":"anat11","c":"anat.embryo3","src":"Anatomy file, Renal embryology","page":null,"q":"Which structure gives rise to the collecting system of the permanent kidney?","o":["The metanephric blastema","The ureteric bud","The mesonephric duct","The nephrogenic cord"],"a":1,"e":"The ureteric bud forms the collecting system; the metanephric blastema forms the excretory part.","why":["The blastema gives the excretory component.","Correct: the ureteric bud.","The mesonephric duct gives male genital duct structures.","The nephrogenic cord is the source of the three kidneys, not the collecting system alone."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"bud versus blastema","sweep":false},
-  {"id":"anat.ascent.1","t":"anat11","c":"anat.ascent","src":"Anatomy file, Renal embryology","page":null,"q":"During ascent the kidney rotates about 90 degrees. What does that change?","o":["The hilum turns from medial to lateral","The upper pole moves laterally","The hilum turns from anterior to medial","The hilum turns to face posteriorly"],"a":2,"e":"The kidney ascends between weeks 6 and 9 and rotates so the hilum, initially anterior, faces medially.","why":["The opposite of the described rotation.","The rotation is of the hilum, not a shift of the upper pole.","Correct: anterior to medial.","The hilum ends medially, not posteriorly."],"diff":"medium","shape":"direct recall","cog":"understand","fam":"rotation direction","sweep":false},
-  {"id":"anat.embryodefects.1","t":"anat11","c":"anat.embryodefects","src":"Anatomy file, Renal embryology","page":null,"q":"A horseshoe kidney is caused by:","o":["Failure of the ureteric bud to form","Fusion of the upper poles","Absence of the metanephric blastema","Fusion of the lower poles with failure to ascend past the inferior mesenteric artery"],"a":3,"e":"The lower poles fuse and the kidney cannot ascend past the inferior mesenteric artery, so it stays low.","why":["The bud forms normally; the defect is fusion and ascent.","The fusion is of the lower poles.","Absent blastema causes agenesis, not a horseshoe kidney.","Correct: lower pole fusion and failed ascent."],"diff":"medium","shape":"direct recall","cog":"understand","fam":"cause confusion","sweep":false},
-  {"id":"anat.cloaca.1","t":"anat12","c":"anat.cloaca","src":"Anatomy file, Lower tract embryology","page":null,"q":"The urorectal septum divides the cloaca into:","o":["The urogenital sinus in front and the anorectal canal behind","The anorectal canal in front and the urogenital sinus behind","Two urogenital sinuses","The bladder above and the urethra below"],"a":0,"e":"The urorectal septum separates the urogenital sinus anteriorly from the anorectal canal posteriorly.","why":["Correct: urogenital sinus in front, anorectal canal behind.","This reverses the two.","There is one urogenital sinus.","The septum divides the cloaca into urinary and rectal parts, not bladder and urethra."],"diff":"easy","shape":"direct recall","cog":"remember","fam":"order reversal","sweep":false},
-  {"id":"anat.allantois.1","t":"anat12","c":"anat.allantois","src":"Anatomy file, Lower tract embryology","page":null,"q":"The median umbilical ligament is the remnant of which structure?","o":["The umbilical arteries","The urachus, the remnant of the allantois","The vitelline duct","The urogenital sinus"],"a":1,"e":"The allantois regresses to the urachus, which becomes the median umbilical ligament; the medial ligaments are arterial remnants.","why":["The umbilical arteries give the medial umbilical ligaments.","Correct: urachus from the allantois.","The vitelline duct gives the ileal diverticulum.","The urogenital sinus forms bladder and urethra, not this ligament."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"ligament confusion","sweep":false},
-  {"id":"anat.lowerdefects.1","t":"anat12","c":"anat.lowerdefects","src":"Anatomy file, Lower tract embryology","page":null,"q":"In hypospadias, where does the external urethral opening lie?","o":["On the dorsal aspect","At the normal site on the glans","On the ventral aspect","Inside the bladder"],"a":2,"e":"Hypospadias places the opening on the ventral (inferior) side; epispadias places it dorsally.","why":["Dorsal placement is epispadias.","The opening is displaced, not normal.","Correct: the ventral aspect.","The opening is on the penile shaft or glans, not in the bladder."],"diff":"easy","shape":"definition","cog":"remember","fam":"hypo versus epi","sweep":false},
-  {"id":"anat.bladdersupply.1","t":"anat8","c":"anat.bladdersupply","src":"Anatomy file, Urinary bladder","page":null,"q":"Which arteries supply the bladder?","o":["Branches of the external iliac artery","Direct branches of the abdominal aorta","The femoral and deep circumflex arteries","The superior and inferior vesical arteries from the internal iliac"],"a":3,"e":"The main supply is the superior and inferior vesical arteries from the internal iliac, with the obturator and inferior gluteal contributing; in the female the vaginal artery adds supply.","why":["The external iliac supplies the lower limb and abdominal wall.","The aorta gives the renal arteries, not the vesical supply.","These supply the thigh and hip.","Correct: vesical arteries from the internal iliac."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"arterial origin","sweep":false},
-  {"id":"anat.micturitionbase.1","t":"anat9","c":"anat.micturitionbase","src":"Anatomy file, Micturition","page":null,"q":"In a micturition question, what should you decide first?","o":["Whether the setting is storage or voiding, then choose sympathetic or parasympathetic","Whether the patient is male or female","Which sphincter is mentioned, then choose somatic","The vertebral level of the cord segment"],"a":0,"e":"The lecture's rule: first decide storage or voiding, then pick sympathetic for storage and parasympathetic for voiding; any question about voluntary control is pudendal.","why":["Correct: storage versus voiding comes first.","Sex changes the anatomy, not the autonomic logic.","Sphincter questions are a subset, not the first step.","The level follows from the nerve chosen."],"diff":"medium","shape":"approach","cog":"apply","fam":"exam strategy","sweep":false},
-  {"id":"anat.vein.2","t":"anat6","c":"anat.vein","src":"Anatomy file, Renal vessels & segments","page":null,"q":"How does pelvic venous blood drain, in contrast with the renal veins?","o":["Directly to the inferior vena cava","Through the vesical plexus to the internal iliac veins","Through the renal veins","Through the portal vein"],"a":1,"e":"Pelvic blood drains through the vesical plexus into the internal iliac veins, a different route from the renal veins to the inferior vena cava.","why":["Only the renal veins go straight to the cava here.","Correct: vesical plexus to internal iliac veins.","The renal veins receive renal blood, not pelvic blood.","The portal vein drains the gut."],"diff":"medium","shape":"contrast","cog":"understand","fam":"drainage route","sweep":false},
-  {"id":"anat.artery.3","t":"anat6","c":"anat.artery","src":"Anatomy file, Renal vessels & segments","page":null,"q":"Where does the posterior branch of the renal artery run?","o":["In front of the renal vein","Between the two crura of the diaphragm","Behind the ureter and the renal pelvis","Inside the renal capsule"],"a":2,"e":"The posterior branch passes behind the ureter and the pelvis, the detail the lecture singles out for exams.","why":["It runs posteriorly, not in front of the vein.","It is not a diaphragmatic branch.","Correct: behind the ureter and pelvis.","It is an arterial branch inside the sinus, not the capsule."],"diff":"hard","shape":"direct recall","cog":"remember","fam":"branch relation","sweep":false},
-  {"id":"anat.coverings.2","t":"anat3","c":"anat.coverings","src":"Anatomy file, The four coverings","page":null,"q":"Where does pararenal fat lie?","o":["Between the capsule and the renal fascia","Inside the renal sinus","Between the two layers of Gerota's fascia","Outside the renal fascia, more abundant posteriorly"],"a":3,"e":"Pararenal fat lies outside Gerota's fascia and is more abundant posteriorly; perirenal fat is the fat inside the fascia.","why":["That is perirenal fat.","Sinus fat is inside the kidney.","Gerota's fascia is a single layer, not two with fat between.","Correct: outside the fascia, more posterior."],"diff":"medium","shape":"definition","cog":"understand","fam":"perirenal versus pararenal","sweep":false},
-  {"id":"anat.bladderrel.2","t":"anat8","c":"anat.bladderrel","src":"Anatomy file, Urinary bladder","page":null,"q":"Which structures lie on the base of the bladder in the female?","o":["The supra-vaginal part of the cervix and the recto-uterine pouch","The ductus deferens and seminal vesicles","The rectum only","The pubic symphysis"],"a":0,"e":"In the female the base is related to the supra-vaginal part of the cervix and the recto-uterine pouch.","why":["Correct: cervix and recto-uterine pouch.","Those are male relations.","The rectum is behind, not on the base.","The symphysis lies anteriorly, above the urethra."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"sex-specific relations","sweep":false},
-  {"id":"anat.uretercourse.2","t":"anat7","c":"anat.uretercourse","src":"Anatomy file, Ureter","page":null,"q":"The abdominal ureter lies on which muscle, and what crosses it anteriorly?","o":["Quadratus lumborum, crossed by the subcostal nerve","Psoas major, crossed by the gonadal vessels","Transversus abdominis, crossed by the iliohypogastric nerve","Iliacus, crossed by the femoral nerve"],"a":1,"e":"The abdominal ureter runs on psoas major and is crossed anteriorly by the gonadal (testicular or ovarian) vessels.","why":["The ureter is not on quadratus lumborum.","Correct: psoas major, gonadal vessels.","That muscle is lateral and unrelated here.","The iliacus is in the iliac fossa, below this course."],"diff":"medium","shape":"direct recall","cog":"remember","fam":"posterior wall relations","sweep":false},
-  {"id":"anat.ureterrel.2","t":"anat7","c":"anat.ureterrel","src":"Anatomy file, Ureter","page":null,"q":"What is the arterial supply of the ureter along its length?","o":["Upper from the gonadal, middle from the renal, lower from the inferior epigastric","Entirely from the aorta","Upper from the renal artery, middle from the gonadal, lower from the superior vesical","Upper from the superior vesical, lower from the renal"],"a":2,"e":"The ureter is supplied segmentally: upper third from the renal artery, middle from the gonadal artery, lower from the superior vesical.","why":["The order is reversed.","The aorta does not supply the ureter directly along its length.","Correct: renal, gonadal, superior vesical.","The upper ureter is not supplied by the vesical artery."],"diff":"hard","shape":"ordering","cog":"remember","fam":"segmental supply","sweep":false},
-  {"id":"anat.urethramale.2","t":"anat10","c":"anat.urethramale","src":"Anatomy file, Urethra","page":null,"q":"Which description fits the membranous part of the male urethra?","o":["The widest part, receiving the ejaculatory ducts","The longest part, ending in the navicular fossa","The part that receives the prostatic ducts","The shortest part, piercing the perineal membrane and surrounded by the external sphincter"],"a":3,"e":"The membranous urethra is the shortest (about 1–2 cm), pierces the perineal membrane and is encircled by the external sphincter.","why":["That describes the prostatic part.","That describes the spongy part.","Prostatic ducts open into the prostatic urethra.","Correct: shortest, pierces the perineal membrane, external sphincter around it."],"diff":"medium","shape":"definition","cog":"understand","fam":"part confusion","sweep":false},
-  {"id":"anat.embryodefects.2","t":"anat11","c":"anat.embryodefects","src":"Anatomy file, Renal embryology","page":null,"q":"A kidney found in the pelvis is best explained by:","o":["Failure of ascent","Fusion of the lower poles","Absence of the ureteric bud","Duplication of the ureter"],"a":0,"e":"A pelvic kidney is a kidney that failed to ascend; a horseshoe kidney fuses and also fails to ascend past the inferior mesenteric artery.","why":["Correct: failure of ascent.","Fusion gives a horseshoe kidney, not simply a pelvic one.","Absent bud gives agenesis.","Duplication affects the collecting system, not the position."],"diff":"easy","shape":"direct recall","cog":"understand","fam":"defect confusion","sweep":false}
+ {
+  "id": "anat.A-01.s",
+  "t": "anat1",
+  "c": "A-01",
+  "src": "Anatomy lecture · slide 03",
+  "page": 3,
+  "slide": "03",
+  "q": "Urine leaves the kidney and reaches the bladder through the ...",
+  "o": [
+   "Urethra",
+   "Ureter",
+   "Renal pelvis",
+   "Minor calyx"
+  ],
+  "a": 1,
+  "e": "The pathway is kidney, then ureter, then bladder, then urethra.",
+  "why": [
+   "The urethra carries urine out of the bladder, not into it.",
+   "Correct: the ureter carries urine to the bladder.",
+   "The renal pelvis is the funnel inside the kidney, before the ureter.",
+   "A calyx collects urine from a papilla inside the kidney."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "kidney → ureter → urinary bladder → urethra."
+ },
+ {
+  "id": "anat.A-01.b",
+  "t": "anat1",
+  "c": "A-01",
+  "src": "Anatomy lecture · slide 03",
+  "page": 3,
+  "slide": "03",
+  "q": "Which order gives the urine pathway from the kidney outwards?",
+  "o": [
+   "Urethra",
+   "Ureter",
+   "Renal pelvis",
+   "Minor calyx"
+  ],
+  "a": 1,
+  "e": "The pathway is kidney, then ureter, then bladder, then urethra.",
+  "why": [
+   "The urethra carries urine out of the bladder, not into it.",
+   "Correct: the ureter carries urine to the bladder.",
+   "The renal pelvis is the funnel inside the kidney, before the ureter.",
+   "A calyx collects urine from a papilla inside the kidney."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "kidney → ureter → urinary bladder → urethra."
+ },
+ {
+  "id": "anat.A-02.s",
+  "t": "anat1",
+  "c": "A-02",
+  "src": "Anatomy lecture · slide 03",
+  "page": 3,
+  "slide": "03",
+  "q": "Besides forming urine, the kidneys regulate ...",
+  "o": [
+   "Body temperature",
+   "Bone length",
+   "Skin pigmentation",
+   "pH and osmolarity"
+  ],
+  "a": 3,
+  "e": "The deck lists urine formation as a waste product of blood filtration plus regulation of pH and osmolarity.",
+  "why": [
+   "Temperature is not a renal function in this lecture.",
+   "Bone growth is not mentioned as a renal role here.",
+   "Pigmentation has nothing to do with the kidney.",
+   "Correct: pH and osmolarity."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "filteration ➔ regulate Ph and osmolarity"
+ },
+ {
+  "id": "anat.A-03.s",
+  "t": "anat1",
+  "c": "A-03",
+  "src": "Anatomy lecture · slide 03",
+  "page": 3,
+  "slide": "03",
+  "q": "The ureters are muscular tubes carrying urine from the renal pelvis to the ...",
+  "o": [
+   "Urethra",
+   "Bladder",
+   "Renal sinus",
+   "Major calyx"
+  ],
+  "a": 1,
+  "e": "The ureter carries urine from the renal pelvis to the urinary bladder.",
+  "why": [
+   "The urethra comes after the bladder.",
+   "Correct: to the bladder.",
+   "The sinus is inside the kidney.",
+   "A major calyx is upstream of the pelvis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Ureters: muscular tubes carrying urine from the renal"
+ },
+ {
+  "id": "anat.A-04.s",
+  "t": "anat1",
+  "c": "A-04",
+  "src": "Anatomy lecture · slide 03",
+  "page": 3,
+  "slide": "03",
+  "q": "The urinary bladder is best described as ...",
+  "o": [
+   "A fibrous tube transmitting urine",
+   "A gland that filters blood",
+   "A muscular reservoir for urine",
+   "A muscular pump for semen"
+  ],
+  "a": 2,
+  "e": "The deck calls the bladder a muscular reservoir for urine.",
+  "why": [
+   "A tube describes the ureter or urethra.",
+   "Filtration is the kidney's work.",
+   "Correct: a muscular reservoir.",
+   "The bladder stores urine, not semen."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Urinary bladder: muscular reservoir for urine."
+ },
+ {
+  "id": "anat.A-05.s",
+  "t": "anat1",
+  "c": "A-05",
+  "src": "Anatomy lecture · slide 03",
+  "page": 3,
+  "slide": "03",
+  "q": "The urethra is which kind of tube?",
+  "o": [
+   "Purely muscular",
+   "Cartilaginous",
+   "Bony",
+   "Fibromuscular"
+  ],
+  "a": 3,
+  "e": "The deck describes the urethra as a fibromuscular tube transmitting urine from the bladder.",
+  "why": [
+   "It is not purely muscular.",
+   "There is no cartilage in the urethral wall.",
+   "No bone forms the urethra.",
+   "Correct: fibromuscular."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Urethra: fibromuscular tube transmitting urine from"
+ },
+ {
+  "id": "anat.A-06.s",
+  "t": "anat1",
+  "c": "A-06",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "The kidney lies on the posterior abdominal wall and is ...",
+  "o": [
+   "Retroperitoneal",
+   "Intraperitoneal",
+   "Subperitoneal in the pelvis",
+   "Inside the peritoneal cavity"
+  ],
+  "a": 0,
+  "e": "The deck places the kidney on the posterior abdominal wall, retroperitoneal.",
+  "why": [
+   "Correct: retroperitoneal.",
+   "It is not inside the peritoneal cavity.",
+   "The kidney is lumbar, not pelvic, in the normal case.",
+   "That is the same wrong idea as intraperitoneal."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Kidney: position and dimensions Located on the posterior abdominal wall; retroperitoneal."
+ },
+ {
+  "id": "anat.A-06.b",
+  "t": "anat1",
+  "c": "A-06",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "How is the kidney's position described in relation to the peritoneum?",
+  "o": [
+   "Retroperitoneal",
+   "Intraperitoneal",
+   "Subperitoneal in the pelvis",
+   "Inside the peritoneal cavity"
+  ],
+  "a": 0,
+  "e": "The deck places the kidney on the posterior abdominal wall, retroperitoneal.",
+  "why": [
+   "Correct: retroperitoneal.",
+   "It is not inside the peritoneal cavity.",
+   "The kidney is lumbar, not pelvic, in the normal case.",
+   "That is the same wrong idea as intraperitoneal."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Kidney: position and dimensions Located on the posterior abdominal wall; retroperitoneal."
+ },
+ {
+  "id": "anat.A-07.s",
+  "t": "anat1",
+  "c": "A-07",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "The kidney extends approximately from ...",
+  "o": [
+   "T10 to T12",
+   "L1 to L5",
+   "T8 to L1",
+   "T12 to L3"
+  ],
+  "a": 3,
+  "e": "The deck gives the extent as approximately T12 to L3.",
+  "why": [
+   "T10 to T12 is above the kidney.",
+   "L1 to L5 reaches below the lower pole.",
+   "T8 to L1 starts too high.",
+   "Correct: T12 to L3."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Extends approximately from T12 to L3."
+ },
+ {
+  "id": "anat.A-07.b",
+  "t": "anat1",
+  "c": "A-07",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "Which vertebral levels bound the kidney?",
+  "o": [
+   "T10 to T12",
+   "L1 to L5",
+   "T8 to L1",
+   "T12 to L3"
+  ],
+  "a": 3,
+  "e": "The deck gives the extent as approximately T12 to L3.",
+  "why": [
+   "T10 to T12 is above the kidney.",
+   "L1 to L5 reaches below the lower pole.",
+   "T8 to L1 starts too high.",
+   "Correct: T12 to L3."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Extends approximately from T12 to L3."
+ },
+ {
+  "id": "anat.A-08.s",
+  "t": "anat1",
+  "c": "A-08",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "Which kidney lies slightly lower than the other?",
+  "o": [
+   "The left",
+   "The right",
+   "Neither; they are level",
+   "It varies with the bladder"
+  ],
+  "a": 1,
+  "e": "The deck states that the right kidney lies slightly lower than the left.",
+  "why": [
+   "The left kidney is the higher one.",
+   "Correct: the right kidney.",
+   "They are not level.",
+   "The bladder does not set the kidney's level."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The right kidney lies slightly lower than the left."
+ },
+ {
+  "id": "anat.A-08.b",
+  "t": "anat1",
+  "c": "A-08",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "The right kidney sits slightly lower than the left. What is the usual reason?",
+  "o": [
+   "The left",
+   "The right",
+   "Neither; they are level",
+   "It varies with the bladder"
+  ],
+  "a": 1,
+  "e": "The deck states that the right kidney lies slightly lower than the left.",
+  "why": [
+   "The left kidney is the higher one.",
+   "Correct: the right kidney.",
+   "They are not level.",
+   "The bladder does not set the kidney's level."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The right kidney lies slightly lower than the left."
+ },
+ {
+  "id": "anat.A-09.s",
+  "t": "anat1",
+  "c": "A-09",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "The kidney measures, in length, width and thickness ...",
+  "o": [
+   "11 x 6 x 3 cm",
+   "12 x 7 x 4 cm in the adult",
+   "9 x 5 x 3 cm",
+   "11 x 6 x 3 mm"
+  ],
+  "a": 0,
+  "e": "The deck gives 11 cm long, 6 cm wide and 3 cm thick.",
+  "why": [
+   "Correct: 11 x 6 x 3 cm.",
+   "Every dimension is one centimetre too large.",
+   "The length and width are short here.",
+   "The units are wrong; the kidney is measured in centimetres."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Dimensions: 11 cm long × 6 cm wide × 3 cm thick."
+ },
+ {
+  "id": "anat.A-09.b",
+  "t": "anat1",
+  "c": "A-09",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "In the deck, the kidney's length, width and thickness are ...",
+  "o": [
+   "11 x 6 x 3 cm",
+   "12 x 7 x 4 cm in the adult",
+   "9 x 5 x 3 cm",
+   "11 x 6 x 3 mm"
+  ],
+  "a": 0,
+  "e": "The deck gives 11 cm long, 6 cm wide and 3 cm thick.",
+  "why": [
+   "Correct: 11 x 6 x 3 cm.",
+   "Every dimension is one centimetre too large.",
+   "The length and width are short here.",
+   "The units are wrong; the kidney is measured in centimetres."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Dimensions: 11 cm long × 6 cm wide × 3 cm thick."
+ },
+ {
+  "id": "anat.A-10.s",
+  "t": "anat1",
+  "c": "A-10",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "The kidney weighs approximately ...",
+  "o": [
+   "80-100 g",
+   "200-250 g",
+   "130-150 g",
+   "300-350 g"
+  ],
+  "a": 2,
+  "e": "The deck gives the weight as approximately 130-150 g.",
+  "why": [
+   "Too light for the deck's figure.",
+   "Too heavy for the deck's figure.",
+   "Correct: 130-150 g.",
+   "Far too heavy; that is not a kidney weight."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Weight: approximately 130-150 g."
+ },
+ {
+  "id": "anat.A-10.b",
+  "t": "anat1",
+  "c": "A-10",
+  "src": "Anatomy lecture · slide 04",
+  "page": 4,
+  "slide": "04",
+  "q": "The kidney's weight in the deck is closest to which range?",
+  "o": [
+   "80-100 g",
+   "200-250 g",
+   "130-150 g",
+   "300-350 g"
+  ],
+  "a": 2,
+  "e": "The deck gives the weight as approximately 130-150 g.",
+  "why": [
+   "Too light for the deck's figure.",
+   "Too heavy for the deck's figure.",
+   "Correct: 130-150 g.",
+   "Far too heavy; that is not a kidney weight."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Weight: approximately 130-150 g."
+ },
+ {
+  "id": "anat.A-11.s",
+  "t": "anat1",
+  "c": "A-11",
+  "src": "Anatomy lecture · slide 09",
+  "page": 9,
+  "slide": "09",
+  "q": "Morris' parallelogram is drawn between two horizontal lines at the levels of ...",
+  "o": [
+   "T12 and L2",
+   "T11 and L3",
+   "T10 and L1",
+   "the 12th thoracic and 2nd lumbar spines"
+  ],
+  "a": 1,
+  "e": "The two horizontal lines are drawn posteriorly at the levels of the T11 and L3 spines.",
+  "why": [
+   "Those are the kidney's own levels, not the parallelogram's.",
+   "Correct: T11 and L3.",
+   "The upper line is one segment too high.",
+   "The lower line is one segment too low."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Two horizontal lines are drawn posteriorly at the"
+ },
+ {
+  "id": "anat.A-11.b",
+  "t": "anat1",
+  "c": "A-11",
+  "src": "Anatomy lecture · slide 09",
+  "page": 9,
+  "slide": "09",
+  "q": "Morris' parallelogram starts with two horizontal lines. At which spines are they drawn?",
+  "o": [
+   "T12 and L2",
+   "T11 and L3",
+   "T10 and L1",
+   "the 12th thoracic and 2nd lumbar spines"
+  ],
+  "a": 1,
+  "e": "The two horizontal lines are drawn posteriorly at the levels of the T11 and L3 spines.",
+  "why": [
+   "Those are the kidney's own levels, not the parallelogram's.",
+   "Correct: T11 and L3.",
+   "The upper line is one segment too high.",
+   "The lower line is one segment too low."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Two horizontal lines are drawn posteriorly at the"
+ },
+ {
+  "id": "anat.A-12.s",
+  "t": "anat1",
+  "c": "A-12",
+  "src": "Anatomy lecture · slide 09",
+  "page": 9,
+  "slide": "09",
+  "q": "The two vertical lines of Morris' parallelogram lie ...",
+  "o": [
+   "2 cm and 8 cm",
+   "5 cm and 10 cm",
+   "3 cm and 9 cm from the midline",
+   "2.5 cm and 9 cm"
+  ],
+  "a": 3,
+  "e": "The deck puts the two vertical lines at 2.5 cm and 9 cm from the midline.",
+  "why": [
+   "Both distances are short of the deck's figures.",
+   "The first line is too far out.",
+   "The second line stops short of 9 cm.",
+   "Correct: 2.5 cm and 9 cm."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Two vertical lines are 2.5 cm and 9 cm from the"
+ },
+ {
+  "id": "anat.A-12.b",
+  "t": "anat1",
+  "c": "A-12",
+  "src": "Anatomy lecture · slide 09",
+  "page": 9,
+  "slide": "09",
+  "q": "The vertical lines of Morris' parallelogram are drawn at which distances from the midline?",
+  "o": [
+   "2 cm and 8 cm",
+   "5 cm and 10 cm",
+   "3 cm and 9 cm from the midline",
+   "2.5 cm and 9 cm"
+  ],
+  "a": 3,
+  "e": "The deck puts the two vertical lines at 2.5 cm and 9 cm from the midline.",
+  "why": [
+   "Both distances are short of the deck's figures.",
+   "The first line is too far out.",
+   "The second line stops short of 9 cm.",
+   "Correct: 2.5 cm and 9 cm."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Two vertical lines are 2.5 cm and 9 cm from the"
+ },
+ {
+  "id": "anat.A-13.s",
+  "t": "anat1",
+  "c": "A-13",
+  "src": "Anatomy lecture · slide 09",
+  "page": 9,
+  "slide": "09",
+  "q": "The outline produced by those four lines is called ...",
+  "o": [
+   "Gerota's fascia",
+   "The renal sinus",
+   "The Morris parallelogram",
+   "The renal fascia of Gerota"
+  ],
+  "a": 2,
+  "e": "The deck names the resulting outline the Morris parallelogram.",
+  "why": [
+   "Gerota's fascia is a covering of the kidney.",
+   "The sinus is inside the kidney.",
+   "Correct: the Morris parallelogram.",
+   "The hilum is the medial opening."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The resulting outline is known as the Morris"
+ },
+ {
+  "id": "anat.A-13.b",
+  "t": "anat1",
+  "c": "A-13",
+  "src": "Anatomy lecture · slide 09",
+  "page": 9,
+  "slide": "09",
+  "q": "Four lines drawn on the back produce an outline. What is it called?",
+  "o": [
+   "Gerota's fascia",
+   "The renal sinus",
+   "The Morris parallelogram",
+   "The renal fascia of Gerota"
+  ],
+  "a": 2,
+  "e": "The deck names the resulting outline the Morris parallelogram.",
+  "why": [
+   "Gerota's fascia is a covering of the kidney.",
+   "The sinus is inside the kidney.",
+   "Correct: the Morris parallelogram.",
+   "The hilum is the medial opening."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The resulting outline is known as the Morris"
+ },
+ {
+  "id": "anat.A-14.s",
+  "t": "anat2",
+  "c": "A-14",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "The upper pole of the kidney is broad and contacts ...",
+  "o": [
+   "The suprarenal gland",
+   "The spleen",
+   "The liver",
+   "The tail of the pancreas"
+  ],
+  "a": 0,
+  "e": "The upper pole is broad and contacts the suprarenal gland.",
+  "why": [
+   "Correct: the suprarenal gland.",
+   "The spleen relates to the left kidney's anterior surface, not its pole.",
+   "The liver relates to the right kidney anteriorly.",
+   "The diaphragm is a posterior relation."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The upper pole is broad and contacts the suprarenal"
+ },
+ {
+  "id": "anat.A-14.b",
+  "t": "anat2",
+  "c": "A-14",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "Which pole of the kidney is described as broad?",
+  "o": [
+   "The suprarenal gland",
+   "The spleen",
+   "The liver",
+   "The tail of the pancreas"
+  ],
+  "a": 0,
+  "e": "The upper pole is broad and contacts the suprarenal gland.",
+  "why": [
+   "Correct: the suprarenal gland.",
+   "The spleen relates to the left kidney's anterior surface, not its pole.",
+   "The liver relates to the right kidney anteriorly.",
+   "The diaphragm is a posterior relation."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The upper pole is broad and contacts the suprarenal"
+ },
+ {
+  "id": "anat.A-15.s",
+  "t": "anat2",
+  "c": "A-15",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "The medial border of the kidney is ...",
+  "o": [
+   "Convex along its whole length",
+   "Concave along its whole length",
+   "Convex along its whole length except at the poles",
+   "Convex above and below, concave centrally"
+  ],
+  "a": 3,
+  "e": "The medial border is convex above and below and concave centrally, forming the hilum.",
+  "why": [
+   "That describes the lateral border.",
+   "Only the centre is concave.",
+   "No border of the kidney is straight.",
+   "Correct: convex above and below, concave in the middle."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The medial border is convex above and below, but"
+ },
+ {
+  "id": "anat.A-16.s",
+  "t": "anat2",
+  "c": "A-16",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "The central concavity of the medial border opens into ...",
+  "o": [
+   "The renal sinus",
+   "The renal pelvis",
+   "The perirenal fat",
+   "The ureter"
+  ],
+  "a": 0,
+  "e": "The hilum opens into the dilated area called the renal sinus.",
+  "why": [
+   "Correct: the renal sinus.",
+   "The pelvis is inside the sinus, further in.",
+   "Fat lies around the kidney, not at the hilum's opening.",
+   "The ureter leaves the pelvis lower down."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "dilated area called renal sinus"
+ },
+ {
+  "id": "anat.A-16.b",
+  "t": "anat2",
+  "c": "A-16",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "The hilum opens into which dilated space?",
+  "o": [
+   "The renal sinus",
+   "The renal pelvis",
+   "The perirenal fat",
+   "The ureter"
+  ],
+  "a": 0,
+  "e": "The hilum opens into the dilated area called the renal sinus.",
+  "why": [
+   "Correct: the renal sinus.",
+   "The pelvis is inside the sinus, further in.",
+   "Fat lies around the kidney, not at the hilum's opening.",
+   "The ureter leaves the pelvis lower down."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "dilated area called renal sinus"
+ },
+ {
+  "id": "anat.A-17.s",
+  "t": "anat2",
+  "c": "A-17",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "From the front backward, the hilum transmits which order?",
+  "o": [
+   "Ureter, vein, artery, vein",
+   "Artery, vein, ureter, artery",
+   "Ureter first, then the vein, then the two arterial branches",
+   "Vein, artery, ureter, artery"
+  ],
+  "a": 3,
+  "e": "The order is the renal vein, two branches of the renal artery, the ureter, then the third branch of the renal artery.",
+  "why": [
+   "That order starts with the ureter, which lies third.",
+   "The vein comes before the artery at the front.",
+   "The ureter is not the most anterior structure.",
+   "Correct: vein first, ureter third."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The hilum transmits (from the front backward) the"
+ },
+ {
+  "id": "anat.A-17.b",
+  "t": "anat2",
+  "c": "A-17",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "The hilum's contents from front to back are remembered by which letters?",
+  "o": [
+   "Ureter, vein, artery, vein",
+   "Artery, vein, ureter, artery",
+   "Ureter first, then the vein, then the two arterial branches",
+   "Vein, arterial branches, ureter, third arterial branch"
+  ],
+  "a": 3,
+  "e": "The order is the renal vein, two branches of the renal artery, the ureter, then the third branch of the renal artery.",
+  "why": [
+   "That order starts with the ureter, which lies third.",
+   "The vein comes before the artery at the front.",
+   "The ureter is not the most anterior structure.",
+   "Correct: vein first, ureter third."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The hilum transmits (from the front backward) the"
+ },
+ {
+  "id": "anat.A-18.s",
+  "t": "anat2",
+  "c": "A-18",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "Apart from the vessels and the ureter, what else passes through the hilum?",
+  "o": [
+   "The suprarenal gland",
+   "Lymph vessels and sympathetic fibres",
+   "The renal capsule",
+   "The renal fascia and the perirenal fat"
+  ],
+  "a": 1,
+  "e": "The deck adds lymph vessels and sympathetic fibres to the hilar contents.",
+  "why": [
+   "The suprarenal gland sits on the upper pole.",
+   "Correct: lymph vessels and sympathetic fibres.",
+   "The capsule wraps the surface, not the hilum.",
+   "The gonadal artery arises from the aorta."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Lymph vessels and sympathetic fibers also pass"
+ },
+ {
+  "id": "anat.A-18.b",
+  "t": "anat2",
+  "c": "A-18",
+  "src": "Anatomy lecture · slide 05",
+  "page": 5,
+  "slide": "05",
+  "q": "Which non-vascular structures pass through the hilum?",
+  "o": [
+   "The suprarenal gland",
+   "Lymph vessels and sympathetic fibres",
+   "The renal capsule",
+   "The renal fascia and the perirenal fat"
+  ],
+  "a": 1,
+  "e": "The deck adds lymph vessels and sympathetic fibres to the hilar contents.",
+  "why": [
+   "The suprarenal gland sits on the upper pole.",
+   "Correct: lymph vessels and sympathetic fibres.",
+   "The capsule wraps the surface, not the hilum.",
+   "The gonadal artery arises from the aorta."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Lymph vessels and sympathetic fibers also pass"
+ },
+ {
+  "id": "anat.A-19.s",
+  "t": "anat3",
+  "c": "A-19",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "The layer directly covering the kidney is ...",
+  "o": [
+   "The tough fibrous renal capsule",
+   "Perirenal fat",
+   "Gerota's fascia",
+   "The perirenal fat and the renal fascia"
+  ],
+  "a": 0,
+  "e": "The renal capsule is the tough fibrous capsule directly covering the kidney.",
+  "why": [
+   "Correct: the renal capsule.",
+   "Fat lies outside the capsule.",
+   "The fascia encloses fat and gland, not the surface itself.",
+   "Pararenal fat is the outermost layer."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Renal capsule: tough fibrous capsule directly covering"
+ },
+ {
+  "id": "anat.A-19.b",
+  "t": "anat3",
+  "c": "A-19",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "Which covering lies immediately on the kidney's surface?",
+  "o": [
+   "The tough fibrous renal capsule",
+   "Perirenal fat",
+   "Gerota's fascia",
+   "The perirenal fat and the renal fascia"
+  ],
+  "a": 0,
+  "e": "The renal capsule is the tough fibrous capsule directly covering the kidney.",
+  "why": [
+   "Correct: the renal capsule.",
+   "Fat lies outside the capsule.",
+   "The fascia encloses fat and gland, not the surface itself.",
+   "Pararenal fat is the outermost layer."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Renal capsule: tough fibrous capsule directly covering"
+ },
+ {
+  "id": "anat.A-20.s",
+  "t": "anat3",
+  "c": "A-20",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "Perirenal fat is described as ...",
+  "o": [
+   "Fat inside the renal sinus",
+   "Fat outside Gerota's fascia",
+   "A collection of extraperitoneal fat",
+   "Fat lying outside Gerota's fascia entirely"
+  ],
+  "a": 2,
+  "e": "The deck defines perirenal fat as a collection of extraperitoneal fat.",
+  "why": [
+   "Sinus fat is a separate thing.",
+   "That is pararenal fat.",
+   "Correct: extraperitoneal fat.",
+   "The pelvis has no fat of its own in this list."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Perirenal fat: collection of extraperitoneal fat."
+ },
+ {
+  "id": "anat.A-20.b",
+  "t": "anat3",
+  "c": "A-20",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "What is perirenal fat, according to the deck?",
+  "o": [
+   "Fat inside the renal sinus",
+   "Fat outside Gerota's fascia",
+   "A collection of extraperitoneal fat",
+   "Fat lying outside Gerota's fascia entirely"
+  ],
+  "a": 2,
+  "e": "The deck defines perirenal fat as a collection of extraperitoneal fat.",
+  "why": [
+   "Sinus fat is a separate thing.",
+   "That is pararenal fat.",
+   "Correct: extraperitoneal fat.",
+   "The pelvis has no fat of its own in this list."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Perirenal fat: collection of extraperitoneal fat."
+ },
+ {
+  "id": "anat.A-21.s",
+  "t": "anat3",
+  "c": "A-21",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "Gerota's fascia encloses ...",
+  "o": [
+   "The kidneys only",
+   "The kidneys and suprarenal glands",
+   "The kidneys and the ureters",
+   "The kidneys, the ureters and the bladder"
+  ],
+  "a": 1,
+  "e": "The renal fascia is a fibrous fascia enclosing the kidneys and suprarenal glands.",
+  "why": [
+   "It encloses the gland as well.",
+   "Correct: kidneys and suprarenal glands.",
+   "The ureters are not inside it.",
+   "The bladder is pelvic and outside this fascia."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Renal fascia (Gerota's fascia): fibrous fascia enclosing the kidneys and suprarenal glands."
+ },
+ {
+  "id": "anat.A-22.s",
+  "t": "anat3",
+  "c": "A-22",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "Pararenal fat lies mainly ...",
+  "o": [
+   "Anteromedial to the kidney",
+   "Inside the renal sinus",
+   "Posterolateral to the kidney",
+   "Between the capsule and the fascia"
+  ],
+  "a": 2,
+  "e": "Pararenal fat is mainly posterolateral to the kidney.",
+  "why": [
+   "It is behind and to the side, not in front.",
+   "Sinus fat is inside the kidney.",
+   "Correct: posterolateral.",
+   "That space holds the perirenal fat."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Pararenal fat: mainly posterolateral to the kidney."
+ },
+ {
+  "id": "anat.A-22.b",
+  "t": "anat3",
+  "c": "A-22",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "Where is pararenal fat found?",
+  "o": [
+   "Anteromedial to the kidney",
+   "Inside the renal sinus",
+   "Posterolateral to the kidney",
+   "Between the capsule and the fascia"
+  ],
+  "a": 2,
+  "e": "Pararenal fat is mainly posterolateral to the kidney.",
+  "why": [
+   "It is behind and to the side, not in front.",
+   "Sinus fat is inside the kidney.",
+   "Correct: posterolateral.",
+   "That space holds the perirenal fat."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Pararenal fat: mainly posterolateral to the kidney."
+ },
+ {
+  "id": "anat.A-23.s",
+  "t": "anat3",
+  "c": "A-23",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "Which layers are said to keep the kidney in position?",
+  "o": [
+   "Perirenal fat, renal fascia and pararenal fat",
+   "The capsule alone",
+   "The capsule and the peritoneum",
+   "The renal capsule together with the peritoneum"
+  ],
+  "a": 0,
+  "e": "The deck says the last three layers, that is perirenal fat, fascia and pararenal fat, contribute importantly to holding the kidney.",
+  "why": [
+   "Correct: the three fatty and fascial layers.",
+   "The capsule covers the surface but is not the support here.",
+   "The kidney is retroperitoneal, behind the peritoneum.",
+   "Vessels do not hold the kidney in place."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The last three layers contribute importantly to"
+ },
+ {
+  "id": "anat.A-23.b",
+  "t": "anat3",
+  "c": "A-23",
+  "src": "Anatomy lecture · slide 06",
+  "page": 6,
+  "slide": "06",
+  "q": "Which layers hold the kidney in position?",
+  "o": [
+   "Perirenal fat, renal fascia and pararenal fat",
+   "The capsule alone",
+   "The capsule and the peritoneum",
+   "The renal capsule together with the peritoneum"
+  ],
+  "a": 0,
+  "e": "The deck says the last three layers, that is perirenal fat, fascia and pararenal fat, contribute importantly to holding the kidney.",
+  "why": [
+   "Correct: the three fatty and fascial layers.",
+   "The capsule covers the surface but is not the support here.",
+   "The kidney is retroperitoneal, behind the peritoneum.",
+   "Vessels do not hold the kidney in place."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The last three layers contribute importantly to"
+ },
+ {
+  "id": "anat.A-24.s",
+  "t": "anat4",
+  "c": "A-24",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "The cortex is the outer part of the kidney; the inner part is ...",
+  "o": [
+   "The sinus",
+   "The pelvis",
+   "The renal pelvis and the sinus",
+   "The medulla"
+  ],
+  "a": 3,
+  "e": "The deck puts the cortex outside and the medulla inside.",
+  "why": [
+   "The sinus is the space at the hilum.",
+   "The pelvis collects urine, it is not the inner substance.",
+   "The hilum is the medial opening.",
+   "Correct: the medulla."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Medulla: inner part."
+ },
+ {
+  "id": "anat.A-24.b",
+  "t": "anat4",
+  "c": "A-24",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "Which part of the kidney lies inside the cortex?",
+  "o": [
+   "The sinus",
+   "The pelvis",
+   "The renal pelvis and the sinus",
+   "The medulla"
+  ],
+  "a": 3,
+  "e": "The deck puts the cortex outside and the medulla inside.",
+  "why": [
+   "The sinus is the space at the hilum.",
+   "The pelvis collects urine, it is not the inner substance.",
+   "The hilum is the medial opening.",
+   "Correct: the medulla."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Medulla: inner part."
+ },
+ {
+  "id": "anat.A-25.s",
+  "t": "anat4",
+  "c": "A-25",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "Renal columns are ...",
+  "o": [
+   "Medullary tissue in the cortex",
+   "Cortical tissue extending into the medulla",
+   "Fibres of the capsule",
+   "Medullary tissue that pushes out into the cortex"
+  ],
+  "a": 1,
+  "e": "Renal columns are cortical tissue that extends into the medulla and separates the pyramids.",
+  "why": [
+   "The direction is the other way round.",
+   "Correct: cortex reaching into the medulla.",
+   "They are glandular tissue, not capsule.",
+   "Fat is not what forms the columns."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Cortical tissue called renal columns extends into the"
+ },
+ {
+  "id": "anat.A-25.b",
+  "t": "anat4",
+  "c": "A-25",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "What separates the renal pyramids from each other?",
+  "o": [
+   "Medullary tissue in the cortex",
+   "Cortical tissue extending into the medulla",
+   "Fibres of the capsule",
+   "Medullary tissue that pushes out into the cortex"
+  ],
+  "a": 1,
+  "e": "Renal columns are cortical tissue that extends into the medulla and separates the pyramids.",
+  "why": [
+   "The direction is the other way round.",
+   "Correct: cortex reaching into the medulla.",
+   "They are glandular tissue, not capsule.",
+   "Fat is not what forms the columns."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Cortical tissue called renal columns extends into the"
+ },
+ {
+  "id": "anat.A-26.s",
+  "t": "anat4",
+  "c": "A-26",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "The apex of each renal pyramid is called ...",
+  "o": [
+   "The renal papilla",
+   "The minor calyx",
+   "The renal column",
+   "The apex of the renal pelvis"
+  ],
+  "a": 0,
+  "e": "The apex of each pyramid is the renal papilla.",
+  "why": [
+   "Correct: the papilla.",
+   "The calyx is what the papilla drains into.",
+   "Columns separate pyramids; they are not their apex.",
+   "The sinus is the space around the pelvis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The apex of each pyramid is the renal papilla."
+ },
+ {
+  "id": "anat.A-26.b",
+  "t": "anat4",
+  "c": "A-26",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "What is the name of a pyramid's apex?",
+  "o": [
+   "The renal papilla",
+   "The minor calyx",
+   "The renal column",
+   "The apex of the renal pelvis"
+  ],
+  "a": 0,
+  "e": "The apex of each pyramid is the renal papilla.",
+  "why": [
+   "Correct: the papilla.",
+   "The calyx is what the papilla drains into.",
+   "Columns separate pyramids; they are not their apex.",
+   "The sinus is the space around the pelvis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The apex of each pyramid is the renal papilla."
+ },
+ {
+  "id": "anat.A-27.s",
+  "t": "anat4",
+  "c": "A-27",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "Each papilla drains into ...",
+  "o": [
+   "A major calyx",
+   "The renal pelvis",
+   "A minor calyx",
+   "The ureter"
+  ],
+  "a": 2,
+  "e": "Each papilla drains into a minor calyx.",
+  "why": [
+   "Major calices are formed later, from minors.",
+   "The pelvis is further downstream.",
+   "Correct: a minor calyx.",
+   "The ureter leaves the pelvis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Each papilla drains into a minor calyx."
+ },
+ {
+  "id": "anat.A-27.b",
+  "t": "anat4",
+  "c": "A-27",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "A papilla drains into which structure?",
+  "o": [
+   "A major calyx",
+   "The renal pelvis",
+   "A minor calyx",
+   "The ureter"
+  ],
+  "a": 2,
+  "e": "Each papilla drains into a minor calyx.",
+  "why": [
+   "Major calices are formed later, from minors.",
+   "The pelvis is further downstream.",
+   "Correct: a minor calyx.",
+   "The ureter leaves the pelvis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Each papilla drains into a minor calyx."
+ },
+ {
+  "id": "anat.A-28.s",
+  "t": "anat4",
+  "c": "A-28",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "Minor calices unite to form ...",
+  "o": [
+   "The renal pelvis",
+   "A major calyx",
+   "The ureter",
+   "The renal pyramid"
+  ],
+  "a": 1,
+  "e": "Several minor calices unite to form a major calyx, and major calices drain into the renal pelvis.",
+  "why": [
+   "The pelvis comes after the major calyx.",
+   "Correct: a major calyx.",
+   "The ureter is the last step.",
+   "The pyramid is upstream of the papilla."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Several minor calices unite to form a major calyx; major"
+ },
+ {
+  "id": "anat.A-28.b",
+  "t": "anat4",
+  "c": "A-28",
+  "src": "Anatomy lecture · slide 07",
+  "page": 7,
+  "slide": "07",
+  "q": "Put the drainage in order, from papilla outwards.",
+  "o": [
+   "The renal pelvis",
+   "A major calyx",
+   "The ureter",
+   "The renal pyramid"
+  ],
+  "a": 1,
+  "e": "Several minor calices unite to form a major calyx, and major calices drain into the renal pelvis.",
+  "why": [
+   "The pelvis comes after the major calyx.",
+   "Correct: a major calyx.",
+   "The ureter is the last step.",
+   "The pyramid is upstream of the papilla."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Several minor calices unite to form a major calyx; major"
+ },
+ {
+  "id": "anat.A-29.s",
+  "t": "anat5",
+  "c": "A-29",
+  "src": "Anatomy lecture · slide 10",
+  "page": 10,
+  "slide": "10",
+  "q": "Which structure relates anteriorly to the right kidney only?",
+  "o": [
+   "The spleen",
+   "The stomach",
+   "The left colic flexure",
+   "The duodenum"
+  ],
+  "a": 3,
+  "e": "The right kidney's anterior relations are the suprarenal gland, right colic flexure, liver and duodenum.",
+  "why": [
+   "The spleen is a left-sided relation.",
+   "The stomach is on the left.",
+   "The left colic flexure belongs to the left kidney.",
+   "Correct: the duodenum."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Right colic flexure Left colic flexure"
+ },
+ {
+  "id": "anat.A-29.b",
+  "t": "anat5",
+  "c": "A-29",
+  "src": "Anatomy lecture · slide 10",
+  "page": 10,
+  "slide": "10",
+  "q": "Which organs are listed as anterior relations of the right kidney?",
+  "o": [
+   "The spleen",
+   "The stomach",
+   "The left colic flexure",
+   "The duodenum"
+  ],
+  "a": 3,
+  "e": "The right kidney's anterior relations are the suprarenal gland, right colic flexure, liver and duodenum.",
+  "why": [
+   "The spleen is a left-sided relation.",
+   "The stomach is on the left.",
+   "The left colic flexure belongs to the left kidney.",
+   "Correct: the duodenum."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Right colic flexure Left colic flexure"
+ },
+ {
+  "id": "anat.A-30.s",
+  "t": "anat5",
+  "c": "A-30",
+  "src": "Anatomy lecture · slide 10",
+  "page": 10,
+  "slide": "10",
+  "q": "Which organ relates anteriorly to the left kidney but not the right?",
+  "o": [
+   "The liver",
+   "The duodenum",
+   "The spleen",
+   "The right colic flexure"
+  ],
+  "a": 2,
+  "e": "The left kidney's anterior relations include the spleen, stomach, pancreas and jejunum.",
+  "why": [
+   "The liver is a right-sided relation.",
+   "The duodenum is a right-sided relation.",
+   "Correct: the spleen.",
+   "The right colic flexure is on the right."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Right colic flexure Left colic flexure"
+ },
+ {
+  "id": "anat.A-31.s",
+  "t": "anat5",
+  "c": "A-31",
+  "src": "Anatomy lecture · slide 11",
+  "page": 11,
+  "slide": "11",
+  "q": "The posterior relations of the kidney include the diaphragm, psoas major, quadratus lumborum and ...",
+  "o": [
+   "Rectus abdominis",
+   "Latissimus dorsi",
+   "External oblique only",
+   "Transversus abdominis"
+  ],
+  "a": 3,
+  "e": "The deck lists diaphragm, psoas major, quadratus lumborum and transversus abdominis behind both kidneys.",
+  "why": [
+   "Rectus abdominis is anterior, in the abdominal wall.",
+   "Latissimus dorsi is superficial and far lateral.",
+   "The external oblique is not in the deck's posterior list.",
+   "Correct: transversus abdominis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Transversus abdominis Transversus abdominis"
+ },
+ {
+  "id": "anat.A-31.b",
+  "t": "anat5",
+  "c": "A-31",
+  "src": "Anatomy lecture · slide 11",
+  "page": 11,
+  "slide": "11",
+  "q": "Which abdominal wall muscle is listed as a posterior relation of the kidney?",
+  "o": [
+   "Rectus abdominis",
+   "Latissimus dorsi",
+   "External oblique only",
+   "Transversus abdominis"
+  ],
+  "a": 3,
+  "e": "The deck lists diaphragm, psoas major, quadratus lumborum and transversus abdominis behind both kidneys.",
+  "why": [
+   "Rectus abdominis is anterior, in the abdominal wall.",
+   "Latissimus dorsi is superficial and far lateral.",
+   "The external oblique is not in the deck's posterior list.",
+   "Correct: transversus abdominis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Transversus abdominis Transversus abdominis"
+ },
+ {
+  "id": "anat.A-32.s",
+  "t": "anat5",
+  "c": "A-32",
+  "src": "Anatomy lecture · slide 11",
+  "page": 11,
+  "slide": "11",
+  "q": "Which nerves are listed among the posterior relations of the kidneys?",
+  "o": [
+   "Femoral, lateral cutaneous and obturator nerves of the thigh",
+   "Vagus and phrenic",
+   "Subcostal, iliohypogastric and ilioinguinal",
+   "Obturator and sciatic"
+  ],
+  "a": 2,
+  "e": "The posterior relations include the subcostal, iliohypogastric and ilioinguinal nerves.",
+  "why": [
+   "Those are thigh nerves, far below the kidney.",
+   "Neither vagus nor phrenic is listed here.",
+   "Correct: subcostal, iliohypogastric and ilioinguinal.",
+   "The sciatic nerve is in the gluteal region."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Subcostal, iliohypogastric Subcostal, iliohypogastric"
+ },
+ {
+  "id": "anat.A-32.b",
+  "t": "anat5",
+  "c": "A-32",
+  "src": "Anatomy lecture · slide 11",
+  "page": 11,
+  "slide": "11",
+  "q": "Which three nerves lie behind the kidney?",
+  "o": [
+   "Femoral, lateral cutaneous and obturator nerves of the thigh",
+   "Vagus and phrenic",
+   "Subcostal, iliohypogastric and ilioinguinal",
+   "Obturator and sciatic"
+  ],
+  "a": 2,
+  "e": "The posterior relations include the subcostal, iliohypogastric and ilioinguinal nerves.",
+  "why": [
+   "Those are thigh nerves, far below the kidney.",
+   "Neither vagus nor phrenic is listed here.",
+   "Correct: subcostal, iliohypogastric and ilioinguinal.",
+   "The sciatic nerve is in the gluteal region."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Subcostal, iliohypogastric Subcostal, iliohypogastric"
+ },
+ {
+  "id": "anat.A-33.s",
+  "t": "anat5",
+  "c": "A-33",
+  "src": "Anatomy lecture · slide 11",
+  "page": 11,
+  "slide": "11",
+  "q": "How do the ribs relate to the two kidneys?",
+  "o": [
+   "The 12th rib on the right, the 11th and 12th on the left",
+   "The 11th rib on the right, the 12th on the left",
+   "The 10th rib on both sides, with no difference between them",
+   "No rib relates to either kidney"
+  ],
+  "a": 0,
+  "e": "The right kidney is related to the 12th rib, the left to the 11th and 12th ribs.",
+  "why": [
+   "Correct: 12th on the right, 11th and 12th on the left.",
+   "That reverses the two sides.",
+   "The 10th rib is above the kidneys and the two sides differ.",
+   "Both kidneys have a rib relation."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "12th rib 11th and 12th ribs"
+ },
+ {
+  "id": "anat.A-33.b",
+  "t": "anat5",
+  "c": "A-33",
+  "src": "Anatomy lecture · slide 11",
+  "page": 11,
+  "slide": "11",
+  "q": "Which rib is related to the right kidney?",
+  "o": [
+   "The 12th rib on the right, the 11th and 12th on the left",
+   "The 11th rib on the right, the 12th on the left",
+   "The 10th rib on both sides, with no difference between them",
+   "No rib relates to either kidney"
+  ],
+  "a": 0,
+  "e": "The right kidney is related to the 12th rib, the left to the 11th and 12th ribs.",
+  "why": [
+   "Correct: 12th on the right, 11th and 12th on the left.",
+   "That reverses the two sides.",
+   "The 10th rib is above the kidneys and the two sides differ.",
+   "Both kidneys have a rib relation."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "12th rib 11th and 12th ribs"
+ },
+ {
+  "id": "anat.A-34.s",
+  "t": "anat6",
+  "c": "A-34",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "The paired renal arteries take what share of the cardiac output?",
+  "o": [
+   "5%",
+   "40%",
+   "50%",
+   "20%"
+  ],
+  "a": 3,
+  "e": "The deck states that the paired renal arteries take 20% of the cardiac output.",
+  "why": [
+   "Too small a share for the deck's figure.",
+   "Double the stated figure.",
+   "That would be half the output.",
+   "Correct: 20%."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The paired renal arteries take 20% of cardiac output"
+ },
+ {
+  "id": "anat.A-34.b",
+  "t": "anat6",
+  "c": "A-34",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "How much of the cardiac output do the two renal arteries take?",
+  "o": [
+   "5%",
+   "40%",
+   "50%",
+   "20%"
+  ],
+  "a": 3,
+  "e": "The deck states that the paired renal arteries take 20% of the cardiac output.",
+  "why": [
+   "Too small a share for the deck's figure.",
+   "Double the stated figure.",
+   "That would be half the output.",
+   "Correct: 20%."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The paired renal arteries take 20% of cardiac output"
+ },
+ {
+  "id": "anat.A-35.s",
+  "t": "anat6",
+  "c": "A-35",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "The renal arteries arise from the abdominal aorta at approximately which level?",
+  "o": [
+   "L1, above the coeliac trunk and the diaphragm",
+   "L2, just below the superior mesenteric artery",
+   "L4, at the aortic bifurcation",
+   "T12, above the diaphragm"
+  ],
+  "a": 1,
+  "e": "They arise at approximately L2, just below the origin of the superior mesenteric artery.",
+  "why": [
+   "L1 is above the renal arteries and the coeliac is higher still.",
+   "Correct: L2, just below the superior mesenteric artery.",
+   "L4 is the aortic bifurcation.",
+   "The aorta does not give the renal arteries above the diaphragm."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "approximately L2, just below the origin of the superior"
+ },
+ {
+  "id": "anat.A-35.b",
+  "t": "anat6",
+  "c": "A-35",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "The renal arteries arise from the aorta at about L2. What relation do they have to the superior mesenteric artery?",
+  "o": [
+   "L1, above the coeliac trunk and the diaphragm",
+   "L2, just below the superior mesenteric artery",
+   "L4, at the aortic bifurcation",
+   "T12, above the diaphragm"
+  ],
+  "a": 1,
+  "e": "They arise at approximately L2, just below the origin of the superior mesenteric artery.",
+  "why": [
+   "L1 is above the renal arteries and the coeliac is higher still.",
+   "Correct: L2, just below the superior mesenteric artery.",
+   "L4 is the aortic bifurcation.",
+   "The aorta does not give the renal arteries above the diaphragm."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "approximately L2, just below the origin of the superior"
+ },
+ {
+  "id": "anat.A-36.s",
+  "t": "anat6",
+  "c": "A-36",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "Which is the deck's arterial sequence inside the kidney?",
+  "o": [
+   "Segmental, interlobar, arcuate, interlobular",
+   "Segmental, arcuate, interlobar, interlobular",
+   "Interlobar, segmental, arcuate, interlobular",
+   "Arcuate, interlobar, segmental, interlobular"
+  ],
+  "a": 0,
+  "e": "The sequence runs from the renal artery through divisions, segmental, interlobar, arcuate and interlobular arteries to the afferent arterioles.",
+  "why": [
+   "Correct: segmental, then interlobar, then arcuate, then interlobular.",
+   "The arcuate artery comes after the interlobar, not before.",
+   "Segmental comes before interlobar.",
+   "The order starts at the arcuate, which is far downstream."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "posterior divisions → segmental arteries → interlobar arteries"
+ },
+ {
+  "id": "anat.A-36.b",
+  "t": "anat6",
+  "c": "A-36",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "After the segmental arteries, the next artery in the sequence is the ...",
+  "o": [
+   "Segmental, interlobar, arcuate, interlobular",
+   "Segmental, arcuate, interlobar, interlobular",
+   "Interlobar, segmental, arcuate, interlobular",
+   "Arcuate, interlobar, segmental, interlobular"
+  ],
+  "a": 0,
+  "e": "The sequence runs from the renal artery through divisions, segmental, interlobar, arcuate and interlobular arteries to the afferent arterioles.",
+  "why": [
+   "Correct: segmental, then interlobar, then arcuate, then interlobular.",
+   "The arcuate artery comes after the interlobar, not before.",
+   "Segmental comes before interlobar.",
+   "The order starts at the arcuate, which is far downstream."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "posterior divisions → segmental arteries → interlobar arteries"
+ },
+ {
+  "id": "anat.A-37.s",
+  "t": "anat6",
+  "c": "A-37",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "The renal veins drain into ...",
+  "o": [
+   "The portal vein",
+   "The superior vena cava",
+   "The inferior vena cava",
+   "The internal iliac veins"
+  ],
+  "a": 2,
+  "e": "The renal veins drain into the inferior vena cava.",
+  "why": [
+   "The portal vein drains the gut.",
+   "The superior vena cava drains the upper body.",
+   "Correct: the inferior vena cava.",
+   "The internal iliac veins receive pelvic blood."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Renal veins drain into the inferior vena cava."
+ },
+ {
+  "id": "anat.A-37.b",
+  "t": "anat6",
+  "c": "A-37",
+  "src": "Anatomy lecture · slide 12",
+  "page": 12,
+  "slide": "12",
+  "q": "Where do the renal veins end?",
+  "o": [
+   "The portal vein",
+   "The superior vena cava",
+   "The inferior vena cava",
+   "The internal iliac veins"
+  ],
+  "a": 2,
+  "e": "The renal veins drain into the inferior vena cava.",
+  "why": [
+   "The portal vein drains the gut.",
+   "The superior vena cava drains the upper body.",
+   "Correct: the inferior vena cava.",
+   "The internal iliac veins receive pelvic blood."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Renal veins drain into the inferior vena cava."
+ },
+ {
+  "id": "anat.A-38.s",
+  "t": "anat6",
+  "c": "A-38",
+  "src": "Anatomy lecture · after slide 12",
+  "page": null,
+  "slide": "after slide 12",
+  "q": "Each kidney is divided into how many vascular segments?",
+  "o": [
+   "Two",
+   "Five",
+   "Three",
+   "Seven"
+  ],
+  "a": 1,
+  "e": "The deck says each kidney is divided into five vascular segments, each with a separate blood supply.",
+  "why": [
+   "Two is the number of arterial divisions, not segments.",
+   "Correct: five.",
+   "Three would undercount the deck's list.",
+   "Seven is more than the deck names."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Each kidney is divided into five vascular"
+ },
+ {
+  "id": "anat.A-38.b",
+  "t": "anat6",
+  "c": "A-38",
+  "src": "Anatomy lecture · after slide 12",
+  "page": null,
+  "slide": "after slide 12",
+  "q": "The vascular segments of the kidney each have their own blood supply. How many are there?",
+  "o": [
+   "Two",
+   "Five",
+   "Three",
+   "Seven"
+  ],
+  "a": 1,
+  "e": "The deck says each kidney is divided into five vascular segments, each with a separate blood supply.",
+  "why": [
+   "Two is the number of arterial divisions, not segments.",
+   "Correct: five.",
+   "Three would undercount the deck's list.",
+   "Seven is more than the deck names."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Each kidney is divided into five vascular"
+ },
+ {
+  "id": "anat.A-39.s",
+  "t": "anat7",
+  "c": "A-39",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "The ureter is described as ...",
+  "o": [
+   "A thin fibrous cord running from the kidney to the bladder",
+   "A wide membranous sac",
+   "A tube of the upper abdomen only",
+   "A thick muscular tube carrying urine to the bladder"
+  ],
+  "a": 3,
+  "e": "The ureter is a thick muscular tube carrying urine from the kidney to the urinary bladder.",
+  "why": [
+   "It is muscular, not a fibrous cord.",
+   "It is a tube, not a sac.",
+   "It runs from the kidney to the bladder, not only in the abdomen.",
+   "Correct: a thick muscular tube."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "A thick muscular tube carrying urine from the kidney to"
+ },
+ {
+  "id": "anat.A-39.b",
+  "t": "anat7",
+  "c": "A-39",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "What kind of tube is the ureter?",
+  "o": [
+   "A thin fibrous cord running from the kidney to the bladder",
+   "A wide membranous sac",
+   "A tube of the upper abdomen only",
+   "A thick muscular tube carrying urine to the bladder"
+  ],
+  "a": 3,
+  "e": "The ureter is a thick muscular tube carrying urine from the kidney to the urinary bladder.",
+  "why": [
+   "It is muscular, not a fibrous cord.",
+   "It is a tube, not a sac.",
+   "It runs from the kidney to the bladder, not only in the abdomen.",
+   "Correct: a thick muscular tube."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "A thick muscular tube carrying urine from the kidney to"
+ },
+ {
+  "id": "anat.A-40.s",
+  "t": "anat7",
+  "c": "A-40",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "The ureter measures ...",
+  "o": [
+   "12-15 cm long and about 6 mm wide",
+   "40-45 cm long and about 3 mm wide",
+   "25-30 cm long and about 3 mm wide",
+   "25-30 cm long and about 3 cm wide"
+  ],
+  "a": 2,
+  "e": "The deck gives a length of 25-30 cm and a diameter of approximately 3 mm.",
+  "why": [
+   "Both figures are too small.",
+   "The length is far too long.",
+   "Correct: 25-30 cm and 3 mm.",
+   "The width is ten times the deck's figure."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Length: 25-30 cm."
+ },
+ {
+  "id": "anat.A-40.b",
+  "t": "anat7",
+  "c": "A-40",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "The ureter's length and diameter in the deck are ...",
+  "o": [
+   "12-15 cm long and about 6 mm wide",
+   "40-45 cm long and about 3 mm wide",
+   "25-30 cm long and about 3 mm wide",
+   "25-30 cm long and about 3 cm wide"
+  ],
+  "a": 2,
+  "e": "The deck gives a length of 25-30 cm and a diameter of approximately 3 mm.",
+  "why": [
+   "Both figures are too small.",
+   "The length is far too long.",
+   "Correct: 25-30 cm and 3 mm.",
+   "The width is ten times the deck's figure."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Length: 25-30 cm."
+ },
+ {
+  "id": "anat.A-41.s",
+  "t": "anat7",
+  "c": "A-41",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "The ureter extends from the renal pelvis, at about L1, to ...",
+  "o": [
+   "The posterosuperior angle of the bladder",
+   "The apex of the bladder",
+   "The neck of the bladder",
+   "The urethra directly, without entering the bladder"
+  ],
+  "a": 0,
+  "e": "It runs from the renal pelvis at approximately L1 to the posterosuperior angle of the bladder.",
+  "why": [
+   "Correct: the posterosuperior angle of the bladder.",
+   "The apex points to the umbilicus.",
+   "The neck continues as the urethra.",
+   "The ureter opens into the bladder, not the urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "posterosuperior angle of the bladder."
+ },
+ {
+  "id": "anat.A-41.b",
+  "t": "anat7",
+  "c": "A-41",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "Where does the ureter end in the bladder?",
+  "o": [
+   "The posterosuperior angle of the bladder",
+   "The apex of the bladder",
+   "The neck of the bladder",
+   "The urethra directly, without entering the bladder"
+  ],
+  "a": 0,
+  "e": "It runs from the renal pelvis at approximately L1 to the posterosuperior angle of the bladder.",
+  "why": [
+   "Correct: the posterosuperior angle of the bladder.",
+   "The apex points to the umbilicus.",
+   "The neck continues as the urethra.",
+   "The ureter opens into the bladder, not the urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "posterosuperior angle of the bladder."
+ },
+ {
+  "id": "anat.A-42.s",
+  "t": "anat7",
+  "c": "A-42",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "The ureter is divided into two parts, each approximately ...",
+  "o": [
+   "5 cm long",
+   "20 cm long",
+   "25 cm long",
+   "12.5 cm long"
+  ],
+  "a": 3,
+  "e": "The abdominal and pelvic parts are each approximately 12.5 cm long.",
+  "why": [
+   "Too short; the whole ureter is 25-30 cm.",
+   "That would make the ureter 40 cm.",
+   "That is the length of the whole ureter, not one part.",
+   "Correct: 12.5 cm each."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Divided into abdominal and pelvic parts, each approximately 12.5 cm."
+ },
+ {
+  "id": "anat.A-42.b",
+  "t": "anat7",
+  "c": "A-42",
+  "src": "Anatomy lecture · slide 13",
+  "page": 13,
+  "slide": "13",
+  "q": "How long is each part of the ureter?",
+  "o": [
+   "5 cm long",
+   "20 cm long",
+   "25 cm long",
+   "12.5 cm long"
+  ],
+  "a": 3,
+  "e": "The abdominal and pelvic parts are each approximately 12.5 cm long.",
+  "why": [
+   "Too short; the whole ureter is 25-30 cm.",
+   "That would make the ureter 40 cm.",
+   "That is the length of the whole ureter, not one part.",
+   "Correct: 12.5 cm each."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Divided into abdominal and pelvic parts, each approximately 12.5 cm."
+ },
+ {
+  "id": "anat.A-43.s",
+  "t": "anat7",
+  "c": "A-43",
+  "src": "Anatomy lecture · slide 14",
+  "page": 14,
+  "slide": "14",
+  "q": "The abdominal part of the ureter runs from the renal pelvis to ...",
+  "o": [
+   "The base of the bladder",
+   "The bifurcation of the common iliac artery",
+   "The pelvic brim only, without going further down",
+   "The internal iliac artery"
+  ],
+  "a": 1,
+  "e": "The abdominal part ends at the bifurcation of the common iliac artery.",
+  "why": [
+   "The base of the bladder is the end of the pelvic part.",
+   "Correct: the common iliac bifurcation.",
+   "The pelvic brim is where it crosses, but the part continues to the bladder.",
+   "The internal iliac artery is a branch below this level."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Renal pelvis to bifurcation of Bifurcation of common iliac artery"
+ },
+ {
+  "id": "anat.A-44.s",
+  "t": "anat7",
+  "c": "A-44",
+  "src": "Anatomy lecture · slide 14",
+  "page": 14,
+  "slide": "14",
+  "q": "The pelvic part of the ureter begins at the bifurcation of the common iliac artery and ends at ...",
+  "o": [
+   "The renal pelvis",
+   "The pelvic brim above",
+   "The base of the bladder",
+   "The sigmoid colon"
+  ],
+  "a": 2,
+  "e": "The pelvic part runs from the common iliac bifurcation to the base of the bladder.",
+  "why": [
+   "That is the start of the abdominal part.",
+   "The brim is above the start of the pelvic part.",
+   "Correct: the base of the bladder.",
+   "The sigmoid colon is a relation, not an end point."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "common iliac artery to base of bladder"
+ },
+ {
+  "id": "anat.A-44.b",
+  "t": "anat7",
+  "c": "A-44",
+  "src": "Anatomy lecture · slide 14",
+  "page": 14,
+  "slide": "14",
+  "q": "Where does the pelvic part of the ureter end?",
+  "o": [
+   "The renal pelvis",
+   "The pelvic brim above",
+   "The base of the bladder",
+   "The sigmoid colon"
+  ],
+  "a": 2,
+  "e": "The pelvic part runs from the common iliac bifurcation to the base of the bladder.",
+  "why": [
+   "That is the start of the abdominal part.",
+   "The brim is above the start of the pelvic part.",
+   "Correct: the base of the bladder.",
+   "The sigmoid colon is a relation, not an end point."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "common iliac artery to base of bladder"
+ },
+ {
+  "id": "anat.A-45.s",
+  "t": "anat7",
+  "c": "A-45",
+  "src": "Anatomy lecture · slide 14",
+  "page": 14,
+  "slide": "14",
+  "q": "The blood supply of the abdominal ureter comes from ...",
+  "o": [
+   "The superior and inferior vesical arteries",
+   "The renal, gonadal and ureteral branches of the aorta",
+   "The internal pudendal artery alone, with no aortic branches",
+   "The inferior epigastric artery"
+  ],
+  "a": 1,
+  "e": "The abdominal ureter is supplied by the renal, testicular or ovarian, and ureteral branches from the aorta.",
+  "why": [
+   "Those supply the pelvic part.",
+   "Correct: renal, gonadal and ureteral branches.",
+   "The pudendal artery supplies the perineum, not the abdominal ureter.",
+   "The inferior epigastric supplies the abdominal wall."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "testicular/ovarian and ureteral"
+ },
+ {
+  "id": "anat.A-46.s",
+  "t": "anat7",
+  "c": "A-46",
+  "src": "Anatomy lecture · slide 14",
+  "page": 14,
+  "slide": "14",
+  "q": "The pelvic ureter is supplied by ...",
+  "o": [
+   "The renal and gonadal arteries",
+   "The middle rectal artery alone, without vesical branches",
+   "The superior and inferior vesical arteries",
+   "The obturator artery alone"
+  ],
+  "a": 2,
+  "e": "The pelvic part of the ureter takes the superior and inferior vesical arteries.",
+  "why": [
+   "Those belong to the abdominal part.",
+   "The middle rectal artery is not the listed supply.",
+   "Correct: the vesical arteries.",
+   "The obturator artery is not the ureter's supply here."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Blood supply: superior and inferior"
+ },
+ {
+  "id": "anat.A-47.s",
+  "t": "anat7",
+  "c": "A-47",
+  "src": "Anatomy lecture · slide 15",
+  "page": 15,
+  "slide": "15",
+  "q": "Anterior to the right abdominal ureter lie how many arteries, and which?",
+  "o": [
+   "Two: gonadal and renal",
+   "Three: the renal, gonadal and vesical arteries, taken in that order from above",
+   "One: the ileocolic artery only",
+   "Three: gonadal, upper right colic and lower right colic with ileocolic"
+  ],
+  "a": 3,
+  "e": "The right ureter has three arteries in front of it: the gonadal, the upper right colic, and the lower right colic with the ileocolic.",
+  "why": [
+   "The renal artery is not in front of the ureter here.",
+   "The vesical artery belongs to the pelvis.",
+   "There are three, not one.",
+   "Correct: the gonadal, upper right colic and lower right colic with ileocolic."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Three arteries: gonadal, upper right colic and ileocolic arteries"
+ },
+ {
+  "id": "anat.A-47.b",
+  "t": "anat7",
+  "c": "A-47",
+  "src": "Anatomy lecture · slide 15",
+  "page": 15,
+  "slide": "15",
+  "q": "Which arteries lie in front of the right abdominal ureter?",
+  "o": [
+   "Two: gonadal and renal",
+   "Three: the renal, gonadal and vesical arteries, taken in that order from above",
+   "One: the ileocolic artery only",
+   "Three: gonadal, upper right colic and lower right colic with ileocolic"
+  ],
+  "a": 3,
+  "e": "The right ureter has three arteries in front of it: the gonadal, the upper right colic, and the lower right colic with the ileocolic.",
+  "why": [
+   "The renal artery is not in front of the ureter here.",
+   "The vesical artery belongs to the pelvis.",
+   "There are three, not one.",
+   "Correct: the gonadal, upper right colic and lower right colic with ileocolic."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Three arteries: gonadal, upper right colic and ileocolic arteries"
+ },
+ {
+  "id": "anat.A-48.s",
+  "t": "anat7",
+  "c": "A-48",
+  "src": "Anatomy lecture · slide 15",
+  "page": 15,
+  "slide": "15",
+  "q": "The arteries in front of the left abdominal ureter are the gonadal and ...",
+  "o": [
+   "The upper and lower right colic arteries",
+   "The ileocolic and right colic arteries",
+   "The upper and lower left colic arteries",
+   "The sigmoid and rectal arteries"
+  ],
+  "a": 2,
+  "e": "On the left the arteries are the gonadal, the upper left colic and the lower left colic.",
+  "why": [
+   "The right colic arteries are on the other side.",
+   "The ileocolic artery is a right-sided branch.",
+   "Correct: the upper and lower left colic arteries.",
+   "The sigmoid arteries are not in the deck's list."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Abdominal ureter: anterior relations Right ureter Left ureter Three arteries: gonadal, upper Three arteries: gonadal, upper left colic and lower left colic right colic and ileocolic arteries arteries Third part of duodenum Sigmoid colon 15"
+ },
+ {
+  "id": "anat.A-49.s",
+  "t": "anat7",
+  "c": "A-49",
+  "src": "Anatomy lecture · slide 15",
+  "page": 15,
+  "slide": "15",
+  "q": "Which structure lies in front of the right abdominal ureter?",
+  "o": [
+   "The sigmoid colon",
+   "The pancreas and the spleen together",
+   "The liver",
+   "The third part of the duodenum"
+  ],
+  "a": 3,
+  "e": "The right ureter is related anteriorly to the third part of the duodenum.",
+  "why": [
+   "The sigmoid colon is on the left.",
+   "The pancreas and spleen relate to the left side.",
+   "The liver is a right-sided organ but not the structure named in front of the ureter.",
+   "Correct: the third part of the duodenum."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Third part of duodenum Sigmoid colon"
+ },
+ {
+  "id": "anat.A-49.b",
+  "t": "anat7",
+  "c": "A-49",
+  "src": "Anatomy lecture · slide 15",
+  "page": 15,
+  "slide": "15",
+  "q": "Which part of the bowel lies in front of the right ureter?",
+  "o": [
+   "The sigmoid colon",
+   "The pancreas and the spleen together",
+   "The liver",
+   "The third part of the duodenum"
+  ],
+  "a": 3,
+  "e": "The right ureter is related anteriorly to the third part of the duodenum.",
+  "why": [
+   "The sigmoid colon is on the left.",
+   "The pancreas and spleen relate to the left side.",
+   "The liver is a right-sided organ but not the structure named in front of the ureter.",
+   "Correct: the third part of the duodenum."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Third part of duodenum Sigmoid colon"
+ },
+ {
+  "id": "anat.A-50.s",
+  "t": "anat7",
+  "c": "A-50",
+  "src": "Anatomy lecture · slide 15",
+  "page": 15,
+  "slide": "15",
+  "q": "Which structure lies in front of the left abdominal ureter?",
+  "o": [
+   "The third part of the duodenum",
+   "The caecum",
+   "The sigmoid colon",
+   "The liver"
+  ],
+  "a": 2,
+  "e": "The left ureter is related anteriorly to the sigmoid colon.",
+  "why": [
+   "The duodenum is on the right.",
+   "The caecum is on the right, lower down.",
+   "Correct: the sigmoid colon.",
+   "The liver is on the right."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Third part of duodenum Sigmoid colon"
+ },
+ {
+  "id": "anat.A-51.s",
+  "t": "anat7",
+  "c": "A-51",
+  "src": "Anatomy lecture · slide 16",
+  "page": 16,
+  "slide": "16",
+  "q": "Along the lateral pelvic wall the ureter passes ...",
+  "o": [
+   "Posterior to the vessels there",
+   "Through the obturator foramen",
+   "Inside the bladder wall",
+   "Anterior to the vessels there"
+  ],
+  "a": 3,
+  "e": "The deck says the ureter passes anterior to the vessels along the lateral pelvic wall.",
+  "why": [
+   "It is in front, not behind.",
+   "It does not pass through the obturator foramen.",
+   "It runs outside the bladder until it enters it.",
+   "Correct: anterior to the vessels."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The ureter passes anterior to vessels along the lateral"
+ },
+ {
+  "id": "anat.A-52.s",
+  "t": "anat7",
+  "c": "A-52",
+  "src": "Anatomy lecture · slide 16",
+  "page": 16,
+  "slide": "16",
+  "q": "In the male, which structure passes in front of the ureter?",
+  "o": [
+   "The vas deferens",
+   "The uterine artery",
+   "The obturator nerve",
+   "The rectum"
+  ],
+  "a": 0,
+  "e": "In males the vas deferens passes in front of the ureter.",
+  "why": [
+   "Correct: the vas deferens.",
+   "The uterine artery exists only in the female.",
+   "The obturator nerve lies on the pelvic wall, not across the ureter.",
+   "The rectum is behind the ureter."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "In males, the vas deferens passes in front of the ureter."
+ },
+ {
+  "id": "anat.A-52.b",
+  "t": "anat7",
+  "c": "A-52",
+  "src": "Anatomy lecture · slide 16",
+  "page": 16,
+  "slide": "16",
+  "q": "In males, the vas deferens crosses the ureter. In which direction?",
+  "o": [
+   "The vas deferens",
+   "The uterine artery",
+   "The obturator nerve",
+   "The rectum"
+  ],
+  "a": 0,
+  "e": "In males the vas deferens passes in front of the ureter.",
+  "why": [
+   "Correct: the vas deferens.",
+   "The uterine artery exists only in the female.",
+   "The obturator nerve lies on the pelvic wall, not across the ureter.",
+   "The rectum is behind the ureter."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "In males, the vas deferens passes in front of the ureter."
+ },
+ {
+  "id": "anat.A-53.s",
+  "t": "anat7",
+  "c": "A-53",
+  "src": "Anatomy lecture · slide 16",
+  "page": 16,
+  "slide": "16",
+  "q": "In the female, which artery passes in front of the ureter?",
+  "o": [
+   "The superior vesical artery",
+   "The ovarian artery",
+   "The internal iliac artery",
+   "The uterine artery"
+  ],
+  "a": 3,
+  "e": "In females the uterine artery passes in front of the ureter, the water under the bridge.",
+  "why": [
+   "The vesical artery supplies the bladder but is not the bridge.",
+   "The ovarian artery is lateral and higher.",
+   "The internal iliac is the parent trunk.",
+   "Correct: the uterine artery."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "In females, the uterine artery passes in front of the"
+ },
+ {
+  "id": "anat.A-53.b",
+  "t": "anat7",
+  "c": "A-53",
+  "src": "Anatomy lecture · slide 16",
+  "page": 16,
+  "slide": "16",
+  "q": "The phrase 'water under the bridge' describes which relation?",
+  "o": [
+   "The superior vesical artery",
+   "The ovarian artery",
+   "The internal iliac artery",
+   "The uterine artery"
+  ],
+  "a": 3,
+  "e": "In females the uterine artery passes in front of the ureter, the water under the bridge.",
+  "why": [
+   "The vesical artery supplies the bladder but is not the bridge.",
+   "The ovarian artery is lateral and higher.",
+   "The internal iliac is the parent trunk.",
+   "Correct: the uterine artery."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "In females, the uterine artery passes in front of the"
+ },
+ {
+  "id": "anat.A-54.s",
+  "t": "anat7",
+  "c": "A-54",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "The first ureteric constriction is the ureteropelvic junction, about ...",
+  "o": [
+   "12 cm from the renal hilum",
+   "5 cm from the renal hilum",
+   "At the bladder wall",
+   "At the pelvic brim"
+  ],
+  "a": 1,
+  "e": "The first constriction is the ureteropelvic junction, approximately 5 cm from the renal hilum.",
+  "why": [
+   "Too far down the ureter.",
+   "Correct: about 5 cm from the hilum.",
+   "That describes the third constriction.",
+   "That is the second constriction."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "1. Ureteropelvic junction: approximately 5 cm from the"
+ },
+ {
+  "id": "anat.A-54.b",
+  "t": "anat7",
+  "c": "A-54",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "Where is the first of the three ureteric constrictions?",
+  "o": [
+   "12 cm from the renal hilum",
+   "5 cm from the renal hilum",
+   "At the bladder wall",
+   "At the pelvic brim"
+  ],
+  "a": 1,
+  "e": "The first constriction is the ureteropelvic junction, approximately 5 cm from the renal hilum.",
+  "why": [
+   "Too far down the ureter.",
+   "Correct: about 5 cm from the hilum.",
+   "That describes the third constriction.",
+   "That is the second constriction."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "1. Ureteropelvic junction: approximately 5 cm from the"
+ },
+ {
+  "id": "anat.A-55.s",
+  "t": "anat7",
+  "c": "A-55",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "The second ureteric constriction occurs where the ureter ...",
+  "o": [
+   "Crosses the common iliac artery at the pelvic brim",
+   "Leaves the renal pelvis",
+   "Enters the bladder wall",
+   "Passes the uterine artery on the lateral pelvic wall in the female"
+  ],
+  "a": 0,
+  "e": "The second constriction is at the pelvic brim, where the ureter crosses the common iliac artery.",
+  "why": [
+   "Correct: at the pelvic brim, crossing the common iliac artery.",
+   "That is the first constriction.",
+   "That is the third constriction.",
+   "The uterine artery crossing is not one of the three constrictions."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "2. Pelvic brim: where the ureter crosses the common"
+ },
+ {
+  "id": "anat.A-56.s",
+  "t": "anat7",
+  "c": "A-56",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "The third ureteric constriction is ...",
+  "o": [
+   "The ureteropelvic junction",
+   "The ureterovesical junction",
+   "The pelvic brim",
+   "The renal hilum"
+  ],
+  "a": 1,
+  "e": "The third constriction is the ureterovesical junction, where the ureter enters the bladder.",
+  "why": [
+   "That is the first.",
+   "Correct: the ureterovesical junction.",
+   "That is the second.",
+   "The hilum is above the first constriction."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "3. Ureterovesical junction: where the ureter enters the"
+ },
+ {
+  "id": "anat.A-56.b",
+  "t": "anat7",
+  "c": "A-56",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "Which junction forms the third ureteric constriction?",
+  "o": [
+   "The ureteropelvic junction",
+   "The ureterovesical junction",
+   "The pelvic brim",
+   "The renal hilum"
+  ],
+  "a": 1,
+  "e": "The third constriction is the ureterovesical junction, where the ureter enters the bladder.",
+  "why": [
+   "That is the first.",
+   "Correct: the ureterovesical junction.",
+   "That is the second.",
+   "The hilum is above the first constriction."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "3. Ureterovesical junction: where the ureter enters the"
+ },
+ {
+  "id": "anat.A-57.s",
+  "t": "anat7",
+  "c": "A-57",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "Why do the three constrictions matter clinically?",
+  "o": [
+   "They are the widest points of the ureter",
+   "They carry the richest blood supply of the whole ureter wall",
+   "They contain valves that stop reflux",
+   "They are the narrowest points, where stones may impact"
+  ],
+  "a": 3,
+  "e": "The deck says these are the narrowest points of the ureteric lumen and potential sites of stone impaction.",
+  "why": [
+   "They are narrow, not wide.",
+   "Blood supply is not the reason given.",
+   "The deck describes no valves here.",
+   "Correct: the narrowest points, so stones lodge there."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "These are the narrowest points of the ureteric lumen and"
+ },
+ {
+  "id": "anat.A-57.b",
+  "t": "anat7",
+  "c": "A-57",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "Stones tend to lodge at the three constrictions because they are ...",
+  "o": [
+   "They are the widest points of the ureter",
+   "They carry the richest blood supply of the whole ureter wall",
+   "They contain valves that stop reflux",
+   "They are the narrowest points, where stones may impact"
+  ],
+  "a": 3,
+  "e": "The deck says these are the narrowest points of the ureteric lumen and potential sites of stone impaction.",
+  "why": [
+   "They are narrow, not wide.",
+   "Blood supply is not the reason given.",
+   "The deck describes no valves here.",
+   "Correct: the narrowest points, so stones lodge there."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "These are the narrowest points of the ureteric lumen and"
+ },
+ {
+  "id": "anat.A-58.s",
+  "t": "anat7",
+  "c": "A-58",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "Renal colic pain is referred to the flank, loin and groin because the afferent nerves enter the cord at ...",
+  "o": [
+   "T4 to T6, the upper abdominal segments",
+   "S2 to S4",
+   "T11, T12, L1 and L2",
+   "C3 to C5"
+  ],
+  "a": 2,
+  "e": "The afferent nerves reach the cord at T11, T12, L1 and L2, so pain is referred to flank, loin and groin.",
+  "why": [
+   "Those levels supply the upper abdomen and chest.",
+   "Those are the parasympathetic levels for micturition.",
+   "Correct: T11, T12, L1 and L2.",
+   "Those are neck levels."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "into the spinal cord at segments T11 and 12 and L1 and 2."
+ },
+ {
+  "id": "anat.A-58.b",
+  "t": "anat7",
+  "c": "A-58",
+  "src": "Anatomy lecture · slide 17",
+  "page": 17,
+  "slide": "17",
+  "q": "Which cord segments receive the afferent nerves of renal colic?",
+  "o": [
+   "T4 to T6, the upper abdominal segments",
+   "S2 to S4",
+   "T11, T12, L1 and L2",
+   "C3 to C5"
+  ],
+  "a": 2,
+  "e": "The afferent nerves reach the cord at T11, T12, L1 and L2, so pain is referred to flank, loin and groin.",
+  "why": [
+   "Those levels supply the upper abdomen and chest.",
+   "Those are the parasympathetic levels for micturition.",
+   "Correct: T11, T12, L1 and L2.",
+   "Those are neck levels."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "into the spinal cord at segments T11 and 12 and L1 and 2."
+ },
+ {
+  "id": "anat.A-59.s",
+  "t": "anat8",
+  "c": "A-59",
+  "src": "Anatomy lecture · slide 18",
+  "page": 18,
+  "slide": "18",
+  "q": "The bladder lies in the pelvis ...",
+  "o": [
+   "Above and behind the pubic bone",
+   "Behind the sacrum only",
+   "In front of the pubic symphysis",
+   "Inside the peritoneum entirely"
+  ],
+  "a": 0,
+  "e": "The bladder is a muscular sac in the pelvis, above and behind the pubic bone.",
+  "why": [
+   "Correct: above and behind the pubic bone.",
+   "The rectum is in front of the sacrum.",
+   "It lies behind, not in front of, the pubic bone.",
+   "The bladder is extraperitoneal when full."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Located in the pelvis, above and behind the pubic"
+ },
+ {
+  "id": "anat.A-60.s",
+  "t": "anat8",
+  "c": "A-60",
+  "src": "Anatomy lecture · slide 18",
+  "page": 18,
+  "slide": "18",
+  "q": "The bladder capacity stated in the deck is ...",
+  "o": [
+   "50-100 mL, accommodating 200 mL",
+   "500-800 mL, accommodating 1000 mL",
+   "120-300 mL, accommodating about 500 mL",
+   "120-300 mL, accommodating about 1500 mL"
+  ],
+  "a": 2,
+  "e": "The deck gives a capacity of 120-300 mL and says it can accommodate approximately 500 mL.",
+  "why": [
+   "Both figures are too small.",
+   "Both figures are too large.",
+   "Correct: 120-300 mL, up to about 500 mL.",
+   "The accommodation figure is three times the deck's."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Capacity stated in the source: 120-300 mL; it can"
+ },
+ {
+  "id": "anat.A-60.b",
+  "t": "anat8",
+  "c": "A-60",
+  "src": "Anatomy lecture · slide 18",
+  "page": 18,
+  "slide": "18",
+  "q": "What capacity does the deck give for the bladder, and how much can it accommodate?",
+  "o": [
+   "50-100 mL, accommodating 200 mL",
+   "500-800 mL, accommodating 1000 mL",
+   "120-300 mL, accommodating about 500 mL",
+   "120-300 mL, accommodating about 1500 mL"
+  ],
+  "a": 2,
+  "e": "The deck gives a capacity of 120-300 mL and says it can accommodate approximately 500 mL.",
+  "why": [
+   "Both figures are too small.",
+   "Both figures are too large.",
+   "Correct: 120-300 mL, up to about 500 mL.",
+   "The accommodation figure is three times the deck's."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Capacity stated in the source: 120-300 mL; it can"
+ },
+ {
+  "id": "anat.A-61.s",
+  "t": "anat8",
+  "c": "A-61",
+  "src": "Anatomy lecture · after slide 18",
+  "page": null,
+  "slide": "after slide 18",
+  "q": "The median umbilical ligament is ...",
+  "o": [
+   "A single midline cord from the urachus",
+   "A pair of cords from the umbilical arteries",
+   "A fold of peritoneum",
+   "The remnant of the vitelline duct"
+  ],
+  "a": 0,
+  "e": "It is a single midline cord formed from the remnant of the fetal urachus.",
+  "why": [
+   "Correct: one midline cord from the urachus.",
+   "The paired cords are the medial umbilical ligaments.",
+   "It is a fibrous cord, not a peritoneal fold.",
+   "The vitelline duct gives the ileal diverticulum."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The median umbilical ligament is a single midline"
+ },
+ {
+  "id": "anat.A-61.b",
+  "t": "anat8",
+  "c": "A-61",
+  "src": "Anatomy lecture · after slide 18",
+  "page": null,
+  "slide": "after slide 18",
+  "q": "The median umbilical ligament is formed from the remnant of which fetal structure?",
+  "o": [
+   "A single midline cord from the urachus",
+   "A pair of cords from the umbilical arteries",
+   "A fold of peritoneum",
+   "The remnant of the vitelline duct"
+  ],
+  "a": 0,
+  "e": "It is a single midline cord formed from the remnant of the fetal urachus.",
+  "why": [
+   "Correct: one midline cord from the urachus.",
+   "The paired cords are the medial umbilical ligaments.",
+   "It is a fibrous cord, not a peritoneal fold.",
+   "The vitelline duct gives the ileal diverticulum."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The median umbilical ligament is a single midline"
+ },
+ {
+  "id": "anat.A-62.s",
+  "t": "anat8",
+  "c": "A-62",
+  "src": "Anatomy lecture · after slide 18",
+  "page": null,
+  "slide": "after slide 18",
+  "q": "The medial umbilical ligaments are ...",
+  "o": [
+   "A single cord from the urachus",
+   "Remnants of the umbilical vein",
+   "Bands of the bladder's own muscle wall, running upwards",
+   "Paired cords from the closed umbilical arteries"
+  ],
+  "a": 3,
+  "e": "They are paired structures on either side, formed from the closed parts of the fetal umbilical arteries.",
+  "why": [
+   "The single cord is the median ligament.",
+   "The umbilical vein becomes the ligamentum teres.",
+   "They are fibrous remnants, not muscle.",
+   "Correct: paired cords from the umbilical arteries."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "while the medial umbilical ligaments are paired"
+ },
+ {
+  "id": "anat.A-63.s",
+  "t": "anat8",
+  "c": "A-63",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "The apex of the bladder is directed anteriorly and is connected to the umbilicus by ...",
+  "o": [
+   "The median umbilical ligament",
+   "The medial umbilical ligament",
+   "The urachal artery",
+   "The round ligament"
+  ],
+  "a": 0,
+  "e": "The apex points anteriorly and is tied to the umbilicus by the median umbilical ligament.",
+  "why": [
+   "Correct: the median umbilical ligament.",
+   "The medial ligaments are paired and lateral.",
+   "There is no urachal artery in the deck's description.",
+   "The round ligament belongs to the uterus."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "connected to the umbilicus by the median umbilical"
+ },
+ {
+  "id": "anat.A-63.b",
+  "t": "anat8",
+  "c": "A-63",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "What connects the apex of the bladder to the umbilicus?",
+  "o": [
+   "The median umbilical ligament",
+   "The medial umbilical ligament",
+   "The urachal artery",
+   "The round ligament"
+  ],
+  "a": 0,
+  "e": "The apex points anteriorly and is tied to the umbilicus by the median umbilical ligament.",
+  "why": [
+   "Correct: the median umbilical ligament.",
+   "The medial ligaments are paired and lateral.",
+   "There is no urachal artery in the deck's description.",
+   "The round ligament belongs to the uterus."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "connected to the umbilicus by the median umbilical"
+ },
+ {
+  "id": "anat.A-64.s",
+  "t": "anat8",
+  "c": "A-64",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "The fundus, or base, of the bladder is ...",
+  "o": [
+   "Directed anteriorly and rounded",
+   "The lowest part, continuous with the urethra",
+   "Directed posteriorly and triangular",
+   "The part between apex and base"
+  ],
+  "a": 2,
+  "e": "The deck describes the fundus as directed posteriorly and triangular in shape.",
+  "why": [
+   "Anterior direction belongs to the apex.",
+   "The lowest part is the neck.",
+   "Correct: posterior and triangular.",
+   "That is the body."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Fundus (base): directed posteriorly and triangular in"
+ },
+ {
+  "id": "anat.A-64.b",
+  "t": "anat8",
+  "c": "A-64",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "How is the fundus of the bladder described?",
+  "o": [
+   "Directed anteriorly and rounded",
+   "The lowest part, continuous with the urethra",
+   "Directed posteriorly and triangular",
+   "The part between apex and base"
+  ],
+  "a": 2,
+  "e": "The deck describes the fundus as directed posteriorly and triangular in shape.",
+  "why": [
+   "Anterior direction belongs to the apex.",
+   "The lowest part is the neck.",
+   "Correct: posterior and triangular.",
+   "That is the body."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Fundus (base): directed posteriorly and triangular in"
+ },
+ {
+  "id": "anat.A-65.s",
+  "t": "anat8",
+  "c": "A-65",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "The neck of the bladder is directed downwards and is continuous with ...",
+  "o": [
+   "The ureter",
+   "The urethra",
+   "The vas deferens",
+   "The rectum"
+  ],
+  "a": 1,
+  "e": "The neck is directed downwards and is continuous with the urethra.",
+  "why": [
+   "The ureters enter at the posterosuperior angle.",
+   "Correct: the urethra.",
+   "The vas deferens relates posteriorly in the male.",
+   "The rectum lies behind the bladder."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "continuous with the urethra."
+ },
+ {
+  "id": "anat.A-65.b",
+  "t": "anat8",
+  "c": "A-65",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "The neck of the bladder continues as which structure?",
+  "o": [
+   "The ureter",
+   "The urethra",
+   "The vas deferens",
+   "The rectum"
+  ],
+  "a": 1,
+  "e": "The neck is directed downwards and is continuous with the urethra.",
+  "why": [
+   "The ureters enter at the posterosuperior angle.",
+   "Correct: the urethra.",
+   "The vas deferens relates posteriorly in the male.",
+   "The rectum lies behind the bladder."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "continuous with the urethra."
+ },
+ {
+  "id": "anat.A-66.s",
+  "t": "anat8",
+  "c": "A-66",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "The body of the bladder is ...",
+  "o": [
+   "The triangular posterior surface",
+   "The part that continues as the urethra",
+   "The point where the ureters enter",
+   "The main part between apex and base"
+  ],
+  "a": 3,
+  "e": "The body is the main part between the apex and the base.",
+  "why": [
+   "That is the fundus.",
+   "That is the neck.",
+   "The ureters enter at the base of the trigone.",
+   "Correct: between apex and base."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Body: the main part between the apex and base."
+ },
+ {
+  "id": "anat.A-66.b",
+  "t": "anat8",
+  "c": "A-66",
+  "src": "Anatomy lecture · slide 19",
+  "page": 19,
+  "slide": "19",
+  "q": "Which part of the bladder lies between apex and base?",
+  "o": [
+   "The triangular posterior surface",
+   "The part that continues as the urethra",
+   "The point where the ureters enter",
+   "The main part between apex and base"
+  ],
+  "a": 3,
+  "e": "The body is the main part between the apex and the base.",
+  "why": [
+   "That is the fundus.",
+   "That is the neck.",
+   "The ureters enter at the base of the trigone.",
+   "Correct: between apex and base."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Body: the main part between the apex and base."
+ },
+ {
+  "id": "anat.A-67.s",
+  "t": "anat8",
+  "c": "A-67",
+  "src": "Anatomy lecture · slide 20",
+  "page": 20,
+  "slide": "20",
+  "q": "The posterior relations of the male bladder are ...",
+  "o": [
+   "The uterus and the vaginal vault",
+   "The pubic symphysis and the prostate",
+   "The rectovesical pouch, seminal vesicles and vas deferens",
+   "The sacrum, the coccyx and the anal canal lying behind it all"
+  ],
+  "a": 2,
+  "e": "In the male the base relates to the rectovesical pouch, the seminal vesicles and the vas deferens.",
+  "why": [
+   "Those are female relations.",
+   "The symphysis is anterior.",
+   "Correct: rectovesical pouch, seminal vesicles, vas deferens.",
+   "The sacrum is behind the rectum, not on the bladder's base."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Rectovesical pouch, seminal vesicles, vas"
+ },
+ {
+  "id": "anat.A-68.s",
+  "t": "anat8",
+  "c": "A-68",
+  "src": "Anatomy lecture · slide 20",
+  "page": 20,
+  "slide": "20",
+  "q": "The posterior relations of the female bladder are ...",
+  "o": [
+   "The rectovesical pouch and seminal vesicles",
+   "The prostate and the urogenital diaphragm",
+   "The obturator internus and levator ani muscles on each side of the pelvis",
+   "The supravaginal part of the cervix and the uterovesical pouch"
+  ],
+  "a": 3,
+  "e": "In the female the base relates to the supravaginal part of the cervix and the uterovesical pouch.",
+  "why": [
+   "Those are male relations.",
+   "The prostate exists only in the male.",
+   "Those are inferolateral relations.",
+   "Correct: the supravaginal cervix and uterovesical pouch."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Posterior surface (base) Supravaginal part of cervix, uterovesical pouch"
+ },
+ {
+  "id": "anat.A-69.s",
+  "t": "anat8",
+  "c": "A-69",
+  "src": "Anatomy lecture · slide 20",
+  "page": 20,
+  "slide": "20",
+  "q": "The superior surface of the bladder relates to ...",
+  "o": [
+   "The ileum and the sigmoid colon",
+   "The prostate and the urethra",
+   "The obturator internus only",
+   "The pubic bones"
+  ],
+  "a": 0,
+  "e": "The superior surface relates to the ileum and the sigmoid colon.",
+  "why": [
+   "Correct: ileum and sigmoid colon.",
+   "Those lie below the bladder.",
+   "The obturator internus is inferolateral.",
+   "The pubic bones are anterior."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Superior surface Ileum and sigmoid colon"
+ },
+ {
+  "id": "anat.A-69.b",
+  "t": "anat8",
+  "c": "A-69",
+  "src": "Anatomy lecture · slide 20",
+  "page": 20,
+  "slide": "20",
+  "q": "Which bowel loops rest on the superior surface of the bladder?",
+  "o": [
+   "The ileum and the sigmoid colon",
+   "The prostate and the urethra",
+   "The obturator internus only",
+   "The pubic bones"
+  ],
+  "a": 0,
+  "e": "The superior surface relates to the ileum and the sigmoid colon.",
+  "why": [
+   "Correct: ileum and sigmoid colon.",
+   "Those lie below the bladder.",
+   "The obturator internus is inferolateral.",
+   "The pubic bones are anterior."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Superior surface Ileum and sigmoid colon"
+ },
+ {
+  "id": "anat.A-70.s",
+  "t": "anat8",
+  "c": "A-70",
+  "src": "Anatomy lecture · slide 20",
+  "page": 20,
+  "slide": "20",
+  "q": "The inferolateral surfaces of the bladder rest on ...",
+  "o": [
+   "The ileum and sigmoid colon",
+   "The prostate and seminal vesicles",
+   "The rectum and the anal canal behind the bladder",
+   "The obturator internus and levator ani"
+  ],
+  "a": 3,
+  "e": "The inferolateral surfaces relate to the obturator internus and levator ani muscles.",
+  "why": [
+   "Those relate to the superior surface.",
+   "Those are posterior relations in the male.",
+   "Those lie behind the bladder.",
+   "Correct: obturator internus and levator ani."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Inferolateral surfaces Obturator internus and levator ani muscles Obturator internus and levator ani muscles"
+ },
+ {
+  "id": "anat.A-71.s",
+  "t": "anat8",
+  "c": "A-71",
+  "src": "Anatomy lecture · slide 20",
+  "page": 20,
+  "slide": "20",
+  "q": "The neck of the bladder relates to the prostate in the male and to what in the female?",
+  "o": [
+   "The urogenital diaphragm",
+   "The uterus",
+   "The rectum",
+   "The obturator internus"
+  ],
+  "a": 0,
+  "e": "The neck relates to the prostate in the male and to the urogenital diaphragm in the female.",
+  "why": [
+   "Correct: the urogenital diaphragm.",
+   "The uterus relates to the base, not the neck.",
+   "The rectum is behind.",
+   "The obturator internus is an inferolateral relation."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Neck Prostate Urogenital diaphragm"
+ },
+ {
+  "id": "anat.A-72.s",
+  "t": "anat9",
+  "c": "A-72",
+  "src": "Anatomy lecture · slide 21",
+  "page": 21,
+  "slide": "21",
+  "q": "The internal urethral sphincter is present ...",
+  "o": [
+   "In both sexes, skeletal muscle, voluntary",
+   "Only in males, smooth muscle, under autonomic control",
+   "Only in females, smooth muscle, voluntary",
+   "In both sexes, and it prevents seminal regurgitation"
+  ],
+  "a": 1,
+  "e": "The deck describes it as present only in males, of circular smooth muscle under autonomic control, preventing seminal regurgitation.",
+  "why": [
+   "That describes the external sphincter.",
+   "Correct: males only, smooth muscle, autonomic.",
+   "It is not present in females in this description.",
+   "Its seminal function is male, so it cannot be in both sexes."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Present only in males (as described in the source)."
+ },
+ {
+  "id": "anat.A-72.b",
+  "t": "anat9",
+  "c": "A-72",
+  "src": "Anatomy lecture · slide 21",
+  "page": 21,
+  "slide": "21",
+  "q": "Which statement about the internal urethral sphincter is right?",
+  "o": [
+   "In both sexes, skeletal muscle, voluntary",
+   "Only in males, smooth muscle, under autonomic control",
+   "Only in females, smooth muscle, voluntary",
+   "In both sexes, and it prevents seminal regurgitation"
+  ],
+  "a": 1,
+  "e": "The deck describes it as present only in males, of circular smooth muscle under autonomic control, preventing seminal regurgitation.",
+  "why": [
+   "That describes the external sphincter.",
+   "Correct: males only, smooth muscle, autonomic.",
+   "It is not present in females in this description.",
+   "Its seminal function is male, so it cannot be in both sexes."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Present only in males (as described in the source)."
+ },
+ {
+  "id": "anat.A-73.s",
+  "t": "anat9",
+  "c": "A-73",
+  "src": "Anatomy lecture · slide 21",
+  "page": 21,
+  "slide": "21",
+  "q": "The external urethral sphincter is ...",
+  "o": [
+   "Skeletal muscle, voluntary, in both sexes",
+   "Smooth muscle, autonomic, in males only",
+   "Smooth muscle, autonomic, in both sexes",
+   "Skeletal muscle, involuntary, in females only"
+  ],
+  "a": 0,
+  "e": "It is present in both sexes, made of skeletal muscle and under voluntary control.",
+  "why": [
+   "Correct: skeletal, voluntary, both sexes.",
+   "That mixes up the internal sphincter.",
+   "Smooth and autonomic describes the internal one.",
+   "It is voluntary and present in both sexes."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Present in both sexes; skeletal muscle under voluntary"
+ },
+ {
+  "id": "anat.A-74.s",
+  "t": "anat9",
+  "c": "A-74",
+  "src": "Anatomy lecture · slide 22",
+  "page": 22,
+  "slide": "22",
+  "q": "The arterial supply of the bladder is mainly ...",
+  "o": [
+   "The renal and gonadal arteries",
+   "The superior and inferior vesical arteries",
+   "The internal pudendal artery alone, on each side",
+   "The obturator artery alone"
+  ],
+  "a": 1,
+  "e": "The main supply is the superior and inferior vesical arteries, with the obturator and inferior gluteal contributing.",
+  "why": [
+   "Those supply the kidney and gonad.",
+   "Correct: the vesical arteries.",
+   "The pudendal artery is not the main supply here.",
+   "The obturator artery is only a contribution."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Arterial supply: superior and inferior vesical arteries."
+ },
+ {
+  "id": "anat.A-74.b",
+  "t": "anat9",
+  "c": "A-74",
+  "src": "Anatomy lecture · slide 22",
+  "page": 22,
+  "slide": "22",
+  "q": "Which arteries are named as the main supply to the bladder?",
+  "o": [
+   "The renal and gonadal arteries",
+   "The superior and inferior vesical arteries",
+   "The internal pudendal artery alone, on each side",
+   "The obturator artery alone"
+  ],
+  "a": 1,
+  "e": "The main supply is the superior and inferior vesical arteries, with the obturator and inferior gluteal contributing.",
+  "why": [
+   "Those supply the kidney and gonad.",
+   "Correct: the vesical arteries.",
+   "The pudendal artery is not the main supply here.",
+   "The obturator artery is only a contribution."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Arterial supply: superior and inferior vesical arteries."
+ },
+ {
+  "id": "anat.A-75.s",
+  "t": "anat9",
+  "c": "A-75",
+  "src": "Anatomy lecture · slide 22",
+  "page": 22,
+  "slide": "22",
+  "q": "In females, which arteries add to the bladder's supply?",
+  "o": [
+   "The uterine and vaginal arteries",
+   "The testicular arteries",
+   "The superior mesenteric artery",
+   "The lateral thoracic artery"
+  ],
+  "a": 0,
+  "e": "In females the uterine and vaginal arteries also contribute to the bladder's supply.",
+  "why": [
+   "Correct: the uterine and vaginal arteries.",
+   "The testicular artery exists in the male.",
+   "The superior mesenteric supplies the gut.",
+   "The lateral thoracic supplies the chest wall."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "In females: uterine and vaginal arteries also contribute."
+ },
+ {
+  "id": "anat.A-75.b",
+  "t": "anat9",
+  "c": "A-75",
+  "src": "Anatomy lecture · slide 22",
+  "page": 22,
+  "slide": "22",
+  "q": "Which extra arteries supply the female bladder?",
+  "o": [
+   "The uterine and vaginal arteries",
+   "The testicular arteries",
+   "The superior mesenteric artery",
+   "The lateral thoracic artery"
+  ],
+  "a": 0,
+  "e": "In females the uterine and vaginal arteries also contribute to the bladder's supply.",
+  "why": [
+   "Correct: the uterine and vaginal arteries.",
+   "The testicular artery exists in the male.",
+   "The superior mesenteric supplies the gut.",
+   "The lateral thoracic supplies the chest wall."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "In females: uterine and vaginal arteries also contribute."
+ },
+ {
+  "id": "anat.A-76.s",
+  "t": "anat9",
+  "c": "A-76",
+  "src": "Anatomy lecture · slide 22",
+  "page": 22,
+  "slide": "22",
+  "q": "The bladder's venous drainage runs from the vesical plexus to ...",
+  "o": [
+   "The inferior vena cava directly",
+   "The portal vein",
+   "The internal iliac veins",
+   "The renal veins"
+  ],
+  "a": 2,
+  "e": "The vesical venous plexus drains into the internal iliac veins.",
+  "why": [
+   "The bladder does not drain straight into the cava.",
+   "The portal vein drains the gut.",
+   "Correct: the internal iliac veins.",
+   "The renal veins receive renal blood."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Venous drainage: vesical venous plexus → internal iliac"
+ },
+ {
+  "id": "anat.A-76.b",
+  "t": "anat9",
+  "c": "A-76",
+  "src": "Anatomy lecture · slide 22",
+  "page": 22,
+  "slide": "22",
+  "q": "Where does the vesical venous plexus drain?",
+  "o": [
+   "The inferior vena cava directly",
+   "The portal vein",
+   "The internal iliac veins",
+   "The renal veins"
+  ],
+  "a": 2,
+  "e": "The vesical venous plexus drains into the internal iliac veins.",
+  "why": [
+   "The bladder does not drain straight into the cava.",
+   "The portal vein drains the gut.",
+   "Correct: the internal iliac veins.",
+   "The renal veins receive renal blood."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Venous drainage: vesical venous plexus → internal iliac"
+ },
+ {
+  "id": "anat.A-77.s",
+  "t": "anat9",
+  "c": "A-77",
+  "src": "Anatomy lecture · slide 23",
+  "page": 23,
+  "slide": "23",
+  "q": "The sympathetic hypogastric nerve (T12-L2) does what to the bladder?",
+  "o": [
+   "Contracts the muscle, causing micturition",
+   "Relaxes the muscle, promoting retention",
+   "Supplies the external sphincter",
+   "Has no effect on the bladder"
+  ],
+  "a": 1,
+  "e": "The sympathetic hypogastric nerve relaxes the bladder muscle and promotes urine retention.",
+  "why": [
+   "Contraction is the parasympathetic effect.",
+   "Correct: it relaxes the muscle and retains urine.",
+   "The external sphincter is pudendal, somatic.",
+   "It has a clear effect on the bladder."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Sympathetic: hypogastric nerve (T12-L2) Relaxes the bladder muscle, promoting urine retention"
+ },
+ {
+  "id": "anat.A-77.b",
+  "t": "anat9",
+  "c": "A-77",
+  "src": "Anatomy lecture · slide 23",
+  "page": 23,
+  "slide": "23",
+  "q": "Which nerve relaxes the bladder muscle and promotes urine retention?",
+  "o": [
+   "Contracts the muscle, causing micturition",
+   "Relaxes the muscle, promoting retention",
+   "Supplies the external sphincter",
+   "Has no effect on the bladder"
+  ],
+  "a": 1,
+  "e": "The sympathetic hypogastric nerve relaxes the bladder muscle and promotes urine retention.",
+  "why": [
+   "Contraction is the parasympathetic effect.",
+   "Correct: it relaxes the muscle and retains urine.",
+   "The external sphincter is pudendal, somatic.",
+   "It has a clear effect on the bladder."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Sympathetic: hypogastric nerve (T12-L2) Relaxes the bladder muscle, promoting urine retention"
+ },
+ {
+  "id": "anat.A-78.s",
+  "t": "anat9",
+  "c": "A-78",
+  "src": "Anatomy lecture · slide 23",
+  "page": 23,
+  "slide": "23",
+  "q": "The parasympathetic pelvic nerve (S2-S4) does what to the bladder?",
+  "o": [
+   "Relaxes the muscle and retains urine",
+   "Supplies the external urethral sphincter",
+   "Carries pain from the bladder wall only, not from the ureter",
+   "Contracts the muscle, stimulating micturition"
+  ],
+  "a": 3,
+  "e": "The pelvic nerve contracts the bladder muscle and stimulates micturition.",
+  "why": [
+   "Relaxation is the sympathetic effect.",
+   "The sphincter is supplied by the pudendal nerve.",
+   "Its role here is motor to the muscle.",
+   "Correct: it contracts the muscle and empties the bladder."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Parasympathetic: pelvic nerve (S2-S4) Contracts the bladder muscle, stimulating micturition"
+ },
+ {
+  "id": "anat.A-79.s",
+  "t": "anat9",
+  "c": "A-79",
+  "src": "Anatomy lecture · slide 23",
+  "page": 23,
+  "slide": "23",
+  "q": "The pudendal nerve (S2-S4) supplies ...",
+  "o": [
+   "The external urethral sphincter, giving voluntary control",
+   "The bladder muscle, contracting it",
+   "The internal urethral sphincter only",
+   "The ureteric smooth muscle of the lower third, but not the bladder wall"
+  ],
+  "a": 0,
+  "e": "The somatic pudendal nerve supplies the external urethral sphincter and gives voluntary control over micturition.",
+  "why": [
+   "Correct: the external sphincter and voluntary control.",
+   "The muscle is autonomic, not pudendal.",
+   "The internal sphincter is smooth muscle under autonomic control.",
+   "The ureter has its own autonomic supply."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Somatic: pudendal nerve (S2-S4)"
+ },
+ {
+  "id": "anat.A-80.s",
+  "t": "anat10",
+  "c": "A-80",
+  "src": "Anatomy lecture · slide 24",
+  "page": 24,
+  "slide": "24",
+  "q": "The male urethra is approximately ...",
+  "o": [
+   "4 cm long",
+   "25-30 cm long",
+   "15-20 cm long",
+   "8-10 cm long"
+  ],
+  "a": 2,
+  "e": "The deck gives the male urethra as approximately 15-20 cm long.",
+  "why": [
+   "That is the female urethra.",
+   "That is the length of the ureter.",
+   "Correct: 15-20 cm.",
+   "Too short for the male urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Male urethra: approximately 15-20 cm long."
+ },
+ {
+  "id": "anat.A-80.b",
+  "t": "anat10",
+  "c": "A-80",
+  "src": "Anatomy lecture · slide 24",
+  "page": 24,
+  "slide": "24",
+  "q": "Give the length of the male urethra.",
+  "o": [
+   "4 cm long",
+   "25-30 cm long",
+   "15-20 cm long",
+   "8-10 cm long"
+  ],
+  "a": 2,
+  "e": "The deck gives the male urethra as approximately 15-20 cm long.",
+  "why": [
+   "That is the female urethra.",
+   "That is the length of the ureter.",
+   "Correct: 15-20 cm.",
+   "Too short for the male urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Male urethra: approximately 15-20 cm long."
+ },
+ {
+  "id": "anat.A-81.s",
+  "t": "anat10",
+  "c": "A-81",
+  "src": "Anatomy lecture · slide 24",
+  "page": 24,
+  "slide": "24",
+  "q": "The female urethra is approximately ...",
+  "o": [
+   "4 cm long",
+   "8 cm long",
+   "15-20 cm long",
+   "2 cm long"
+  ],
+  "a": 0,
+  "e": "The female urethra is approximately 4 cm long.",
+  "why": [
+   "Correct: 4 cm.",
+   "Double the stated length.",
+   "That is the male urethra.",
+   "2 cm is the membranous part of the male urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Female urethra: approximately 4 cm long."
+ },
+ {
+  "id": "anat.A-81.b",
+  "t": "anat10",
+  "c": "A-81",
+  "src": "Anatomy lecture · slide 24",
+  "page": 24,
+  "slide": "24",
+  "q": "How long is the female urethra in the deck?",
+  "o": [
+   "4 cm long",
+   "8 cm long",
+   "15-20 cm long",
+   "2 cm long"
+  ],
+  "a": 0,
+  "e": "The female urethra is approximately 4 cm long.",
+  "why": [
+   "Correct: 4 cm.",
+   "Double the stated length.",
+   "That is the male urethra.",
+   "2 cm is the membranous part of the male urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Female urethra: approximately 4 cm long."
+ },
+ {
+  "id": "anat.A-82.s",
+  "t": "anat10",
+  "c": "A-82",
+  "src": "Anatomy lecture · slide 24",
+  "page": 24,
+  "slide": "24",
+  "q": "The male urethra is described in three parts. Which?",
+  "o": [
+   "Prostatic, bulbar and glandular",
+   "Membranous, spongy and fossa",
+   "Pelvic, perineal and penile",
+   "Prostatic, membranous and penile"
+  ],
+  "a": 3,
+  "e": "The three parts are the prostatic, membranous and penile (spongy) urethra.",
+  "why": [
+   "Bulbar and glandular are not the deck's names.",
+   "The fossa navicularis is a dilatation, not a part.",
+   "Pelvic and perineal are not the deck's division.",
+   "Correct: prostatic, membranous, penile."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The male urethra is described in three parts: prostatic, membranous and penile (spongy)."
+ },
+ {
+  "id": "anat.A-82.b",
+  "t": "anat10",
+  "c": "A-82",
+  "src": "Anatomy lecture · slide 24",
+  "page": 24,
+  "slide": "24",
+  "q": "Name the three parts of the male urethra.",
+  "o": [
+   "Prostatic, bulbar and glandular",
+   "Membranous, spongy and fossa",
+   "Pelvic, perineal and penile",
+   "Prostatic, membranous and penile"
+  ],
+  "a": 3,
+  "e": "The three parts are the prostatic, membranous and penile (spongy) urethra.",
+  "why": [
+   "Bulbar and glandular are not the deck's names.",
+   "The fossa navicularis is a dilatation, not a part.",
+   "Pelvic and perineal are not the deck's division.",
+   "Correct: prostatic, membranous, penile."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "The male urethra is described in three parts: prostatic, membranous and penile (spongy)."
+ },
+ {
+  "id": "anat.A-83.s",
+  "t": "anat10",
+  "c": "A-83",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "The prostatic urethra is ...",
+  "o": [
+   "2 cm, the shortest and narrowest part",
+   "3 cm, the widest and most dilatable part",
+   "16 cm, the longest part",
+   "4 cm, the part in the corpus spongiosum"
+  ],
+  "a": 1,
+  "e": "The prostatic urethra is 3 cm, the widest and most dilatable part, receiving the ejaculatory and prostatic ducts.",
+  "why": [
+   "That describes the membranous part.",
+   "Correct: 3 cm, widest and most dilatable.",
+   "That describes the penile part.",
+   "The corpus spongiosum houses the penile urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Widest and most dilatable part Shortest and narrowest part Longest part"
+ },
+ {
+  "id": "anat.A-83.b",
+  "t": "anat10",
+  "c": "A-83",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "Which description fits the prostatic urethra?",
+  "o": [
+   "2 cm, the shortest and narrowest part",
+   "3 cm, the widest and most dilatable part",
+   "16 cm, the longest part",
+   "4 cm, the part in the corpus spongiosum"
+  ],
+  "a": 1,
+  "e": "The prostatic urethra is 3 cm, the widest and most dilatable part, receiving the ejaculatory and prostatic ducts.",
+  "why": [
+   "That describes the membranous part.",
+   "Correct: 3 cm, widest and most dilatable.",
+   "That describes the penile part.",
+   "The corpus spongiosum houses the penile urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Widest and most dilatable part Shortest and narrowest part Longest part"
+ },
+ {
+  "id": "anat.A-84.s",
+  "t": "anat10",
+  "c": "A-84",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "The membranous urethra is ...",
+  "o": [
+   "2 cm, the shortest and narrowest part",
+   "3 cm, the widest part",
+   "16 cm, the longest part",
+   "The part inside the corpus spongiosum"
+  ],
+  "a": 0,
+  "e": "The membranous urethra is 2 cm, the shortest and narrowest part, passing through the urogenital diaphragm.",
+  "why": [
+   "Correct: 2 cm, shortest and narrowest.",
+   "That is the prostatic part.",
+   "That is the penile part.",
+   "The corpus spongiosum holds the penile urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Widest and most dilatable part Shortest and narrowest part Longest part"
+ },
+ {
+  "id": "anat.A-85.s",
+  "t": "anat10",
+  "c": "A-85",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "The penile (spongy) urethra is ...",
+  "o": [
+   "3 cm, passing through the prostate",
+   "16 cm, passing through the corpus spongiosum",
+   "2 cm, passing through the urogenital diaphragm",
+   "4 cm, opening at the vestibule"
+  ],
+  "a": 1,
+  "e": "The penile urethra is 16 cm, the longest part, and passes through the corpus spongiosum.",
+  "why": [
+   "3 cm through the prostate is the prostatic part.",
+   "Correct: 16 cm through the corpus spongiosum.",
+   "2 cm through the diaphragm is the membranous part.",
+   "4 cm at the vestibule is the female urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Widest and most dilatable part Shortest and narrowest part Longest part"
+ },
+ {
+  "id": "anat.A-85.b",
+  "t": "anat10",
+  "c": "A-85",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "The longest part of the male urethra is the ...",
+  "o": [
+   "3 cm, passing through the prostate",
+   "16 cm, passing through the corpus spongiosum",
+   "2 cm, passing through the urogenital diaphragm",
+   "4 cm, opening at the vestibule"
+  ],
+  "a": 1,
+  "e": "The penile urethra is 16 cm, the longest part, and passes through the corpus spongiosum.",
+  "why": [
+   "3 cm through the prostate is the prostatic part.",
+   "Correct: 16 cm through the corpus spongiosum.",
+   "2 cm through the diaphragm is the membranous part.",
+   "4 cm at the vestibule is the female urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Widest and most dilatable part Shortest and narrowest part Longest part"
+ },
+ {
+  "id": "anat.A-86.s",
+  "t": "anat10",
+  "c": "A-86",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "The distal dilatation of the spongy urethra is called ...",
+  "o": [
+   "The verumontanum",
+   "The urogenital diaphragm",
+   "The trigone",
+   "The fossa navicularis"
+  ],
+  "a": 3,
+  "e": "The distal dilatation of the spongy urethra forms the fossa navicularis.",
+  "why": [
+   "The verumontanum is in the prostatic urethra.",
+   "The diaphragm is a muscular floor, not a dilatation.",
+   "The trigone is in the bladder.",
+   "Correct: the fossa navicularis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Cowper's gland surrounds this part but Distal dilatation forms the fossa navicularis;"
+ },
+ {
+  "id": "anat.A-87.s",
+  "t": "anat10",
+  "c": "A-87",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "The arterial supply of the prostatic urethra comes from ...",
+  "o": [
+   "The bulbourethral artery",
+   "Direct branches of the internal pudendal artery",
+   "The inferior vesical artery",
+   "The obturator artery and its branches"
+  ],
+  "a": 2,
+  "e": "The prostatic urethra takes the inferior vesical artery, the membranous the bulbourethral, and the penile the internal pudendal branches.",
+  "why": [
+   "The bulbourethral artery supplies the membranous part.",
+   "The pudendal branches supply the penile part.",
+   "Correct: the inferior vesical artery.",
+   "The obturator artery is not named for any part."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Inferior vesical artery (branch of internal Bulbourethral artery (branch of internal Direct branches from internal pudendal"
+ },
+ {
+  "id": "anat.A-87.b",
+  "t": "anat10",
+  "c": "A-87",
+  "src": "Anatomy lecture · slide 25",
+  "page": 25,
+  "slide": "25",
+  "q": "Match the urethral parts to their arteries: prostatic, membranous, penile.",
+  "o": [
+   "The bulbourethral artery",
+   "Direct branches of the internal pudendal artery",
+   "The inferior vesical artery",
+   "The obturator artery and its branches"
+  ],
+  "a": 2,
+  "e": "The prostatic urethra takes the inferior vesical artery, the membranous the bulbourethral, and the penile the internal pudendal branches.",
+  "why": [
+   "The bulbourethral artery supplies the membranous part.",
+   "The pudendal branches supply the penile part.",
+   "Correct: the inferior vesical artery.",
+   "The obturator artery is not named for any part."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Inferior vesical artery (branch of internal Bulbourethral artery (branch of internal Direct branches from internal pudendal"
+ },
+ {
+  "id": "anat.A-88.s",
+  "t": "anat10",
+  "c": "A-88",
+  "src": "Anatomy lecture · slide 26",
+  "page": 26,
+  "slide": "26",
+  "q": "In the female, the external urethral opening lies ...",
+  "o": [
+   "Anterior to the vaginal opening",
+   "Posterior to the vaginal opening",
+   "Inside the vagina",
+   "On the clitoris"
+  ],
+  "a": 0,
+  "e": "The external urethral opening is anterior to the vaginal opening.",
+  "why": [
+   "Correct: in front of the vaginal opening.",
+   "It is in front, not behind.",
+   "It opens at the vestibule, not inside the vagina.",
+   "It is separate from the clitoris."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "anterior to the vaginal opening."
+ },
+ {
+  "id": "anat.A-89.s",
+  "t": "anat10",
+  "c": "A-89",
+  "src": "Anatomy lecture · slide 26",
+  "page": 26,
+  "slide": "26",
+  "q": "The blood supply of the female urethra is ...",
+  "o": [
+   "The renal and gonadal arteries",
+   "The superior mesenteric and ileocolic arteries",
+   "The obturator artery alone, with no other named vessels",
+   "The inferior vesical, internal pudendal and vaginal vessels"
+  ],
+  "a": 3,
+  "e": "The female urethra is supplied by the inferior vesical, internal pudendal and vaginal vessels.",
+  "why": [
+   "Those supply the kidney and gonad.",
+   "Those are gut arteries.",
+   "More than one set of vessels is named.",
+   "Correct: inferior vesical, internal pudendal and vaginal vessels."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Blood supply : inferior vesical, internal pudendal and vaginal vessels (arteries and veins)."
+ },
+ {
+  "id": "anat.A-90.s",
+  "t": "anat11",
+  "c": "A-90",
+  "src": "Anatomy lecture · slide 28",
+  "page": 28,
+  "slide": "28",
+  "q": "The kidney develops from ...",
+  "o": [
+   "Intermediate mesoderm forming the nephrogenic cord",
+   "Ectoderm of the neural tube",
+   "Endoderm of the hindgut",
+   "Somatic mesoderm of the body wall, the limbs and the skin"
+  ],
+  "a": 0,
+  "e": "The origin is intermediate mesoderm, which forms the nephrogenic cord.",
+  "why": [
+   "Correct: intermediate mesoderm and the nephrogenic cord.",
+   "The neural tube is ectoderm and forms the nervous system.",
+   "The hindgut is endoderm.",
+   "The somatic mesoderm forms the body wall."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Development of the kidney: origin Origin: intermediate mesoderm, forming the nephrogenic cord."
+ },
+ {
+  "id": "anat.A-90.b",
+  "t": "anat11",
+  "c": "A-90",
+  "src": "Anatomy lecture · slide 28",
+  "page": 28,
+  "slide": "28",
+  "q": "The kidney's origin is which germ layer and cord?",
+  "o": [
+   "Intermediate mesoderm forming the nephrogenic cord",
+   "Ectoderm of the neural tube",
+   "Endoderm of the hindgut",
+   "Somatic mesoderm of the body wall, the limbs and the skin"
+  ],
+  "a": 0,
+  "e": "The origin is intermediate mesoderm, which forms the nephrogenic cord.",
+  "why": [
+   "Correct: intermediate mesoderm and the nephrogenic cord.",
+   "The neural tube is ectoderm and forms the nervous system.",
+   "The hindgut is endoderm.",
+   "The somatic mesoderm forms the body wall."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Development of the kidney: origin Origin: intermediate mesoderm, forming the nephrogenic cord."
+ },
+ {
+  "id": "anat.A-91.s",
+  "t": "anat11",
+  "c": "A-91",
+  "src": "Anatomy lecture · slide 28",
+  "page": 28,
+  "slide": "28",
+  "q": "The three kidney systems appear in which sequence?",
+  "o": [
+   "Metanephric, mesonephric, pronephric",
+   "Mesonephric, pronephric, metanephric",
+   "Pronephric, metanephric, mesonephric",
+   "Pronephric, mesonephric, metanephric"
+  ],
+  "a": 3,
+  "e": "They appear in a cranial-to-caudal sequence: pronephric, mesonephric and metanephric.",
+  "why": [
+   "That is the reverse order.",
+   "The pronephric comes before the mesonephric.",
+   "The metanephric is last.",
+   "Correct: pronephric, then mesonephric, then metanephric."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Three kidney systems develop"
+ },
+ {
+  "id": "anat.A-92.s",
+  "t": "anat11",
+  "c": "A-92",
+  "src": "Anatomy lecture · slide 29",
+  "page": 29,
+  "slide": "29",
+  "q": "The pronephric kidney begins in the 4th week in the cervical region and ...",
+  "o": [
+   "Becomes the permanent kidney of the adult",
+   "Degenerates without forming a functioning kidney",
+   "Forms the ureteric bud of the metanephros",
+   "Persists as the trigone of the bladder, as in the adult"
+  ],
+  "a": 1,
+  "e": "The pronephric duct and tubules degenerate, and no functioning kidney is formed from them in humans.",
+  "why": [
+   "The metanephros is the permanent kidney.",
+   "Correct: it degenerates.",
+   "The ureteric bud comes from the mesonephric duct.",
+   "The trigone comes from the mesonephric ducts, not the pronephros."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Duct and tubules degenerate; no Mesonephric duct gives rise to the ureteric Ureteric bud forms collecting system;"
+ },
+ {
+  "id": "anat.A-93.s",
+  "t": "anat11",
+  "c": "A-93",
+  "src": "Anatomy lecture · slide 29",
+  "page": 29,
+  "slide": "29",
+  "q": "The mesonephric kidney lies in which region and for how long does it filter?",
+  "o": [
+   "Cervical, filtering in the 4th week only",
+   "Sacral, filtering right up until birth and never stopping",
+   "Thoracolumbar, filtering during the first trimester",
+   "Pelvic, never filtering at all"
+  ],
+  "a": 2,
+  "e": "The mesonephric kidney is a filtering system during the first trimester in the thoracolumbar region, and its duct gives the ureteric bud.",
+  "why": [
+   "That describes the pronephros.",
+   "The metanephros starts in the sacral region.",
+   "Correct: thoracolumbar, first trimester.",
+   "The mesonephros does filter."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "of nephrogenic cord thoracolumbar region region"
+ },
+ {
+  "id": "anat.A-93.b",
+  "t": "anat11",
+  "c": "A-93",
+  "src": "Anatomy lecture · slide 29",
+  "page": 29,
+  "slide": "29",
+  "q": "Which kidney system gives rise to the ureteric bud?",
+  "o": [
+   "Cervical, filtering in the 4th week only",
+   "Sacral, filtering right up until birth and never stopping",
+   "Thoracolumbar, filtering during the first trimester",
+   "Pelvic, never filtering at all"
+  ],
+  "a": 2,
+  "e": "The mesonephric kidney is a filtering system during the first trimester in the thoracolumbar region, and its duct gives the ureteric bud.",
+  "why": [
+   "That describes the pronephros.",
+   "The metanephros starts in the sacral region.",
+   "Correct: thoracolumbar, first trimester.",
+   "The mesonephros does filter."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "of nephrogenic cord thoracolumbar region region"
+ },
+ {
+  "id": "anat.A-94.s",
+  "t": "anat11",
+  "c": "A-94",
+  "src": "Anatomy lecture · slide 29",
+  "page": 29,
+  "slide": "29",
+  "q": "In males, the mesonephric duct contributes to ...",
+  "o": [
+   "The ureter and the renal pelvis",
+   "The epididymis, vas deferens, seminal vesicles and ejaculatory duct",
+   "The bladder trigone only",
+   "The ureter, the renal pelvis and the whole collecting system of the kidney"
+  ],
+  "a": 1,
+  "e": "In males the mesonephric duct contributes to the epididymis, vas deferens, seminal vesicles and ejaculatory duct.",
+  "why": [
+   "The ureter comes from the ureteric bud.",
+   "Correct: the male genital duct structures.",
+   "The trigone also comes from the ducts, but the list is wider.",
+   "The urethra comes from the urogenital sinus."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "In males, contributes to epididymis, vas"
+ },
+ {
+  "id": "anat.A-95.s",
+  "t": "anat11",
+  "c": "A-95",
+  "src": "Anatomy lecture · slide 29",
+  "page": 29,
+  "slide": "29",
+  "q": "In the metanephric kidney, which structure forms the collecting system?",
+  "o": [
+   "The metanephric blastema",
+   "The mesonephric duct",
+   "The nephrogenic cord",
+   "The ureteric bud"
+  ],
+  "a": 3,
+  "e": "The ureteric bud forms the collecting system and the metanephric blastema forms the excretory system.",
+  "why": [
+   "The blastema forms the excretory part.",
+   "The mesonephric duct gives the ureteric bud earlier.",
+   "The nephrogenic cord is the parent tissue of all three systems.",
+   "Correct: the ureteric bud."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Duct and tubules degenerate; no Mesonephric duct gives rise to the ureteric Ureteric bud forms collecting system;"
+ },
+ {
+  "id": "anat.A-95.b",
+  "t": "anat11",
+  "c": "A-95",
+  "src": "Anatomy lecture · slide 29",
+  "page": 29,
+  "slide": "29",
+  "q": "The metanephric blastema forms which part of the kidney?",
+  "o": [
+   "The metanephric blastema",
+   "The mesonephric duct",
+   "The nephrogenic cord",
+   "The ureteric bud"
+  ],
+  "a": 3,
+  "e": "The ureteric bud forms the collecting system and the metanephric blastema forms the excretory system.",
+  "why": [
+   "The blastema forms the excretory part.",
+   "The mesonephric duct gives the ureteric bud earlier.",
+   "The nephrogenic cord is the parent tissue of all three systems.",
+   "Correct: the ureteric bud."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Duct and tubules degenerate; no Mesonephric duct gives rise to the ureteric Ureteric bud forms collecting system;"
+ },
+ {
+  "id": "anat.A-96.s",
+  "t": "anat11",
+  "c": "A-96",
+  "src": "Anatomy lecture · slide 30",
+  "page": 30,
+  "slide": "30",
+  "q": "The metanephros ascends from the pelvis to the abdomen between ...",
+  "o": [
+   "Weeks 3 and 5",
+   "Weeks 12 and 16",
+   "Weeks 6 and 9",
+   "Weeks 20 and 24"
+  ],
+  "a": 2,
+  "e": "The metanephros ascends between weeks 6 and 9 as the embryo elongates.",
+  "why": [
+   "Too early for the ascent.",
+   "The ascent is finished before this.",
+   "Correct: weeks 6 to 9.",
+   "Far too late."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "abdomen (between weeks 6 and 9) as the embryo"
+ },
+ {
+  "id": "anat.A-97.s",
+  "t": "anat11",
+  "c": "A-97",
+  "src": "Anatomy lecture · slide 30",
+  "page": 30,
+  "slide": "30",
+  "q": "During ascent the kidneys rotate 90 degrees. What does that do to the hilum?",
+  "o": [
+   "It turns from anterior to medial",
+   "It turns from medial to lateral",
+   "It turns from anterior to posterior",
+   "It does not change direction"
+  ],
+  "a": 0,
+  "e": "The rotation moves the hilum from facing anteriorly to facing medially.",
+  "why": [
+   "Correct: from anterior to medial.",
+   "The final direction is medial, not lateral.",
+   "The hilum does not end up posterior.",
+   "The rotation is real and changes the direction."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Rotation: As the kidneys move upward, they rotate 90"
+ },
+ {
+  "id": "anat.A-97.b",
+  "t": "anat11",
+  "c": "A-97",
+  "src": "Anatomy lecture · slide 30",
+  "page": 30,
+  "slide": "30",
+  "q": "The hilum shifts from facing anteriorly to facing ...",
+  "o": [
+   "It turns from anterior to medial",
+   "It turns from medial to lateral",
+   "It turns from anterior to posterior",
+   "It does not change direction"
+  ],
+  "a": 0,
+  "e": "The rotation moves the hilum from facing anteriorly to facing medially.",
+  "why": [
+   "Correct: from anterior to medial.",
+   "The final direction is medial, not lateral.",
+   "The hilum does not end up posterior.",
+   "The rotation is real and changes the direction."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Rotation: As the kidneys move upward, they rotate 90"
+ },
+ {
+  "id": "anat.A-98.s",
+  "t": "anat11",
+  "c": "A-98",
+  "src": "Anatomy lecture · slide 30",
+  "page": 30,
+  "slide": "30",
+  "q": "During ascent, the kidney's blood supply comes from ...",
+  "o": [
+   "The inferior mesenteric artery throughout the ascent",
+   "The internal iliac artery permanently, on both sides",
+   "The gonadal artery alone for the whole of the ascent, on both sides",
+   "Progressively higher aortic branches, with lower vessels regressing"
+  ],
+  "a": 3,
+  "e": "During migration the kidneys take temporary supply from progressively higher aortic branches, and the lower pelvic vessels regress.",
+  "why": [
+   "The inferior mesenteric artery is not the source here.",
+   "The internal iliac is a pelvic vessel, not the final supply.",
+   "The gonadal artery is not the renal supply.",
+   "Correct: higher aortic branches, with the lower ones regressing."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "receive temporary blood supply from progressively higher"
+ },
+ {
+  "id": "anat.A-99.s",
+  "t": "anat11",
+  "c": "A-99",
+  "src": "Anatomy lecture · slide 31",
+  "page": 31,
+  "slide": "31",
+  "q": "A horseshoe kidney is ...",
+  "o": [
+   "A kidney that failed to ascend",
+   "A single arched kidney formed by fusion",
+   "A kidney full of cysts",
+   "A kidney that never formed at all in either position"
+  ],
+  "a": 1,
+  "e": "In a horseshoe kidney the kidneys are fused, forming a single arched kidney.",
+  "why": [
+   "Failure of ascent alone is a pelvic kidney.",
+   "Correct: fused into one arched kidney.",
+   "Cysts describe polycystic disease.",
+   "Absence of the kidney is agenesis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Horseshoe kidney The kidneys may be fused, forming a single arched kidney"
+ },
+ {
+  "id": "anat.A-99.b",
+  "t": "anat11",
+  "c": "A-99",
+  "src": "Anatomy lecture · slide 31",
+  "page": 31,
+  "slide": "31",
+  "q": "In a horseshoe kidney, the kidneys are ...",
+  "o": [
+   "A kidney that failed to ascend",
+   "A single arched kidney formed by fusion",
+   "A kidney full of cysts",
+   "A kidney that never formed at all in either position"
+  ],
+  "a": 1,
+  "e": "In a horseshoe kidney the kidneys are fused, forming a single arched kidney.",
+  "why": [
+   "Failure of ascent alone is a pelvic kidney.",
+   "Correct: fused into one arched kidney.",
+   "Cysts describe polycystic disease.",
+   "Absence of the kidney is agenesis."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Horseshoe kidney The kidneys may be fused, forming a single arched kidney"
+ },
+ {
+  "id": "anat.A-100.s",
+  "t": "anat11",
+  "c": "A-100",
+  "src": "Anatomy lecture · slide 31",
+  "page": 31,
+  "slide": "31",
+  "q": "A pelvic kidney is caused by ...",
+  "o": [
+   "Failure of kidney ascent",
+   "Fusion of the two kidneys",
+   "Cyst formation in the cortex",
+   "Duplication of the ureter"
+  ],
+  "a": 0,
+  "e": "A pelvic kidney is a failure of kidney ascent.",
+  "why": [
+   "Correct: failure of ascent.",
+   "Fusion gives a horseshoe kidney.",
+   "Cysts are a separate anomaly.",
+   "Ureteric duplication affects the collecting system."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Pelvic kidney Failure of kidney ascent"
+ },
+ {
+  "id": "anat.A-101.s",
+  "t": "anat11",
+  "c": "A-101",
+  "src": "Anatomy lecture · slide 31",
+  "page": 31,
+  "slide": "31",
+  "q": "Polycystic or multicystic kidney disease means ...",
+  "o": [
+   "The kidney is small and scarred",
+   "The kidney is fused to its neighbour",
+   "The kidney contains fluid-filled cysts",
+   "The kidney has two ureters"
+  ],
+  "a": 2,
+  "e": "In polycystic or multicystic disease the kidney contains fluid-filled cysts.",
+  "why": [
+   "A small kidney is hypoplasia.",
+   "Fusion is a horseshoe kidney.",
+   "Correct: fluid-filled cysts.",
+   "Two ureters is a duplicated ureter."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Polycystic / multicystic kidney disease Kidney contains fluid-filled cysts"
+ },
+ {
+  "id": "anat.A-102.s",
+  "t": "anat11",
+  "c": "A-102",
+  "src": "Anatomy lecture · slide 31",
+  "page": 31,
+  "slide": "31",
+  "q": "Renal agenesis means ...",
+  "o": [
+   "The kidneys are small but present",
+   "One or both kidneys are not formed",
+   "The kidneys are fused at the lower poles",
+   "The kidney lies in the pelvis"
+  ],
+  "a": 1,
+  "e": "Renal agenesis means one or both kidneys are not formed.",
+  "why": [
+   "Small kidneys are hypoplasia.",
+   "Correct: the kidney is absent.",
+   "Fusion is the horseshoe kidney.",
+   "A pelvic position is a pelvic kidney."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Renal agenesis One or both kidneys are not formed"
+ },
+ {
+  "id": "anat.A-103.s",
+  "t": "anat11",
+  "c": "A-103",
+  "src": "Anatomy lecture · slide 31",
+  "page": 31,
+  "slide": "31",
+  "q": "Renal hypoplasia means ...",
+  "o": [
+   "Absent kidneys",
+   "Cystic kidneys",
+   "Fused kidneys",
+   "Small kidneys"
+  ],
+  "a": 3,
+  "e": "Renal hypoplasia is described as small kidneys.",
+  "why": [
+   "Absence is agenesis.",
+   "Cysts are the polycystic group.",
+   "Fusion is the horseshoe kidney.",
+   "Correct: small kidneys."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Renal hypoplasia Small kidneys"
+ },
+ {
+  "id": "anat.A-104.s",
+  "t": "anat12",
+  "c": "A-104",
+  "src": "Anatomy lecture · slide 32",
+  "page": 32,
+  "slide": "32",
+  "q": "A duplicated ureter is ...",
+  "o": [
+   "A normal variant with no name",
+   "A tumour of the ureteric wall",
+   "A congenital anomaly of the ureter",
+   "A stricture following infection"
+  ],
+  "a": 2,
+  "e": "Duplication of the ureter is listed among the congenital anomalies of the ureter.",
+  "why": [
+   "The deck lists it as an anomaly, not a variant.",
+   "No tumour is described here.",
+   "Correct: a congenital ureteric anomaly.",
+   "Stricture is listed separately under the urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Duplicated ureter Duplication of the ureter"
+ },
+ {
+  "id": "anat.A-105.s",
+  "t": "anat12",
+  "c": "A-105",
+  "src": "Anatomy lecture · slide 32",
+  "page": 32,
+  "slide": "32",
+  "q": "Ureteropelvic junction obstruction is blockage where ...",
+  "o": [
+   "The kidney attaches to the ureter",
+   "The ureter attaches to the bladder",
+   "The urethra leaves the bladder",
+   "The ureter crosses the iliac artery"
+  ],
+  "a": 0,
+  "e": "It is a blockage where the kidney attaches to the ureter.",
+  "why": [
+   "Correct: at the kidney-ureter junction.",
+   "That is the ureterovesical junction.",
+   "That is the bladder neck.",
+   "That crossing is a constriction, not this anomaly."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Ureteropelvic junction obstruction Blockage where the kidney attaches to the ureter"
+ },
+ {
+  "id": "anat.A-106.s",
+  "t": "anat12",
+  "c": "A-106",
+  "src": "Anatomy lecture · slide 32",
+  "page": 32,
+  "slide": "32",
+  "q": "Ureterovesical junction obstruction, or ureterocele, is blockage where ...",
+  "o": [
+   "The kidney attaches to the ureter",
+   "The bladder neck meets the urethra",
+   "The ureter crosses the pelvic brim",
+   "The ureter attaches to the bladder"
+  ],
+  "a": 3,
+  "e": "It is a blockage where the ureter attaches to the bladder.",
+  "why": [
+   "That is the ureteropelvic junction.",
+   "That is the bladder neck.",
+   "The brim is a constriction site, not this anomaly.",
+   "Correct: at the ureter-bladder junction."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Ureterovesical junction obstruction / ureterocele Blockage where the ureter attaches to the bladder"
+ },
+ {
+  "id": "anat.A-107.s",
+  "t": "anat12",
+  "c": "A-107",
+  "src": "Anatomy lecture · slide 32",
+  "page": 32,
+  "slide": "32",
+  "q": "Vesicoureteral reflux means ...",
+  "o": [
+   "Urine is held in the bladder and cannot leave",
+   "Urine flows back from the bladder toward the kidney",
+   "The ureter is duplicated on one side",
+   "The kidney fails to ascend out of the pelvis into the abdomen"
+  ],
+  "a": 1,
+  "e": "In vesicoureteral reflux urine flows back from the bladder toward the kidney.",
+  "why": [
+   "Retention is a different problem.",
+   "Correct: urine refluxes back up to the kidney.",
+   "Duplication is a separate anomaly.",
+   "Failure of ascent is a renal anomaly."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Urine flows back from the bladder toward the kidney due to the"
+ },
+ {
+  "id": "anat.A-108.s",
+  "t": "anat12",
+  "c": "A-108",
+  "src": "Anatomy lecture · slide 32",
+  "page": 32,
+  "slide": "32",
+  "q": "Which of these is listed as a congenital ureteric anomaly?",
+  "o": [
+   "Hypospadias",
+   "Bladder exstrophy",
+   "Renal agenesis",
+   "Megaureter"
+  ],
+  "a": 3,
+  "e": "Megaureter is listed with the congenital anomalies of the ureter.",
+  "why": [
+   "Hypospadias is a urethral anomaly.",
+   "Exstrophy is a bladder anomaly.",
+   "Agenesis is a renal anomaly.",
+   "Correct: megaureter."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Megaureter Listed as a congenital ureteric anomaly"
+ },
+ {
+  "id": "anat.A-109.s",
+  "t": "anat12",
+  "c": "A-109",
+  "src": "Anatomy lecture · slide 33",
+  "page": 33,
+  "slide": "33",
+  "q": "The uro-rectal septum divides the cloaca into ...",
+  "o": [
+   "The ano-rectal canal in front and the urogenital sinus behind",
+   "The urogenital sinus in front and the ano-rectal canal behind",
+   "Two urogenital sinuses side by side",
+   "The bladder above and the rectum below"
+  ],
+  "a": 1,
+  "e": "The septum divides the cloaca into the urogenital sinus anteriorly and the ano-rectal canal posteriorly.",
+  "why": [
+   "That reverses the two.",
+   "Correct: urogenital sinus in front, ano-rectal canal behind.",
+   "There is one urogenital sinus.",
+   "The division is front and back, not up and down."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Urogenital sinus (anterior)."
+ },
+ {
+  "id": "anat.A-109.b",
+  "t": "anat12",
+  "c": "A-109",
+  "src": "Anatomy lecture · slide 33",
+  "page": 33,
+  "slide": "33",
+  "q": "The cloaca is divided into which two parts, and in what order?",
+  "o": [
+   "The ano-rectal canal in front and the urogenital sinus behind",
+   "The urogenital sinus in front and the ano-rectal canal behind",
+   "Two urogenital sinuses side by side",
+   "The bladder above and the rectum below"
+  ],
+  "a": 1,
+  "e": "The septum divides the cloaca into the urogenital sinus anteriorly and the ano-rectal canal posteriorly.",
+  "why": [
+   "That reverses the two.",
+   "Correct: urogenital sinus in front, ano-rectal canal behind.",
+   "There is one urogenital sinus.",
+   "The division is front and back, not up and down."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "Urogenital sinus (anterior)."
+ },
+ {
+  "id": "anat.A-110.s",
+  "t": "anat12",
+  "c": "A-110",
+  "src": "Anatomy lecture · slide 34",
+  "page": 34,
+  "slide": "34",
+  "q": "The upper part of the urogenital sinus gives rise to ...",
+  "o": [
+   "The urinary bladder",
+   "The entire urethra",
+   "The spongy urethra",
+   "The trigone only"
+  ],
+  "a": 0,
+  "e": "The upper part of the urogenital sinus gives the urinary bladder.",
+  "why": [
+   "Correct: the bladder.",
+   "The whole urethra comes from the pelvic and phallic parts.",
+   "The spongy urethra comes from the phallic part.",
+   "The trigone comes from the mesonephric ducts."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Upper part Urinary bladder"
+ },
+ {
+  "id": "anat.A-111.s",
+  "t": "anat12",
+  "c": "A-111",
+  "src": "Anatomy lecture · slide 34",
+  "page": 34,
+  "slide": "34",
+  "q": "The pelvic part of the urogenital sinus gives, in the male, ...",
+  "o": [
+   "The spongy urethra only",
+   "The bladder and the trigone",
+   "The prostatic and membranous urethra",
+   "The ureter and the renal pelvis of that side"
+  ],
+  "a": 2,
+  "e": "In the male the pelvic part gives the prostatic and membranous urethra; in the female it gives the entire urethra and some of the reproductive tract.",
+  "why": [
+   "The spongy urethra comes from the phallic part.",
+   "The bladder comes from the upper part.",
+   "Correct: prostatic and membranous urethra.",
+   "The ureter comes from the mesonephric duct."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Pelvic part - male Prostatic and membranous urethra"
+ },
+ {
+  "id": "anat.A-112.s",
+  "t": "anat12",
+  "c": "A-112",
+  "src": "Anatomy lecture · slide 34",
+  "page": 34,
+  "slide": "34",
+  "q": "The phallic part of the urogenital sinus gives, in the male, ...",
+  "o": [
+   "The prostatic urethra",
+   "The bladder",
+   "The membranous urethra",
+   "The spongy urethra"
+  ],
+  "a": 3,
+  "e": "In the male the phallic part gives the spongy urethra; in the female it gives part of the reproductive tract.",
+  "why": [
+   "The prostatic urethra is pelvic part.",
+   "The bladder is from the upper part.",
+   "The membranous urethra is pelvic part.",
+   "Correct: the spongy urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Phallic / caudal part - male Spongy urethra"
+ },
+ {
+  "id": "anat.A-113.s",
+  "t": "anat12",
+  "c": "A-113",
+  "src": "Anatomy lecture · slide 35",
+  "page": 35,
+  "slide": "35",
+  "q": "The developing bladder is initially drained by the allantois, which persists in adults as ...",
+  "o": [
+   "The medial umbilical ligament",
+   "The ligamentum teres",
+   "The median umbilical ligament",
+   "The inguinal ligament"
+  ],
+  "a": 2,
+  "e": "The allantois becomes the urachus and persists as the median umbilical ligament.",
+  "why": [
+   "The medial ligaments come from the umbilical arteries.",
+   "The ligamentum teres is the remnant of the umbilical vein.",
+   "Correct: the median umbilical ligament.",
+   "The inguinal ligament is unrelated."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "It persists as a fibrous cord called the urachus."
+ },
+ {
+  "id": "anat.A-113.b",
+  "t": "anat12",
+  "c": "A-113",
+  "src": "Anatomy lecture · slide 35",
+  "page": 35,
+  "slide": "35",
+  "q": "Trace the allantois: it becomes the urachus and then, in the adult, the ...",
+  "o": [
+   "The medial umbilical ligament",
+   "The ligamentum teres",
+   "The median umbilical ligament",
+   "The inguinal ligament"
+  ],
+  "a": 2,
+  "e": "The allantois becomes the urachus and persists as the median umbilical ligament.",
+  "why": [
+   "The medial ligaments come from the umbilical arteries.",
+   "The ligamentum teres is the remnant of the umbilical vein.",
+   "Correct: the median umbilical ligament.",
+   "The inguinal ligament is unrelated."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "It persists as a fibrous cord called the urachus."
+ },
+ {
+  "id": "anat.A-114.s",
+  "t": "anat12",
+  "c": "A-114",
+  "src": "Anatomy lecture · slide 35",
+  "page": 35,
+  "slide": "35",
+  "q": "The median umbilical ligament connects ...",
+  "o": [
+   "The apex of the bladder to the umbilicus",
+   "The base of the bladder to the rectum",
+   "The two ureters to each other",
+   "The bladder neck to the prostate"
+  ],
+  "a": 0,
+  "e": "It connects the apex of the bladder to the umbilicus.",
+  "why": [
+   "Correct: apex to umbilicus.",
+   "The base relates to the rectum, without a ligament.",
+   "The ureters are separate structures.",
+   "The neck continues as the urethra."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "The median umbilical ligament connects the apex of the bladder to the umbilicus."
+ },
+ {
+  "id": "anat.A-115.s",
+  "t": "anat12",
+  "c": "A-115",
+  "src": "Anatomy lecture · slide 36",
+  "page": 36,
+  "slide": "36",
+  "q": "The trigone of the bladder is formed from ...",
+  "o": [
+   "The urachus and the allantois of the early embryo",
+   "The upper part of the urogenital sinus",
+   "The pelvic part of the urogenital sinus, as the deck lists it",
+   "The incorporated caudal parts of the mesonephric ducts"
+  ],
+  "a": 3,
+  "e": "The bladder incorporates the caudal parts of the mesonephric ducts, and these form the trigone.",
+  "why": [
+   "The urachus becomes the median umbilical ligament.",
+   "The upper sinus gives the bladder wall, not the trigone.",
+   "The pelvic part gives the urethra.",
+   "Correct: the caudal mesonephric ducts."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "These incorporated portions form the trigone of the bladder."
+ },
+ {
+  "id": "anat.A-116.s",
+  "t": "anat12",
+  "c": "A-116",
+  "src": "Anatomy lecture · slide 36",
+  "page": 36,
+  "slide": "36",
+  "q": "The ureters develop as outgrowths of ...",
+  "o": [
+   "The mesonephric ducts",
+   "The metanephric blastema",
+   "The urogenital sinus",
+   "The cloaca directly"
+  ],
+  "a": 0,
+  "e": "The ureters develop as outgrowths of the mesonephric ducts and enter the bladder at the base of the trigone.",
+  "why": [
+   "Correct: the mesonephric ducts.",
+   "The blastema forms the excretory system.",
+   "The sinus forms bladder and urethra, not the ureters.",
+   "The cloaca is divided before this step."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "outgrowths of the mesonephric"
+ },
+ {
+  "id": "anat.A-116.b",
+  "t": "anat12",
+  "c": "A-116",
+  "src": "Anatomy lecture · slide 36",
+  "page": 36,
+  "slide": "36",
+  "q": "Where do the ureters enter the bladder?",
+  "o": [
+   "The mesonephric ducts",
+   "The metanephric blastema",
+   "The urogenital sinus",
+   "The cloaca directly"
+  ],
+  "a": 0,
+  "e": "The ureters develop as outgrowths of the mesonephric ducts and enter the bladder at the base of the trigone.",
+  "why": [
+   "Correct: the mesonephric ducts.",
+   "The blastema forms the excretory system.",
+   "The sinus forms bladder and urethra, not the ureters.",
+   "The cloaca is divided before this step."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": false,
+  "quote": "outgrowths of the mesonephric"
+ },
+ {
+  "id": "anat.A-117.s",
+  "t": "anat12",
+  "c": "A-117",
+  "src": "Anatomy lecture · slide 38",
+  "page": 38,
+  "slide": "38",
+  "q": "Bladder exstrophy is ...",
+  "o": [
+   "Absence of the bladder at birth, with no bladder tissue",
+   "A bladder with two ureters on one side",
+   "Narrowing of the bladder neck after infection",
+   "Protrusion of the bladder through the abdominal wall"
+  ],
+  "a": 3,
+  "e": "Bladder exstrophy is protrusion of the urinary bladder through the abdominal wall.",
+  "why": [
+   "Absence is agenesis, and the deck does not list it here.",
+   "Duplication concerns the ureters.",
+   "Narrowing at the neck is not the description given.",
+   "Correct: protrusion through the abdominal wall."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Protrusion of the urinary bladder through the abdominal wall."
+ },
+ {
+  "id": "anat.A-118.s",
+  "t": "anat12",
+  "c": "A-118",
+  "src": "Anatomy lecture · slide 37",
+  "page": 37,
+  "slide": "37",
+  "q": "In hypospadias, the urethral meatus lies ...",
+  "o": [
+   "On the dorsal aspect of the penile shaft",
+   "On the ventral aspect of the penile shaft",
+   "At the normal site on the glans",
+   "Inside the bladder"
+  ],
+  "a": 1,
+  "e": "In hypospadias the meatus is on the ventral aspect of the shaft of the penis.",
+  "why": [
+   "Dorsal placement is epispadias.",
+   "Correct: the ventral aspect.",
+   "The meatus is displaced, not normal.",
+   "The meatus is on the shaft, not in the bladder."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Hypospadias Urethral meatus is on the ventral aspect of the shaft of the penis"
+ },
+ {
+  "id": "anat.A-119.s",
+  "t": "anat12",
+  "c": "A-119",
+  "src": "Anatomy lecture · slide 37",
+  "page": 37,
+  "slide": "37",
+  "q": "In epispadias, the urethral meatus lies ...",
+  "o": [
+   "On the dorsal aspect of the penile shaft",
+   "On the ventral aspect of the penile shaft",
+   "At the bladder neck",
+   "In the perineum"
+  ],
+  "a": 0,
+  "e": "In epispadias the meatus is on the dorsal aspect of the shaft.",
+  "why": [
+   "Correct: the dorsal aspect.",
+   "Ventral placement is hypospadias.",
+   "The bladder neck is not the meatus in epispadias.",
+   "The perineum is not the site described."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Epispadias Urethral meatus is on the dorsal aspect of the shaft of the penis"
+ },
+ {
+  "id": "anat.A-120.s",
+  "t": "anat12",
+  "c": "A-120",
+  "src": "Anatomy lecture · slide 37",
+  "page": 37,
+  "slide": "37",
+  "q": "Which two conditions are listed as congenital anomalies of the urethra besides hypospadias and epispadias?",
+  "o": [
+   "Megaureter and ureterocele of the lower ureter",
+   "Renal agenesis and renal hypoplasia of the kidney",
+   "Meatal stenosis and congenital urethral stricture",
+   "Bladder exstrophy and duplicated ureter"
+  ],
+  "a": 2,
+  "e": "The deck also lists meatal stenosis and congenital urethral stricture.",
+  "why": [
+   "Those are ureteric anomalies.",
+   "Those are renal anomalies.",
+   "Correct: meatal stenosis and congenital urethral stricture.",
+   "Those are bladder and ureteric anomalies."
+  ],
+  "diff": "easy",
+  "shape": "direct recall",
+  "cog": "remember",
+  "fam": "deck fact",
+  "sweep": true,
+  "quote": "Meatal stenosis Listed in the source"
+ }
 ];
 
-
-/* Difficulty label used by the quiz header: 1 recall, 2 understanding, 3 harder. */
 const DIFF_NUM = {easy:1, medium:2, hard:3};
 
-/* The bank the app reads. Same shape as before, plus the schema fields. */
 const MCQ_ANAT = EN_ANAT.map(function(x){
   return {
     t:x.t, d:DIFF_NUM[x.diff] || 1,
     q:x.q, o:x.o, a:x.a, e:x.e,
     c:x.c, why:x.why, diff:x.diff, shape:x.shape, cog:x.cog, fam:x.fam,
-    src:x.src, page:x.page, sweep:!!x.sweep
+    src:x.src, page:x.page, sweep:!!x.sweep,
+    quote:x.quote, slide:x.slide
   };
 });
 
