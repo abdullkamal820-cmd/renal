@@ -13137,10 +13137,6 @@ const MCQ_PHARM = [
   {"id":"","t":"pharmDiuretics","c":"pharm.mixed","src":"Pharmacology, p. 130","page":130,"q":"A patient on furosemide and spironolactone has a normal serum potassium. The best explanation is:","o":["Furosemide does not affect potassium","The potassium lost at the loop is retained at the collecting duct","The two drugs cancel each other completely","Spironolactone increases potassium excretion"],"a":1,"e":"Two opposite effects in two segments producing a normal number. That is the therapeutic point of the combination, and also why the potassium must still be checked.","why":["Furosemide does waste potassium.","Correct: the potassium lost at the loop is retained at the collecting duct.","They do not cancel completely; the sodium excretion adds up.","Spironolactone retains potassium."],"diff":"hard","cog":"apply","shape":"","fam":"","sweep":false,"form":"Which of the following","quote":"Loop diuretics increase delivery of salt and water to the collecting duct and thus enhance the renal secretion of H+, causing metabolic alkalosis."}
 ];
 
-
-/* the written round joins the platform list */
-WRITTEN.push.apply(WRITTEN, WRITTEN_PHARM);
-
 /* The library: his college books, all by Sattar & Omar. */
 const BOOKS = [
   {id:"physio", t:"Physiology · Sattar", s:"physio", f:"books/sttar-physiology.pdf", kb:1023, kind:"pdf", mark:"SATTAR", d:"The college physiology book."},
