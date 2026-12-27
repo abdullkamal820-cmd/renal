@@ -2778,8 +2778,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="bf5709d1";</script>
-<script src="data.js?v=bf5709d1"></script>
+<script>window.__BUILD="d9d5e616";</script>
+<script src="data.js?v=d9d5e616"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3765,6 +3765,7 @@ function startQuiz(ids, title, mode, key, limitMs){
 }
 function renderQuiz(){
   const box = $("view-quiz");
+  if(window.MODE_PANEL && typeof renderModes === "function"){ renderModes(); return; }
   if(!QZ){
     const h = [];
     h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
@@ -3799,6 +3800,7 @@ function renderQuiz(){
       var _sn = sweepIds('histo').length;
       h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة شاملة · Histology</div><div class="mut" style="font-size:12.5px">'+_sn+' سؤال · واحدة لكل نقطة في الهاندأوت · مش جزء من بنك الأسئلة</div></div><button class="btn" onclick="startSweep(\'histo\')">ابدأ</button></div></div>');
     }
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أوضاع وأفلاتر</div><div class="mut" style="font-size:12.5px">تغطية · نقاط الضعف · مراجعة · تحدّي · مختلط · امتحان مخصص</div></div><button class="btn" onclick="openModes()">افتح</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
     box.innerHTML = h.join("");
     return;
@@ -4825,6 +4827,125 @@ const MOMENT = (function(){
   return {watch:watch, levelUp:levelUp, pop:pop, streak:streak, xpTo:xpTo};
 })();
 try{ window.MOMENT = MOMENT; }catch(e){}
+
+/* ===================== modes and filters =====================
+   Six ways to choose questions, and the filters that narrow them.
+   Everything is drawn from what the app already has: cards, chips,
+   tags and the same type. No new look, no new screen furniture.
+   ============================================================== */
+function msel(){ if(!S.modeSel) S.modeSel = {subject:'all', topic:'all', diff:'all', state:'all', fav:false, wrong:false}; return S.modeSel; }
+function mset(k, v){ const m = msel(); m[k] = v; save(); renderModes(); }
+
+function modePool(){
+  const m = msel();
+  return ALLQ.filter(function(q){
+    if(q.sweep) return false;
+    if(m.subject !== 'all' && q.s !== m.subject) return false;
+    if(m.topic !== 'all' && q.t !== m.topic) return false;
+    if(m.diff !== 'all' && q.diff !== m.diff) return false;
+    const rec = S.seenQ[q.id];
+    if(m.state === 'new' && rec) return false;
+    if(m.state === 'seen' && !rec) return false;
+    if(m.state === 'right' && !(rec && rec.c)) return false;
+    if(m.state === 'wrong' && !(rec && !rec.c)) return false;
+    if(m.fav && !(S.fav && S.fav[q.id])) return false;
+    if(m.wrong && !(S.wrong && S.wrong[q.id])) return false;
+    return true;
+  });
+}
+function topicAccuracy(){
+  const out = {};
+  ALLQ.forEach(function(q){
+    if(q.sweep) return;
+    const r = S.seenQ[q.id]; if(!r) return;
+    if(!out[q.t]) out[q.t] = {seen:0, ok:0};
+    out[q.t].seen++; if(r.c) out[q.t].ok++;
+  });
+  Object.keys(out).forEach(function(k){ out[k].acc = Math.round(out[k].ok / out[k].seen * 100); });
+  return out;
+}
+function weaknessTopics(){
+  const acc = topicAccuracy();
+  return Object.keys(acc).filter(function(k){ return acc[k].seen >= 2; })
+    .sort(function(a,b){ return acc[a].acc - acc[b].acc; }).slice(0, 3);
+}
+function startMode(mode){
+  const pool = modePool();
+  if(!pool.length){ toast("مفيش أسئلة بالفلتر ده"); return; }
+  let ids = [], title = "", m = "practice", limitMs = 0;
+  if(mode === "coverage"){
+    ids = pickUnseen(pool, 20).map(function(q){ return q.id; });
+    title = "تغطية · أسئلة ما اتحلتش الأول";
+  } else if(mode === "weakness"){
+    const tops = weaknessTopics();
+    const sub = tops.length ? pool.filter(function(q){ return tops.indexOf(q.t) >= 0; }) : pool;
+    ids = pickUnseen(sub, 20).map(function(q){ return q.id; });
+    title = "نقاط الضعف" + (tops.length ? " · " + tops.map(function(t){ return TOPICS[t] ? TOPICS[t].t : t; }).slice(0,2).join(" · ") : "");
+  } else if(mode === "revision"){
+    const rev = pool.filter(function(q){ return (S.wrong && S.wrong[q.id]) || (S.fav && S.fav[q.id]); });
+    const use = rev.length ? rev : pool.filter(function(q){ return S.seenQ[q.id] && !S.seenQ[q.id].c; });
+    if(!use.length){ toast("مفيش أخطاء ولا محفوظات في الفلتر ده"); return; }
+    ids = use.slice(0, 30).map(function(q){ return q.id; });
+    title = "مراجعة · الأخطاء والمحفوظات";
+  } else if(mode === "challenge"){
+    const hard = pool.filter(function(q){ return q.cog === "discrimination" || q.diff === "hard"; });
+    const use = hard.length ? hard : pool;
+    ids = pickN(use, 20).map(function(q){ return q.id; });
+    title = "تحدّي · تمييز بين حقائق متشابهة";
+  } else if(mode === "custom"){
+    const n = parseInt(msel().n || 20, 10), mins = parseInt(msel().minutes || 0, 10);
+    ids = pickN(pool, n).map(function(q){ return q.id; });
+    title = "امتحان مخصص";
+    if(mins > 0){ m = "exam"; limitMs = mins * 60000; }
+  } else {
+    ids = pickN(pool, 20).map(function(q){ return q.id; });
+    title = "جلسة مختلطة";
+  }
+  if(!ids.length){ toast("مفيش أسئلة كافية بالفلتر ده"); return; }
+  window.MODE_PANEL = false;
+  startQuiz(ids, title, m, null, limitMs);
+}
+function chipRow(label, key, opts){
+  const m = msel();
+  return '<div class="mt"><div class="mut2" style="font-size:11.5px;margin-bottom:5px">' + label + '</div><div class="row wrap" style="gap:6px">'
+    + opts.map(function(o){
+        const on = String(m[key]) === String(o[0]);
+        return '<button class="tag' + (on ? ' amb' : '') + '" style="cursor:pointer" onclick="mset(\'' + key + '\',\'' + o[0] + '\')">' + o[1] + '</button>';
+      }).join("") + '</div></div>';
+}
+function renderModes(){
+  const box = $("view-quiz"); if(!box) return;
+  const m = msel();
+  const pool = modePool();
+  const h = [];
+  h.push('<div class="backrow"><button class="iconbtn" onclick="closeModes()">→</button><div style="font-weight:800">أوضاع وأفلاتر</div></div>');
+  h.push('<div class="card"><div class="row" style="justify-content:space-between"><div><div style="font-weight:800">الفلتر</div><div class="mut2" style="font-size:12px">' + pool.length + ' سؤال مطابق</div></div><button class="btn sm" onclick="mset(\'subject\',\'all\');msel().topic=\'all\';msel().diff=\'all\';msel().state=\'all\';msel().fav=false;msel().wrong=false;save();renderModes()">تصفير</button></div>');
+  h.push(chipRow("المادة", "subject", [["all","الكل"]].concat(SUBJECTS.filter(function(s){ return (BANK[s.id]||[]).filter(function(q){return !q.sweep;}).length; }).map(function(s){ return [s.id, s.name]; }))));
+  h.push(chipRow("الحالة", "state", [["all","الكل"],["new","لسه ما اتحلش"],["seen","اتحل"],["right","صح"],["wrong","غلط"]]));
+  h.push(chipRow("الصعوبة", "diff", [["all","الكل"],["easy","سهل"],["medium","متوسط"],["hard","صعب"]]));
+  h.push('<div class="row wrap mt" style="gap:6px"><button class="tag' + (m.fav?' amb':'') + '" style="cursor:pointer" onclick="mset(\'fav\',' + (m.fav?'false':'true') + ')">المفضلة</button><button class="tag' + (m.wrong?' amb':'') + '" style="cursor:pointer" onclick="mset(\'wrong\',' + (m.wrong?'false':'true') + ')">الأخطاء</button></div>');
+  h.push('</div>');
+  const modes = [
+    ["coverage","تغطية","الأسئلة اللي ما اتحلتش الأول"],
+    ["weakness","نقاط الضعف","المواضيع اللي دقتك فيها أقل"],
+    ["revision","مراجعة","الأخطاء والمحفوظات"],
+    ["challenge","تحدّي","تمييز بين حقائق متشابهة"],
+    ["mixed","مختلط","عشوائي من الفلتر"],
+    ["custom","امتحان مخصص","عدد ووقت تختارهم"]
+  ];
+  h.push('<div class="sechead"><h3>الوضع</h3></div>');
+  modes.forEach(function(x){
+    h.push('<div class="card tight"><div class="row"><div class="grow"><div style="font-weight:800">' + x[1] + '</div><div class="mut" style="font-size:12.5px">' + x[2] + '</div></div><button class="btn primary sm" onclick="startMode(\'' + x[0] + '\')">ابدأ</button></div></div>');
+  });
+  h.push('<div class="card tight"><div class="mut2" style="font-size:11.5px;margin-bottom:5px">عدد أسئلة الامتحان المخصص</div><div class="row wrap" style="gap:6px">'
+    + [10,20,30,50].map(function(n){ return '<button class="tag' + (parseInt(msel().n||20,10)===n?' amb':'') + '" style="cursor:pointer" onclick="msel().n=' + n + ';save();renderModes()">' + n + '</button>'; }).join("")
+    + '</div><div class="mut2" style="font-size:11.5px;margin:9px 0 5px">الوقت بالدقايق (٠ = بدون وقت)</div><div class="row wrap" style="gap:6px">'
+    + [0,10,20,30].map(function(n){ return '<button class="tag' + (parseInt(msel().minutes||0,10)===n?' amb':'') + '" style="cursor:pointer" onclick="msel().minutes=' + n + ';save();renderModes()">' + (n?n:'بدون') + '</button>'; }).join("")
+    + '</div></div>');
+  box.innerHTML = h.join("");
+}
+function openModes(){ window.MODE_PANEL = true; go("quiz"); }
+function closeModes(){ window.MODE_PANEL = false; go("quiz"); }
 
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
