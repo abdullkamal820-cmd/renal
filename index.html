@@ -2766,7 +2766,9 @@ bdi{ unicode-bidi:isolate; }
 .srcline .ltr{unicode-bidi:isolate;direction:ltr;text-align:left;display:inline}
 
 /* the medallion carries its own disc: no plate, border or glow behind it on any theme */
-.logo.logomark{background:none !important;background-image:none !important;border:0 !important;box-shadow:none !important;
+#mp .topbar img.logo.logomark, #mp .brand img.logo.logomark, html #mp img.logo.logomark{
+  background:none !important;background-image:none !important;background-color:transparent !important;
+  border:0 !important;box-shadow:none !important;outline:0 !important;
   padding:0 !important;object-fit:contain;display:block;border-radius:0 !important}
 </style>
 </head>
@@ -2809,8 +2811,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="4e54e73e";</script>
-<script src="data.js?v=4e54e73e"></script>
+<script>window.__BUILD="88db1759";</script>
+<script src="data.js?v=88db1759"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
