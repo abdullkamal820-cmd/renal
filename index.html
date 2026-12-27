@@ -2737,6 +2737,16 @@ html.noai .navgrid{ grid-template-columns:repeat(6,1fr); }
 html.noai .navgrid .navtile{ grid-column:span 2; }
 html.noai .navgrid .navtile:nth-child(4),
 html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
+
+/* ============================================================
+   English stems inside an Arabic page: the line keeps its own
+   left-to-right direction, so the number stays first and no
+   punctuation jumps to the front of the sentence.
+   ============================================================ */
+.wrongitem .q, .wrongitem .a, .wrongitem .e,
+.qstem, .expl .ans, .mist-key span, .mist-pick span{
+  direction:ltr; text-align:left; unicode-bidi:isolate;
+}
 </style>
 </head>
 <body>
@@ -2778,8 +2788,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="28bf31f8";</script>
-<script src="data.js?v=28bf31f8"></script>
+<script>window.__BUILD="4d3cf356";</script>
+<script src="data.js?v=4d3cf356"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -5001,6 +5011,107 @@ function renderModes(){
 function openModes(){ window.MODE_PANEL = true; go("quiz"); }
 function closeModes(){ window.MODE_PANEL = false; go("quiz"); }
 
+/* ===================== analytics =====================
+   Coverage counts unique questions only, accuracy counts attempts,
+   and mastery is never inferred from accuracy. Drawn with the bars,
+   cards and stats the app already uses.
+   ====================================================== */
+function anSubjects(){
+  const out = [];
+  SUBJECTS.forEach(function(s){
+    const bank = (BANK[s.id]||[]).filter(function(q){ return !q.sweep; });
+    if(!bank.length) return;
+    let uniq = 0, ok = 0, tries = 0;
+    bank.forEach(function(q){
+      const r = S.seenQ[q.id];
+      if(r){ uniq++; tries += (r.n||1); if(r.c) ok++; }
+    });
+    out.push({id:s.id, name:s.name, total:bank.length, uniq:uniq, tries:tries,
+              cov: Math.round(uniq/bank.length*100), acc: uniq ? Math.round(ok/uniq*100) : 0});
+  });
+  return out;
+}
+function anTopics(){
+  const by = {};
+  ALLQ.forEach(function(q){
+    if(q.sweep) return;
+    if(!by[q.t]) by[q.t] = {t:q.t, name:(TOPICS[q.t]||{}).t || q.t, total:0, uniq:0, ok:0};
+    by[q.t].total++;
+    const r = S.seenQ[q.id];
+    if(r){ by[q.t].uniq++; if(r.c) by[q.t].ok++; }
+  });
+  return Object.keys(by).map(function(k){
+    const x = by[k];
+    x.cov = x.total ? Math.round(x.uniq/x.total*100) : 0;
+    x.acc = x.uniq ? Math.round(x.ok/x.uniq*100) : 0;
+    return x;
+  });
+}
+function anOverall(){
+  const bank = ALLQ.filter(function(q){ return !q.sweep; });
+  let uniq = 0, ok = 0, tries = 0;
+  bank.forEach(function(q){
+    const r = S.seenQ[q.id];
+    if(r){ uniq++; tries += (r.n||1); if(r.c) ok++; }
+  });
+  return {total:bank.length, uniq:uniq, tries:tries,
+          cov: bank.length ? Math.round(uniq/bank.length*100) : 0,
+          acc: uniq ? Math.round(ok/uniq*100) : 0};
+}
+function anWeek(){
+  const out = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    out.push({k:k, label:["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"][d.getDay()], n:(S.days&&S.days[k])||0});
+  }
+  return out;
+}
+function renderAnalytics(){
+  const box = $("view-more"); if(!box) return;
+  const o = anOverall(), subs = anSubjects();
+  const tops = anTopics().filter(function(t){ return t.uniq >= 2; });
+  const weak = tops.slice().sort(function(a,b){ return a.acc-b.acc; }).slice(0,3);
+  const strong = tops.slice().sort(function(a,b){ return b.acc-a.acc; }).slice(0,3);
+  const wk = anWeek();
+  const mx = Math.max.apply(null, wk.map(function(d){ return d.n; }).concat([1]));
+  const cards = Object.keys(S.cards||{}).length;
+  const exams = (S.history||[]).filter(function(r){ return r.mode === "exam"; }).length;
+  const h = [];
+  h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">تحليلات</div></div>');
+  h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">التغطية</div><div class="mut2" style="font-size:12px">'+o.uniq+' من '+o.total+' سؤال اتلمس</div></div><div class="ring" style="--p:'+o.cov+'"><span>'+o.cov+'%</span></div></div>');
+  h.push('<div class="hr"></div><div class="grid2"><div class="stat"><div class="n">'+o.uniq+'</div><div class="l">أسئلة مختلفة</div></div><div class="stat"><div class="n">'+o.tries+'</div><div class="l">محاولات</div></div><div class="stat"><div class="n">'+o.acc+'%</div><div class="l">دقة المحاولات</div></div><div class="stat"><div class="n">'+cards+'</div><div class="l">كروت راجعتها</div></div></div>');
+  h.push('<div class="mut2" style="font-size:11.5px;margin-top:8px;line-height:1.6">التغطية بتتحسب من الأسئلة المختلفة بس، والدقة من المحاولات. الدقة العالية مش معناها إنك خلصت الموضوع.</div></div>');
+  h.push('<div class="sechead"><h3>آخر ٧ أيام</h3></div><div class="card"><div class="row" style="align-items:flex-end;gap:6px;height:78px">');
+  wk.forEach(function(d){
+    const hh = Math.max(3, Math.round(d.n/mx*60));
+    h.push('<div style="flex:1;text-align:center"><div style="height:'+hh+'px;background:var(--teal);opacity:'+(d.n?0.85:0.18)+';border-radius:3px"></div><div class="mut2" style="font-size:9.5px;margin-top:4px">'+d.label+'</div><div class="mut2 ltr" dir="ltr" style="font-size:9px">'+d.n+'</div></div>');
+  });
+  h.push('</div></div>');
+  h.push('<div class="sechead"><h3>بالمادة</h3></div>');
+  subs.forEach(function(s){
+    h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700;font-size:13px">'+esc(s.name)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+s.uniq+'/'+s.total+' · '+s.acc+'%</div></div><div class="bar"><i style="width:'+s.cov+'%"></i></div></div>');
+  });
+  if(weak.length){
+    h.push('<div class="sechead"><h3>أضعف المواضيع</h3></div><div class="card tight">');
+    weak.forEach(function(t){
+      h.push('<div class="row" style="justify-content:space-between"><span class="mut" style="font-size:12.5px">'+esc(t.name)+'</span><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+t.acc+'% · '+t.uniq+'/'+t.total+'</span></div><div class="bar"><i style="width:'+t.cov+'%"></i></div>');
+    });
+    h.push('</div>');
+  }
+  if(strong.length){
+    h.push('<div class="sechead"><h3>أقوى المواضيع</h3></div><div class="card tight">');
+    strong.forEach(function(t){
+      h.push('<div class="row" style="justify-content:space-between"><span class="mut" style="font-size:12.5px">'+esc(t.name)+'</span><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+t.acc+'% · '+t.uniq+'/'+t.total+'</span></div>');
+    });
+    h.push('</div>');
+  }
+  h.push('<div class="sechead"><h3>امتحانات</h3></div><div class="card tight"><div class="spread"><div style="font-weight:700;font-size:13px">'+exams+' امتحان محاكاة</div><button class="btn sm" onclick="showResults()">النتائج</button></div></div>');
+  box.innerHTML = h.join("");
+  STACK.push({v:"more"}); CURRENT = "more";
+  window.scrollTo(0,0);
+}
+
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
 let AI_BUSY = false;
@@ -5149,6 +5260,7 @@ function renderMore(){
   h.push('<button class="btn" onclick="openPomodoro()">'+ic("timer")+' بومودورو</button>');
   h.push('<button class="btn" onclick="showResults()">'+ic("chart")+' نتائجي</button>');
   h.push('<button class="btn" onclick="showStats()">'+ic("target")+' تقدّمي</button>');
+  h.push('<button class="btn" onclick="renderAnalytics()">'+ic("chart")+' تحليلات</button>');
   h.push('</div>');
 
   h.push('<div class="sechead"><h3>الإعدادات</h3></div>');
