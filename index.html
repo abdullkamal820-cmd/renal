@@ -2780,13 +2780,116 @@ html#mp body img.logo.logomark{
   background:none !important;background-image:none !important;background-color:transparent !important;
   border:0 !important;box-shadow:none !important;outline:0 !important;color:inherit !important;
   padding:0 !important;object-fit:contain;display:block;border-radius:0 !important}
+
+/* the histology card opens into its two lectures; the caret is the only new mark */
+.histocard{cursor:pointer}
+.hc-caret{display:inline-block;margin-inline-end:7px;font-size:11px;opacity:.75;vertical-align:1px}
+.lecchild{margin-inline-start:16px}
+
+/* ============================================================
+   THEME GRADE: every theme raised to the grade of its own logo tile.
+   Colour, gradient, shadow and surface only - no layout, no spacing,
+   no type roles, no components. All four sit at the same strength:
+   one shared shadow scale, one shared highlight scale, one shared
+   metal accent per theme.
+   ============================================================ */
+
+/* forest: deep green ground, gold metal */
+html#mp[data-theme="forest"],
+html#mp.neo-a[data-theme="forest"],
+html#mp.neo-b[data-theme="forest"],
+html#mp:not([data-theme]){
+  --paper:#DCE6D6; --paper2:#CFDCC7; --panel:#E8F0E2; --panel2:#F1F6EC;
+  --ink:#122019; --tx:#122019; --mut:#41564A; --mut2:#66796C;
+  --line:rgba(18,40,28,.14); --line2:rgba(18,40,28,.22);
+  --teal:#1C6B49; --teal2:#24855B; --rose:#A8483C; --amb:#9A7420;
+  --gold:#B0842B; --clay:#A9764A; --blu:#2C5F7A; --ind:#3B5B8C; --cy:#1F6E6B;
+  --onacc:#F3F8EF;
+  --sh:0 14px 30px rgba(20,44,30,.16); --sh2:0 5px 13px rgba(20,44,30,.12);
+  --track:rgba(18,40,28,.16);
+}
+html#mp[data-theme="forest"] body,
+html#mp.neo-a[data-theme="forest"] body,
+html#mp.neo-b[data-theme="forest"] body,
+html#mp:not([data-theme]) body{
+  background-color:#DCE6D6 !important;
+  background-image:
+    radial-gradient(58% 40% at 4% -10%, rgba(255,250,232,.85), rgba(255,250,232,0) 62%),
+    radial-gradient(46% 34% at 102% 0%, rgba(176,132,43,.10), rgba(176,132,43,0) 64%),
+    radial-gradient(80% 46% at 50% 108%, rgba(28,107,73,.10), rgba(28,107,73,0) 66%),
+    linear-gradient(180deg,#E6EEDF 0%,#CFDBC6 100%) !important;
+}
+
+/* sapphire: deep navy ground, silver metal */
+html#mp[data-theme="glassdark"],
+html#mp.neo-a[data-theme="glassdark"],
+html#mp.neo-b[data-theme="glassdark"]{
+  --paper:#04070E; --panel:rgba(214,226,244,.085); --panel2:rgba(214,226,244,.12);
+  --ink:#EAF1FB; --mut:#A6B7CE; --mut2:#7B8DA6;
+  --line:rgba(214,226,244,.12); --line2:rgba(214,226,244,.19);
+  --teal:#B9CCE4; --teal2:#D3E0F2; --rose:#FF9A93; --amb:#E9C46A;
+  --gold:#C9D6E8; --onacc:#08111F;
+  --track:rgba(214,226,244,.15);
+  --sh:0 18px 40px rgba(0,0,0,.58); --sh2:0 6px 16px rgba(0,0,0,.44);
+}
+html#mp[data-theme="glassdark"] body,
+html#mp.neo-a[data-theme="glassdark"] body,
+html#mp.neo-b[data-theme="glassdark"] body{
+  background:
+    radial-gradient(58% 42% at 6% -6%, #1B2C58 0%, rgba(27,44,88,0) 62%),
+    radial-gradient(52% 40% at 99% 4%, #0E3350 0%, rgba(14,51,80,0) 64%),
+    radial-gradient(75% 45% at 50% 104%, #0B1330 0%, rgba(11,19,48,0) 66%),
+    linear-gradient(180deg,#04070E 0%,#02040A 100%) !important;
+}
+
+/* bronze: espresso ground, copper metal */
+html#mp[data-theme="coffee"],
+html#mp.neo-a[data-theme="coffee"],
+html#mp.neo-b[data-theme="coffee"]{
+  --paper:#100A05; --paper2:#26170D; --panel:#26170D; --panel2:#311E10;
+  --ink:#FDF3E6; --mut:#DCC0A6; --mut2:#B4937B;
+  --teal:#DFA26A; --teal2:#F2C79C; --gold:#E0B87C; --onacc:#2A1507;
+  --track:rgba(255,214,170,.20);
+  --sh:0 16px 34px rgba(0,0,0,.60); --sh2:0 5px 14px rgba(0,0,0,.48);
+}
+html#mp[data-theme="coffee"] body,
+html#mp.neo-a[data-theme="coffee"] body,
+html#mp.neo-b[data-theme="coffee"] body{
+  background-color:#100A05 !important;
+  background-image:
+    radial-gradient(52% 34% at 8% -12%, rgba(214,128,54,.20), rgba(214,128,54,0) 62%),
+    radial-gradient(46% 30% at 102% -2%, rgba(166,76,36,.14), rgba(166,76,36,0) 62%),
+    radial-gradient(80% 46% at 50% 106%, rgba(0,0,0,.86), rgba(0,0,0,0) 66%),
+    linear-gradient(180deg,#150D06 0%,#080401 100%) !important;
+}
+
+/* ember: charred ground, ember-gold metal */
+html#mp[data-theme="fire"],
+html#mp.neo-a[data-theme="fire"],
+html#mp.neo-b[data-theme="fire"]{
+  --paper:#0D0407; --paper2:#220A0E; --panel:#220A0E; --panel2:#2D0E13;
+  --ink:#FDEDE6; --mut:#E3B7A9; --mut2:#B98A7C;
+  --teal:#F0A93F; --teal2:#FFC97A; --gold:#EFB45C; --rose:#FF8F7A;
+  --track:rgba(255,190,140,.20);
+  --sh:0 17px 36px rgba(0,0,0,.62); --sh2:0 5px 14px rgba(0,0,0,.50);
+}
+html#mp[data-theme="fire"] body,
+html#mp.neo-a[data-theme="fire"] body,
+html#mp.neo-b[data-theme="fire"] body{
+  background-color:#0D0407 !important;
+  background-image:
+    radial-gradient(52% 34% at 10% -10%, rgba(206,74,26,.22), rgba(206,74,26,0) 62%),
+    radial-gradient(44% 30% at 100% 2%, rgba(150,32,44,.16), rgba(150,32,44,0) 64%),
+    radial-gradient(80% 46% at 50% 106%, rgba(0,0,0,.88), rgba(0,0,0,0) 66%),
+    linear-gradient(180deg,#120508 0%,#060203 100%) !important;
+}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <img class="logo logomark" src="med_forest_192.png" alt="Mind Palace" width="34" height="34">
+      <img class="logo logomark" src="icon_forest_192.png" alt="Mind Palace" width="34" height="34">
       <div class="brandtxt">
         <div class="bt1">Mind Palace</div>
         <div class="bt2">Renal Module</div>
@@ -2821,8 +2924,8 @@ html#mp body img.logo.logomark{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="fe6412f3";</script>
-<script src="data.js?v=fe6412f3"></script>
+<script>window.__BUILD="bced6141";</script>
+<script src="data.js?v=bced6141"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3800,6 +3903,8 @@ function startSweep(sid, part){
 }
 /* histology is two lectures and stays two: each has its own bank and its own sweep,
    and nothing pools them. The page decides which lecture an item belongs to. */
+let HISTO_OPEN = false;
+function toggleHisto(){ HISTO_OPEN = !HISTO_OPEN; renderQuiz(); }
 function lectureIds(lec){
   return (BANK.histo || []).filter(function(q){
     if(q.sweep) return false;
@@ -3849,20 +3954,33 @@ function renderQuiz(){
     h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · كل المواد</span><span class="aq-go">›</span></button>');
     h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
-      /* Histology is shown as its two lectures, never as one pooled card */
+      /* Histology is one card that opens into its two lectures: the lectures keep
+         their own ranges, counts and bars, and nothing pools them. */
       if(s.id === "histo"){
-        [1, 2].forEach(function(lec){
-          const ids = lectureIds(lec);
-          const seen = ids.filter(function(id){ return S.seenQ[id]; }).length;
-          const pct = ids.length ? Math.round(seen / ids.length * 100) : 0;
-          const pages = lec === 1 ? "22-29" : "30-34";
-          h.push('<div class="pickcell'+(ids.length ? '' : ' empty')+'" onclick="startLecture('+lec+')">');
-          h.push('<div class="pc-name">Histology · محاضرة '+lec+'</div>');
-          h.push('<div class="pc-sub" dir="rtl">ص. <bdi dir="ltr">'+pages+'</bdi> · <bdi dir="rtl">'+ids.length+' سؤال</bdi></div>');
-          h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
-          h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+ids.length+'</span></div>');
-          h.push('</div>');
-        });
+        const i1 = lectureIds(1), i2 = lectureIds(2);
+        const all = i1.concat(i2);
+        const seenAll = all.filter(function(id){ return S.seenQ[id]; }).length;
+        const pctAll = all.length ? Math.round(seenAll / all.length * 100) : 0;
+        h.push('<div class="pickcell histocard'+(HISTO_OPEN ? ' open' : '')+'" onclick="toggleHisto()">');
+        h.push('<div class="pc-name"><span class="hc-caret">'+(HISTO_OPEN ? '▾' : '▸')+'</span> Histology</div>');
+        h.push('<div class="pc-sub" dir="rtl">ص. <bdi dir="ltr">22-34</bdi> · <bdi dir="rtl">'+all.length+' سؤال · محاضرتين</bdi></div>');
+        h.push('<div class="pc-bar"><i style="width:'+pctAll+'%;background:'+s.color+'"></i></div>');
+        h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seenAll+'/'+all.length+'</span></div>');
+        h.push('</div>');
+        if(HISTO_OPEN){
+          [1, 2].forEach(function(lec){
+            const ids = lectureIds(lec);
+            const seen = ids.filter(function(id){ return S.seenQ[id]; }).length;
+            const pct = ids.length ? Math.round(seen / ids.length * 100) : 0;
+            const pages = lec === 1 ? "22-29" : "30-34";
+            h.push('<div class="pickcell lecchild'+(ids.length ? '' : ' empty')+'" onclick="startLecture('+lec+')">');
+            h.push('<div class="pc-name">Histology · محاضرة '+lec+'</div>');
+            h.push('<div class="pc-sub" dir="rtl">ص. <bdi dir="ltr">'+pages+'</bdi> · <bdi dir="rtl">'+ids.length+' سؤال</bdi></div>');
+            h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
+            h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+ids.length+'</span></div>');
+            h.push('</div>');
+          });
+        }
         return;
       }
       const b = (BANK[s.id] || []).filter(function(q){ return !q.sweep; });
@@ -4821,10 +4939,10 @@ function applyTheme(t){
   /* each theme carries its own logo set: the header mark, the favicon sizes and the share image */
   try{
     var ASSET = {
-      paper:     {med:'med_forest_192.png',   f32:'icon_forest_32.png',   f64:'icon_forest_64.png',   f192:'icon_forest_192.png',   f512:'icon_forest_512.png'},
-      glassdark: {med:'med_sapphire_192.png', f32:'icon_sapphire_32.png', f64:'icon_sapphire_64.png', f192:'icon_sapphire_192.png', f512:'icon_sapphire_512.png'},
-      coffee:    {med:'med_bronze_192.png',   f32:'icon_bronze_32.png',   f64:'icon_bronze_64.png',   f192:'icon_bronze_192.png',   f512:'icon_bronze_512.png'},
-      fire:      {med:'med_ember_192.png',    f32:'icon_ember_32.png',    f64:'icon_ember_64.png',    f192:'icon_ember_192.png',    f512:'icon_ember_512.png'}
+      paper:     {med:'icon_forest_192.png',   f32:'sq_forest_32.png',   f64:'sq_forest_64.png',   f192:'icon_forest_192.png',   f512:'icon_forest_512.png'},
+      glassdark: {med:'icon_sapphire_192.png', f32:'sq_sapphire_32.png', f64:'sq_sapphire_64.png', f192:'icon_sapphire_192.png', f512:'icon_sapphire_512.png'},
+      coffee:    {med:'icon_bronze_192.png',   f32:'sq_bronze_32.png',   f64:'sq_bronze_64.png',   f192:'icon_bronze_192.png',   f512:'icon_bronze_512.png'},
+      fire:      {med:'icon_ember_192.png',    f32:'sq_ember_32.png',    f64:'sq_ember_64.png',    f192:'icon_ember_192.png',    f512:'icon_ember_512.png'}
     };
     var a = ASSET[t] || ASSET.paper;
     var mk = document.querySelector('img.logomark');
