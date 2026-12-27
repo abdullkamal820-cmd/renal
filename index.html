@@ -2778,8 +2778,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="d9d5e616";</script>
-<script src="data.js?v=d9d5e616"></script>
+<script>window.__BUILD="28bf31f8";</script>
+<script src="data.js?v=28bf31f8"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3807,6 +3807,7 @@ function renderQuiz(){
   }
   const q = BYID[QZ.ids[QZ.i]];
   if(!q){ finishQuiz(); return; }
+  if(QZ.mode === "exam"){ if(!QZ.qIn) QZ.qIn = {}; if(!QZ.qT0) QZ.qT0 = Date.now(); }
   rememberQ(q.id);
   QZ.seen[q.id] = 1;
   if(QZ.done[q.id]){ QZ.locked = true; QZ.picked = QZ.done[q.id].p; }
@@ -3847,6 +3848,10 @@ function renderQuiz(){
     h.push('<div class="qfoot"><button class="btn primary '+(_tut?"grow":"wide")+'" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button>'+(_tut?'<button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button>':'')+'</div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
+  }
+  if(QZ.mode === "exam"){
+    var _left = QZ.ids.filter(function(id){ return !QZ.done[id]; }).length;
+    h.push('<div class="row mt"><button class="btn wide" onclick="submitExam()">تسليم الامتحان · ' + (QZ.ids.length - _left) + '/' + QZ.ids.length + ' محلول</button></div>');
   }
   box.innerHTML = '<div class="qcard">' + h.join("") + '</div>';
   if(QZ.mode === "exam") tickTimer();
@@ -3954,11 +3959,25 @@ function answer(idx){
   saveQZ(); beep(good?"ok":"bad");
   renderQuiz();
 }
+function bankQTime(){
+  if(!QZ || !QZ.qT0) return;
+  const id = QZ.ids[QZ.i];
+  if(!QZ.qIn) QZ.qIn = {};
+  QZ.qIn[id] = (QZ.qIn[id] || 0) + (Date.now() - QZ.qT0);
+  QZ.qT0 = 0;
+}
 function nextQ(){
   if(!QZ) return;
+  bankQTime();
   QZ.i++; QZ.locked = false; QZ.picked = null;
   if(QZ.i >= QZ.ids.length){ finishQuiz(); return; }
   saveQZ(); renderQuiz();
+}
+function submitExam(){
+  if(!QZ) return;
+  var left = QZ.ids.filter(function(id){ return !QZ.done[id]; }).length;
+  if(!left){ finishQuiz(); return; }
+  openModal('<h3 style="font-size:16px">تسليم الامتحان؟</h3><p class="mut" style="font-size:13.5px">فاضل ' + left + ' سؤال من غير إجابة. هيتحسبوا غلط في النتيجة.</p><div class="row mt"><button class="btn grow" onclick="closeModal()">أكمل</button><button class="btn primary grow" onclick="closeModal();finishQuiz()">سلّم</button></div>');
 }
 function tickTimer(){
   clearInterval(window._qt);
@@ -4003,10 +4022,45 @@ function finishQuiz(){
   const h = [];
   h.push('<div class="hero" style="text-align:center"><div style="width:52px;height:52px;margin:0 auto;color:#34D399">'+ic(pct>=80?"trophy":pct>=50?"flame":"book")+'</div>');
   h.push('<h1 style="font-size:20px;margin-top:6px">'+pct+'%</h1><p class="ltr" dir="ltr">'+ok+' of '+total+' correct</p></div>');
+  var _blank = QZ.ids.filter(function(id){ return !QZ.done[id]; }).length;
   h.push('<div class="grid2 mt">');
   h.push('<div class="stat"><div class="n">'+ok+'</div><div class="l">صح</div></div>');
-  h.push('<div class="stat"><div class="n">'+(total-ok)+'</div><div class="l">غلط</div></div></div>');
-  if(total-ok > 0) h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">الأسئلة اللي غلطت فيها</div>'+QZ.ids.filter(function(id){return S.wrong[id];}).slice(0,12).map(function(id){ const q=BYID[id]; return '<div class="wrongitem"><div class="q">'+esc(q.q)+'</div><div class="a">✔ '+esc(q.o[q.a])+'</div><div class="e">'+esc(q.e||"")+'</div></div>'; }).join("")+'</div>');
+  h.push('<div class="stat"><div class="n">'+(total-ok-_blank)+'</div><div class="l">غلط</div></div>');
+  if(_blank) h.push('<div class="stat"><div class="n">'+_blank+'</div><div class="l">من غير إجابة</div></div>');
+  h.push('</div>');
+  var _tp = {};
+  QZ.ids.forEach(function(id){
+    var q2 = BYID[id]; if(!q2) return;
+    var t2 = (TOPICS[q2.t]||{}).t || q2.t;
+    if(!_tp[t2]) _tp[t2] = {n:0, ok:0};
+    _tp[t2].n++; var d2 = QZ.done[id]; if(d2 && d2.p === q2.a) _tp[t2].ok++;
+  });
+  var _tks = Object.keys(_tp);
+  if(_tks.length > 1){
+    h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">بالموضوع</div>');
+    _tks.forEach(function(k){
+      var r2 = _tp[k], p2 = Math.round(r2.ok/r2.n*100);
+      h.push('<div class="row" style="justify-content:space-between;align-items:center"><span class="mut" style="font-size:12.5px">'+esc(k)+'</span><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+r2.ok+'/'+r2.n+' · '+p2+'%</span></div>');
+      h.push('<div class="bar"><i style="width:'+p2+'%"></i></div>');
+    });
+    h.push('</div>');
+  }
+  if(QZ.mode === "exam"){
+    h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">مراجعة كل الأسئلة</div>');
+    QZ.ids.forEach(function(id, i3){
+      var q3 = BYID[id]; if(!q3) return;
+      var d3 = QZ.done[id];
+      var mine = d3 ? q3.o[d3.p] : null;
+      var right = !!(d3 && d3.p === q3.a);
+      var secs = Math.round(((QZ.qIn && QZ.qIn[id]) || 0)/1000);
+      h.push('<div class="wrongitem"><div class="q">'+(i3+1)+'. '+esc(q3.q)+'</div>'
+        + (mine ? '<div class="a" style="color:'+(right?'var(--teal)':'var(--rose)')+'">'+(right?'✔ ':'✘ ')+esc(mine)+'</div>' : '<div class="a" style="color:var(--mut2)">— من غير إجابة</div>')
+        + (right ? '' : '<div class="a">✔ '+esc(q3.o[q3.a])+'</div>')
+        + (secs ? '<div class="e ltr" dir="ltr" style="font-size:11px;opacity:.75">'+secs+'s</div>' : '')
+        + '<div class="e">'+esc(q3.e||"")+'</div></div>');
+    });
+    h.push('</div>');
+  } else if(total-ok > 0) h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">الأسئلة اللي غلطت فيها</div>'+QZ.ids.filter(function(id){return S.wrong[id];}).slice(0,12).map(function(id){ const q=BYID[id]; return '<div class="wrongitem"><div class="q">'+esc(q.q)+'</div><div class="a">✔ '+esc(q.o[q.a])+'</div><div class="e">'+esc(q.e||"")+'</div></div>'; }).join("")+'</div>');
   h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">راجع أخطاءك</button><button class="btn grow" onclick="QZ=null;go(\'quiz\')">جلسة تانية</button></div>');
   h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">الرئيسية</button></div>');
   $("view-quiz").innerHTML = h.join("");
