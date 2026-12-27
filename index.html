@@ -2503,6 +2503,112 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.correct{
 html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
   background-image:linear-gradient(rgba(255,154,147,.20),rgba(255,154,147,.20)) !important;
 }
+
+/* ============================================================
+   12. the reward layer: xp on the spot, a moment on a streak.
+   Light enough for a phone: two gradients and two keyframes.
+   ============================================================ */
+.xpchip{
+  display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+  font-size:11.5px; font-weight:800; letter-spacing:.02em;
+  padding:3px 9px; border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,196,90,.22),rgba(255,150,40,.12));
+  color:#8A5A12; border:1px solid rgba(255,170,60,.35);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+html[data-theme] .xpchip{ color:#FFC46A; }
+.xpchip.bump{ transform:scale(1.14); box-shadow:0 0 0 3px rgba(255,190,80,.18); }
+.xprow{ display:flex; justify-content:flex-start; margin:-4px 0 10px; }
+.xpfloat{
+  position:fixed; left:50%; top:44%; transform:translate(-50%,0);
+  z-index:60; pointer-events:none;
+  font-weight:900; font-size:19px; letter-spacing:.01em;
+  color:#FFB648; text-shadow:0 2px 10px rgba(0,0,0,.35);
+  animation:xpup .95s ease-out forwards;
+}
+@keyframes xpup{
+  0%{ opacity:0; transform:translate(-50%,10px) scale(.9) }
+  18%{ opacity:1; transform:translate(-50%,-6px) scale(1.04) }
+  100%{ opacity:0; transform:translate(-50%,-58px) scale(1) }
+}
+.excbar{
+  position:fixed; left:50%; top:13%; transform:translate(-50%,0) scale(.94);
+  z-index:61; pointer-events:none; text-align:center;
+  padding:12px 20px; border-radius:16px;
+  background:linear-gradient(160deg,rgba(255,150,40,.96),rgba(255,88,24,.96));
+  color:#FFF7EF; box-shadow:0 18px 44px rgba(255,90,20,.35), inset 0 1px 0 rgba(255,240,210,.55);
+  animation:excpop .42s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+.excbar b{ display:block; font-size:21px; letter-spacing:.02em; }
+.excbar span{ display:block; font-size:12.5px; opacity:.92; margin-top:2px; }
+.excbar.out{ animation:excout .5s ease forwards; }
+@keyframes excpop{ 0%{ opacity:0; transform:translate(-50%,12px) scale(.86) } 100%{ opacity:1; transform:translate(-50%,0) scale(1) } }
+@keyframes excout{ to{ opacity:0; transform:translate(-50%,-14px) scale(.96) } }
+
+/* ============================================================
+   13. نار — hotter: an ember bed under the page, a lit edge on
+   every surface, and a primary button that glows.
+   ============================================================ */
+html#mp.neo-b[data-theme="fire"] body{
+  background-image:
+    radial-gradient(120% 58% at 50% 116%, rgba(255,104,24,.50), rgba(20,6,9,0) 66%),
+    radial-gradient(70% 34% at 50% 78%, rgba(255,88,18,.18), rgba(20,6,9,0) 70%),
+    radial-gradient(95% 46% at 50% -12%, rgba(255,70,14,.20), rgba(20,6,9,0) 72%),
+    linear-gradient(180deg,#1A0709 0%,#0F0407 100%) !important;
+}
+html#mp.neo-b[data-theme="fire"] body .card,
+html#mp.neo-b[data-theme="fire"] body .qcard,
+html#mp.neo-b[data-theme="fire"] body .hero,
+html#mp.neo-b[data-theme="fire"] body .stat,
+html#mp.neo-b[data-theme="fire"] body .qact,
+html#mp.neo-b[data-theme="fire"] body .subjtile,
+html#mp.neo-b[data-theme="fire"] body .pickcell,
+html#mp.neo-b[data-theme="fire"] body .topicitem,
+html#mp.neo-b[data-theme="fire"] body .opt,
+html#mp.neo-b[data-theme="fire"] body .expl,
+html#mp.neo-b[data-theme="fire"] body .navtile{
+  background-image:linear-gradient(180deg,rgba(255,140,60,.10) 0%,rgba(255,110,40,.02) 42%,rgba(0,0,0,.16) 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,180,110,.26), inset 0 0 0 1px rgba(255,120,50,.10),
+             0 10px 26px rgba(0,0,0,.55), 0 0 22px rgba(255,96,20,.10) !important;
+}
+html#mp.neo-b[data-theme="fire"] body .btn.primary{
+  background-image:linear-gradient(180deg,#FFB35A 0%,#FF7A22 46%,#E0430C 100%) !important;
+  color:#2A0A02 !important;
+  box-shadow:inset 0 1px 0 rgba(255,236,206,.65), 0 8px 22px rgba(255,86,20,.42), 0 0 0 1px rgba(255,150,60,.30) !important;
+}
+html#mp.neo-b[data-theme="fire"] body .logo{
+  background-image:linear-gradient(180deg,#FFB35A,#E0430C) !important;
+  color:#2A0A02 !important;
+  box-shadow:inset 0 1px 0 rgba(255,236,206,.6), 0 6px 18px rgba(255,86,20,.40) !important;
+}
+html#mp.neo-b[data-theme="fire"] body .hero h1,
+html#mp.neo-b[data-theme="fire"] body .hero .kicker{
+  background:linear-gradient(180deg,#FFE2BC,#FFB35A 45%,#FF7A22);
+  -webkit-background-clip:text; background-clip:text; color:transparent !important;
+}
+html#mp.neo-b[data-theme="fire"] body .qbar i,
+html#mp.neo-b[data-theme="fire"] body .qprog i,
+html#mp.neo-b[data-theme="fire"] body .bar i,
+html#mp.neo-b[data-theme="fire"] body .stbar i{
+  background-image:linear-gradient(90deg,#FFC24A,#FF6A18) !important;
+  box-shadow:0 0 12px rgba(255,120,30,.55) !important;
+}
+html#mp.neo-b[data-theme="fire"] body .nav{
+  box-shadow:0 -1px 0 rgba(255,150,70,.22), 0 -14px 34px rgba(255,90,20,.16), 0 18px 40px rgba(0,0,0,.6) !important;
+}
+html#mp.neo-b[data-theme="fire"] body .opt.correct{
+  box-shadow:inset 0 0 0 2px #3BE0B0, 0 0 22px rgba(59,224,176,.22) !important;
+}
+html#mp.neo-b[data-theme="fire"] body .opt.wrong{
+  box-shadow:inset 0 0 0 2px #FF5C7A, 0 0 22px rgba(255,92,122,.20) !important;
+}
+html#mp.neo-b[data-theme="fire"] .xpchip{
+  background:linear-gradient(180deg,rgba(255,180,70,.30),rgba(255,90,20,.16));
+  border-color:rgba(255,150,60,.5); color:#FFD08A; box-shadow:0 0 14px rgba(255,110,30,.28);
+}
+@media (prefers-reduced-motion: reduce){
+  .xpfloat,.excbar{ animation-duration:.01s !important; }
+}
 </style>
 </head>
 <body>
@@ -2544,8 +2650,8 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="4cb47a69";</script>
-<script src="data.js?v=4cb47a69"></script>
+<script>window.__BUILD="a4685985";</script>
+<script src="data.js?v=a4685985"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3392,6 +3498,7 @@ function renderQuiz(){
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
+  if((S.xp||0)>0) h.push('<div class="xprow"><span class="xpchip ltr" dir="ltr">'+(S.xp||0)+' XP</span></div>');
   if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   if(S.seenQ && S.seenQ[q.id]) h.push('<div class="qprior">'+priorPill(q)+'</div>');
@@ -3421,6 +3528,29 @@ function renderQuiz(){
   box.innerHTML = '<div class="qcard">' + h.join("") + '</div>';
   if(QZ.mode === "exam") tickTimer();
 }
+/* ---------- the small rewards: xp on the spot, a bigger moment on a streak ---------- */
+function xpPop(gain){
+  try{
+    const el = document.createElement('div');
+    el.className = 'xpfloat'; el.textContent = '+' + gain + ' XP';
+    document.body.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 950);
+    const chip = document.querySelector('.xpchip');
+    if(chip){ chip.textContent = (S.xp||0) + ' XP'; chip.classList.add('bump'); setTimeout(function(){ chip.classList.remove('bump'); }, 420); }
+  }catch(e){}
+  fx('xp');
+}
+function celebrateStreak(n){
+  try{
+    const el = document.createElement('div');
+    el.className = 'excbar';
+    el.innerHTML = '<b>Excellent</b><span>' + n + ' صح على التوالي</span>';
+    document.body.appendChild(el);
+    setTimeout(function(){ el.classList.add('out'); }, 1150);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1650);
+  }catch(e){}
+  fx('excellent');
+}
 function priorPill(q){
   const p = (S.seenQ || {})[q.id];
   if(!p) return "";
@@ -3434,6 +3564,14 @@ function answer(idx){
   const good = idx === q.a;
   if(good) QZ.ok++;
   QZ.done[q.id] = {p:idx, ok:good};
+  /* xp and the streak are counted in the run he is in, and xp is kept with his progress */
+  if(good){
+    QZ.streak = (QZ.streak||0) + 1;
+    const gain = 10 + (QZ.streak % 5 === 0 ? 10 : 0);
+    S.xp = (S.xp||0) + gain;
+    xpPop(gain);
+    if(QZ.streak % 5 === 0) celebrateStreak(QZ.streak);
+  } else { QZ.streak = 0; }
   /* past-year items keep their own section, so they do not move the subject counters */
   if(!q.past){
     if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
@@ -4032,7 +4170,9 @@ const FX = (function(){
     bad(){ tone(320, 0.16, "sine", 0.08, 0, 190); haptic(22); },
     unlock(){ tone(523, 0.12, "triangle", 0.07); tone(784, 0.12, "triangle", 0.07, 0.1); tone(1046, 0.24, "triangle", 0.08, 0.2); haptic([12,40,18]); },
     complete(){ tone(392, 0.18, "sine", 0.06); tone(587, 0.26, "sine", 0.06, 0.14); haptic(16); },
-    page(){ tone(880, 0.04, "sine", 0.04); haptic(5); }
+    page(){ tone(880, 0.04, "sine", 0.04); haptic(5); },
+    xp(){ tone(880, 0.06, "sine", 0.05); tone(1320, 0.09, "sine", 0.045, 0.05); },
+    excellent(){ tone(523, 0.10, "triangle", 0.07); tone(659, 0.10, "triangle", 0.07, 0.09); tone(784, 0.10, "triangle", 0.07, 0.18); tone(1046, 0.22, "triangle", 0.08, 0.27); haptic([10,30,14]); }
   };
   function play(name){ try{ const v = voices[name]; if(v && on()) v(); }catch(e){} }
   return {play: play, haptic: haptic, on: on};
