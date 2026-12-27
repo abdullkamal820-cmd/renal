@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1E3A8A">
 <title>Mind Palace — Renal Module</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta property="og:image" content="https://abdullkamal820-cmd.github.io/renal/og-emblem.png">
+<meta name="apple-mobile-web-app-title" content="Mind Palace">
 <style>/* ============================================================
    Abqareeno · Renal — "clinical paper" design system
    Flat print aesthetic: warm paper, ink rules, teal + terracotta.
@@ -2759,13 +2764,17 @@ bdi{ unicode-bidi:isolate; }
 /* the quoted source line under an answer */
 .srcline{margin:6px 0 8px;padding:7px 9px;border-left:2px solid var(--teal);background:rgba(13,148,136,.06);border-radius:2px;font-size:12.5px;line-height:1.65;color:var(--ink)}
 .srcline .ltr{unicode-bidi:isolate;direction:ltr;text-align:left;display:inline}
+
+/* the medallion carries its own disc: no plate, border or glow behind it on any theme */
+.logo.logomark{background:none !important;background-image:none !important;border:0 !important;box-shadow:none !important;
+  padding:0 !important;object-fit:contain;display:block;border-radius:0 !important}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="logo">R</div>
+      <img class="logo logomark" src="apple-touch-icon.png" alt="Mind Palace" width="34" height="34">
       <div class="brandtxt">
         <div class="bt1">Mind Palace</div>
         <div class="bt2">Renal Module</div>
@@ -2800,8 +2809,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="05f8f3f3";</script>
-<script src="data.js?v=05f8f3f3"></script>
+<script>window.__BUILD="4e54e73e";</script>
+<script src="data.js?v=4e54e73e"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
