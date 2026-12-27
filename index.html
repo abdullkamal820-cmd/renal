@@ -3052,6 +3052,17 @@ html body .opt{ color:var(--c-opt) !important }
 html body .expl{ color:var(--c-body) !important }
 html body .srcline, html body .srcline .ltr{ color:var(--c-src) !important }
 html body .srcline{ border-left-color:var(--gold) }
+
+/* the same two faces for every theme, including the ones that re-declare the stack */
+html#mp.neo-b, html#mp.neo-a,
+html#mp.neo-b[data-theme="glassdark"], html#mp.neo-b[data-theme="coffee"],
+html#mp.neo-b[data-theme="fire"], html#mp.neo-a[data-theme="forest"],
+html#mp[data-theme="forest"], html#mp:not([data-theme]){
+  --sans:'Source Serif 4','IBM Plex Sans Arabic',Georgia,'Noto Naskh Arabic',serif;
+  --serif:'Source Serif 4','IBM Plex Sans Arabic',Georgia,'Noto Naskh Arabic',serif;
+  --display:'Source Serif 4','IBM Plex Sans Arabic',Georgia,'Noto Naskh Arabic',serif;
+  --qserif:'Source Serif 4','IBM Plex Sans Arabic',Georgia,'Noto Naskh Arabic',serif;
+}
 </style>
 </head>
 <body>
@@ -3093,8 +3104,8 @@ html body .srcline{ border-left-color:var(--gold) }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="daf80eab";</script>
-<script src="data.js?v=daf80eab"></script>
+<script>window.__BUILD="85e0d57c";</script>
+<script src="data.js?v=85e0d57c"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
