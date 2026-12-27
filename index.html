@@ -3791,6 +3791,69 @@ html#mp[data-theme="glassdark"] body .app::before{
   background-size:100% 100%, 132px 132px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
   opacity:.70;
 }
+
+/* ============================================================
+   step 4 — the home reads in rhythm
+   Section heads lose the hard rule for a hairline of light and a small
+   ice tick, and the three daily figures become three lit cells with
+   hairline dividers and display numerals. Spacing only, plus light.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .sechead{
+  border-bottom:0 !important;
+  margin:30px 0 12px !important;
+  padding-bottom:9px !important;
+  position:relative;
+}
+html#mp[data-theme="glassdark"] body .sechead::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg, rgba(168,191,208,0), rgba(168,191,208,.30) 22%, rgba(168,191,208,.30) 78%, rgba(168,191,208,0));
+}
+html#mp[data-theme="glassdark"] body .sechead h3{
+  font-size:16.5px !important;
+  color:#EDF2F7 !important;
+}
+html#mp[data-theme="glassdark"] body .sechead h3::before{
+  content:"" !important;
+  display:inline-block !important;
+  width:14px !important; height:2px !important;
+  border-radius:2px;
+  background:linear-gradient(90deg, rgba(237,242,247,.85), rgba(168,191,208,.35)) !important;
+  vertical-align:middle;
+  margin-inline-end:10px !important;
+  box-shadow:0 0 10px rgba(168,191,208,.55);
+}
+html#mp[data-theme="glassdark"] body .sechead .link{
+  color:rgba(237,242,247,.72) !important;
+}
+
+html#mp[data-theme="glassdark"] body .statrow{
+  padding:16px 6px !important;
+  border-radius:20px !important;
+}
+html#mp[data-theme="glassdark"] body .statrow .sc{
+  position:relative;
+  padding:2px 4px !important;
+}
+html#mp[data-theme="glassdark"] body .statrow .sc + .sc::before{
+  content:"";
+  position:absolute; inset-inline-start:0; top:12%;
+  width:1px; height:76%;
+  background:linear-gradient(180deg, rgba(168,191,208,0), rgba(168,191,208,.34) 22%, rgba(168,191,208,.34) 78%, rgba(168,191,208,0));
+}
+html#mp[data-theme="glassdark"] body .statrow .sc .n{
+  font-family:var(--display);
+  font-size:23px !important;
+  font-weight:700;
+  color:#EDF2F7 !important;
+  letter-spacing:-.02em;
+  text-shadow:0 0 18px rgba(168,191,208,.45);
+}
+html#mp[data-theme="glassdark"] body .statrow .sc .l{
+  font-size:11.5px !important;
+  color:rgba(168,191,208,.92) !important;
+  letter-spacing:0;
+}
 </style>
 </head>
 <body>
@@ -3832,8 +3895,8 @@ html#mp[data-theme="glassdark"] body .app::before{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="a397f59c";</script>
-<script src="data.js?v=a397f59c"></script>
+<script>window.__BUILD="f11940ff";</script>
+<script src="data.js?v=f11940ff"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
