@@ -2788,8 +2788,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="b19e4db5";</script>
-<script src="data.js?v=b19e4db5"></script>
+<script>window.__BUILD="22913a34";</script>
+<script src="data.js?v=22913a34"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -5183,6 +5183,123 @@ function renderMistakes(){
       h.push('</div>');
     });
   });
+  box.innerHTML = h.join("");
+}
+
+/* ===================== flashcards =====================
+   A light Leitner ladder: five boxes, four ratings, and a due date
+   that moves with the rating. New, due, difficult and mastered are
+   counted from the record, never guessed.
+   ====================================================== */
+const BOX_DAYS = [0, 1, 3, 7, 16, 35];
+function cardState(id){
+  if(!S.cards) S.cards = {};
+  let st = S.cards[id];
+  if(!st){ st = S.cards[id] = {box:0, due:0, n:0, lapses:0, last:0, hist:[]}; }
+  if(st.box === undefined) st.box = 0;
+  if(st.lapses === undefined) st.lapses = 0;
+  if(!st.hist) st.hist = [];
+  return st;
+}
+function cardIsMastered(st){ return st.box >= 4; }
+function cardIsDifficult(st){ return st.n > 0 && (st.lapses >= 2 || (st.box <= 1 && st.lapses >= 1)); }
+function cardDue(st){ return st.due && st.due <= Date.now(); }
+function cardBuckets(){
+  let fresh = 0, due = 0, hard = 0, done = 0;
+  CARDS.forEach(function(c){
+    const st = cardState(c.id);
+    if(!st.n){ fresh++; return; }
+    if(cardIsMastered(st)) done++;
+    else if(cardIsDifficult(st)) hard++;
+    if(cardDue(st)) due++;
+  });
+  return {fresh:fresh, due:due, hard:hard, done:done, total:CARDS.length};
+}
+function cardsDailyTarget(){ return (S.goal || 20); }
+function cardsToday(){
+  const k = todayKey();
+  return CARDS.filter(function(c){ const st = cardState(c.id); return st.last && new Date(st.last).toDateString() === new Date().toDateString(); }).length;
+}
+function rate(k){
+  /* 0 again · 1 hard · 2 good · 3 easy */
+  const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
+  if(!c) return;
+  const st = cardState(c.id);
+  const day = 86400000;
+  st.n = (st.n||0) + 1;
+  st.last = Date.now();
+  if(k === 0){
+    st.box = 0; st.lapses = (st.lapses||0) + 1;
+    st.due = Date.now() + 10 * 60000;          /* back in ten minutes, same session */
+  } else if(k === 1){
+    st.box = Math.max(1, st.box);
+    st.due = Date.now() + Math.max(1, Math.round((BOX_DAYS[st.box]||1) * 0.6)) * day;
+  } else if(k === 2){
+    st.box = Math.min(5, st.box + 1);
+    st.due = Date.now() + (BOX_DAYS[st.box] || 1) * day;
+  } else {
+    st.box = Math.min(5, st.box + 2);
+    st.due = Date.now() + (BOX_DAYS[st.box] || 1) * day;
+  }
+  st.hist.push({t:Date.now(), k:k});
+  if(st.hist.length > 40) st.hist = st.hist.slice(-40);
+  save();
+  FC.flipped = false;
+  FC.i++;
+  if(FC.i >= FC.ids.length){ FC = null; toast("خلصت الجلسة"); renderCards(); return; }
+  renderCards();
+}
+function startBucket(which){
+  const list = CARDS.filter(function(c){
+    const st = cardState(c.id);
+    if(which === "due") return cardDue(st) && st.n;
+    if(which === "new") return !st.n;
+    if(which === "hard") return cardIsDifficult(st);
+    if(which === "done") return cardIsMastered(st);
+    return true;
+  });
+  if(!list.length){ toast("مفيش كروت في القسم ده"); return; }
+  startCards(list, which === "due" ? "مستحقة" : which === "new" ? "كروت جديدة" : which === "hard" ? "كروت صعبة" : which === "done" ? "اتقنت" : "كل الكروت");
+}
+function renderCards(){
+  const box = $("view-cards"); if(!box) return;
+  if(!FC){
+    const b = cardBuckets();
+    const tgt = cardsDailyTarget(), today = cardsToday();
+    const pct = Math.min(100, Math.round(today / Math.max(1,tgt) * 100));
+    const h = [];
+    h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+b.total+' كارد</span></div>');
+    h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">هدف النهاردة</div><div class="mut2" style="font-size:12px">'+today+' من '+tgt+' كارد</div></div><span class="tag amb ltr" dir="ltr">'+pct+'%</span></div><div class="bar mt"><i style="width:'+pct+'%"></i></div></div>');
+    h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+b.fresh+'</div><div class="l">جديد</div></div><div class="stat"><div class="n">'+b.due+'</div><div class="l">مستحق</div></div><div class="stat"><div class="n">'+b.hard+'</div><div class="l">صعب</div></div><div class="stat"><div class="n">'+b.done+'</div><div class="l">اتقنته</div></div></div></div>');
+    [["due","مراجعة المستحق","اللي ميعاده جه"],["new","كروت جديدة","ما شفتهاش قبل كده"],["hard","الكروت الصعبة","اللي بتفلت منك"],["all","كل الكروت","عشوائي من كل حاجة"]].forEach(function(x){
+      h.push('<div class="card tight"><div class="row"><div class="grow"><div style="font-weight:800">'+x[1]+'</div><div class="mut" style="font-size:12.5px">'+x[2]+'</div></div><button class="btn primary sm" onclick="startBucket(\''+x[0]+'\')">ابدأ</button></div></div>');
+    });
+    h.push('<div class="sechead"><h3>بالمادة</h3></div>');
+    SUBJECTS.forEach(function(s){
+      const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
+      if(!n) return;
+      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' كارد</div></div><div class="mut2">›</div></div>');
+    });
+    box.innerHTML = h.join("");
+    return;
+  }
+  const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
+  if(!c){ FC = null; renderCards(); return; }
+  const st = cardState(c.id);
+  const h = [];
+  const tp = TOPICS[c.t] ? TOPICS[c.t].t : FC.title;
+  h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
+  h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="cardTap()" ontouchstart="swStart(event)" ontouchend="swEnd(event)"><div class="inner">');
+  h.push('<div class="face"><div class="lb">سؤال</div><div class="q" dir="ltr">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
+  h.push('<div class="face back"><div class="lb">إجابة</div><div class="a" dir="ltr">'+esc(c.b)+'</div></div>');
+  h.push('</div></div>');
+  if(FC.flipped){
+    h.push('<div class="grid2 mt"><button class="btn" onclick="rate(0)">تاني</button><button class="btn" onclick="rate(1)">صعب</button><button class="btn" onclick="rate(2)">كويس</button><button class="btn primary" onclick="rate(3)">سهل</button></div>');
+    h.push('<div class="mut2" style="font-size:11.5px;text-align:center;margin-top:6px">الصندوق '+((st.box||0)+1)+' من ٦ · راجعته '+(st.n||0)+' مرة</div>');
+  } else {
+    h.push('<div class="row mt"><button class="btn wide primary" onclick="cardTap()">اعرض الإجابة</button></div>');
+  }
+  h.push('<div class="fchint">اضغط على الكارت يقلب · اسحب شمال لللي بعده · اسحب يمين تعيده</div>');
   box.innerHTML = h.join("");
 }
 
