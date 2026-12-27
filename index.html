@@ -2791,8 +2791,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="57624271";</script>
-<script src="data.js?v=57624271"></script>
+<script>window.__BUILD="9d01e47b";</script>
+<script src="data.js?v=9d01e47b"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3297,7 +3297,9 @@ var BANK_HIDDEN = {patho:0, micro:0};
 })();
 
 function subjectTile(s, st){
-  const files = (NOTES[s.id]||[]).length, qs = (BANK[s.id]||[]).length;
+  /* count the questions a student can actually practise: the sweep set is a
+     separate drill, so it must not inflate a subject's total */
+  const files = (NOTES[s.id]||[]).length, qs = (BANK[s.id]||[]).filter(function(q){ return !q.sweep; }).length;
   const isBook = !files && !qs;
   const action = isBook ? ("openBook('" + (s.book||s.id) + "')") : ("openSubject('" + s.id + "')");
   const translating = !isBook && qs === 0 && (BANK_HIDDEN[s.id] || 0) > 0;
