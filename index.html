@@ -3278,6 +3278,7 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
     <section class="view" id="view-modules" hidden></section>
     <section class="view" id="view-more" hidden></section>
     <section class="view" id="view-mistakes" hidden></section>
+    <section class="view" id="view-past" hidden></section>
   </main>
 
   <nav class="nav" id="nav">
@@ -3289,8 +3290,8 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="f3f1040d";</script>
-<script src="data.js?v=f3f1040d"></script>
+<script>window.__BUILD="8fda93b5";</script>
+<script src="data.js?v=8fda93b5"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3661,7 +3662,7 @@ function paintChips(){
 function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme==="dark"?"dark":"light"); }
 
 /* ---------- navigation ---------- */
-const VIEWS = ["home","dash","modules","subjects","quiz","cards","practical","reader","ai","more","mistakes"];
+const VIEWS = ["home","dash","modules","subjects","quiz","cards","practical","reader","ai","more","mistakes","past"];
 let CURRENT = "home";
 const STACK = [];
 function go(view, data, push){
@@ -3683,6 +3684,7 @@ function go(view, data, push){
   else if(view === "ai") renderAI();
   else if(view === "more") renderMore();
   else if(view === "mistakes") renderMistakes();
+  else if(view === "past") renderPast();
   if(push !== false && history.replaceState){ try{ history.replaceState(null, "", "#"+view); }catch(e){} }
   window.scrollTo({top:0, behavior:"instant"});
   save();
@@ -4077,7 +4079,7 @@ function renderQuiz(){
     const mrows = mistakesList();
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">الأخطاء</div><div class="mut" style="font-size:12.5px">'+(mrows.length ? mrows.length+' سؤال غلطت فيه · راجعه بصفحته' : 'مفيش أخطاء مسجّلة')+'</div></div>'+(mrows.length ? '<span class="tag amb ltr" dir="ltr">'+mrows.length+'</span>' : '')+'<button class="btn" onclick="openMistakes()">افتح</button></div></div>');
     if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحانات سابقة</div><div class="mut" style="font-size:12.5px">القسم جاهز — مستني أوراق كليتك.</div></div><span class="tag amb">قريب</span></div></div>');
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة سنين سابقة</div><div class="mut" style="font-size:12.5px">'+(typeof PAST_SCORED!=="undefined"?PAST_SCORED.length+" سؤال محسوم من كتبك · "+PAST_PARKED.length+" في القسم المقفول":"")+'</div></div><button class="btn primary" onclick="go(\'past\')">افتح</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
     box.innerHTML = h.join("");
     return;
@@ -4094,6 +4096,7 @@ function renderQuiz(){
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
+  if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   if(S.seenQ && S.seenQ[q.id]) h.push('<div class="qprior">'+priorPill(q)+'</div>');
   q.o.forEach(function(opt, idx){
@@ -4135,8 +4138,11 @@ function answer(idx){
   const good = idx === q.a;
   if(good) QZ.ok++;
   QZ.done[q.id] = {p:idx, ok:good};
-  if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
-  S.stats[q.s].seen++; if(good) S.stats[q.s].correct++;
+  /* past-year items keep their own section, so they do not move the subject counters */
+  if(!q.past){
+    if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
+    S.stats[q.s].seen++; if(good) S.stats[q.s].correct++;
+  }
   const prev = S.seenQ[q.id] || {n:0, c:0};
   S.seenQ[q.id] = {n:prev.n+1, c:(good?1:0)};
   if(good){ delete S.wrong[q.id]; }
@@ -4397,6 +4403,109 @@ function openMap(){
   h.push('<div class="mapkey"><span class="k ok"></span>صح <span class="k bad"></span>غلط <span class="k skip"></span>اتشاف <span class="k"></span>لسه</div>');
   h.push('<div class="row mt"><button class="btn sm grow" onclick="closeModal()">قفل</button><button class="btn primary grow" onclick="exitQuiz()">خروج من الجلسة</button></div>');
   openModal(h.join(""));
+}
+
+/* ===================== أسئلة سنين سابقة =====================
+   The 142 renal items from the nine Qena papers live in data/past.js.
+   Only items whose answer the past-year file settles are scored here; the rest
+   sit in a closed list under the run cards so he can still read them.
+   ============================================================ */
+
+const PAST_ORDER = ['physio', 'patho', 'anat', 'histo', 'micro', 'pharm'];
+
+/* register the scored items with the quiz engine, without putting them in the
+   normal bank (they are their own section and must not turn up in a random run) */
+(function(){
+  PAST_SCORED.forEach(function(q){
+    q.s = q.subj;
+    q.t = 'past-' + q.subj;
+    q.past = true;
+    q.why = q.why ? [q.why] : null;
+    if(BYID && !BYID[q.id]) BYID[q.id] = q;
+    if(typeof TOPICS !== 'undefined' && !TOPICS[q.t]){
+      TOPICS[q.t] = {id:q.t, s:q.subj, t:'أسئلة سنين سابقة · ' + SUB(q.subj).name};
+    }
+  });
+  PAST_PARKED.forEach(function(q){ q.t = 'past-' + q.subj; });
+})();
+
+function pastScoredOf(subj){ return PAST_SCORED.filter(function(q){ return q.subj === subj; }); }
+function pastParkedOf(subj){ return PAST_PARKED.filter(function(q){ return q.subj === subj; }); }
+
+function startPast(subj){
+  const list = pastScoredOf(subj);
+  if(!list.length){ toast('مفيش أسئلة محسومة في المادة دي'); return; }
+  startQuiz(list.map(function(q){ return q.id; }), 'سنين سابقة · ' + SUB(subj).name, 'practice');
+}
+
+let PASTOPEN = {};
+function openParked(subj){
+  PASTOPEN[subj] = true;
+  renderPast();
+  const el = $('view-past');
+  if(el){ const items = el.querySelectorAll('.card.tight'); const last = items[items.length - 1]; if(last) last.scrollIntoView({block:'center'}); }
+}
+function togglePast(subj){
+  PASTOPEN[subj] = !PASTOPEN[subj];
+  renderPast();
+}
+
+function renderPast(){
+  const box = $('view-past');
+  if(!box) return;
+  const h = [];
+  const scoredN = PAST_SCORED.length;
+  const parkedN = PAST_PARKED.length;
+
+  h.push('<div class="sechead"><h3>أسئلة سنين سابقة</h3><span class="mut2" style="font-size:12px">' + (scoredN + parkedN) + ' سؤال</span></div>');
+
+  h.push('<div class="card"><div style="font-weight:800;font-size:15px">أسئلة الرينال من أوراق قنا</div>' +
+    '<div class="mut" style="font-size:12.5px;margin-top:4px">١٤٢ سؤال من تسع أوراق، ٢٠٢١ لحد ٢٠٢٦. كل سؤال بنصه واختياراته زي ما مطبوع في الورقة، وجنبه الورقة والسنة ورقم السؤال.</div>' +
+    '<div class="mut2" style="font-size:12px;margin-top:6px">' + scoredN + ' سؤال إجابته محسومة من كتبك وبيتقيّم، و' + parkedN + ' سؤال في القسم المقفول تحت.</div></div>');
+
+  h.push('<div class="sechead"><h3>ابدأ بمادة</h3></div>');
+  h.push('<div class="pickgrid">');
+  PAST_ORDER.forEach(function(sid){
+    const s = SUB(sid);
+    const sc = pastScoredOf(sid).length;
+    const pk = pastParkedOf(sid).length;
+    h.push('<div class="pickcell' + (sc ? '' : ' empty') + '"' + (sc ? ' onclick="startPast(\'' + sid + '\')"' : ' onclick="openParked(\'' + sid + '\')"') + '>');
+    h.push('<div class="pc-name">' + esc(s.name) + '</div>');
+    h.push('<div class="pc-sub ltr" dir="ltr">' + (sc ? sc + ' سؤال بيتقيّم' : 'مفيش اختيار من متعدد محسوم') + '</div>');
+    h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">' + (pk ? pk + ' مقفول' : '') + '</span></div>');
+    h.push('</div>');
+  });
+  h.push('</div>');
+
+  h.push('<div class="sechead"><h3>القسم المقفول</h3><span class="mut2" style="font-size:12px">' + parkedN + ' سؤال</span></div>');
+  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px">الأسئلة اللي كتبك مش بتحسمها، واللي مطبوعة غلط في الورقة، والأسئلة المقالية والعملي اللي ملهاش اختيارات. مش بتتحسب في أي درجة، ومكتوب جنب كل واحد السبب.</div></div>');
+
+  PAST_ORDER.forEach(function(sid){
+    const list = pastParkedOf(sid);
+    if(!list.length) return;
+    const s = SUB(sid);
+    h.push('<div class="topicitem" onclick="togglePast(\'' + sid + '\')"><div class="num">' + esc(s.name.slice(0, 1)) + '</div>' +
+      '<div class="grow"><div class="t">' + esc(s.name) + '</div><div class="m">' + list.length + ' سؤال مقفول</div></div>' +
+      '<div class="mut2">' + (PASTOPEN[sid] ? '−' : '+') + '</div></div>');
+    if(PASTOPEN[sid]){
+      list.forEach(function(q){
+        const why = q.reason === 'unsettled' ? 'كتبك مش بتحسمه' : (q.reason === 'flawed' ? 'مطبوع غلط' : 'مكتوب/عملي من غير اختيارات');
+        h.push('<div class="card tight" style="margin:8px 0">');
+        h.push('<div class="spread" style="gap:8px"><span class="tag amb ltr" dir="ltr">' + esc(q.tag) + '</span><span class="tag rose">' + why + '</span></div>');
+        h.push('<div dir="auto" style="font-weight:700;font-size:14px;margin-top:8px">' + esc(q.q || '—') + '</div>');
+        if(q.o && q.o.length){
+          h.push('<div class="mut" style="font-size:13px;margin-top:6px" dir="ltr">' + q.o.map(function(o, i){ return ['A', 'B', 'C', 'D'][i] + '. ' + esc(o); }).join('<br>') + '</div>');
+        }
+        if(q.ans) h.push('<div style="font-size:13px;margin-top:8px"><b>الورقة/الكتاب:</b> <span dir="auto" style="display:inline-block">' + esc(q.ans) + '</span></div>');
+        if(q.why) h.push('<div class="mut" dir="auto" style="font-size:12.5px;margin-top:6px">' + esc(q.why) + '</div>');
+        if(q.gap) h.push('<div class="mut2" style="font-size:12px;margin-top:6px">ناقص: <span dir="auto" style="display:inline-block">' + esc(q.gap) + '</span></div>');
+        if(q.src) h.push('<div class="expl-page" dir="auto" style="font-size:11.5px;margin-top:6px">' + esc(q.src) + '</div>');
+        h.push('</div>');
+      });
+    }
+  });
+
+  box.innerHTML = h.join('');
 }
 
 /* ===================== library + reader ===================== */
