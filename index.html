@@ -2728,6 +2728,15 @@ html[data-theme] .xpchip{ color:#FFC46A; }
   .lvwrap,.lvwrap.out,.lvnum,.lvk,.lvt,.lvs,.lvring,.lvflame,.lvspark,.mcard,.mcard.out{ animation-duration:.01s !important; }
   .xpbar i{ transition:none; }
 }
+
+/* ============================================================
+   the tutor tile is off: five tiles still read as two full rows,
+   the last two sharing the second row. Same tiles, same gaps.
+   ============================================================ */
+html.noai .navgrid{ grid-template-columns:repeat(6,1fr); }
+html.noai .navgrid .navtile{ grid-column:span 2; }
+html.noai .navgrid .navtile:nth-child(4),
+html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </style>
 </head>
 <body>
@@ -2769,8 +2778,8 @@ html[data-theme] .xpchip{ color:#FFC46A; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="89d4d780";</script>
-<script src="data.js?v=89d4d780"></script>
+<script>window.__BUILD="30a7dfbe";</script>
+<script src="data.js?v=30a7dfbe"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -2942,6 +2951,12 @@ async function sbRestore(){
     return true;
   }catch(e){ sbSetSession(null); return false; }
 }
+
+/* feature switches: what is off is out of the interface but still in the code,
+   so it can come back by flipping one line. Nothing else in the app reads them. */
+const FEATURES = {ai:false, calc:false};
+try{ document.documentElement.classList.add(FEATURES.ai ? "hasai" : "noai");
+     document.documentElement.classList.add(FEATURES.calc ? "hascalc" : "nocalc"); }catch(e){}
 
 const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, runs:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}, theme:"light"};
 function storedUser(){ return DATASTORE.getUser(); }
@@ -3161,7 +3176,7 @@ function go(view, data, push){
   else if(view === "cards") renderCards(data);
   else if(view === "practical") renderPractical();
   else if(view === "reader") renderReader();
-  else if(view === "ai") renderAI();
+  else if(view === "ai" && FEATURES.ai) renderAI();
   else if(view === "more") renderMore();
   else if(view === "mistakes") renderMistakes();
   else if(view === "past") renderPast();
@@ -3404,7 +3419,7 @@ function openTopic(tid){
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div><div style="font-weight:800;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+esc(t.en||"")+'</div></div></div>');
   const _tr = (typeof runInfo === "function") ? runInfo("topic:"+tid) : null;
-  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">'+(_tr ? 'كمّل ('+(_tr.i+1)+'/'+_tr.n+')' : 'اختبرني ('+qn+')')+'</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كروت ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">اقرأ الأسئلة</button>':'')+'<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل المدرّس</button>');
+  h.push('<div class="row wrap mb"><button class="btn primary sm" onclick="quizTopic(\''+tid+'\')">'+(_tr ? 'كمّل ('+(_tr.i+1)+'/'+_tr.n+')' : 'اختبرني ('+qn+')')+'</button><button class="btn sm" onclick="cardsTopic(\''+tid+'\')">كروت ('+cn+')</button>'+(qn?'<button class="btn sm" onclick="readOnly(\''+tid+'\')">اقرأ الأسئلة</button>':'')+(FEATURES.ai ? '<button class="btn sm" onclick="askAIAbout(\''+tid+'\')">اسأل المدرّس</button>' : ''));
   if(_tr) h.push('<button class="btn sm" onclick="quizTopic(\''+tid+'\', true)">من الأول</button>');
   h.push('<div class="card">');
   if(!(t.blocks||[]).length && !(t.pearls||[]).length){
@@ -3804,7 +3819,8 @@ function renderQuiz(){
       }).join("") + '</ul>';
     }
     h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+' <span class="lbl">صح</span>':ic("check","sm")+' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">'+esc(q.o[q.a])+'</bdi>')+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">'+esc(SUB(q.s).name)+', p. '+q.page+'</div>':''))+esc(q.e||"")+whyHtml+'</div>');
-    h.push('<div class="qfoot"><button class="btn primary grow" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button><button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button></div>');
+    var _tut = (typeof FEATURES !== "undefined" && FEATURES.ai);
+    h.push('<div class="qfoot"><button class="btn primary '+(_tut?"grow":"wide")+'" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button>'+(_tut?'<button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button>':'')+'</div>');
   } else if(QZ.locked){
     h.push('<div class="qfoot"><button class="btn primary wide" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"سلّم الامتحان":"التالي")+'</button></div>');
   }
@@ -4915,7 +4931,8 @@ function renderMore(){
 
   h.push('<div class="sechead"><h3>الانتقال السريع</h3></div>');
   h.push('<div class="navgrid">');
-  [['dash','لوحة التقدّم','chart'],['modules','الموديولات','book'],['cards','الكروت','cards'],['practical','العملي','micro'],['subjects','المواد','anatomy'],['ai','المدرّس الذكي','bot']].forEach(function(x){
+  var _tiles = [['dash','لوحة التقدّم','chart'],['modules','الموديولات','book'],['cards','الكروت','cards'],['practical','العملي','micro'],['subjects','المواد','anatomy'],['ai','المدرّس الذكي','bot']].filter(function(x){ return x[0] !== 'ai' || FEATURES.ai; });
+  _tiles.forEach(function(x){
     h.push('<button class="navtile" onclick="go(\''+x[0]+'\')"><span class="nticon">'+ic(x[2])+'</span><span class="ntlabel">'+x[1]+'</span></button>');
   });
   h.push('</div>');
@@ -4931,7 +4948,7 @@ function renderMore(){
   h.push('<div class="sechead"><h3>أدوات</h3></div>');
   h.push('<div class="grid2">');
   h.push('<button class="btn" onclick="go(\'reader\')">'+ic("book")+' Library</button>');
-  h.push('<button class="btn" onclick="openCalc()">'+ic("calc")+' حاسبات كلوية</button>');
+  if(FEATURES.calc) h.push('<button class="btn" onclick="openCalc()">'+ic("calc")+' حاسبات كلوية</button>');
   h.push('<button class="btn" onclick="openPomodoro()">'+ic("timer")+' بومودورو</button>');
   h.push('<button class="btn" onclick="showResults()">'+ic("chart")+' نتائجي</button>');
   h.push('<button class="btn" onclick="showStats()">'+ic("target")+' تقدّمي</button>');
@@ -4953,7 +4970,7 @@ function renderMore(){
   h.push('</div>');
 
   h.push('<div class="sechead"><h3>عن المنصة</h3></div>');
-  h.push('<div class="card tight"><div style="font-size:13.5px;line-height:1.8">منصة مذاكرة لموديول الرينال: '+TOPICLIST.length+' ملف ملخص، '+ALLQ.length+' سؤال بشرح، '+CARDS.length+' فلاش كارد، AI Tutor، وحاسبات كلوية. شغالة على أي متصفح بدون تسجيل إجباري.</div>');
+  h.push('<div class="card tight"><div style="font-size:13.5px;line-height:1.8">منصة مذاكرة لموديول الرينال: '+TOPICLIST.length+' ملف ملخص، '+ALLQ.length+' سؤال بشرح، '+CARDS.length+' فلاش كارد. شغالة على أي متصفح بدون تسجيل إجباري.</div>');
   h.push('<div class="disc mt">المحتوى تعليمي لطلبة الطب، وليس بديلاً عن المراجع الرسمية أو استشارة طبية. الحقوق محفوظة لأصحاب المصادر الأصلية.</div>');
   h.push('<div class="sig">Abqareeno · v'+CFG.version+'</div></div>');
   $("view-more").innerHTML = h.join("");
