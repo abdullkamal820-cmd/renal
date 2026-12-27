@@ -2788,8 +2788,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="4d3cf356";</script>
-<script src="data.js?v=4d3cf356"></script>
+<script>window.__BUILD="b19e4db5";</script>
+<script src="data.js?v=b19e4db5"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3918,7 +3918,7 @@ function recordAnswer(q, good, idx, noXp){
   }
   const prev = S.seenQ[q.id] || {n:0, c:0};
   S.seenQ[q.id] = {n:prev.n+1, c:(good?1:0)};
-  if(good){ delete S.wrong[q.id]; }
+  if(good){ if(S.wrong && S.wrong[q.id]){ if(!S.fixed) S.fixed = {}; S.fixed[q.id] = {t:Date.now(), n:(S.wrong[q.id].n||1)}; } delete S.wrong[q.id]; }
   else {
     /* the mistake keeps its subject, its section, the page it comes from and the
        option he actually picked, and counts how many times it has caught him */
@@ -5110,6 +5110,80 @@ function renderAnalytics(){
   box.innerHTML = h.join("");
   STACK.push({v:"more"}); CURRENT = "more";
   window.scrollTo(0,0);
+}
+
+/* ===================== the mistakes bank =====================
+   Every wrong answer is kept with what he picked, the key, the page
+   and how many times it caught him. He can mark one resolved by hand,
+   and the app records when a mistake is answered right later.
+   ============================================================== */
+function fixedMap(){ if(!S.fixed) S.fixed = {}; return S.fixed; }
+function markFixed(id){
+  const w = (S.wrong||{})[id];
+  fixedMap()[id] = {t: Date.now(), n: (w && w.n) || 1};
+  if(S.wrong) delete S.wrong[id];
+  save(); renderMistakes();
+  toast("اتشال من الأخطاء");
+}
+function mistakesBySubject(){
+  const rows = mistakesList();
+  const by = {};
+  rows.forEach(function(r){
+    const s = r.q.s || "other";
+    if(!by[s]) by[s] = [];
+    by[s].push(r);
+  });
+  return by;
+}
+function topMissedTopics(n){
+  const c = {};
+  mistakesList().forEach(function(r){
+    const t = (TOPICS[r.q.t]||{}).t || r.q.t;
+    c[t] = (c[t]||0) + (r.m.n||1);
+  });
+  return Object.keys(c).map(function(k){ return {t:k, n:c[k]}; })
+    .sort(function(a,b){ return b.n - a.n; }).slice(0, n||3);
+}
+function renderMistakes(){
+  const box = $("view-mistakes"); if(!box) return;
+  const rows = mistakesList();
+  const fixed = Object.keys(fixedMap()).length;
+  const by = mistakesBySubject();
+  const h = [];
+  h.push('<div class="sechead"><h3>الأخطاء</h3><span class="mut2" style="font-size:12px">'+rows.length+' مفتوح</span></div>');
+  h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+rows.length+'</div><div class="l">مفتوح</div></div><div class="stat"><div class="n">'+fixed+'</div><div class="l">اتصلح</div></div></div>');
+  const rep = rows.filter(function(r){ return (r.m.n||1) >= 2; }).length;
+  const tops = topMissedTopics(3);
+  if(rows.length){
+    h.push('<div class="mut2" style="font-size:12px;margin-top:8px;line-height:1.7">'+rep+' سؤال غلطت فيه أكتر من مرة · أكتر مواضيع بتفلت منك: '+tops.map(function(x){ return esc(x.t)+' ('+x.n+')'; }).join(' · ')+'</div>');
+  }
+  h.push('</div>');
+  if(!rows.length){
+    h.push('<div class="card center"><div style="font-weight:800;font-size:15px">مفيش أخطاء مفتوحة</div><div class="mut" style="font-size:13px;margin-top:6px;line-height:1.7">كل سؤال تغلط فيه بيتسجّل هنا لوحده، ومعاه صفحته والاختيار اللي اخترته. أول ما تغلط في سؤال هتلاقيه مستنيك.</div><button class="btn mt" onclick="go(\'quiz\')">ارجع لبنك الأسئلة</button></div>');
+    box.innerHTML = h.join(""); return;
+  }
+  h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:15px">مراجعة الأخطاء</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+rows.length+' سؤال · اللي غلطت فيه أكتر بييجي الأول</div></div><button class="btn primary sm" onclick="startMistakes()">ابدأ</button></div></div>');
+  Object.keys(by).forEach(function(sid){
+    const list = by[sid];
+    h.push('<div class="sechead"><h3>'+esc(SUB(sid).name)+'</h3><span class="mut2" style="font-size:12px">'+list.length+'</span></div>');
+    list.forEach(function(r){
+      const q = r.q, m = r.m;
+      const sec = m.sec || (TOPICS[q.t]||{}).t || "";
+      const page = m.page || pageLine(q);
+      const picked = (m.pick != null && q.o[m.pick]) ? q.o[m.pick] : "";
+      const times = m.n || 1;
+      h.push('<div class="card tight mistrow">');
+      h.push('<div class="mist-top"><span class="tag '+tagColor(q.s)+'">'+esc(SUB(q.s).name)+'</span>'+(times>1?'<span class="tag amb ltr" dir="ltr">×'+times+'</span>':'')+'</div>');
+      h.push('<div class="mist-q">'+esc(q.q)+'</div>');
+      if(picked) h.push('<div class="mist-pick"><span class="mi">'+ic("close","sm")+'</span><span>'+esc(picked)+'</span></div>');
+      h.push('<div class="mist-key"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
+      if(sec) h.push('<div class="mist-sec">'+esc(sec)+'</div>');
+      if(page) h.push('<div class="mist-page ltr" dir="ltr">'+esc(page)+'</div>');
+      h.push('<div class="row mt"><button class="btn sm" onclick="markFixed(\''+r.id+'\')">عرفتها · شيلها</button></div>');
+      h.push('</div>');
+    });
+  });
+  box.innerHTML = h.join("");
 }
 
 /* ===================== AI tutor ===================== */
