@@ -3304,8 +3304,8 @@ html body .srcline{ transition:border-left-color .26s ease, color .26s ease; }
 /* ============================================================
    WINTER · Sapphire Tension
    The palette is his reference ramp, used as the theme's whole colour
-   system: #08121C storm depth, #163148, #2E5878, #5E86A8, #ADC5D8,
-   #EEF4F8 ice light. The page is one cold scene: a deep gradient sky,
+   system: #070f19 storm depth, #14293e, #274b67, #5a7e9c, #a8bfd0,
+   #edf2f7 ice light. The page is one cold scene: a deep gradient sky,
    a drawn crescent moon with real shading and a soft halo, faint stars,
    and a cold haze rising from the bottom. Panels are sapphire glass:
    inner light, hairline edge, layered shadow.
@@ -3314,24 +3314,24 @@ html body .srcline{ transition:border-left-color .26s ease, color .26s ease; }
    ============================================================ */
 
 html#mp[data-theme="glassdark"]{
-  --sp-900:#08121C; --sp-800:#163148; --sp-700:#2E5878;
-  --sp-500:#5E86A8; --sp-300:#ADC5D8; --sp-100:#EEF4F8;
-  --gold:#ADC5D8; --amb:#EEF4F8; --clay:#5E86A8;
-  --tintwarm:rgba(173,197,216,.16);
+  --sp-900:#070f19; --sp-800:#14293e; --sp-700:#274b67;
+  --sp-500:#5a7e9c; --sp-300:#a8bfd0; --sp-100:#edf2f7;
+  --gold:#a8bfd0; --amb:#edf2f7; --clay:#5a7e9c;
+  --tintwarm:rgba(168,191,208,.16);
   --glow:173,197,216; --glow-hi:238,244,248;
-  --ice:rgba(238,244,248,.55);
-  --ice-soft:rgba(173,197,216,.16);
+  --ice:rgba(237,242,247,.55);
+  --ice-soft:rgba(168,191,208,.16);
 }
 
 /* ---------- the scene: one cold sky, fixed behind everything ---------- */
 html#mp[data-theme="glassdark"] body,
 html#mp.neo-a[data-theme="glassdark"] body,
 html#mp.neo-b[data-theme="glassdark"] body{
-  background-color:#08121C !important;
+  background-color:#070f19 !important;
   background-image:
-    radial-gradient(120% 75% at 50% -18%, #23445f 0%, #163148 38%, #0d1f30 66%, #08121C 100%),
-    radial-gradient(60% 40% at 82% 8%, rgba(173,197,216,.22), rgba(173,197,216,0) 62%),
-    radial-gradient(90% 55% at 50% 118%, rgba(46,88,120,.55), rgba(46,88,120,0) 70%) !important;
+    radial-gradient(120% 75% at 50% -18%, #1e3a52 0%, #14293e 38%, #0d1f30 66%, #070f19 100%),
+    radial-gradient(60% 40% at 82% 8%, rgba(168,191,208,.22), rgba(168,191,208,0) 62%),
+    radial-gradient(90% 55% at 50% 118%, rgba(39,75,103,.55), rgba(46,88,120,0) 70%) !important;
   background-attachment:fixed !important;
 }
 
@@ -3339,12 +3339,12 @@ html#mp.neo-b[data-theme="glassdark"] body{
 html#mp[data-theme="glassdark"] body .app::before{
   content:""; position:fixed; inset:0; pointer-events:none; z-index:-2;
   background-image:
-    radial-gradient(40% 26% at 50% 86%, rgba(238,244,248,.22), rgba(238,244,248,.06) 42%, rgba(238,244,248,0) 74%),
+    radial-gradient(40% 26% at 50% 86%, rgba(237,242,247,.22), rgba(237,242,247,.06) 42%, rgba(237,242,247,0) 74%),
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%0A%3Cdefs%3E%0A%3CradialGradient%20id%3D%22m%22%20cx%3D%2234%25%22%20cy%3D%2228%25%22%20r%3D%2282%25%22%3E%0A%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%0A%3Cstop%20offset%3D%2246%25%22%20stop-color%3D%22%23EEF4F8%22%2F%3E%0A%3Cstop%20offset%3D%2278%25%22%20stop-color%3D%22%23CFE0EC%22%2F%3E%0A%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ADC5D8%22%2F%3E%0A%3C%2FradialGradient%3E%0A%3Cmask%20id%3D%22c%22%3E%0A%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23000%22%2F%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2264%22%20fill%3D%22%23fff%22%2F%3E%0A%3Ccircle%20cx%3D%22126%22%20cy%3D%2276%22%20r%3D%2258%22%20fill%3D%22%23000%22%2F%3E%0A%3C%2Fmask%3E%0A%3C%2Fdefs%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2264%22%20fill%3D%22url%28%23m%29%22%20mask%3D%22url%28%23c%29%22%2F%3E%0A%3C%2Fsvg%3E"),
-    radial-gradient(circle at 12% 9%, rgba(238,244,248,.85) 0 1.1px, rgba(238,244,248,0) 1.8px),
-    radial-gradient(circle at 31% 21%, rgba(173,197,216,.7) 0 1px, rgba(173,197,216,0) 1.7px),
-    radial-gradient(circle at 63% 6%, rgba(238,244,248,.75) 0 1.2px, rgba(238,244,248,0) 1.9px),
-    radial-gradient(circle at 90% 33%, rgba(173,197,216,.6) 0 1px, rgba(173,197,216,0) 1.7px);
+    radial-gradient(circle at 12% 9%, rgba(237,242,247,.85) 0 1.1px, rgba(237,242,247,0) 1.8px),
+    radial-gradient(circle at 31% 21%, rgba(168,191,208,.7) 0 1px, rgba(168,191,208,0) 1.7px),
+    radial-gradient(circle at 63% 6%, rgba(237,242,247,.75) 0 1.2px, rgba(237,242,247,0) 1.9px),
+    radial-gradient(circle at 90% 33%, rgba(168,191,208,.6) 0 1px, rgba(168,191,208,0) 1.7px);
   background-repeat:no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   background-position:50% 86%, 50% 86%, 12% 9%, 31% 21%, 63% 6%, 90% 33%;
   background-size:100% 100%, 168px 168px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
@@ -3355,9 +3355,9 @@ html#mp[data-theme="glassdark"] body .app::before{
 html#mp[data-theme="glassdark"] body .app::after{
   content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
   background-image:
-    radial-gradient(80% 46% at 50% 106%, rgba(173,197,216,.14), rgba(173,197,216,0) 70%),
-    radial-gradient(120% 90% at 50% 50%, rgba(8,18,28,0) 52%, rgba(8,18,28,.55) 100%),
-    linear-gradient(180deg, rgba(46,88,120,0) 84%, rgba(94,134,168,.22) 96%, rgba(173,197,216,.10) 100%);
+    radial-gradient(80% 46% at 50% 106%, rgba(168,191,208,.14), rgba(168,191,208,0) 70%),
+    radial-gradient(120% 90% at 50% 50%, rgba(7,15,25,0) 52%, rgba(7,15,25,.55) 100%),
+    linear-gradient(180deg, rgba(46,88,120,0) 84%, rgba(90,126,156,.22) 96%, rgba(168,191,208,.10) 100%);
   background-repeat:no-repeat, no-repeat, no-repeat;
   background-position:center, center, 50% 100%;
   background-size:100% 100%, 100% 100%, 100% 100%;
@@ -3381,19 +3381,19 @@ html#mp[data-theme="glassdark"] body .topicitem,
 html#mp[data-theme="glassdark"] body .filecard,
 html#mp[data-theme="glassdark"] body .modal-card,
 html#mp[data-theme="glassdark"] body .opt:not(.bad):not(.good):not(.picked){
-  background-color:rgba(22,49,72,.58) !important;
+  background-color:rgba(20,41,62,.60) !important;
   -webkit-backdrop-filter:blur(26px) saturate(125%) brightness(1.03);
   backdrop-filter:blur(26px) saturate(125%) brightness(1.03);
   background-image:
     var(--grain),
-    radial-gradient(90% 60% at 0% 0%, rgba(238,244,248,.16), rgba(238,244,248,0) 52%),
-    radial-gradient(80% 60% at 100% 0%, rgba(173,197,216,.12), rgba(173,197,216,0) 48%),
-    linear-gradient(168deg, rgba(94,134,168,.20) 0%, rgba(46,88,120,.10) 46%, rgba(8,18,28,.22) 100%) !important;
+    radial-gradient(90% 60% at 0% 0%, rgba(237,242,247,.16), rgba(237,242,247,0) 52%),
+    radial-gradient(80% 60% at 100% 0%, rgba(168,191,208,.12), rgba(168,191,208,0) 48%),
+    linear-gradient(168deg, rgba(90,126,156,.20) 0%, rgba(46,88,120,.10) 46%, rgba(7,15,25,.22) 100%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(238,244,248,.30),
-    inset 0 -1px 0 rgba(8,18,28,.60),
-    inset 0 0 0 1px rgba(173,197,216,.16),
-    inset 0 0 34px rgba(173,197,216,.06),
+    inset 0 1px 0 rgba(237,242,247,.30),
+    inset 0 -1px 0 rgba(7,15,25,.60),
+    inset 0 0 0 1px rgba(168,191,208,.16),
+    inset 0 0 34px rgba(168,191,208,.06),
     0 1px 2px rgba(4,10,18,.50),
     0 10px 24px rgba(4,10,18,.42),
     0 30px 60px rgba(4,10,18,.50) !important;
@@ -3401,16 +3401,16 @@ html#mp[data-theme="glassdark"] body .opt:not(.bad):not(.good):not(.picked){
 
 /* the answer tiles: a lighter sheet of the same glass, so they read as buttons */
 html#mp[data-theme="glassdark"] body .opt:not(.bad):not(.good):not(.picked){
-  background-color:rgba(46,88,120,.52) !important;
+  background-color:rgba(39,75,103,.54) !important;
   -webkit-backdrop-filter:blur(18px) saturate(135%);
   backdrop-filter:blur(18px) saturate(135%);
   background-image:
     var(--grain),
-    linear-gradient(180deg, rgba(173,197,216,.14) 0%, rgba(94,134,168,.06) 44%, rgba(8,18,28,.16) 100%) !important;
+    linear-gradient(180deg, rgba(168,191,208,.14) 0%, rgba(90,126,156,.06) 44%, rgba(7,15,25,.16) 100%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(238,244,248,.26),
-    inset 0 -1px 0 rgba(8,18,28,.45),
-    inset 0 0 0 1px rgba(94,134,168,.26),
+    inset 0 1px 0 rgba(237,242,247,.26),
+    inset 0 -1px 0 rgba(7,15,25,.45),
+    inset 0 0 0 1px rgba(90,126,156,.26),
     0 2px 6px rgba(4,10,18,.42),
     0 14px 30px rgba(4,10,18,.40) !important;
 }
@@ -3419,17 +3419,17 @@ html#mp[data-theme="glassdark"] body .opt:not(.bad):not(.good):not(.picked){
 html#mp[data-theme="glassdark"] body .qcard,
 html#mp[data-theme="glassdark"] body .hero,
 html#mp[data-theme="glassdark"] body .modal-card{
-  background-color:rgba(22,49,72,.62) !important;
+  background-color:rgba(20,41,62,.64) !important;
   background-image:
     var(--grain),
-    radial-gradient(80% 56% at 0% 0%, rgba(238,244,248,.20), rgba(238,244,248,0) 50%),
-    radial-gradient(70% 50% at 100% 0%, rgba(173,197,216,.14), rgba(173,197,216,0) 48%),
-    linear-gradient(168deg, rgba(94,134,168,.22) 0%, rgba(46,88,120,.10) 50%, rgba(8,18,28,.26) 100%) !important;
+    radial-gradient(80% 56% at 0% 0%, rgba(237,242,247,.20), rgba(237,242,247,0) 50%),
+    radial-gradient(70% 50% at 100% 0%, rgba(168,191,208,.14), rgba(168,191,208,0) 48%),
+    linear-gradient(168deg, rgba(90,126,156,.22) 0%, rgba(46,88,120,.10) 50%, rgba(7,15,25,.26) 100%) !important;
 }
 html#mp[data-theme="glassdark"] body .qcard::after{
   background:
-    radial-gradient(40% 26% at 100% 0%, rgba(238,244,248,.22), rgba(238,244,248,0) 72%),
-    radial-gradient(32% 22% at 0% 100%, rgba(173,197,216,.14), rgba(173,197,216,0) 72%) !important;
+    radial-gradient(40% 26% at 100% 0%, rgba(237,242,247,.22), rgba(237,242,247,0) 72%),
+    radial-gradient(32% 22% at 0% 100%, rgba(168,191,208,.14), rgba(168,191,208,0) 72%) !important;
 }
 
 /* the pill and the XP chip: ice light, not metal */
@@ -3443,49 +3443,49 @@ html#mp.neo-a[data-theme="glassdark"] body .tag,
 html#mp.neo-a[data-theme="glassdark"] body .tag.amb,
 html#mp.neo-a[data-theme="glassdark"] body .xpchip{
   background-image:
-    radial-gradient(120% 90% at 12% -20%, rgba(238,244,248,.28), rgba(238,244,248,0) 54%),
-    linear-gradient(180deg, rgba(173,197,216,.26) 0%, rgba(94,134,168,.14) 60%, rgba(8,18,28,.18) 100%) !important;
+    radial-gradient(120% 90% at 12% -20%, rgba(237,242,247,.28), rgba(237,242,247,0) 54%),
+    linear-gradient(180deg, rgba(168,191,208,.26) 0%, rgba(90,126,156,.14) 60%, rgba(7,15,25,.18) 100%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(238,244,248,.40),
-    inset 0 -1px 4px rgba(8,18,28,.35),
-    0 0 18px rgba(173,197,216,.22),
+    inset 0 1px 0 rgba(237,242,247,.40),
+    inset 0 -1px 4px rgba(7,15,25,.35),
+    0 0 18px rgba(168,191,208,.22),
     0 6px 14px rgba(4,10,18,.45) !important;
-  color:#EEF4F8 !important;
-  text-shadow:0 0 10px rgba(173,197,216,.45);
-  border-color:rgba(238,244,248,.34) !important;
+  color:#edf2f7 !important;
+  text-shadow:0 0 10px rgba(168,191,208,.45);
+  border-color:rgba(237,242,247,.34) !important;
 }
 html#mp[data-theme="glassdark"] body .xpchip::after,
 html#mp[data-theme="glassdark"] body .tag::after,
 html#mp[data-theme="glassdark"] body .tag.amb::after{
-  background:linear-gradient(150deg, rgba(238,244,248,.75), rgba(173,197,216,.26) 42%, rgba(238,244,248,.55) 100%);
+  background:linear-gradient(150deg, rgba(237,242,247,.75), rgba(168,191,208,.26) 42%, rgba(237,242,247,.55) 100%);
 }
 
 /* the active nav button glows with cold light */
 html#mp[data-theme="glassdark"] body .navbtn.on{
   box-shadow:
-    inset 0 1px 0 rgba(238,244,248,.40),
-    inset 0 -2px 6px rgba(8,18,28,.35),
-    0 0 0 1px rgba(238,244,248,.26),
-    0 0 26px rgba(173,197,216,.45),
+    inset 0 1px 0 rgba(237,242,247,.40),
+    inset 0 -2px 6px rgba(7,15,25,.35),
+    0 0 0 1px rgba(237,242,247,.26),
+    0 0 26px rgba(168,191,208,.45),
     0 10px 22px rgba(4,10,18,.50) !important;
 }
 html#mp[data-theme="glassdark"] body .nav{
-  background-color:rgba(16,38,58,.78) !important;
+  background-color:rgba(14,34,52,.80) !important;
   -webkit-backdrop-filter:blur(24px) saturate(130%);
   backdrop-filter:blur(24px) saturate(130%);
   box-shadow:
-    inset 0 1px 0 rgba(238,244,248,.26),
+    inset 0 1px 0 rgba(237,242,247,.26),
     inset 0 -12px 26px rgba(46,88,120,.28),
-    inset 0 -1px 0 rgba(173,197,216,.14),
+    inset 0 -1px 0 rgba(168,191,208,.14),
     0 18px 40px rgba(4,10,18,.62) !important;
 }
 html#mp[data-theme="glassdark"] body .nav::after{
   content:""; position:absolute; left:0; right:0; bottom:0; height:46%;
   pointer-events:none; border-radius:inherit;
-  background:radial-gradient(120% 100% at 50% 130%, rgba(173,197,216,.18), rgba(173,197,216,0) 70%);
+  background:radial-gradient(120% 100% at 50% 130%, rgba(168,191,208,.18), rgba(168,191,208,0) 70%);
 }
 /* the source line: ice rule, never over the text */
-html#mp[data-theme="glassdark"] body .srcline{ border-left-color:rgba(173,197,216,.80) !important; }
+html#mp[data-theme="glassdark"] body .srcline{ border-left-color:rgba(168,191,208,.80) !important; }
 
 /* ---------- the illustrated crystal, drawn and shaded ---------- */
 html#mp[data-theme="glassdark"] body .app .crystal{ display:none; }
@@ -3494,56 +3494,56 @@ html#mp[data-theme="glassdark"] body .app .crystal{ display:none; }
 /* ---------- the feedback panel and the progress bars, cooled to sapphire ---------- */
 html#mp[data-theme="glassdark"] body .expl,
 html#mp[data-theme="glassdark"] body .expl.bad{
-  background-color:rgba(22,49,72,.62) !important;
+  background-color:rgba(20,41,62,.64) !important;
   -webkit-backdrop-filter:blur(22px) saturate(120%);
   backdrop-filter:blur(22px) saturate(120%);
   background-image:
     var(--grain),
-    linear-gradient(180deg, rgba(173,197,216,.10) 0%, rgba(46,88,120,.08) 46%, rgba(8,18,28,.20) 100%) !important;
+    linear-gradient(180deg, rgba(168,191,208,.10) 0%, rgba(46,88,120,.08) 46%, rgba(7,15,25,.20) 100%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(238,244,248,.22),
-    inset 0 -1px 0 rgba(8,18,28,.55),
-    inset 0 0 0 1px rgba(173,197,216,.16),
+    inset 0 1px 0 rgba(237,242,247,.22),
+    inset 0 -1px 0 rgba(7,15,25,.55),
+    inset 0 0 0 1px rgba(168,191,208,.16),
     0 10px 26px rgba(4,10,18,.45) !important;
 }
 /* the meaning stays: a rose hairline on a wrong answer, ice on a right one */
 html#mp[data-theme="glassdark"] body .expl.bad{ box-shadow:
     inset 3px 0 0 rgba(226,132,140,.65),
-    inset 0 1px 0 rgba(238,244,248,.22),
-    inset 0 0 0 1px rgba(173,197,216,.16),
+    inset 0 1px 0 rgba(237,242,247,.22),
+    inset 0 0 0 1px rgba(168,191,208,.16),
     0 10px 26px rgba(4,10,18,.45) !important; }
 html#mp[data-theme="glassdark"] body .expl:not(.bad){ box-shadow:
-    inset 3px 0 0 rgba(173,197,216,.75),
-    inset 0 1px 0 rgba(238,244,248,.22),
-    inset 0 0 0 1px rgba(173,197,216,.16),
+    inset 3px 0 0 rgba(168,191,208,.75),
+    inset 0 1px 0 rgba(237,242,247,.22),
+    inset 0 0 0 1px rgba(168,191,208,.16),
     0 10px 26px rgba(4,10,18,.45) !important; }
 /* progress bars: sapphire light on a deep track, no black slabs */
 html#mp[data-theme="glassdark"] body .bar,
 html#mp[data-theme="glassdark"] body .pbar,
 html#mp[data-theme="glassdark"] body .qbar,
 html#mp[data-theme="glassdark"] body .track{
-  background-color:rgba(8,18,28,.65) !important;
-  box-shadow:inset 0 1px 2px rgba(8,18,28,.8), inset 0 0 0 1px rgba(173,197,216,.12) !important;
+  background-color:rgba(7,15,25,.65) !important;
+  box-shadow:inset 0 1px 2px rgba(7,15,25,.8), inset 0 0 0 1px rgba(168,191,208,.12) !important;
 }
 html#mp[data-theme="glassdark"] body .bar i,
 html#mp[data-theme="glassdark"] body .bar b,
 html#mp[data-theme="glassdark"] body .pbar i,
 html#mp[data-theme="glassdark"] body .qbar i,
 html#mp[data-theme="glassdark"] body .fill{
-  background-image:linear-gradient(90deg, rgba(173,197,216,.85), rgba(238,244,248,.95)) !important;
-  box-shadow:0 0 12px rgba(173,197,216,.45) !important;
+  background-image:linear-gradient(90deg, rgba(168,191,208,.85), rgba(237,242,247,.95)) !important;
+  box-shadow:0 0 12px rgba(168,191,208,.45) !important;
 }
 
 
 /* the thin subject bars: a deep sapphire track, the subject's own colour kept on the fill */
 html#mp[data-theme="glassdark"] body .pc-bar{
-  background-color:rgba(8,18,28,.62) !important;
-  box-shadow:inset 0 1px 2px rgba(8,18,28,.85), inset 0 0 0 1px rgba(173,197,216,.14) !important;
+  background-color:rgba(7,15,25,.62) !important;
+  box-shadow:inset 0 1px 2px rgba(7,15,25,.85), inset 0 0 0 1px rgba(168,191,208,.14) !important;
 }
-html#mp[data-theme="glassdark"] body .pc-bar i{ box-shadow:0 0 10px rgba(173,197,216,.35) !important; }
+html#mp[data-theme="glassdark"] body .pc-bar i{ box-shadow:0 0 10px rgba(168,191,208,.35) !important; }
 html#mp[data-theme="glassdark"] body .bar{
-  background-color:rgba(8,18,28,.62) !important;
-  box-shadow:inset 0 1px 2px rgba(8,18,28,.85), inset 0 0 0 1px rgba(173,197,216,.14) !important;
+  background-color:rgba(7,15,25,.62) !important;
+  box-shadow:inset 0 1px 2px rgba(7,15,25,.85), inset 0 0 0 1px rgba(168,191,208,.14) !important;
 }
 
 
@@ -3551,8 +3551,8 @@ html#mp[data-theme="glassdark"] body .bar{
 html#mp[data-theme="glassdark"] body .pc-bar i,
 html#mp[data-theme="glassdark"] body .bar i,
 html#mp[data-theme="glassdark"] body .bar b{
-  background:linear-gradient(90deg, rgba(94,134,168,.95), rgba(238,244,248,.98)) !important;
-  box-shadow:0 0 12px rgba(173,197,216,.50) !important;
+  background:linear-gradient(90deg, rgba(90,126,156,.95), rgba(237,242,247,.98)) !important;
+  box-shadow:0 0 12px rgba(168,191,208,.50) !important;
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -3694,8 +3694,8 @@ html#mp body .srcline{ text-align:left; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="e4344388";</script>
-<script src="data.js?v=e4344388"></script>
+<script>window.__BUILD="84387e43";</script>
+<script src="data.js?v=84387e43"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
