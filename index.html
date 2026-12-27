@@ -3161,6 +3161,145 @@ html#mp[data-theme="forest"], html#mp:not([data-theme]){
   --display:'Source Serif 4','IBM Plex Sans Arabic',Georgia,'Noto Naskh Arabic',serif;
   --qserif:'Source Serif 4','IBM Plex Sans Arabic',Georgia,'Noto Naskh Arabic',serif;
 }
+
+/* ============================================================
+   GLOW AND MOTION. Colour, surface and motion only: no size, no spacing,
+   no layout, no component moves.
+   - a sapphire-blue luminous sheen on the glass, echoing the logo tile
+   - a little more blue and a little more translucency on the sapphire theme
+   - one transition language across the platform, tinted with each theme's
+     own accent: sapphire, forest, bronze, ember
+   ============================================================ */
+
+/* each theme carries its own glow colour */
+html#mp:not([data-theme]), html#mp[data-theme="forest"]{ --glow:15,122,107; --glow-hi:23,168,148; }
+html#mp[data-theme="glassdark"]{ --glow:126,170,255; --glow-hi:176,208,255; }
+html#mp[data-theme="coffee"]{ --glow:232,192,105; --glow-hi:250,208,162; }
+html#mp[data-theme="fire"]{ --glow:255,194,74; --glow-hi:255,216,122; }
+
+/* ---------- the sapphire sheen: the logo's blue, on the glass ---------- */
+html#mp[data-theme="glassdark"] body .card,
+html#mp[data-theme="glassdark"] body .card.tight,
+html#mp[data-theme="glassdark"] body .qcard,
+html#mp[data-theme="glassdark"] body .hero,
+html#mp[data-theme="glassdark"] body .qact,
+html#mp[data-theme="glassdark"] body .stat,
+html#mp[data-theme="glassdark"] body .statrow,
+html#mp[data-theme="glassdark"] body .pickcell,
+html#mp[data-theme="glassdark"] body .subjtile,
+html#mp[data-theme="glassdark"] body .allq,
+html#mp[data-theme="glassdark"] body .navtile,
+html#mp[data-theme="glassdark"] body .topicitem,
+html#mp[data-theme="glassdark"] body .filecard,
+html#mp[data-theme="glassdark"] body .modal-card,
+html#mp[data-theme="glassdark"] body .opt:not(.bad):not(.good):not(.picked){
+  background-color:rgba(112,152,228,.13) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(165%);
+  backdrop-filter:blur(24px) saturate(165%);
+  background-image:
+    var(--grain),
+    radial-gradient(72% 54% at 10% -14%, rgba(150,192,255,.30), rgba(150,192,255,0) 62%),
+    radial-gradient(90% 60% at 96% 106%, rgba(96,140,220,.16), rgba(96,140,220,0) 58%),
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.035) 22%, rgba(255,255,255,0) 52%, rgba(0,0,0,.14) 100%) !important;
+  box-shadow:
+    var(--lux-top), var(--lux-bot),
+    var(--lux-con),
+    0 0 0 1px rgba(126,170,255,.10),
+    0 0 26px rgba(126,170,255,.10),
+    var(--lux-amb) !important;
+}
+/* the specular sweep across the top of the question card reads bluer */
+html#mp[data-theme="glassdark"] body .qcard::after{
+  background:
+    linear-gradient(112deg, rgba(200,222,255,.20) 0%, rgba(150,192,255,.10) 16%, rgba(150,192,255,0) 34%),
+    radial-gradient(60% 40% at 22% 0%, rgba(176,208,255,.18), rgba(176,208,255,0) 70%) !important;
+}
+/* the logo tile keeps a blue halo, the way the mark itself glows */
+html#mp[data-theme="glassdark"] body .topbar img.logomark{
+  box-shadow:
+    0 6px 14px rgba(0,0,0,.55),
+    0 1px 0 rgba(255,255,255,.20),
+    0 0 16px rgba(126,170,255,.40) !important;
+}
+/* the active element glows sapphire */
+html#mp[data-theme="glassdark"] body .navbtn.on{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.36),
+    inset 0 -2px 6px rgba(0,0,0,.30),
+    0 0 0 1px rgba(176,208,255,.24),
+    0 0 26px rgba(126,170,255,.46),
+    0 10px 22px rgba(0,0,0,.48) !important;
+}
+html#mp[data-theme="glassdark"] body .nav{
+  box-shadow:
+    inset 0 1px 0 rgba(226,236,250,.22),
+    inset 0 -12px 26px rgba(126,170,255,.14),
+    0 18px 40px rgba(0,0,0,.60) !important;
+}
+
+/* ---------- one motion language, tinted per theme ---------- */
+html body .view:not([hidden]){
+  animation:mpGlowIn .30s cubic-bezier(.2,.7,.3,1) both !important;
+}
+@keyframes mpGlowIn{
+  0%{ opacity:0; transform:translateY(7px); }
+  60%{ opacity:1; }
+  100%{ opacity:1; transform:none; }
+}
+html body .card, html body .card.tight, html body .qcard, html body .hero,
+html body .qact, html body .stat, html body .statrow, html body .pickcell,
+html body .subjtile, html body .allq, html body .navtile, html body .topicitem,
+html body .filecard, html body .opt, html body .btn, html body .navbtn,
+html body .xpchip, html body .tag{
+  transition:
+    transform .18s cubic-bezier(.2,.7,.3,1),
+    box-shadow .26s ease,
+    background-color .26s ease,
+    border-color .26s ease,
+    color .26s ease;
+}
+html body .subjtile:active, html body .allq:active, html body .navtile:active,
+html body .topicitem:active, html body .btn:active, html body .qact:active,
+html body .pickcell:active, html body .card:active{ transform:translateY(1px) scale(.996); }
+html body .opt:active{ transform:translateY(1px) scale(.998); }
+
+/* hover only where a pointer exists, so touch devices keep their answer states */
+@media (hover:hover) and (pointer:fine){
+  html body .subjtile:hover, html body .allq:hover, html body .navtile:hover,
+  html body .topicitem:hover, html body .card:hover, html body .filecard:hover{
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.18),
+      0 0 0 1px rgba(var(--glow),.22),
+      0 0 18px rgba(var(--glow),.16),
+      0 12px 26px rgba(0,0,0,.34) !important;
+  }
+  html body .opt:not(.bad):not(.good):not(.picked):hover{
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.16),
+      0 0 0 1px rgba(var(--glow),.30),
+      0 0 16px rgba(var(--glow),.18) !important;
+  }
+  html body .btn:hover{ box-shadow:0 0 0 1px rgba(var(--glow),.28), 0 0 16px rgba(var(--glow),.18) !important; }
+}
+
+/* the active tab arrives with a short tinted pulse, once, on the accent only */
+html body .navbtn.on{ animation:mpTabIn .34s ease-out; }
+@keyframes mpTabIn{
+  0%{ box-shadow:0 0 0 0 rgba(var(--glow),.42); }
+  100%{ box-shadow:0 0 0 14px rgba(var(--glow),0); }
+}
+
+/* the source line and the section pill pick up the theme glow on entry */
+html body .srcline{ transition:border-left-color .26s ease, color .26s ease; }
+
+@media (prefers-reduced-motion: reduce){
+  html body .view:not([hidden]), html body .navbtn.on{ animation:none !important; }
+  html body .card, html body .card.tight, html body .qcard, html body .hero,
+  html body .qact, html body .stat, html body .statrow, html body .pickcell,
+  html body .subjtile, html body .allq, html body .navtile, html body .topicitem,
+  html body .filecard, html body .opt, html body .btn, html body .navbtn,
+  html body .xpchip, html body .tag{ transition:none !important; }
+}
 </style>
 </head>
 <body>
@@ -3202,8 +3341,8 @@ html#mp[data-theme="forest"], html#mp:not([data-theme]){
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="59739902";</script>
-<script src="data.js?v=59739902"></script>
+<script>window.__BUILD="4ea98e48";</script>
+<script src="data.js?v=4ea98e48"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
