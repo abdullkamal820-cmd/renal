@@ -2910,37 +2910,6 @@ html#mp.neo-b[data-theme="fire"]{
   --sh:0 12px 30px rgba(0,0,0,.5); --sh2:0 2px 10px rgba(0,0,0,.4);
 }
 
-/* ---------- 6. minimal glass, dark ground ---------- */
-html#mp.neo-b[data-theme="glassdark"]{
-  --paper:#070B14; --panel:rgba(255,255,255,.075); --panel2:rgba(255,255,255,.11);
-  --ink:#E9EFFA; --mut:#9DAEC6; --mut2:#7488A3;
-  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
-  --teal:#7FB2FF; --teal2:#9BC4FF; --rose:#FF9A93; --amb:#E9C46A;
-  --tint:rgba(127,178,255,.12); --tintbad:rgba(255,154,147,.12); --tintwarm:rgba(233,196,106,.14);
-  --onacc:#06101F;
-  --herobg:linear-gradient(150deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 100%);
-  --qserif:"Noto Naskh Arabic","Amiri",Georgia,serif;
-  --navbg:rgba(14,20,34,.76); --navon:rgba(127,178,255,.16); --ringin:#0B1220; --track:rgba(255,255,255,.12);
-  --sh:0 20px 46px rgba(0,0,0,.5); --sh2:0 6px 18px rgba(0,0,0,.35);
-}
-html#mp.neo-b[data-theme="glassdark"] body{ background:
-  radial-gradient(58% 42% at 6% -6%, #2E2A6B 0%, rgba(46,42,107,0) 62%),
-  radial-gradient(52% 40% at 99% 4%, #16405F 0%, rgba(22,64,95,0) 64%),
-  radial-gradient(75% 45% at 50% 104%, #131B3A 0%, rgba(19,27,58,0) 66%),
-  linear-gradient(180deg,#070A16 0%,#04060D 100%) !important }
-html#mp.neo-b[data-theme="glassdark"] body .card,
-html#mp.neo-b[data-theme="glassdark"] body .qact,
-html#mp.neo-b[data-theme="glassdark"] body .stat,
-html#mp.neo-b[data-theme="glassdark"] body .pickcell,
-html#mp.neo-b[data-theme="glassdark"] body .subjtile,
-html#mp.neo-b[data-theme="glassdark"] body .allq,
-html#mp.neo-b[data-theme="glassdark"] body .opt,
-html#mp.neo-b[data-theme="glassdark"] body .hero,
-html#mp.neo-b[data-theme="glassdark"] body .expl{
-  -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%);
-  box-shadow:0 20px 46px rgba(0,0,0,.5) !important }
-html#mp.neo-b[data-theme="glassdark"] body .nav{ box-shadow:0 18px 40px rgba(0,0,0,.6) !important }
-
 /* ---------- 8. readability floor on a phone ---------- */
 @media (max-width:420px){
   html#mp.neo-b body .app{ padding:0 16px calc(104px + var(--safeb)) !important }
@@ -3005,9 +2974,6 @@ html#mp.neo-b body .opt.wrong .k{ background:var(--rose) !important; color:#fff 
 html#mp.neo-b body .qbar, html#mp.neo-b body .qprog{ background:var(--line2) !important }
 html#mp.neo-b body .qbar i, html#mp.neo-b body .qprog i{ background:var(--teal) !important }
 
-html#mp.neo-b[data-theme="glassdark"]{
-  --qserif:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
-}
 
 /* ---------- 13. pills and answer colour in the wrong state ---------- */
 html#mp.neo-b body .qprior{ display:inline-flex !important; width:auto !important; align-self:flex-end !important;
@@ -3082,14 +3048,6 @@ html#mp.neo-b[data-theme="fire"]{
   --nm-lo:rgba(0,0,0,.80);
   --nm-lo2:rgba(0,0,0,.56);
   --nm-sink:rgba(0,0,0,.62);
-}
-html#mp.neo-b[data-theme="glassdark"]{
-  --nm-surf:#0D1526;
-  --nm-hi:rgba(142,176,246,.22);
-  --nm-hi2:rgba(142,176,246,.12);
-  --nm-lo:rgba(0,0,0,.84);
-  --nm-lo2:rgba(0,0,0,.60);
-  --nm-sink:rgba(0,0,0,.66);
 }
 
 /* ---------- 2. raised: one material, no borders ---------- */
@@ -3239,15 +3197,150 @@ html#mp.neo-b body .statrow .sc + .sc::before{
 html#mp.neo-b body .hero .ringwrap{ border-top:0 !important }
 html#mp.neo-b body .qhead{ background:transparent !important; border:0 !important; box-shadow:none !important }
 
-/* ---------- 9. glass dark keeps its glow on the ground, not on the surfaces ---------- */
-html#mp.neo-b[data-theme="glassdark"] body .hero{
-  background-image:radial-gradient(120% 90% at 0% 0%, rgba(127,178,255,.10), rgba(0,0,0,0) 60%) !important;
+
+/* ============================================================
+   10. قهوة — the coffee theme. Glazed, not matte: the surfaces carry
+   a specular sheen and a bright rim, the way light sits on a cup.
+   Palette from the references: #291C0E, #6E473B, #A78D78, #BE85A9, #E1D4C2.
+   ============================================================ */
+html#mp.neo-b[data-theme="coffee"]{
+  /* the palette */
+  --paper:#2A1B12; --paper2:#3A281C; --panel:#3A281C; --panel2:#46311F;
+  --ink:#F6E8DC; --tx:#F6E8DC; --mut:#D3BCA9; --mut2:#AE9382;
+  --line:rgba(255,226,200,.16); --line2:rgba(255,226,200,.24);
+  --teal:#E6C9A6; --teal2:#F0D8BC; --rose:#E58F7D; --amb:#BE85A9;
+  --clay:#C98C6A; --gold:#E1C39B; --blu:#BE85A9; --ind:#BE85A9; --cy:#A78D78; --em:#9FCB9A; --em2:#B9DDB4;
+  --onacc:#2A1B12;
+  /* the shell's variables */
+  --tint:rgba(230,201,166,.15); --tintbad:rgba(229,143,125,.16); --tintwarm:rgba(190,133,169,.16);
+  --herobg:linear-gradient(165deg,#422C1D 0%,#35231A 100%);
+  --qserif:var(--serif);
+  --navbg:#3A281C; --navon:rgba(230,201,166,.16);
+  --ringin:#35231A; --track:rgba(255,222,192,.18);
+  --sh:0 12px 28px rgba(0,0,0,.45); --sh2:0 4px 12px rgba(0,0,0,.35);
+  /* the material: a glazed cup */
+  --nm-surf:#3B2A1E;
+  --nm-hi:rgba(255,226,196,.13);
+  --nm-hi2:rgba(255,226,196,.07);
+  --nm-lo:rgba(0,0,0,.62);
+  --nm-lo2:rgba(0,0,0,.42);
+  --nm-sink:rgba(0,0,0,.55);
+  --cup:linear-gradient(180deg,rgba(255,244,228,.17) 0%,rgba(255,244,228,.05) 20%,rgba(255,244,228,0) 46%,rgba(0,0,0,.18) 100%);
+  --sheen:radial-gradient(130% 72% at 18% -6%,rgba(255,240,220,.16),rgba(255,240,220,0) 58%);
+  --rim:inset 0 1px 0 rgba(255,247,238,.30);
 }
-html#mp.neo-b[data-theme="glassdark"] body .opt.correct{
-  background-image:linear-gradient(rgba(127,178,255,.20),rgba(127,178,255,.20)) !important;
+
+/* the ground: cocoa with the light falling on it from the top left */
+html#mp.neo-b[data-theme="coffee"] body{
+  background-color:#2A1B12 !important;
+  background-image:
+    radial-gradient(62% 42% at 14% -6%, rgba(116,74,46,.42), rgba(116,74,46,0) 62%),
+    radial-gradient(58% 40% at 98% 2%, rgba(88,52,38,.34), rgba(88,52,38,0) 62%),
+    radial-gradient(80% 46% at 50% 106%, rgba(20,11,6,.85), rgba(20,11,6,0) 66%),
+    linear-gradient(180deg,#2E1C0E 0%,#1E1206 100%) !important;
 }
-html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
-  background-image:linear-gradient(rgba(255,154,147,.20),rgba(255,154,147,.20)) !important;
+
+/* the glaze on every raised surface */
+html#mp.neo-b[data-theme="coffee"] body .card,
+html#mp.neo-b[data-theme="coffee"] body .card.tight,
+html#mp.neo-b[data-theme="coffee"] body .statrow,
+html#mp.neo-b[data-theme="coffee"] body .stat,
+html#mp.neo-b[data-theme="coffee"] body .qcard,
+html#mp.neo-b[data-theme="coffee"] body .hero,
+html#mp.neo-b[data-theme="coffee"] body .qact,
+html#mp.neo-b[data-theme="coffee"] body .subjtile,
+html#mp.neo-b[data-theme="coffee"] body .pickcell,
+html#mp.neo-b[data-theme="coffee"] body .allq,
+html#mp.neo-b[data-theme="coffee"] body .navtile,
+html#mp.neo-b[data-theme="coffee"] body .topicitem,
+html#mp.neo-b[data-theme="coffee"] body .filecard,
+html#mp.neo-b[data-theme="coffee"] body .msg.bot,
+html#mp.neo-b[data-theme="coffee"] body .face,
+html#mp.neo-b[data-theme="coffee"] body .modal-card,
+html#mp.neo-b[data-theme="coffee"] body .opt,
+html#mp.neo-b[data-theme="coffee"] body .expl,
+html#mp.neo-b[data-theme="coffee"] body .out{
+  background-image:var(--cup),var(--sheen) !important;
+  box-shadow:-5px -5px 14px var(--nm-hi), 8px 10px 22px var(--nm-lo), var(--rim) !important;
+}
+
+/* buttons: the glazed lip of the cup */
+html#mp.neo-b[data-theme="coffee"] body .btn,
+html#mp.neo-b[data-theme="coffee"] body .iconbtn,
+html#mp.neo-b[data-theme="coffee"] body .chip,
+html#mp.neo-b[data-theme="coffee"] body .pill,
+html#mp.neo-b[data-theme="coffee"] body .tag{
+  background-image:linear-gradient(180deg,rgba(255,246,232,.20) 0%,rgba(255,246,232,.06) 38%,rgba(0,0,0,.10) 100%) !important;
+  box-shadow:-3px -3px 9px var(--nm-hi2), 5px 6px 14px var(--nm-lo2),
+             inset 0 1px 0 rgba(255,250,242,.34), inset 0 -2px 5px rgba(0,0,0,.22) !important;
+}
+html#mp.neo-b[data-theme="coffee"] body .btn.primary{
+  background-color:#E6C9A6 !important;
+  background-image:linear-gradient(180deg,#F4DFC4 0%,#E6C9A6 46%,#D2AE86 100%) !important;
+  color:#2A1B12 !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.65) inset, 0 -3px 7px rgba(120,74,36,.35) inset,
+             4px 6px 16px rgba(0,0,0,.45) !important;
+}
+html#mp.neo-b[data-theme="coffee"] body .logo{
+  background-image:linear-gradient(180deg,#F4DFC4,#D2AE86) !important;
+  color:#2A1B12 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 4px 5px 12px rgba(0,0,0,.45) !important;
+}
+
+/* pressed: the glaze catches the other way, and the surface sinks */
+html#mp.neo-b[data-theme="coffee"] body .btn:active,
+html#mp.neo-b[data-theme="coffee"] body .iconbtn:active,
+html#mp.neo-b[data-theme="coffee"] body .qact:active,
+html#mp.neo-b[data-theme="coffee"] body .topicitem:active,
+html#mp.neo-b[data-theme="coffee"] body .navtile:active,
+html#mp.neo-b[data-theme="coffee"] body .subjtile:active,
+html#mp.neo-b[data-theme="coffee"] body .btn.primary:active,
+html#mp.neo-b[data-theme="coffee"] body .opt.picked,
+html#mp.neo-b[data-theme="coffee"] body .navbtn.on{
+  background-image:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.10) 55%,rgba(255,244,228,.10) 100%) !important;
+  box-shadow:inset 3px 3px 9px var(--nm-sink), inset -2px -2px 7px rgba(255,226,196,.10),
+             inset 0 -1px 0 rgba(255,246,236,.18) !important;
+}
+
+/* the top bar and the floating nav: the rim of the cup */
+html#mp.neo-b[data-theme="coffee"] body .topbar{
+  background-image:linear-gradient(180deg,rgba(255,240,220,.07),rgba(255,240,220,0)) !important;
+  box-shadow:0 1px 0 rgba(255,226,196,.12) !important;
+}
+html#mp.neo-b[data-theme="coffee"] body #nav,
+html#mp.neo-b[data-theme="coffee"] body .nav{
+  background-color:#3B2A1E !important;
+  background-image:linear-gradient(180deg,rgba(255,244,228,.20) 0%,rgba(255,244,228,.05) 34%,rgba(0,0,0,.16) 100%) !important;
+  box-shadow:-4px -4px 12px var(--nm-hi2), 9px 11px 26px rgba(0,0,0,.66),
+             inset 0 1px 0 rgba(255,250,242,.34), inset 0 -2px 6px rgba(0,0,0,.30) !important;
+}
+
+/* right and wrong on a brown ground: sage and clay, both ringed */
+html#mp.neo-b[data-theme="coffee"] body .opt.correct{
+  background-image:linear-gradient(rgba(159,203,154,.20),rgba(159,203,154,.20)),var(--cup) !important;
+  box-shadow:var(--nm-in-s), inset 0 0 0 2px #9FCB9A !important;
+}
+html#mp.neo-b[data-theme="coffee"] body .opt.wrong{
+  background-image:linear-gradient(rgba(229,143,125,.20),rgba(229,143,125,.20)),var(--cup) !important;
+  box-shadow:var(--nm-in-s), inset 0 0 0 2px #E58F7D !important;
+}
+html#mp.neo-b[data-theme="coffee"] body .opt.correct .k{ background:#9FCB9A !important; color:#1D2A1B !important; box-shadow:none !important }
+html#mp.neo-b[data-theme="coffee"] body .opt.wrong .k{ background:#E58F7D !important; color:#2A1B12 !important; box-shadow:none !important }
+html#mp.neo-b[data-theme="coffee"] body .expl{
+  background-image:linear-gradient(rgba(230,201,166,.14),rgba(230,201,166,.14)),var(--cup) !important;
+}
+html#mp.neo-b[data-theme="coffee"] body .expl:not(.bad) .h{ color:#9FCB9A !important }
+html#mp.neo-b[data-theme="coffee"] body .expl.bad .h{ color:#E58F7D !important }
+html#mp.neo-b[data-theme="coffee"] body .expl.bad .h .ans{ color:#F6E8DC !important }
+html#mp.neo-b[data-theme="coffee"] body .expl-page{ color:#E6C9A6 !important }
+html#mp.neo-b[data-theme="coffee"] body .qprior{ background:rgba(229,143,125,.18) !important; color:#F2A192 !important }
+html#mp.neo-b[data-theme="coffee"] body .qprior.ok{ background:rgba(159,203,154,.18) !important; color:#AFD6A9 !important }
+html#mp.neo-b[data-theme="coffee"] body .qbar i,
+html#mp.neo-b[data-theme="coffee"] body .qprog i,
+html#mp.neo-b[data-theme="coffee"] body .bar i{ background-color:#E6C9A6 !important }
+html#mp.neo-b[data-theme="coffee"] body .hero .ringwrap{ border-top:0 !important }
+html#mp.neo-b[data-theme="coffee"] body .statrow .sc + .sc::before{
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.45),transparent) !important;
 }
 </style>
 </head>
@@ -3290,8 +3383,8 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="8fda93b5";</script>
-<script src="data.js?v=8fda93b5"></script>
+<script>window.__BUILD="78d7bc44";</script>
+<script src="data.js?v=78d7bc44"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -4768,8 +4861,8 @@ function animateNumbers(root){
 }
 
 /* ---------- theme system: royal (default) / cream / dark ---------- */
-const THEMES = ['paper','dark','fire','glassdark'];
-const THEME_LABEL = {paper:'ورق الغابة', dark:'أزرق ماسي', fire:'نار', glassdark:'زجاج داكن'};
+const THEMES = ['paper','dark','fire','coffee'];
+const THEME_LABEL = {paper:'ورق الغابة', dark:'أزرق ماسي', fire:'نار', coffee:'قهوة'};
 function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return THEMES.indexOf(v) >= 0 ? v : 'paper'; }catch(e){ return 'paper'; } }
 function applyTheme(t){
   if(!t){ t = window.__theme || (typeof S !== 'undefined' && S.theme ? S.theme : 'paper'); } else { window.__theme = t; }
@@ -4779,9 +4872,9 @@ function applyTheme(t){
   if(t === 'paper'){ document.documentElement.removeAttribute('data-theme'); }
   else { document.documentElement.setAttribute('data-theme', t); }
   const g = document.querySelector('.tglyph');
-  if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : (t === 'glassdark' ? '◒' : '◐'));
+  if(g) g.textContent = t === 'dark' ? '◈' : (t === 'fire' ? '✷' : (t === 'coffee' ? '☕' : '◐'));
   const m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', t === 'dark' ? '#0A1B3E' : (t === 'fire' ? '#140609' : (t === 'glassdark' ? '#070B14' : '#E7EEE1')));
+  if(m) m.setAttribute('content', t === 'dark' ? '#0A1B3E' : (t === 'fire' ? '#140609' : (t === 'coffee' ? '#2A1B12' : '#E7EEE1')));
   try{
     /* the bar is painted by the sheet now: drop any inline paint left from older builds */
     var nv = document.getElementById('nav');
