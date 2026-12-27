@@ -3496,6 +3496,100 @@ html#mp[data-theme="glassdark"] body .app::before{
   html#mp[data-theme="glassdark"] body .app::after,
   html#mp[data-theme="glassdark"] body .app::before{ animation:none !important; }
 }
+
+/* ============================================================
+   CLARITY. Readable text beats atmosphere everywhere.
+   The neumorphic surface variables were only ever given light values, so every
+   component built on them (the review rows, the stat tiles, the bottom sheet,
+   the chat bubble, file cards, the reader page) came out as a light panel with
+   the theme's light text on it: white on white in the dark themes.
+   Here the dark themes get their own dark surface, and the few elements with a
+   hardcoded cream background are pulled onto the same surface.
+   ============================================================ */
+
+/* the three dark themes own their surface now */
+html#mp[data-theme="glassdark"], html#mp.neo-a[data-theme="glassdark"], html#mp.neo-b[data-theme="glassdark"]{
+  --n-surface:#0E1834;
+  --n-bg:#070A18;
+  --n-flat:#0B1430;
+}
+html#mp[data-theme="coffee"], html#mp.neo-a[data-theme="coffee"], html#mp.neo-b[data-theme="coffee"]{
+  --n-surface:#2C1B10;
+  --n-bg:#150D06;
+  --n-flat:#241610;
+}
+html#mp[data-theme="fire"], html#mp.neo-a[data-theme="fire"], html#mp.neo-b[data-theme="fire"]{
+  --n-surface:#210B0C;
+  --n-bg:#140609;
+  --n-flat:#1B0A0B;
+}
+
+/* elements that carry a hardcoded cream background: same surface, readable text */
+html#mp[data-theme="glassdark"] body .face.back,
+html#mp[data-theme="glassdark"] body .out,
+html#mp[data-theme="glassdark"] body .pearl,
+html#mp[data-theme="glassdark"] body .msg.me,
+html#mp[data-theme="glassdark"] body .expl:not(.bad),
+html#mp[data-theme="coffee"] body .face.back,
+html#mp[data-theme="coffee"] body .out,
+html#mp[data-theme="coffee"] body .pearl,
+html#mp[data-theme="coffee"] body .msg.me,
+html#mp[data-theme="coffee"] body .expl:not(.bad),
+html#mp[data-theme="fire"] body .face.back,
+html#mp[data-theme="fire"] body .out,
+html#mp[data-theme="fire"] body .pearl,
+html#mp[data-theme="fire"] body .msg.me,
+html#mp[data-theme="fire"] body .expl:not(.bad){
+  background:var(--n-surface) !important;
+  border-color:var(--line2) !important;
+  color:var(--ink) !important;
+}
+
+/* and the text inside every surface that used to be light keeps its contrast */
+html#mp[data-theme="glassdark"] body .wrongitem,
+html#mp[data-theme="coffee"] body .wrongitem,
+html#mp[data-theme="fire"] body .wrongitem{
+  color:var(--ink) !important;
+}
+html#mp[data-theme="glassdark"] body .wrongitem .q,
+html#mp[data-theme="coffee"] body .wrongitem .q,
+html#mp[data-theme="fire"] body .wrongitem .q{
+  color:var(--c-q) !important;
+}
+html#mp[data-theme="glassdark"] body .wrongitem .e,
+html#mp[data-theme="coffee"] body .wrongitem .e,
+html#mp[data-theme="fire"] body .wrongitem .e{
+  color:var(--c-body) !important;
+}
+html#mp[data-theme="glassdark"] body .wrongitem .a,
+html#mp[data-theme="coffee"] body .wrongitem .a,
+html#mp[data-theme="fire"] body .wrongitem .a{
+  color:var(--teal) !important;
+}
+
+/* the fog goes: no white wash over a surface that carries text */
+html#mp[data-theme="glassdark"] body .wrongitem,
+html#mp[data-theme="coffee"] body .wrongitem,
+html#mp[data-theme="fire"] body .wrongitem,
+html#mp[data-theme="glassdark"] body .stat,
+html#mp[data-theme="coffee"] body .stat,
+html#mp[data-theme="fire"] body .stat,
+html#mp[data-theme="glassdark"] body .modal-card,
+html#mp[data-theme="coffee"] body .modal-card,
+html#mp[data-theme="fire"] body .modal-card{
+  background-image:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  opacity:1 !important;
+}
+
+/* the source line is an English sentence with a page suffix: it must read left
+   to right even inside an Arabic panel, or the suffix lands mid-sentence */
+html#mp body .srcline, html#mp body .srcline .ltr{
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+html#mp body .srcline{ text-align:left; }
 </style>
 </head>
 <body>
@@ -3537,8 +3631,8 @@ html#mp[data-theme="glassdark"] body .app::before{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="2b92f0ba";</script>
-<script src="data.js?v=2b92f0ba"></script>
+<script>window.__BUILD="688d959d";</script>
+<script src="data.js?v=688d959d"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3735,6 +3829,10 @@ S.user = storedUser();
   });
   if(S.stats && S.stats.anat) S.stats.anat = {seen:0, correct:0};
   S.anatFresh = true;
+  /* the written round is now pharmacology, pathology and anatomy only; the prompts that
+     left took their positions with them, so the old self-grades are cleared once rather
+     than land on a different prompt. */
+  if(!S.writtenPrune){ S.written = {}; S.writtenPrune = true; }
   try{ DATASTORE.setState(stateKey(), JSON.stringify(S)); }catch(e){}
 })();
 function loadState(){
