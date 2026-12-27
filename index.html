@@ -2766,9 +2766,19 @@ bdi{ unicode-bidi:isolate; }
 .srcline .ltr{unicode-bidi:isolate;direction:ltr;text-align:left;display:inline}
 
 /* the medallion carries its own disc: no plate, border or glow behind it on any theme */
-#mp .topbar img.logo.logomark, #mp .brand img.logo.logomark, html #mp img.logo.logomark{
+/* every theme rule that paints .logo is beaten here: id + 4 classes + attribute, so the
+   coffee theme's html#mp.neo-b[data-theme="coffee"] body .logo gradient loses too */
+html#mp.neo-b[data-theme="coffee"] body .topbar img.logo.logomark,
+html#mp[data-theme="coffee"] body .topbar img.logo.logomark,
+html#mp.neo-a[data-theme="coffee"] body .topbar img.logo.logomark,
+html#mp.neo-b[data-theme="paper"] body .topbar img.logo.logomark,
+html#mp.neo-b[data-theme="glassdark"] body .topbar img.logo.logomark,
+html#mp.neo-b body .topbar img.logo.logomark,
+html#mp.neo-a body .topbar img.logo.logomark,
+html#mp body .topbar img.logo.logomark,
+html#mp body img.logo.logomark{
   background:none !important;background-image:none !important;background-color:transparent !important;
-  border:0 !important;box-shadow:none !important;outline:0 !important;
+  border:0 !important;box-shadow:none !important;outline:0 !important;color:inherit !important;
   padding:0 !important;object-fit:contain;display:block;border-radius:0 !important}
 </style>
 </head>
@@ -2811,8 +2821,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="88db1759";</script>
-<script src="data.js?v=88db1759"></script>
+<script>window.__BUILD="69bcf9fe";</script>
+<script src="data.js?v=69bcf9fe"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
