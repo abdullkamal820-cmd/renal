@@ -2796,8 +2796,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="fa0d5edd";</script>
-<script src="data.js?v=fa0d5edd"></script>
+<script>window.__BUILD="9cd3a29a";</script>
+<script src="data.js?v=9cd3a29a"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -5550,8 +5550,8 @@ function pracPaint(){
   o.opts.forEach(function(txt, idx){
     let cls = "opt";
     if(ans){
-      if(idx === o.idx) cls += " good";
-      else if(idx === ans.pick) cls += " bad";
+      if(idx === o.idx) cls += " correct";
+      else if(idx === ans.pick) cls += " wrong";
     }
     h.push('<button class="'+cls+'"'+(ans ? " disabled" : "")+' onclick="pracAnswer('+idx+')"><span class="k">'+["A","B","C","D"][idx]+'</span><span class="ltr" dir="ltr" style="text-align:left;unicode-bidi:isolate">'+esc(txt)+'</span></button>');
   });
