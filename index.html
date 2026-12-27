@@ -3300,6 +3300,185 @@ html body .srcline{ transition:border-left-color .26s ease, color .26s ease; }
   html body .filecard, html body .opt, html body .btn, html body .navbtn,
   html body .xpchip, html body .tag{ transition:none !important; }
 }
+
+/* ============================================================
+   WINTER. The sapphire theme turned cold: frost at the edges of the glass,
+   an icy white-blue light where the gold used to sit, a fine drifting snow
+   over the page, and frozen-glass facets in the surface.
+   Colour, surface, texture and motion only. No size, spacing, layout or
+   component changes, and the question text keeps its contrast.
+   ============================================================ */
+
+/* the cold light: white-blue where the warm gold was */
+html#mp[data-theme="glassdark"] body{ background-color:#081228; }
+html#mp[data-theme="glassdark"]{
+  --gold:#CFE6FF; --amb:#CFE6FF;
+  --tintwarm:rgba(198,226,255,.16);
+  --glow:158,206,255; --glow-hi:226,242,255;
+  --ice:rgba(214,238,255,.55);
+  --ice-soft:rgba(190,225,255,.16);
+}
+
+/* ---------- frost on the panels ---------- */
+html#mp[data-theme="glassdark"] body .card,
+html#mp[data-theme="glassdark"] body .card.tight,
+html#mp[data-theme="glassdark"] body .qcard,
+html#mp[data-theme="glassdark"] body .hero,
+html#mp[data-theme="glassdark"] body .qact,
+html#mp[data-theme="glassdark"] body .stat,
+html#mp[data-theme="glassdark"] body .statrow,
+html#mp[data-theme="glassdark"] body .pickcell,
+html#mp[data-theme="glassdark"] body .subjtile,
+html#mp[data-theme="glassdark"] body .allq,
+html#mp[data-theme="glassdark"] body .navtile,
+html#mp[data-theme="glassdark"] body .topicitem,
+html#mp[data-theme="glassdark"] body .filecard,
+html#mp[data-theme="glassdark"] body .modal-card,
+html#mp[data-theme="glassdark"] body .opt:not(.bad):not(.good):not(.picked){
+  background-color:rgba(120,162,232,.12) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(118%) brightness(1.02);
+  backdrop-filter:blur(26px) saturate(118%) brightness(1.02);
+  background-image:
+    var(--grain),
+    radial-gradient(80% 60% at 0% 0%, rgba(226,242,255,.26), rgba(226,242,255,0) 46%),
+    radial-gradient(70% 50% at 100% 0%, rgba(198,226,255,.18), rgba(198,226,255,0) 44%),
+    radial-gradient(90% 60% at 100% 100%, rgba(170,206,255,.14), rgba(170,206,255,0) 52%),
+    linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 22%, rgba(255,255,255,0) 40%, rgba(0,0,0,.10) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(240,250,255,.42),
+    inset 0 -1px 0 rgba(0,0,0,.42),
+    inset 0 0 0 1px rgba(226,242,255,.22),
+    inset 0 0 22px rgba(186,222,255,.10),
+    0 2px 6px rgba(0,0,0,.42),
+    0 26px 60px rgba(0,0,0,.62) !important;
+}
+/* ice facets: a faint frozen refraction, only where the surface is large */
+html#mp[data-theme="glassdark"] body .qcard,
+html#mp[data-theme="glassdark"] body .hero,
+html#mp[data-theme="glassdark"] body .modal-card{
+  background-image:
+    var(--grain),
+    radial-gradient(80% 60% at 0% 0%, rgba(226,242,255,.30), rgba(226,242,255,0) 46%),
+    radial-gradient(70% 50% at 100% 0%, rgba(198,226,255,.20), rgba(198,226,255,0) 44%),
+    conic-gradient(from 210deg at 22% -10%, rgba(255,255,255,.10), rgba(255,255,255,0) 24%, rgba(255,255,255,.06) 38%, rgba(255,255,255,0) 56%),
+    linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 22%, rgba(255,255,255,0) 40%, rgba(0,0,0,.10) 100%) !important;
+}
+/* frost creeping in at the corners of the question card */
+html#mp[data-theme="glassdark"] body .qcard::after{
+  background:
+    radial-gradient(38% 26% at 100% 0%, rgba(235,247,255,.30), rgba(235,247,255,0) 70%),
+    radial-gradient(30% 22% at 0% 100%, rgba(210,235,255,.18), rgba(210,235,255,0) 70%),
+    linear-gradient(112deg, rgba(226,242,255,.20) 0%, rgba(198,226,255,.08) 18%, rgba(198,226,255,0) 36%) !important;
+}
+/* the section pill and the XP chip: ice, not metal-gold */
+html#mp[data-theme="glassdark"] body .tag,
+html#mp[data-theme="glassdark"] body .tag.amb,
+html#mp[data-theme="glassdark"] body .xpchip,
+html#mp.neo-b[data-theme="glassdark"] body .tag,
+html#mp.neo-b[data-theme="glassdark"] body .tag.amb,
+html#mp.neo-b[data-theme="glassdark"] body .xpchip,
+html#mp.neo-a[data-theme="glassdark"] body .tag,
+html#mp.neo-a[data-theme="glassdark"] body .tag.amb,
+html#mp.neo-a[data-theme="glassdark"] body .xpchip{
+  background-image:
+    radial-gradient(120% 90% at 12% -20%, rgba(255,255,255,.26), rgba(255,255,255,0) 54%),
+    linear-gradient(180deg, rgba(198,226,255,.22) 0%, rgba(150,196,255,.10) 60%, rgba(0,0,0,.14) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.36),
+    inset 0 -1px 4px rgba(0,0,0,.24),
+    0 0 16px rgba(158,206,255,.22),
+    0 6px 14px rgba(0,0,0,.40) !important;
+}
+html#mp[data-theme="glassdark"] body .xpchip::after,
+html#mp[data-theme="glassdark"] body .tag::after,
+html#mp[data-theme="glassdark"] body .tag.amb::after,
+html#mp.neo-b[data-theme="glassdark"] body .xpchip::after,
+html#mp.neo-b[data-theme="glassdark"] body .tag::after,
+html#mp.neo-a[data-theme="glassdark"] body .xpchip::after,
+html#mp.neo-a[data-theme="glassdark"] body .tag::after{
+  background:linear-gradient(150deg, rgba(240,250,255,.72), rgba(198,226,255,.24) 42%, rgba(255,255,255,.52) 100%);
+}
+/* the active element glows with cold light */
+html#mp[data-theme="glassdark"] body .navbtn.on{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.40),
+    inset 0 -2px 6px rgba(0,0,0,.28),
+    0 0 0 1px rgba(226,242,255,.28),
+    0 0 28px rgba(158,206,255,.50),
+    0 10px 22px rgba(0,0,0,.48) !important;
+}
+html#mp[data-theme="glassdark"] body .nav{
+  box-shadow:
+    inset 0 1px 0 rgba(240,250,255,.34),
+    inset 0 -12px 26px rgba(158,206,255,.22),
+    inset 0 -1px 0 rgba(226,242,255,.14),
+    0 18px 40px rgba(0,0,0,.60) !important;
+}
+/* cold mist gathering at the bottom of the nav */
+html#mp[data-theme="glassdark"] body .nav::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:42%;
+  pointer-events:none; border-radius:inherit;
+  background:radial-gradient(120% 100% at 50% 130%, rgba(198,226,255,.16), rgba(198,226,255,0) 70%);
+}
+/* the source-line rule turns to ice */
+html#mp[data-theme="glassdark"] body .srcline{ border-left-color:rgba(198,226,255,.75) !important; }
+
+
+/* the gold was also the text colour of the pill and the chip: make it ice */
+html#mp[data-theme="glassdark"] body .tag.amb,
+html#mp[data-theme="glassdark"] body .xpchip,
+html#mp.neo-b[data-theme="glassdark"] body .tag.amb,
+html#mp.neo-b[data-theme="glassdark"] body .xpchip,
+html#mp.neo-a[data-theme="glassdark"] body .tag.amb,
+html#mp.neo-a[data-theme="glassdark"] body .xpchip{
+  color:#E4F1FF !important;
+  text-shadow:0 0 10px rgba(158,206,255,.45);
+  border-color:rgba(214,238,255,.40) !important;
+}
+/* the accent variables themselves, at the strength the theme sets them */
+html#mp.neo-b[data-theme="glassdark"], html#mp.neo-a[data-theme="glassdark"],
+html#mp[data-theme="glassdark"] body{ background-color:#081228; }
+html#mp[data-theme="glassdark"]{
+  --gold:#CFE6FF; --amb:#CFE6FF; --clay:#8FB8F0;
+}
+
+/* ---------- snow: two slow layers, fine and light ---------- */
+html#mp[data-theme="glassdark"] body .app::after{
+  content:""; position:fixed; inset:-40px 0 0 0; pointer-events:none; z-index:-1;
+  opacity:.78;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.92) 0 1.1px, rgba(255,255,255,0) 1.6px),
+    radial-gradient(circle at 62% 68%, rgba(226,242,255,.85) 0 1.2px, rgba(226,242,255,0) 1.8px),
+    radial-gradient(circle at 84% 14%, rgba(255,255,255,.70) 0 1px, rgba(255,255,255,0) 1.5px);
+  background-size:92px 92px, 138px 138px, 64px 64px;
+  animation:mpSnowA 26s linear infinite;
+  will-change:background-position;
+}
+html#mp[data-theme="glassdark"] body .app::before{
+  content:""; position:fixed; inset:-60px 0 0 0; pointer-events:none; z-index:-1;
+  opacity:.42;
+  background-image:
+    radial-gradient(120% 90% at 50% -20%, rgba(176,216,255,.12), rgba(176,216,255,0) 58%),
+    radial-gradient(110% 80% at 50% 118%, rgba(146,196,255,.10), rgba(146,196,255,0) 62%),
+    radial-gradient(circle at 34% 40%, rgba(255,255,255,.85) 0 2.1px, rgba(255,255,255,0) 2.8px),
+    radial-gradient(circle at 72% 80%, rgba(226,242,255,.75) 0 2.4px, rgba(226,242,255,0) 3.2px);
+  background-size:cover, cover, 260px 260px, 340px 340px;
+  animation:mpSnowB 44s linear infinite;
+  will-change:background-position;
+}
+@keyframes mpSnowA{
+  0%{ background-position:0 -92px, 0 -138px, 0 -64px; }
+  100%{ background-position:14px 0, -10px 0, 6px 0; }
+}
+@keyframes mpSnowB{
+  0%{ background-position:0 0, 0 0, 0 -260px, 0 -340px; }
+  100%{ background-position:0 0, 0 0, -18px 0, 12px 0; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html#mp[data-theme="glassdark"] body .app::after,
+  html#mp[data-theme="glassdark"] body .app::before{ animation:none !important; }
+}
 </style>
 </head>
 <body>
@@ -3341,8 +3520,8 @@ html body .srcline{ transition:border-left-color .26s ease, color .26s ease; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="0f14e15c";</script>
-<script src="data.js?v=0f14e15c"></script>
+<script>window.__BUILD="691f2526";</script>
+<script src="data.js?v=691f2526"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
