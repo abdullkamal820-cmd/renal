@@ -13065,77 +13065,2014 @@ const NOTES_PHARM = [
 ];
 
 const MCQ_PHARM = [
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Which of the following is NOT a loop diuretic?", "o": ["Ethacrynic acid", "Bumetanide", "Torsemide", "Chlorthalidone"], "a": 3, "e": "Chlorthalidone is a thiazide-like diuretic, blocking the Na-Cl symporter in the distal tubule. Bumetanide, torsemide and ethacrynic acid all block the Na/K/2Cl carrier in the thick ascending limb.", "why": ["Ethacrynic acid is a loop diuretic, the only non-sulfonamide one.", "Bumetanide is a loop diuretic.", "Torsemide is a loop diuretic.", "Correct: chlorthalidone is thiazide-like, not a loop agent."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "The prototype member of the loop (high ceiling) diuretics is:", "o": ["Spironolactone", "Acetazolamide", "Furosemide", "Mannitol"], "a": 2, "e": "Furosemide (Lasix) is the prototype. Every other loop agent is described by how it differs from furosemide, so learn this one first and the rest become variations.", "why": ["Spironolactone is the prototype potassium-sparing agent.", "Acetazolamide is the carbonic anhydrase inhibitor.", "Correct: furosemide is the prototype loop diuretic.", "Mannitol is the prototype osmotic diuretic."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Loop diuretics act on which part of the nephron?", "o": ["Thick ascending limb of the loop of Henle", "Early segment of the distal convoluted tubule, where sodium chloride reabsorption occurs", "Collecting duct", "Proximal convoluted tubule"], "a": 0, "e": "The thick ascending limb reclaims about 25-30% of filtered sodium. That is why blocking it gives the highest ceiling of natriuresis of any diuretic.", "why": ["Correct: the thick ascending limb of the loop of Henle.", "The early distal tubule is the thiazide site.", "The collecting duct is where the potassium-sparing agents act.", "The proximal tubule is where carbonic anhydrase inhibitors work."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Regarding ... which is true"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "The molecular target of loop diuretics is the:", "o": ["Na+/Cl- symporter", "Epithelial Na+ channel", "Carbonic anhydrase enzyme", "Na+/K+/2Cl- co-transporter"], "a": 3, "e": "One carrier moves three ions. Blocking it also abolishes the medullary concentrating gradient, which is why the diuresis is so large.", "why": ["The book puts the SGLT2 inhibitors in a separate group and names the Na+/Cl- symporter as the thiazide target.", "The epithelial Na+ channel is blocked by amiloride and triamterene.", "Carbonic anhydrase is inhibited by acetazolamide.", "Correct: the Na+/K+/2Cl- co-transporter."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Regarding calcium, loop diuretics:", "o": ["Have no effect on Ca++", "Increase distal Ca++ reabsorption", "Increase Ca++ excretion", "Decrease Ca++ excretion"], "a": 2, "e": "Loop agents increase excretion of both Ca++ and Mg++. This is the exact opposite of thiazides, which retain calcium, and the pair is examined constantly.", "why": ["Loops do affect calcium: they lower serum calcium.", "Increased distal reabsorption is the thiazide effect.", "Correct: they increase calcium excretion.", "They do the opposite: excretion rises and serum calcium falls."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Regarding ... which is true"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Loop diuretics may be given by all of the following routes EXCEPT:", "o": ["Subcutaneous", "Oral", "Intravenous", "Intramuscular"], "a": 0, "e": "Oral, IV and IM are all used. Subcutaneous injection is not a route for these agents.", "why": ["Correct: subcutaneous is not a route for loop diuretics.", "Oral is used, though absorption varies between agents.", "Intravenous is the route in acute pulmonary oedema.", "Intramuscular administration is available."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "The electrolyte pattern of loop diuretics is best summarised as:", "o": ["Low Na, low K, high Ca, high Mg with high glucose", "Low Na, K, Ca, Mg with high glucose, lipids and uric acid", "High Na, K, Ca, Mg with low glucose", "Low Na, high K, high Ca with high lipids"], "a": 1, "e": "Four ions down, three measurements up. Thiazides keep calcium up instead, which is the single most examined difference between the two classes.", "why": ["Loops lower calcium and magnesium as well, so this line is wrong.", "Correct: low sodium, potassium, calcium and magnesium with high glucose, lipids and uric acid.", "Sodium and potassium fall rather than rise.", "Potassium falls with loop diuretics; it does not rise."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "The loop diuretic with the greatest tendency to cause ototoxicity is:", "o": ["Ethacrynic acid", "Furosemide", "Bumetanide", "Torsemide"], "a": 0, "e": "Ethacrynic acid stands out for ear toxicity. It also lacks the sulfonamide moiety, so it is the loop agent usable in a sulfonamide-allergic patient.", "why": ["Correct: ethacrynic acid carries the greatest risk.", "Furosemide can be ototoxic, but less so than ethacrynic acid.", "Bumetanide is less ototoxic.", "Torsemide is less ototoxic."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Regarding onset and duration, loop diuretics are:", "o": ["Slow onset with long duration", "Rapid onset with long duration", "Slow onset with short duration", "Rapid onset with short duration"], "a": 3, "e": "Fast and brief. That is exactly what an emergency needs and exactly why chronic hypertension does not want them.", "why": ["Loop diuretics act within minutes, so slow onset is wrong.", "Their duration is short, not long.", "The onset is rapid, not slow.", "Correct: rapid onset with short duration."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Thiazide diuretics act by inhibiting which transporter?", "o": ["The Na+/glucose co-transporter", "The Na+/Cl- symporter", "The Na+/K+/2Cl- co-transporter", "The epithelial Na+ channel"], "a": 1, "e": "One sodium, one chloride, no potassium. That single detail separates the thiazide mechanism from the loop mechanism in every comparison question.", "why": ["The Na+/glucose co-transporter is the target of the gliflozins.", "Correct: the Na+/Cl- symporter.", "The Na+/K+/2Cl- co-transporter is the loop target.", "The epithelial Na+ channel is blocked by amiloride."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "The site of action of thiazide diuretics is the:", "o": ["Early segment of the distal tubule", "Thick ascending limb of the loop of Henle", "Collecting duct", "Proximal convoluted tubule"], "a": 0, "e": "Early distal tubule, where only a modest fraction of filtered sodium is handled, which is why they are less potent than loop agents.", "why": ["Correct: the early segment of the distal tubule.", "The thick ascending limb is the loop site.", "The collecting duct is the potassium-sparing site.", "The proximal tubule is where carbonic anhydrase inhibitors act."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Which of the following is a thiazide-like diuretic?", "o": ["Amiloride", "Mannitol", "Metolazone", "Furosemide"], "a": 2, "e": "Metolazone, chlorthalidone and indapamide are thiazide-like. They share the same mechanism at the same site even though their chemistry differs from the true thiazides.", "why": ["Amiloride is a potassium-sparing agent.", "Mannitol is an osmotic diuretic.", "Correct: metolazone is thiazide-like.", "Furosemide is a loop diuretic."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Regarding calcium, thiazide diuretics:", "o": ["Block calcium channels in the proximal tubule", "Stimulate Ca++ reabsorption in the distal tubules", "Increase Ca++ excretion", "Have no effect on calcium"], "a": 1, "e": "Reabsorption is under the control of parathyroid hormone. Calcium is retained, so thiazides cause hypercalcemia and reduce calcium stone formation.", "why": ["Thiazides do not act on proximal calcium channels.", "Correct: they stimulate calcium reabsorption in the distal tubules.", "They reduce calcium excretion, so this line is the wrong direction.", "They do affect calcium, and that is why they are used in osteoporosis."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Regarding ... which is true"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Which two thiazides remain effective when the GFR is below 30 ml/min?", "o": ["Chlorothiazide and hydrochlorothiazide", "Chlorthalidone and chlorothiazide", "Hydrochlorothiazide and chlorthalidone", "Metolazone and indapamide"], "a": 3, "e": "These two exceptions are why metolazone is used in resistant edema and in patients with renal impairment.", "why": ["Chlorothiazide loses its effect at that GFR.", "Chlorthalidone also fails at a low GFR.", "Hydrochlorothiazide fails too.", "Correct: metolazone and indapamide."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Thiazides are the first choice drug in:", "o": ["Acute pulmonary edema", "Severe heart failure", "Mild to moderate hypertension", "Hypertensive crisis"], "a": 2, "e": "First line for mild to moderate hypertension, with a good response in 50% of patients when used alone.", "why": ["Acute pulmonary oedema calls for a loop diuretic given intravenously.", "Severe heart failure needs a loop diuretic.", "Correct: mild to moderate hypertension.", "A hypertensive crisis needs a fast-acting agent, not a thiazide."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Which of the following is NOT an advantage of thiazides in hypertension?", "o": ["Rapid onset suitable for emergencies", "Once daily dosage", "No need for dose titration", "Additive effect with other antihypertensives"], "a": 0, "e": "Their onset is not rapid, which is precisely why they are unsuitable in an emergency. Every other item on the list is a genuine advantage.", "why": ["Correct: the onset is too slow for an emergency, so this is not an advantage.", "Once daily dosage is an advantage.", "No need for dose titration is an advantage.", "An additive effect with other antihypertensives is an advantage."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "With prolonged thiazide treatment, blood pressure falls further because of:", "o": ["Increased heart rate", "Reduced myocardial contractility", "A reduction in peripheral vascular resistance", "A continued fall in blood volume as the diuresis goes on indefinitely"], "a": 2, "e": "The late effect is a fall in peripheral resistance, possibly through opening calcium-dependent potassium channels.", "why": ["Heart rate is not the mechanism.", "Contractility is not reduced.", "Correct: a reduction in peripheral vascular resistance.", "Blood volume does not keep falling indefinitely; it stabilises."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Thiazides are the diuretic of choice in edema caused by:", "o": ["Severe renal failure", "Mild to moderate CHF", "Severe CHF", "Acute pulmonary edema"], "a": 1, "e": "Mild to moderate, not severe. Severe heart failure and severe renal dysfunction both fall outside their working range.", "why": ["Severe renal failure is exactly where thiazides fail.", "Correct: mild to moderate congestive heart failure.", "Severe heart failure needs a loop diuretic.", "Acute pulmonary oedema needs intravenous furosemide."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "The electrolyte pattern of thiazides is best summarised as:", "o": ["Low Na, K, Mg; high Ca, glucose, lipids", "Low Na, K, Ca, Mg with high glucose and uric acid", "High Na, K, Ca with low uric acid and low lipids", "Low Na, low K, low Ca with low lipids"], "a": 0, "e": "Three ions down and calcium up. The calcium direction is what separates thiazides from loop diuretics.", "why": ["Correct: low sodium, potassium and magnesium, with high calcium, glucose and lipids.", "Calcium rises with thiazides, so this line is wrong.", "Sodium and potassium fall; they do not rise.", "Calcium rises; it does not fall."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Thiazides are contraindicated in patients hypersensitive to:", "o": ["Aminoglycosides", "Statins", "Sulfonamides", "Penicillins"], "a": 2, "e": "The sulfonamide-like structure makes cross-reactivity predictable, exactly as with loop diuretics other than ethacrynic acid.", "why": ["Aminoglycoside allergy is unrelated to the thiazide structure.", "Statins are not the cross-reacting group.", "Correct: sulfonamides.", "Penicillin allergy is not the one that matters here."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Thiazide action depends in part on:", "o": ["Renal prostaglandin production", "Aldosterone receptors", "Carbonic anhydrase", "Antidiuretic hormone"], "a": 0, "e": "Prostaglandins contribute to the response, which is one reason NSAIDs can interfere with thiazides as they do with loop agents.", "why": ["Correct: the book says the thiazide action depends in part on renal prostaglandin production.", "Aldosterone receptors are the spironolactone target.", "Carbonic anhydrase is the acetazolamide target.", "Antidiuretic hormone is not part of the thiazide action."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Potassium-sparing diuretics act on the:", "o": ["Thick ascending limb", "Early distal tubule", "Proximal convoluted tubule", "Collecting tubules and ducts"], "a": 3, "e": "They work where aldosterone does its job, in the collecting tubule and duct, so they increase sodium excretion while keeping potassium in.", "why": ["The thick ascending limb is the loop site.", "The early distal tubule is the thiazide site.", "The proximal tubule is not their site.", "Correct: the collecting tubules and ducts."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Potassium-sparing diuretics are classified into:", "o": ["Direct and indirect vasodilators", "Aldosterone antagonists and Na channel blockers", "Loop-acting agents and thiazide-acting agents, depending on their site", "Osmotic agents and carbonic anhydrase inhibitors"], "a": 1, "e": "Two mechanisms, one result. Spironolactone and eplerenone block the receptor; triamterene and amiloride block the channel itself.", "why": ["Direct and indirect vasodilators are a different classification.", "Correct: aldosterone antagonists and sodium channel blockers.", "They do not act at the loop or the early distal tubule.", "Osmotic agents and carbonic anhydrase inhibitors are separate classes."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "By blocking mineralocorticoid receptors, spironolactone:", "o": ["Increases both sodium and potassium excretion in the urine", "Retains sodium and excretes potassium", "Increases hydrogen excretion", "Retains K+ and H+ while excreting Na+"], "a": 3, "e": "Sodium and water leave, potassium and hydrogen stay. That is why the drug causes hyperkalemia and metabolic acidosis rather than alkalosis.", "why": ["Potassium is retained, not excreted.", "That is the opposite of its action.", "Hydrogen is retained, not excreted.", "Correct: retains K+ and H+ while excreting Na+."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Compared with spironolactone, eplerenone is:", "o": ["Less selective, with more endocrine effects such as gynecomastia", "A potassium channel blocker", "An osmotic diuretic", "More selective for the mineralocorticoid receptor"], "a": 3, "e": "It is several hundredfold less active on androgen and progesterone receptors, so gynecomastia and menstrual disturbance are far less likely.", "why": ["It is more selective, with fewer endocrine effects.", "It is not a potassium channel blocker.", "It is not an osmotic diuretic.", "Correct: more selective for the mineralocorticoid receptor."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Spironolactone is the drug of choice in:", "o": ["Acute pulmonary edema with left ventricular failure", "Nephrogenic diabetes insipidus", "Acute angle closure glaucoma", "Primary hyperaldosteronism (Conn's)"], "a": 3, "e": "In Conn's syndrome the problem is excess aldosterone, so the receptor antagonist is the logical and the listed drug of choice.", "why": ["Acute pulmonary oedema with left ventricular failure needs a loop diuretic.", "Nephrogenic diabetes insipidus is treated with a thiazide or amiloride.", "Acute angle closure glaucoma is treated with acetazolamide or mannitol.", "Correct: primary hyperaldosteronism, Conn's syndrome."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Hyperkalemia from spironolactone is most likely in patients with:", "o": ["Impaired renal function", "Normal renal function who take no other medication at all", "Concurrent thiazide use", "Low dietary potassium"], "a": 0, "e": "Any second influence that raises potassium turns the drug dangerous. Renal impairment, potassium supplements, ACE inhibitors and ARBs all qualify.", "why": ["Correct: impaired renal function.", "Normal function without other drugs carries little risk.", "A thiazide lowers potassium, so it offsets the rise rather than adding to it.", "The book lists impaired renal function, potassium supplements and ACE inhibitors or ARBs; a low potassium diet is not one of them."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Which of the following is an inhibitor of renal epithelial Na+ channels?", "o": ["Eplerenone", "Chlorthalidone", "Amiloride", "Spironolactone"], "a": 2, "e": "Amiloride and triamterene block the channel itself rather than the receptor. They are not aldosterone antagonists.", "why": ["Eplerenone blocks the mineralocorticoid receptor.", "Chlorthalidone blocks the Na+/Cl- symporter.", "Correct: amiloride blocks the epithelial Na+ channel.", "Spironolactone blocks the receptor, not the channel."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.osmotic", "src": "Pharmacology, Osmotic Diuretics (pp. 139-140)", "page": null, "q": "The prototype osmotic diuretic is:", "o": ["Isosorbide", "Acetazolamide", "Mannitol", "Glycerin"], "a": 2, "e": "Mannitol is the prototype and the only one given intravenously. Glycerin and isosorbide are the oral members.", "why": ["Isosorbide is used as an osmotic agent, but it is not the prototype.", "Acetazolamide is a carbonic anhydrase inhibitor.", "Correct: mannitol.", "Glycerin is not the prototype."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.osmotic", "src": "Pharmacology, Osmotic Diuretics (pp. 139-140)", "page": null, "q": "The first adverse effect of mannitol, occurring before diuresis begins, is:", "o": ["Hypernatremia", "Metabolic acidosis", "Volume expansion with hyponatremia", "Intracellular dehydration with hypernatremia from the start"], "a": 2, "e": "Mannitol pulls water out of cells into the extracellular space before the kidney removes it. In heart failure this can precipitate pulmonary edema.", "why": ["Hypernatremia comes later, with the free water loss.", "Mannitol does not cause metabolic acidosis.", "Correct: volume expansion with hyponatremia.", "Intracellular dehydration follows the diuresis, not the start."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.osmotic", "src": "Pharmacology, Osmotic Diuretics (pp. 139-140)", "page": null, "q": "Mannitol is used in cerebral edema and cerebral tumors in order to:", "o": ["Reduce CSF production", "Cause systemic dehydration", "Reduce intracranial pressure", "Increase cerebral blood flow"], "a": 2, "e": "Water leaves the brain tissue down the osmotic gradient, so intracranial pressure falls. This is one of its most important clinical uses.", "why": ["It does not act by reducing CSF production.", "The aim is not systemic dehydration.", "Correct: to reduce intracranial pressure.", "The book gives the use as reducing intracranial pressure; increasing cerebral blood flow is not the use."], "diff": "easy", "cog": "remember", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Metabolic alkalosis with loop diuretics results from:", "o": ["Enhanced H+ secretion in the collecting duct", "Loss of bicarbonate in the urine as the filtered load exceeds reabsorption", "Retention of H+ in the distal tubule", "Increased aldosterone clearance by the liver"], "a": 0, "e": "More sodium reaches the collecting duct, where sodium reabsorption is coupled to hydrogen secretion. Chloride loss contributes as well.", "why": ["Correct: enhanced H+ secretion in the collecting duct.", "Bicarbonate loss would produce acidosis, not alkalosis.", "Hydrogen is secreted, not retained.", "Aldosterone clearance is not increased."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Hyperglycemia caused by loop diuretics is due to:", "o": ["Reduced glucagon secretion", "Reduced insulin release or reduced tissue utilization of glucose", "Increased intestinal absorption of glucose from a high carbohydrate diet", "Increased insulin secretion"], "a": 1, "e": "The same diabetogenic tendency appears with thiazides, so never assume a diuretic is metabolically neutral.", "why": ["Glucagon is not the mechanism.", "Correct: reduced insulin release or reduced tissue utilization of glucose.", "Intestinal absorption is not increased.", "Insulin secretion falls; it does not rise."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Why do loop diuretics stay effective in severe renal impairment while thiazides fail?", "o": ["Loop agents raise the GFR above the thiazide threshold", "They act at a GFR below 10 ml/min", "Loop agents are not filtered at all, so they never reach the urine to be lost", "Thiazides are inactivated by retained urea in renal failure"], "a": 1, "e": "The distinction is a threshold, not a mechanism of potency: loop agents hold their effect at very low GFR, thiazides lose theirs once GFR falls below 30-40 ml/min.", "why": ["Loop agents do not raise the GFR above a threshold.", "Correct: they still act at a GFR below 10 ml/min.", "The book's point is the low GFR at which loop agents still work, not how they are filtered.", "Thiazides are not inactivated by urea; they fail because they need a higher GFR."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Which statement is wrong"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Why does IV furosemide relieve pulmonary congestion before urine output rises?", "o": ["It raises the GFR immediately, so filtration improves before any urine is formed", "It inhibits aldosterone at once and stops sodium retention", "It increases plasma oncotic pressure by mobilising albumin", "It raises venous capacitance"], "a": 3, "e": "Vasodilation comes first and diuresis second. Understanding that order explains why the breathless patient improves within minutes.", "why": ["The GFR does not rise before urine is formed.", "Aldosterone inhibition is neither immediate nor the mechanism.", "Oncotic pressure does not rise.", "Correct: it raises venous capacitance."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Why is a potassium-sparing diuretic added to a loop diuretic in generalized edema?", "o": ["To spare potassium and add natriuresis", "To prevent the hyperkalemia that a loop diuretic would otherwise cause", "To speed the onset of the loop agent at the thick ascending limb", "To reduce the ototoxicity of the loop agent"], "a": 0, "e": "Two weak mechanisms in different segments add up, and the potassium lost at one site is retained at the other.", "why": ["Correct: to spare potassium and add natriuresis.", "A loop diuretic causes hypokalemia, not hyperkalemia.", "It does not speed the onset of the loop agent.", "It does not reduce ototoxicity."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Furosemide has a lower oral bioavailability than ethacrynic acid because:", "o": ["Furosemide is not absorbed at all", "Its absorption is 60% against 100% for ethacrynic acid", "It is destroyed in the stomach", "Ethacrynic acid is given only intravenously"], "a": 1, "e": "A plain pharmacokinetic difference that matters when switching a patient from oral to intravenous therapy.", "why": ["Furosemide is absorbed, just incompletely.", "Correct: 60% against 100% for ethacrynic acid.", "It is not destroyed in the stomach.", "Ethacrynic acid can be given by mouth."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Which interaction makes a patient on warfarin bleed more easily after furosemide is started?", "o": ["The diuretic binds warfarin in the gut", "The diuretic increases vitamin K absorption", "The diuretic destroys clotting factors", "Anticoagulant activity is increased by the diuretic"], "a": 3, "e": "The interaction runs the opposite way from thiazides, which diminish anticoagulant effect. Two diuretic classes, two directions, one exam question.", "why": ["It does not bind warfarin in the gut.", "Vitamin K absorption is not increased.", "It does not destroy clotting factors.", "Correct: anticoagulant activity is increased by the diuretic."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Thiazides become ineffective when the GFR falls below:", "o": ["30-40 ml/min", "10 ml/min", "70 ml/min", "90 ml/min"], "a": 0, "e": "Below 30-40 ml/min they stop working, except metolazone and indapamide, which remain effective even under 30 ml/min.", "why": ["Correct: 30-40 ml/min.", "10 ml/min is far below the threshold.", "70 ml/min is above the threshold.", "90 ml/min is a normal filtration rate."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Thiazides are used in osteoporosis because they:", "o": ["Stimulate osteoclasts", "Reduce urinary calcium loss", "Increase bone resorption", "Increase urinary calcium"], "a": 1, "e": "Less calcium leaving in the urine leaves more available for bone. A side effect turned into a therapeutic use.", "why": ["Stimulating osteoclasts would worsen bone loss.", "Correct: they reduce urinary calcium loss.", "Bone resorption is reduced, not increased.", "Urinary calcium falls with thiazides."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Why do thiazides raise serum uric acid?", "o": ["They compete with uric acid for the organic acid secretory system", "They increase purine synthesis in the liver as a metabolic side effect", "They reduce renal blood flow", "They cause metabolic acidosis"], "a": 0, "e": "Two drugs fighting for one transporter: urate secretion falls, so serum urate rises and susceptible patients develop gout.", "why": ["Correct: they compete with uric acid for the organic acid secretory system.", "Purine synthesis is not increased.", "Renal blood flow is not the mechanism.", "Thiazides cause alkalosis, not acidosis."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Why are thiazides unsuitable for edema of severe heart failure?", "o": ["The GFR falls below their working threshold", "They cause hyperkalemia in severe heart failure and stop the heart", "They increase pulmonary artery pressure directly", "They are inactivated in the failing circulation"], "a": 0, "e": "Severe heart failure drags GFR below the thiazide threshold, so a loop diuretic takes over.", "why": ["Correct: the GFR falls below their working threshold.", "Thiazides cause hypokalemia, not hyperkalemia.", "They do not raise pulmonary artery pressure directly.", "They are not inactivated in the failing circulation."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Why does a thiazide reduce the risk of calcium renal stones?", "o": ["It dissolves calcium salts already deposited in the pelvis", "It lowers serum calcium", "It lowers urinary calcium excretion", "It increases urine volume so much that the urine cannot become supersaturated"], "a": 2, "e": "Less calcium in the urine means less supersaturation and fewer stones. The serum calcium in fact rises.", "why": ["It does not dissolve deposits already formed.", "Serum calcium does not fall; it may rise slightly.", "Correct: it lowers urinary calcium excretion.", "The effect is on calcium excretion, not on urine volume."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Why do thiazides cause metabolic alkalosis?", "o": ["They cause hyperkalemia, which alkalinises the blood", "Distal sodium delivery drives H+ secretion", "They retain bicarbonate directly by inhibiting carbonic anhydrase", "They increase aldosterone clearance by the liver"], "a": 1, "e": "Same mechanism as the loop diuretics: sodium reaching the collecting duct is exchanged for hydrogen, and chloride loss adds to the alkalosis.", "why": ["Thiazides cause hypokalemia, not hyperkalemia.", "Correct: distal sodium delivery drives H+ secretion.", "They do not inhibit carbonic anhydrase at therapeutic dose.", "Aldosterone clearance is not increased."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Which statement is wrong"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "A diabetic on a thiazide is told his glucose has crept up. The reason is:", "o": ["The thiazide lowers glucagon", "The thiazide is diabetogenic and opposes insulin", "The thiazide increases insulin secretion", "The thiazide increases insulin absorption"], "a": 1, "e": "Thiazides raise glucose and therefore work against insulin and sulfonylureas. Expect to adjust the diabetes treatment, not to ignore the number.", "why": ["The thiazide does not lower glucagon.", "Correct: it is diabetogenic and opposes insulin.", "Insulin secretion falls rather than rising.", "Insulin absorption is not increased."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "A thiazide is not the right drug for a hypertensive emergency because:", "o": ["It raises pressure before lowering it", "The onset is too slow", "It is too potent for an emergency", "It cannot be given by mouth"], "a": 1, "e": "Onset, not strength, disqualifies it. A drug that takes an hour to act belongs in chronic care, and the loop agents take the crisis.", "why": ["It does not raise the pressure before lowering it.", "Correct: the onset is too slow.", "It is not too potent; it is too slow.", "It can be given by mouth."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Spironolactone causes gynecomastia in males because it:", "o": ["Increases estrogen synthesis", "Blocks mineralocorticoid receptors only", "Causes hyperkalemia", "Blocks androgen receptors"], "a": 3, "e": "Anti-androgen activity is the price of its structure. Eplerenone was developed to avoid exactly this.", "why": ["It does not increase estrogen synthesis.", "It blocks more than the mineralocorticoid receptor.", "Hyperkalemia does not cause gynecomastia.", "Correct: it blocks androgen receptors."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Hyperkalemia from amiloride is more likely in patients also taking:", "o": ["Vitamin D", "ACE inhibitors or ARBs", "Thiazides or loop diuretics at the same time", "Calcium supplements"], "a": 1, "e": "Every one of these either reduces potassium excretion or shifts potassium out of cells. The combination is the classic trap.", "why": ["Vitamin D does not raise potassium.", "Correct: ACE inhibitors or ARBs.", "A thiazide or a loop lowers potassium.", "Calcium supplements do not raise it."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Why does spironolactone cause metabolic acidosis while loop and thiazide diuretics cause alkalosis?", "o": ["It causes diarrhea and loses alkali", "It increases aldosterone release", "It retains H+ by blocking aldosterone", "It increases bicarbonate loss in the urine by inhibiting carbonic anhydrase"], "a": 2, "e": "Aldosterone drives both sodium reabsorption and hydrogen secretion. Block it and hydrogen is retained, so the pH falls while potassium rises.", "why": ["It does not cause diarrhea.", "It blocks aldosterone; it does not increase it.", "Correct: it retains H+ by blocking aldosterone.", "Bicarbonate loss is not the mechanism."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Why is amiloride preferred over spironolactone in lithium-induced nephrogenic diabetes insipidus?", "o": ["It increases potassium loss", "It is a stronger diuretic", "It blocks the channel lithium uses to enter", "It blocks aldosterone receptors more effectively than spironolactone does"], "a": 2, "e": "The benefit is a channel effect, not an aldosterone effect, so the channel blocker is the right tool.", "why": ["Amiloride spares potassium; it does not increase the loss.", "It is not a stronger diuretic than spironolactone.", "Correct: the book names amiloride as the drug of choice in lithium-induced nephrogenic diabetes insipidus.", "It does not block aldosterone receptors at all."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Why is Liddle's syndrome treated with amiloride or triamterene rather than spironolactone?", "o": ["Amiloride blocks aldosterone receptors better", "Spironolactone causes hypokalemia", "The defect is in the channel itself", "Spironolactone is not a diuretic and has no renal action at all"], "a": 2, "e": "There is no excess aldosterone to antagonise, so receptor blockade achieves nothing. Blocking the overactive channel directly corrects the problem.", "why": ["Amiloride does not block the receptors.", "Spironolactone spares potassium; it does not cause hypokalemia.", "Correct: the book lists Liddle's syndrome among the uses of amiloride and triamterene, not spironolactone.", "Spironolactone does act on the kidney."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Adding spironolactone to a loop diuretic in edema does two things at once:", "o": ["More sodium excretion and less potassium loss", "Less sodium excretion and more potassium loss", "More sodium and more potassium loss", "No change in either"], "a": 0, "e": "A second segment blocked and a potassium-sparing effect in the same drug. That double action is why the pair is standard.", "why": ["Correct: more sodium excretion and less potassium loss.", "Sodium excretion rises; it does not fall.", "Potassium loss falls; it does not rise.", "Both change, so this line is wrong."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.osmotic", "src": "Pharmacology, Osmotic Diuretics (pp. 139-140)", "page": null, "q": "Osmotic diuretics increase the renal excretion of water:", "o": ["By blocking sodium reabsorption in the thick ascending limb", "By inhibiting aldosterone in the collecting duct", "By increasing the GFR", "By osmotic pressure in the lumen"], "a": 3, "e": "Water follows the osmotic gradient, so the urine volume rises without a matching sodium loss. That is why they are described as water diuretics.", "why": ["The thick ascending limb is the loop site.", "They do not inhibit aldosterone.", "The GFR does not rise; the effect is in the lumen.", "Correct: by osmotic pressure in the lumen."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.osmotic", "src": "Pharmacology, Osmotic Diuretics (pp. 139-140)", "page": null, "q": "Why does excessive mannitol cause hypernatremia rather than hyponatremia?", "o": ["Mannitol contains sodium", "Aldosterone increases", "Free water is lost faster than sodium", "Sodium is retained by the kidney under the influence of the osmotic load"], "a": 2, "e": "Early hyponatremia reflects dilution; later hypernatremia reflects free water loss. The two phases are often confused.", "why": ["Mannitol contains no sodium.", "Aldosterone is not increased.", "Correct: free water is lost faster than sodium.", "Sodium is not retained; free water is lost in excess."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.mixed", "src": "Pharmacology, Mixed Revision (pp. 128-140)", "page": null, "q": "A patient's blood shows low sodium, low potassium, high calcium, high glucose and high uric acid. Which diuretic is responsible?", "o": ["Mannitol", "A thiazide", "A loop diuretic", "Spironolactone"], "a": 1, "e": "Calcium is the discriminator. Loop agents push calcium down; thiazides hold it up, and the rest of the panel is shared by both.", "why": ["Mannitol does not give this pattern.", "Correct: a thiazide.", "A loop lowers calcium, so it does not fit this picture.", "Spironolactone raises potassium."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.mixed", "src": "Pharmacology, Mixed Revision (pp. 128-140)", "page": null, "q": "A patient's blood shows low sodium, low potassium, low calcium, low magnesium and high uric acid. Which diuretic fits?", "o": ["Acetazolamide", "A loop diuretic", "A thiazide", "Amiloride"], "a": 1, "e": "Four ions down together. Add the high urate and the picture is a loop agent; a thiazide would have raised the calcium instead.", "why": ["Acetazolamide does not give this pattern.", "Correct: a loop diuretic.", "A thiazide raises calcium, so it does not fit.", "Amiloride raises potassium."], "diff": "medium", "cog": "understand", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "A patient on chronic high dose furosemide develops a painful swollen first metatarsophalangeal joint. The most likely mechanism is:", "o": ["Increased urate production by the liver", "Reduced renal blood flow alone", "Metabolic alkalosis increasing urate solubility", "Volume contraction increasing proximal urate reabsorption"], "a": 3, "e": "This is diuretic-induced gout. Hypovolemia drives urate reabsorption, and the drug competes with urate at the secretory transporter.", "why": ["Urate production is not increased by the diuretic.", "Reduced renal blood flow alone does not explain the attack.", "Alkalosis does not raise urate solubility enough to matter here.", "Correct: volume contraction increases proximal urate reabsorption."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "Which combination carries the greatest risk of permanent hearing loss?", "o": ["Furosemide given rapidly IV with gentamicin", "Furosemide with a potassium-sparing diuretic", "Furosemide with an oral anticoagulant", "Furosemide with lithium"], "a": 0, "e": "Rapid IV administration plus another ototoxic drug is the dangerous pair. Slow the infusion and avoid the aminoglycoside when you can.", "why": ["Correct: furosemide given rapidly intravenously with gentamicin.", "That combination is used deliberately and safely.", "There is no ototoxic link in that pair.", "Lithium brings a different toxicity, not deafness."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "A patient with sulfonamide allergy needs a potent diuretic for acute pulmonary edema. The safest loop agent is:", "o": ["Bumetanide", "Torsemide", "Ethacrynic acid", "Furosemide"], "a": 2, "e": "Only ethacrynic acid lacks the sulfonamide moiety. Accept the higher ototoxicity risk as the trade-off, and give it slowly.", "why": ["Bumetanide is a sulfonamide.", "Torsemide is a sulfonamide.", "Correct: ethacrynic acid is the loop agent that is not a sulfonamide.", "Furosemide is a sulfonamide."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Complete"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.loop", "src": "Pharmacology, Loop Diuretics (pp. 128-131)", "page": null, "q": "A patient on digoxin and furosemide develops palpitations. The ECG shows frequent ectopics. The most likely cause is:", "o": ["Hyperkalemia caused by the diuretic itself", "Hypercalcemia from distal reabsorption", "Reduced absorption of the glycoside", "Hypokalemia plus digitalis"], "a": 3, "e": "Two mechanisms stack: the diuretic lowers potassium, and low potassium sensitises the myocardium to the glycoside. Check potassium before blaming the digoxin dose.", "why": ["The diuretic causes hypokalemia, not hyperkalemia.", "It lowers calcium rather than raising it.", "Absorption of the glycoside is not reduced in a way that causes ectopics.", "Correct: hypokalemia plus digitalis."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Which patient is LEAST suitable for a thiazide as first line antihypertensive?", "o": ["A black patient with expanded plasma volume", "A patient needing once daily dosing", "A patient with a GFR of 25 ml/min", "An obese elderly patient with low renin"], "a": 2, "e": "A GFR of 25 ml/min is below the 30-40 ml/min threshold where thiazides stop working. The other three are exactly the patients who respond best.", "why": ["That patient is a good candidate for a thiazide.", "Once daily dosing suits the thiazide.", "Correct: at a GFR of 25 ml/min the thiazide fails.", "A low renin state responds well to a thiazide."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "A patient with severe heart failure and a GFR of 22 ml/min remains edematous on furosemide. Adding which drug is most logical?", "o": ["Chlorothiazide, because it is the classic thiazide", "Chlorthalidone, because it lasts longest", "Acetazolamide, because it acts proximally", "Metolazone, because it still works at this GFR"], "a": 3, "e": "Metolazone is one of the two thiazides that hold their effect below 30 ml/min, and it blocks a second segment. Sequential blockade is the idea.", "why": ["Chlorothiazide fails at this GFR.", "Chlorthalidone fails at this GFR too.", "Acetazolamide is not used for oedema here.", "Correct: metolazone still works at this GFR."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "An elderly woman on a thiazide becomes confused and drowsy. Sodium is 124 mEq/L. The best explanation is:", "o": ["Thiazide-induced hyponatremia", "Hypernatremia from water loss", "Hypercalcemia from the thiazide", "Hypokalemia alone"], "a": 0, "e": "Thiazides cause hyponatremia, and the elderly are most vulnerable. Confusion with a low sodium on a thiazide is a stop-and-check signal.", "why": ["Correct: thiazide-induced hyponatremia.", "The sodium is low, not high.", "Hypercalcemia does not explain a sodium of 124.", "The book lists hyponatremia as the thiazide effect that fits this picture; hypokalemia is a separate line."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "A patient with resistant edema is on furosemide and metolazone. Which monitoring matters most?", "o": ["Electrolytes and renal function", "Blood glucose and body weight only", "Liver enzymes and clotting screen", "Serum calcium and phosphate only"], "a": 0, "e": "Two diuretics acting at different segments produce a large sodium and potassium loss. Electrolytes and renal function are what you watch.", "why": ["Correct: electrolytes and renal function.", "Glucose and weight are not the priority with two diuretics together.", "Liver and clotting are not the risk here.", "Calcium and phosphate alone miss the main danger."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.thiazide", "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)", "page": null, "q": "Which combination is most logical in edema that has stopped responding to a loop diuretic alone?", "o": ["Two loop diuretics given together", "A loop plus intravenous mannitol", "A loop plus acetazolamide", "Loop plus a thiazide"], "a": 3, "e": "Sodium that escapes the loop is reclaimed downstream, so blocking the next segment catches it. Two agents at two sites beat two agents at one.", "why": ["Two loop diuretics add toxicity without adding effect.", "Mannitol is not the sequential block.", "Acetazolamide is not used for this.", "Correct: a loop plus a thiazide."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Which patient should NOT receive spironolactone?", "o": ["A patient with a GFR of 20 ml/min already on an ACE inhibitor", "A patient with Conn's syndrome", "A patient with cirrhotic ascites on a loop diuretic", "A patient with resistant hypertension"], "a": 0, "e": "Two independent causes of potassium retention plus a kidney that cannot excrete it. That is the combination that produces fatal hyperkalemia.", "why": ["Correct: a GFR of 20 with an ACE inhibitor risks dangerous hyperkalemia.", "Conn's syndrome is where spironolactone is the drug of choice.", "That combination is standard in cirrhotic ascites.", "Spironolactone is used in resistant hypertension."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "Which patient carries the highest risk of dangerous hyperkalemia on spironolactone?", "o": ["A patient on a low potassium diet", "GFR 30 plus an ACE inhibitor", "A GFR of 90 on no other medication", "A patient also taking a thiazide"], "a": 1, "e": "Three causes of potassium retention at once. Any one of them alone deserves caution; together they can be fatal.", "why": ["A low potassium diet lowers the risk.", "Correct: a GFR of 30 plus an ACE inhibitor.", "Normal function on no medication carries low risk.", "A thiazide offsets the potassium rise."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.ks", "src": "Pharmacology, Potassium-Sparing (pp. 136-139)", "page": null, "q": "A patient on triamterene develops a macrocytic anemia. The most likely link is:", "o": ["There is no link, look elsewhere", "Megaloblastic anemia", "Iron deficiency from chronic blood loss", "Hemolysis caused by the drug"], "a": 1, "e": "Megaloblastic anemia sits in the triamterene-specific list alongside leg cramps, stones, glucose intolerance and photosensitization.", "why": ["There is a link; it is the drug's effect on folate.", "Correct: megaloblastic anemia.", "Iron deficiency gives a microcytic anemia, not a macrocytic one.", "Triamterene does not cause hemolysis."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.osmotic", "src": "Pharmacology, Osmotic Diuretics (pp. 139-140)", "page": null, "q": "A patient with head injury and a history of heart failure needs mannitol. The main risk is:", "o": ["Hyperkalemia from the cellular shift", "Renal stones", "Metabolic alkalosis", "Pulmonary edema"], "a": 3, "e": "The osmotic load expands the circulation before diuresis. In a failing heart, that means pulmonary congestion.", "why": ["The potassium shift is not the main risk.", "Renal stones are not the acute risk.", "Metabolic alkalosis is not the risk.", "Correct: pulmonary oedema from the volume expansion."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"},
-  {"id": "", "t": "pharmDiuretics", "c": "pharm.mixed", "src": "Pharmacology, Mixed Revision (pp. 128-140)", "page": null, "q": "A patient on furosemide and spironolactone has a normal serum potassium. The best explanation is:", "o": ["Furosemide does not affect potassium", "The potassium lost at the loop is retained at the collecting duct", "The two drugs cancel each other completely", "Spironolactone increases potassium excretion"], "a": 1, "e": "Two opposite effects in two segments producing a normal number. That is the therapeutic point of the combination, and also why the potassium must still be checked.", "why": ["Furosemide does waste potassium.", "Correct: the potassium lost at the loop is retained at the collecting duct.", "They do not cancel completely; the sodium excretion adds up.", "Spironolactone retains potassium."], "diff": "hard", "cog": "apply", "shape": "", "fam": "", "sweep": false, "form": "Which of the following"}
-];
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, Loop Diuretics (pp. 128-131)",
+  "page": null,
+  "q": "Which of the following is NOT a loop diuretic?",
+  "o": [
+   "Ethacrynic acid",
+   "Bumetanide",
+   "Torsemide",
+   "Chlorthalidone"
+  ],
+  "a": 3,
+  "e": "Chlorthalidone is a thiazide-like diuretic, blocking the Na-Cl symporter in the distal tubule. Bumetanide, torsemide and ethacrynic acid all block the Na/K/2Cl carrier in the thick ascending limb.",
+  "why": [
+   "Ethacrynic acid is a loop diuretic, the only non-sulfonamide one.",
+   "Bumetanide is a loop diuretic.",
+   "Torsemide is a loop diuretic.",
+   "Correct: chlorthalidone is thiazide-like, not a loop agent."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 128",
+  "page": 128,
+  "q": "The prototype member of the loop (high ceiling) diuretics is:",
+  "o": [
+   "Spironolactone",
+   "Acetazolamide",
+   "Furosemide",
+   "Mannitol"
+  ],
+  "a": 2,
+  "e": "Furosemide (Lasix) is the prototype. Every other loop agent is described by how it differs from furosemide, so learn this one first and the rest become variations.",
+  "why": [
+   "Spironolactone is the prototype potassium-sparing agent.",
+   "Acetazolamide is the carbonic anhydrase inhibitor.",
+   "Correct: furosemide is the prototype loop diuretic.",
+   "Mannitol is the prototype osmotic diuretic."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "1- Loop Diuretics (High Ceiling Diuretics) Members Furosemide (Lasix) is a prototype of this group."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 128",
+  "page": 128,
+  "q": "Loop diuretics act on which part of the nephron?",
+  "o": [
+   "Thick ascending limb of the loop of Henle",
+   "Early segment of the distal convoluted tubule, where sodium chloride reabsorption occurs",
+   "Collecting duct",
+   "Proximal convoluted tubule"
+  ],
+  "a": 0,
+  "e": "The thick ascending limb reclaims about 25-30% of filtered sodium. That is why blocking it gives the highest ceiling of natriuresis of any diuretic.",
+  "why": [
+   "Correct: the thick ascending limb of the loop of Henle.",
+   "The early distal tubule is the thiazide site.",
+   "The collecting duct is where the potassium-sparing agents act.",
+   "The proximal tubule is where carbonic anhydrase inhibitors work."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Regarding ... which is true",
+  "quote": "Thick part of the ascending limb of loop of Henle."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 128",
+  "page": 128,
+  "q": "The molecular target of loop diuretics is the:",
+  "o": [
+   "Na+/Cl- symporter",
+   "Epithelial Na+ channel",
+   "Carbonic anhydrase enzyme",
+   "Na+/K+/2Cl- co-transporter"
+  ],
+  "a": 3,
+  "e": "One carrier moves three ions. Blocking it also abolishes the medullary concentrating gradient, which is why the diuresis is so large.",
+  "why": [
+   "The book puts the SGLT2 inhibitors in a separate group and names the Na+/Cl- symporter as the thiazide target.",
+   "The epithelial Na+ channel is blocked by amiloride and triamterene.",
+   "Carbonic anhydrase is inhibited by acetazolamide.",
+   "Correct: the Na+/K+/2Cl- co-transporter."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Mechanism of action: They act by inhibition of Na+ / K+ / 2Cl- co-transport mechanism, so they decrease the reabsorption of Na+, K+ and Cl- and increase their excretion as NaCl accompanied by water excretion."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 128",
+  "page": 128,
+  "q": "Regarding calcium, loop diuretics:",
+  "o": [
+   "Have no effect on Ca++",
+   "Increase distal Ca++ reabsorption",
+   "Increase Ca++ excretion",
+   "Decrease Ca++ excretion"
+  ],
+  "a": 2,
+  "e": "Loop agents increase excretion of both Ca++ and Mg++. This is the exact opposite of thiazides, which retain calcium, and the pair is examined constantly.",
+  "why": [
+   "Loops do affect calcium: they lower serum calcium.",
+   "Increased distal reabsorption is the thiazide effect.",
+   "Correct: they increase calcium excretion.",
+   "They do the opposite: excretion rises and serum calcium falls."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Regarding ... which is true",
+  "quote": "They also increase the excretion of Ca++ and Mg++."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, Loop Diuretics (pp. 128-131)",
+  "page": null,
+  "q": "Loop diuretics may be given by all of the following routes EXCEPT:",
+  "o": [
+   "Subcutaneous",
+   "Oral",
+   "Intravenous",
+   "Intramuscular"
+  ],
+  "a": 0,
+  "e": "Oral, IV and IM are all used. Subcutaneous injection is not a route for these agents.",
+  "why": [
+   "Correct: subcutaneous is not a route for loop diuretics.",
+   "Oral is used, though absorption varies between agents.",
+   "Intravenous is the route in acute pulmonary oedema.",
+   "Intramuscular administration is available."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, Loop Diuretics (pp. 128-131)",
+  "page": null,
+  "q": "The electrolyte pattern of loop diuretics is best summarised as:",
+  "o": [
+   "Low Na, low K, high Ca, high Mg with high glucose",
+   "Low Na, K, Ca, Mg with high glucose, lipids and uric acid",
+   "High Na, K, Ca, Mg with low glucose",
+   "Low Na, high K, high Ca with high lipids"
+  ],
+  "a": 1,
+  "e": "Four ions down, three measurements up. Thiazides keep calcium up instead, which is the single most examined difference between the two classes.",
+  "why": [
+   "Loops lower calcium and magnesium as well, so this line is wrong.",
+   "Correct: low sodium, potassium, calcium and magnesium with high glucose, lipids and uric acid.",
+   "Sodium and potassium fall rather than rise.",
+   "Potassium falls with loop diuretics; it does not rise."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 128",
+  "page": 128,
+  "q": "The loop diuretic with the greatest tendency to cause ototoxicity is:",
+  "o": [
+   "Ethacrynic acid",
+   "Furosemide",
+   "Bumetanide",
+   "Torsemide"
+  ],
+  "a": 0,
+  "e": "Ethacrynic acid stands out for ear toxicity. It also lacks the sulfonamide moiety, so it is the loop agent usable in a sulfonamide-allergic patient.",
+  "why": [
+   "Correct: ethacrynic acid carries the greatest risk.",
+   "Furosemide can be ototoxic, but less so than ethacrynic acid.",
+   "Bumetanide is less ototoxic.",
+   "Torsemide is less ototoxic."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Ethacrynic acid (Edecrine) which is old drug belongs to this group."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 130",
+  "page": 130,
+  "q": "Regarding onset and duration, loop diuretics are:",
+  "o": [
+   "Slow onset with long duration",
+   "Rapid onset with long duration",
+   "Slow onset with short duration",
+   "Rapid onset with short duration"
+  ],
+  "a": 3,
+  "e": "Fast and brief. That is exactly what an emergency needs and exactly why chronic hypertension does not want them.",
+  "why": [
+   "Loop diuretics act within minutes, so slow onset is wrong.",
+   "Their duration is short, not long.",
+   "The onset is rapid, not slow.",
+   "Correct: rapid onset with short duration."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "However, they are indicated for the treatment of hypertensive crisis as a short term treatment (due to their rapid onset of action) and in presence of renal dysfunction."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 131",
+  "page": 131,
+  "q": "Thiazide diuretics act by inhibiting which transporter?",
+  "o": [
+   "The Na+/glucose co-transporter",
+   "The Na+/Cl- symporter",
+   "The Na+/K+/2Cl- co-transporter",
+   "The epithelial Na+ channel"
+  ],
+  "a": 1,
+  "e": "One sodium, one chloride, no potassium. That single detail separates the thiazide mechanism from the loop mechanism in every comparison question.",
+  "why": [
+   "The Na+/glucose co-transporter is the target of the gliflozins.",
+   "Correct: the Na+/Cl- symporter.",
+   "The Na+/K+/2Cl- co-transporter is the loop target.",
+   "The epithelial Na+ channel is blocked by amiloride."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Thiazide & Thiazide-Like Diuretics The term thiazide diuretic is used here to refer to all members of the class that inhibits Na+-Cl- symport system in distal convoluted tubules."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "The site of action of thiazide diuretics is the:",
+  "o": [
+   "Early segment of the distal tubule",
+   "Thick ascending limb of the loop of Henle",
+   "Collecting duct",
+   "Proximal convoluted tubule"
+  ],
+  "a": 0,
+  "e": "Early distal tubule, where only a modest fraction of filtered sodium is handled, which is why they are less potent than loop agents.",
+  "why": [
+   "Correct: the early segment of the distal tubule.",
+   "The thick ascending limb is the loop site.",
+   "The collecting duct is the potassium-sparing site.",
+   "The proximal tubule is where carbonic anhydrase inhibitors act."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "Which of the following is a thiazide-like diuretic?",
+  "o": [
+   "Amiloride",
+   "Mannitol",
+   "Metolazone",
+   "Furosemide"
+  ],
+  "a": 2,
+  "e": "Metolazone, chlorthalidone and indapamide are thiazide-like. They share the same mechanism at the same site even though their chemistry differs from the true thiazides.",
+  "why": [
+   "Amiloride is a potassium-sparing agent.",
+   "Mannitol is an osmotic diuretic.",
+   "Correct: metolazone is thiazide-like.",
+   "Furosemide is a loop diuretic."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "Regarding calcium, thiazide diuretics:",
+  "o": [
+   "Block calcium channels in the proximal tubule",
+   "Stimulate Ca++ reabsorption in the distal tubules",
+   "Increase Ca++ excretion",
+   "Have no effect on calcium"
+  ],
+  "a": 1,
+  "e": "Reabsorption is under the control of parathyroid hormone. Calcium is retained, so thiazides cause hypercalcemia and reduce calcium stone formation.",
+  "why": [
+   "Thiazides do not act on proximal calcium channels.",
+   "Correct: they stimulate calcium reabsorption in the distal tubules.",
+   "They reduce calcium excretion, so this line is the wrong direction.",
+   "They do affect calcium, and that is why they are used in osteoporosis."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Regarding ... which is true"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "Which two thiazides remain effective when the GFR is below 30 ml/min?",
+  "o": [
+   "Chlorothiazide and hydrochlorothiazide",
+   "Chlorthalidone and chlorothiazide",
+   "Hydrochlorothiazide and chlorthalidone",
+   "Metolazone and indapamide"
+  ],
+  "a": 3,
+  "e": "These two exceptions are why metolazone is used in resistant edema and in patients with renal impairment.",
+  "why": [
+   "Chlorothiazide loses its effect at that GFR.",
+   "Chlorthalidone also fails at a low GFR.",
+   "Hydrochlorothiazide fails too.",
+   "Correct: metolazone and indapamide."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 132",
+  "page": 132,
+  "q": "Thiazides are the first choice drug in:",
+  "o": [
+   "Acute pulmonary edema",
+   "Severe heart failure",
+   "Mild to moderate hypertension",
+   "Hypertensive crisis"
+  ],
+  "a": 2,
+  "e": "First line for mild to moderate hypertension, with a good response in 50% of patients when used alone.",
+  "why": [
+   "Acute pulmonary oedema calls for a loop diuretic given intravenously.",
+   "Severe heart failure needs a loop diuretic.",
+   "Correct: mild to moderate hypertension.",
+   "A hypertensive crisis needs a fast-acting agent, not a thiazide."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "the first choice for treatment of mild to moderate hypertension, and they give good response in 50 % of patients when used alone."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 132",
+  "page": 132,
+  "q": "Which of the following is NOT an advantage of thiazides in hypertension?",
+  "o": [
+   "Rapid onset suitable for emergencies",
+   "Once daily dosage",
+   "No need for dose titration",
+   "Additive effect with other antihypertensives"
+  ],
+  "a": 0,
+  "e": "Their onset is not rapid, which is precisely why they are unsuitable in an emergency. Every other item on the list is a genuine advantage.",
+  "why": [
+   "Correct: the onset is too slow for an emergency, so this is not an advantage.",
+   "Once daily dosage is an advantage.",
+   "No need for dose titration is an advantage.",
+   "An additive effect with other antihypertensives is an advantage."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "has slow absorption and longer duration of action ❖ Onset of action is not rapid as loop diuretics (but give significant effect within 1 h.), but they have longer duration of action (can be used once / day), so not suitable in emergency and suitable for chronic use."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "With prolonged thiazide treatment, blood pressure falls further because of:",
+  "o": [
+   "Increased heart rate",
+   "Reduced myocardial contractility",
+   "A reduction in peripheral vascular resistance",
+   "A continued fall in blood volume as the diuresis goes on indefinitely"
+  ],
+  "a": 2,
+  "e": "The late effect is a fall in peripheral resistance, possibly through opening calcium-dependent potassium channels.",
+  "why": [
+   "Heart rate is not the mechanism.",
+   "Contractility is not reduced.",
+   "Correct: a reduction in peripheral vascular resistance.",
+   "Blood volume does not keep falling indefinitely; it stabilises."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 133",
+  "page": 133,
+  "q": "Thiazides are the diuretic of choice in edema caused by:",
+  "o": [
+   "Severe renal failure",
+   "Mild to moderate CHF",
+   "Severe CHF",
+   "Acute pulmonary edema"
+  ],
+  "a": 1,
+  "e": "Mild to moderate, not severe. Severe heart failure and severe renal dysfunction both fall outside their working range.",
+  "why": [
+   "Severe renal failure is exactly where thiazides fail.",
+   "Correct: mild to moderate congestive heart failure.",
+   "Severe heart failure needs a loop diuretic.",
+   "Acute pulmonary oedema needs intravenous furosemide."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "They are ineffective in severe 2-Generalized edema caused by mild to moderate CHF (not severe CHF):"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "The electrolyte pattern of thiazides is best summarised as:",
+  "o": [
+   "Low Na, K, Mg; high Ca, glucose, lipids",
+   "Low Na, K, Ca, Mg with high glucose and uric acid",
+   "High Na, K, Ca with low uric acid and low lipids",
+   "Low Na, low K, low Ca with low lipids"
+  ],
+  "a": 0,
+  "e": "Three ions down and calcium up. The calcium direction is what separates thiazides from loop diuretics.",
+  "why": [
+   "Correct: low sodium, potassium and magnesium, with high calcium, glucose and lipids.",
+   "Calcium rises with thiazides, so this line is wrong.",
+   "Sodium and potassium fall; they do not rise.",
+   "Calcium rises; it does not fall."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 134",
+  "page": 134,
+  "q": "Thiazides are contraindicated in patients hypersensitive to:",
+  "o": [
+   "Aminoglycosides",
+   "Statins",
+   "Sulfonamides",
+   "Penicillins"
+  ],
+  "a": 2,
+  "e": "The sulfonamide-like structure makes cross-reactivity predictable, exactly as with loop diuretics other than ethacrynic acid.",
+  "why": [
+   "Aminoglycoside allergy is unrelated to the thiazide structure.",
+   "Statins are not the cross-reacting group.",
+   "Correct: sulfonamides.",
+   "Penicillin allergy is not the one that matters here."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Thiazide diuretics are contraindicated in individuals who are hypersensitive to sulfonamides."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 134",
+  "page": 134,
+  "q": "Thiazide action depends in part on:",
+  "o": [
+   "Renal prostaglandin production",
+   "Aldosterone receptors",
+   "Carbonic anhydrase",
+   "Antidiuretic hormone"
+  ],
+  "a": 0,
+  "e": "Prostaglandins contribute to the response, which is one reason NSAIDs can interfere with thiazides as they do with loop agents.",
+  "why": [
+   "Correct: the book says the thiazide action depends in part on renal prostaglandin production.",
+   "Aldosterone receptors are the spironolactone target.",
+   "Carbonic anhydrase is the acetazolamide target.",
+   "Antidiuretic hormone is not part of the thiazide action."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "The 1- ↑ renal blood flow without increasing action of thiazides depends in parts on renal GFR and cause redistribution of blood flow prostaglandins production, as loop diuretics within the renal cortex (PGs role)."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 138",
+  "page": 138,
+  "q": "Potassium-sparing diuretics act on the:",
+  "o": [
+   "Thick ascending limb",
+   "Early distal tubule",
+   "Proximal convoluted tubule",
+   "Collecting tubules and ducts"
+  ],
+  "a": 3,
+  "e": "They work where aldosterone does its job, in the collecting tubule and duct, so they increase sodium excretion while keeping potassium in.",
+  "why": [
+   "The thick ascending limb is the loop site.",
+   "The early distal tubule is the thiazide site.",
+   "The proximal tubule is not their site.",
+   "Correct: the collecting tubules and ducts."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "late distal tubules and collecting ducts."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "Potassium-sparing diuretics are classified into:",
+  "o": [
+   "Direct and indirect vasodilators",
+   "Aldosterone antagonists and Na channel blockers",
+   "Loop-acting agents and thiazide-acting agents, depending on their site",
+   "Osmotic agents and carbonic anhydrase inhibitors"
+  ],
+  "a": 1,
+  "e": "Two mechanisms, one result. Spironolactone and eplerenone block the receptor; triamterene and amiloride block the channel itself.",
+  "why": [
+   "Direct and indirect vasodilators are a different classification.",
+   "Correct: aldosterone antagonists and sodium channel blockers.",
+   "They do not act at the loop or the early distal tubule.",
+   "Osmotic agents and carbonic anhydrase inhibitors are separate classes."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "A) Aldosterone antagonists e.g., Spironolactone, Eplerenone Mechanism of action:"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "By blocking mineralocorticoid receptors, spironolactone:",
+  "o": [
+   "Increases both sodium and potassium excretion in the urine",
+   "Retains sodium and excretes potassium",
+   "Increases hydrogen excretion",
+   "Retains K+ and H+ while excreting Na+"
+  ],
+  "a": 3,
+  "e": "Sodium and water leave, potassium and hydrogen stay. That is why the drug causes hyperkalemia and metabolic acidosis rather than alkalosis.",
+  "why": [
+   "Potassium is retained, not excreted.",
+   "That is the opposite of its action.",
+   "Hydrogen is retained, not excreted.",
+   "Correct: retains K+ and H+ while excreting Na+."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "This results in an increase in Na+-water excretion and retention of K+ and H+."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "Compared with spironolactone, eplerenone is:",
+  "o": [
+   "Less selective, with more endocrine effects such as gynecomastia",
+   "A potassium channel blocker",
+   "An osmotic diuretic",
+   "More selective for the mineralocorticoid receptor"
+  ],
+  "a": 3,
+  "e": "It is several hundredfold less active on androgen and progesterone receptors, so gynecomastia and menstrual disturbance are far less likely.",
+  "why": [
+   "It is more selective, with fewer endocrine effects.",
+   "It is not a potassium channel blocker.",
+   "It is not an osmotic diuretic.",
+   "Correct: more selective for the mineralocorticoid receptor."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Eplerenone is a new spironolactone analog with much greater selectivity for the mineralocorticoid receptor."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "Spironolactone is the drug of choice in:",
+  "o": [
+   "Acute pulmonary edema with left ventricular failure",
+   "Nephrogenic diabetes insipidus",
+   "Acute angle closure glaucoma",
+   "Primary hyperaldosteronism (Conn's)"
+  ],
+  "a": 3,
+  "e": "In Conn's syndrome the problem is excess aldosterone, so the receptor antagonist is the logical and the listed drug of choice.",
+  "why": [
+   "Acute pulmonary oedema with left ventricular failure needs a loop diuretic.",
+   "Nephrogenic diabetes insipidus is treated with a thiazide or amiloride.",
+   "Acute angle closure glaucoma is treated with acetazolamide or mannitol.",
+   "Correct: primary hyperaldosteronism, Conn's syndrome."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Spironolactone is the drug of choice in treatment of primary hyperaldosteronism caused by Conn's syndrome or secondary hyperaldosteronism caused by nephrotic syndrome, liver cirrhosis or CHF."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 138",
+  "page": 138,
+  "q": "Hyperkalemia from spironolactone is most likely in patients with:",
+  "o": [
+   "Impaired renal function",
+   "Normal renal function who take no other medication at all",
+   "Concurrent thiazide use",
+   "Low dietary potassium"
+  ],
+  "a": 0,
+  "e": "Any second influence that raises potassium turns the drug dangerous. Renal impairment, potassium supplements, ACE inhibitors and ARBs all qualify.",
+  "why": [
+   "Correct: impaired renal function.",
+   "Normal function without other drugs carries little risk.",
+   "A thiazide lowers potassium, so it offsets the rise rather than adding to it.",
+   "The book lists impaired renal function, potassium supplements and ACE inhibitors or ARBs; a low potassium diet is not one of them."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Hyperkalemia and metabolic acidosis - Hyperkalemia occurs specially in patients with impaired renal function, in patients receiving K+-Supplements or in those given hyperkalemic agents as ACE inhibitors and ARBS."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 138",
+  "page": 138,
+  "q": "Which of the following is an inhibitor of renal epithelial Na+ channels?",
+  "o": [
+   "Eplerenone",
+   "Chlorthalidone",
+   "Amiloride",
+   "Spironolactone"
+  ],
+  "a": 2,
+  "e": "Amiloride and triamterene block the channel itself rather than the receptor. They are not aldosterone antagonists.",
+  "why": [
+   "Eplerenone blocks the mineralocorticoid receptor.",
+   "Chlorthalidone blocks the Na+/Cl- symporter.",
+   "Correct: amiloride blocks the epithelial Na+ channel.",
+   "Spironolactone blocks the receptor, not the channel."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "B) Inhibitors of renal epithelial Na+ channels Members:"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.osmotic",
+  "src": "Pharmacology, p. 139",
+  "page": 139,
+  "q": "The prototype osmotic diuretic is:",
+  "o": [
+   "Isosorbide",
+   "Acetazolamide",
+   "Mannitol",
+   "Glycerin"
+  ],
+  "a": 2,
+  "e": "Mannitol is the prototype and the only one given intravenously. Glycerin and isosorbide are the oral members.",
+  "why": [
+   "Isosorbide is used as an osmotic agent, but it is not the prototype.",
+   "Acetazolamide is a carbonic anhydrase inhibitor.",
+   "Correct: mannitol.",
+   "Glycerin is not the prototype."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "4- Osmotic Diuretics Members a) Mannitol is a prototypical osmotic diuretic; given intravenously."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.osmotic",
+  "src": "Pharmacology, p. 140",
+  "page": 140,
+  "q": "The first adverse effect of mannitol, occurring before diuresis begins, is:",
+  "o": [
+   "Hypernatremia",
+   "Metabolic acidosis",
+   "Volume expansion with hyponatremia",
+   "Intracellular dehydration with hypernatremia from the start"
+  ],
+  "a": 2,
+  "e": "Mannitol pulls water out of cells into the extracellular space before the kidney removes it. In heart failure this can precipitate pulmonary edema.",
+  "why": [
+   "Hypernatremia comes later, with the free water loss.",
+   "Mannitol does not cause metabolic acidosis.",
+   "Correct: volume expansion with hyponatremia.",
+   "Intracellular dehydration follows the diuresis, not the start."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "causes expansion of the extracellular volume and hyponatremia."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.osmotic",
+  "src": "Pharmacology, p. 140",
+  "page": 140,
+  "q": "Mannitol is used in cerebral edema and cerebral tumors in order to:",
+  "o": [
+   "Reduce CSF production",
+   "Cause systemic dehydration",
+   "Reduce intracranial pressure",
+   "Increase cerebral blood flow"
+  ],
+  "a": 2,
+  "e": "Water leaves the brain tissue down the osmotic gradient, so intracranial pressure falls. This is one of its most important clinical uses.",
+  "why": [
+   "It does not act by reducing CSF production.",
+   "The aim is not systemic dehydration.",
+   "Correct: to reduce intracranial pressure.",
+   "The book gives the use as reducing intracranial pressure; increasing cerebral blood flow is not the use."
+  ],
+  "diff": "easy",
+  "cog": "remember",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Therapeutic uses: 1) Cerebral edema and cerebral tumors: reduce the intracranial pressure."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 130",
+  "page": 130,
+  "q": "Metabolic alkalosis with loop diuretics results from:",
+  "o": [
+   "Enhanced H+ secretion in the collecting duct",
+   "Loss of bicarbonate in the urine as the filtered load exceeds reabsorption",
+   "Retention of H+ in the distal tubule",
+   "Increased aldosterone clearance by the liver"
+  ],
+  "a": 0,
+  "e": "More sodium reaches the collecting duct, where sodium reabsorption is coupled to hydrogen secretion. Chloride loss contributes as well.",
+  "why": [
+   "Correct: enhanced H+ secretion in the collecting duct.",
+   "Bicarbonate loss would produce acidosis, not alkalosis.",
+   "Hydrogen is secreted, not retained.",
+   "Aldosterone clearance is not increased."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Loop diuretics increase delivery of salt and water to the collecting duct and thus enhance the renal secretion of H+, causing metabolic alkalosis."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 130",
+  "page": 130,
+  "q": "Hyperglycemia caused by loop diuretics is due to:",
+  "o": [
+   "Reduced glucagon secretion",
+   "Reduced insulin release or reduced tissue utilization of glucose",
+   "Increased intestinal absorption of glucose from a high carbohydrate diet",
+   "Increased insulin secretion"
+  ],
+  "a": 1,
+  "e": "The same diabetogenic tendency appears with thiazides, so never assume a diuretic is metabolically neutral.",
+  "why": [
+   "Glucagon is not the mechanism.",
+   "Correct: reduced insulin release or reduced tissue utilization of glucose.",
+   "Intestinal absorption is not increased.",
+   "Insulin secretion falls; it does not rise."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "due to ↓ insulin release or↓ tissue utilization of glucose."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 129",
+  "page": 129,
+  "q": "Why do loop diuretics stay effective in severe renal impairment while thiazides fail?",
+  "o": [
+   "Loop agents raise the GFR above the thiazide threshold",
+   "They act at a GFR below 10 ml/min",
+   "Loop agents are not filtered at all, so they never reach the urine to be lost",
+   "Thiazides are inactivated by retained urea in renal failure"
+  ],
+  "a": 1,
+  "e": "The distinction is a threshold, not a mechanism of potency: loop agents hold their effect at very low GFR, thiazides lose theirs once GFR falls below 30-40 ml/min.",
+  "why": [
+   "Loop agents do not raise the GFR above a threshold.",
+   "Correct: they still act at a GFR below 10 ml/min.",
+   "The book's point is the low GFR at which loop agents still work, not how they are filtered.",
+   "Thiazides are not inactivated by urea; they fail because they need a higher GFR."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which statement is wrong",
+  "quote": "2- They maintain their diuretic activity at low GFR even below 10 ml/min."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 129",
+  "page": 129,
+  "q": "Why does IV furosemide relieve pulmonary congestion before urine output rises?",
+  "o": [
+   "It raises the GFR immediately, so filtration improves before any urine is formed",
+   "It inhibits aldosterone at once and stops sodium retention",
+   "It increases plasma oncotic pressure by mobilising albumin",
+   "It raises venous capacitance"
+  ],
+  "a": 3,
+  "e": "Vasodilation comes first and diuresis second. Understanding that order explains why the breathless patient improves within minutes.",
+  "why": [
+   "The GFR does not rise before urine is formed.",
+   "Aldosterone inhibition is neither immediate nor the mechanism.",
+   "Oncotic pressure does not rise.",
+   "Correct: it raises venous capacitance."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "After IV administration, they increase venous capacitance and reduce left ventricular filling pressure and thereby reducing pulmonary congestion and edema."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 138",
+  "page": 138,
+  "q": "Why is a potassium-sparing diuretic added to a loop diuretic in generalized edema?",
+  "o": [
+   "To spare potassium and add natriuresis",
+   "To prevent the hyperkalemia that a loop diuretic would otherwise cause",
+   "To speed the onset of the loop agent at the thick ascending limb",
+   "To reduce the ototoxicity of the loop agent"
+  ],
+  "a": 0,
+  "e": "Two weak mechanisms in different segments add up, and the potassium lost at one site is retained at the other.",
+  "why": [
+   "Correct: to spare potassium and add natriuresis.",
+   "A loop diuretic causes hypokalemia, not hyperkalemia.",
+   "It does not speed the onset of the loop agent.",
+   "It does not reduce ototoxicity."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "with thiazides or loop diuretics (to enhance natriuresis & decrease the loss of potassium)."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 128",
+  "page": 128,
+  "q": "Furosemide has a lower oral bioavailability than ethacrynic acid because:",
+  "o": [
+   "Furosemide is not absorbed at all",
+   "Its absorption is 60% against 100% for ethacrynic acid",
+   "It is destroyed in the stomach",
+   "Ethacrynic acid is given only intravenously"
+  ],
+  "a": 1,
+  "e": "A plain pharmacokinetic difference that matters when switching a patient from oral to intravenous therapy.",
+  "why": [
+   "Furosemide is absorbed, just incompletely.",
+   "Correct: 60% against 100% for ethacrynic acid.",
+   "It is not destroyed in the stomach.",
+   "Ethacrynic acid can be given by mouth."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Ethacrynic acid (Edecrine) which is old drug belongs to this group."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 129",
+  "page": 129,
+  "q": "Which interaction makes a patient on warfarin bleed more easily after furosemide is started?",
+  "o": [
+   "The diuretic binds warfarin in the gut",
+   "The diuretic increases vitamin K absorption",
+   "The diuretic destroys clotting factors",
+   "Anticoagulant activity is increased by the diuretic"
+  ],
+  "a": 3,
+  "e": "The interaction runs the opposite way from thiazides, which diminish anticoagulant effect. Two diuretic classes, two directions, one exam question.",
+  "why": [
+   "It does not bind warfarin in the gut.",
+   "Vitamin K absorption is not increased.",
+   "It does not destroy clotting factors.",
+   "Correct: anticoagulant activity is increased by the diuretic."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "2- They maintain their diuretic activity at low GFR even below 10 ml/min."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "Thiazides become ineffective when the GFR falls below:",
+  "o": [
+   "30-40 ml/min",
+   "10 ml/min",
+   "70 ml/min",
+   "90 ml/min"
+  ],
+  "a": 0,
+  "e": "Below 30-40 ml/min they stop working, except metolazone and indapamide, which remain effective even under 30 ml/min.",
+  "why": [
+   "Correct: 30-40 ml/min.",
+   "10 ml/min is far below the threshold.",
+   "70 ml/min is above the threshold.",
+   "A normal filtration rate sits well above that threshold."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "Thiazides are used in osteoporosis because they:",
+  "o": [
+   "Stimulate osteoclasts",
+   "Reduce urinary calcium loss",
+   "Increase bone resorption",
+   "Increase urinary calcium"
+  ],
+  "a": 1,
+  "e": "Less calcium leaving in the urine leaves more available for bone. A side effect turned into a therapeutic use.",
+  "why": [
+   "Stimulating osteoclasts would worsen bone loss.",
+   "Correct: they reduce urinary calcium loss.",
+   "Bone resorption is reduced, not increased.",
+   "Urinary calcium falls with thiazides."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "Why do thiazides raise serum uric acid?",
+  "o": [
+   "They compete with uric acid for the organic acid secretory system",
+   "They increase purine synthesis in the liver as a metabolic side effect",
+   "They reduce renal blood flow",
+   "They cause metabolic acidosis"
+  ],
+  "a": 0,
+  "e": "Two drugs fighting for one transporter: urate secretion falls, so serum urate rises and susceptible patients develop gout.",
+  "why": [
+   "Correct: they compete with uric acid for the organic acid secretory system.",
+   "Purine synthesis is not increased.",
+   "Renal blood flow is not the mechanism.",
+   "Thiazides cause alkalosis, not acidosis."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 132",
+  "page": 132,
+  "q": "Why are thiazides unsuitable for edema of severe heart failure?",
+  "o": [
+   "The GFR falls below their working threshold",
+   "They cause hyperkalemia in severe heart failure and stop the heart",
+   "They increase pulmonary artery pressure directly",
+   "They are inactivated in the failing circulation"
+  ],
+  "a": 0,
+  "e": "Severe heart failure drags GFR below the thiazide threshold, so a loop diuretic takes over.",
+  "why": [
+   "Correct: the GFR falls below their working threshold.",
+   "Thiazides cause hypokalemia, not hyperkalemia.",
+   "They do not raise pulmonary artery pressure directly.",
+   "They are not inactivated in the failing circulation."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Thiazides are ineffective if GFR is less than 30-40 ml / min (except metolazone and indapamide which are effective even the GFR is less than 30 ml / min.), so they are ineffective in severe heart and renal failure."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 129",
+  "page": 129,
+  "q": "Why does a thiazide reduce the risk of calcium renal stones?",
+  "o": [
+   "It dissolves calcium salts already deposited in the pelvis",
+   "It lowers serum calcium",
+   "It lowers urinary calcium excretion",
+   "It increases urine volume so much that the urine cannot become supersaturated"
+  ],
+  "a": 2,
+  "e": "Less calcium in the urine means less supersaturation and fewer stones. The serum calcium in fact rises.",
+  "why": [
+   "It does not dissolve deposits already formed.",
+   "Serum calcium does not fall; it may rise slightly.",
+   "Correct: it lowers urinary calcium excretion.",
+   "The effect is on calcium excretion, not on urine volume."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "loop diuretics can significantly enhance urinary excretion of K+ and Ca++."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 130",
+  "page": 130,
+  "q": "Why do thiazides cause metabolic alkalosis?",
+  "o": [
+   "They cause hyperkalemia, which alkalinises the blood",
+   "Distal sodium delivery drives H+ secretion",
+   "They retain bicarbonate directly by inhibiting carbonic anhydrase",
+   "They increase aldosterone clearance by the liver"
+  ],
+  "a": 1,
+  "e": "Same mechanism as the loop diuretics: sodium reaching the collecting duct is exchanged for hydrogen, and chloride loss adds to the alkalosis.",
+  "why": [
+   "Thiazides cause hypokalemia, not hyperkalemia.",
+   "Correct: distal sodium delivery drives H+ secretion.",
+   "They do not inhibit carbonic anhydrase at therapeutic dose.",
+   "Aldosterone clearance is not increased."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which statement is wrong",
+  "quote": "Loop diuretics increase delivery of salt and water to the collecting duct and thus enhance the renal secretion of H+, causing metabolic alkalosis."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "A diabetic on a thiazide is told his glucose has crept up. The reason is:",
+  "o": [
+   "The thiazide lowers glucagon",
+   "The thiazide is diabetogenic and opposes insulin",
+   "The thiazide increases insulin secretion",
+   "The thiazide increases insulin absorption"
+  ],
+  "a": 1,
+  "e": "Thiazides raise glucose and therefore work against insulin and sulfonylureas. Expect to adjust the diabetes treatment, not to ignore the number.",
+  "why": [
+   "The thiazide does not lower glucagon.",
+   "Correct: it is diabetogenic and opposes insulin.",
+   "Insulin secretion falls rather than rising.",
+   "Insulin absorption is not increased."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 132",
+  "page": 132,
+  "q": "A thiazide is not the right drug for a hypertensive emergency because:",
+  "o": [
+   "It raises pressure before lowering it",
+   "The onset is too slow",
+   "It is too potent for an emergency",
+   "It cannot be given by mouth"
+  ],
+  "a": 1,
+  "e": "Onset, not strength, disqualifies it. A drug that takes an hour to act belongs in chronic care, and the loop agents take the crisis.",
+  "why": [
+   "It does not raise the pressure before lowering it.",
+   "Correct: the onset is too slow.",
+   "It is not too potent; it is too slow.",
+   "It can be given by mouth."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "has slow absorption and longer duration of action ❖ Onset of action is not rapid as loop diuretics (but give significant effect within 1 h.), but they have longer duration of action (can be used once / day), so not suitable in emergency and suitable for chronic use."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "Spironolactone causes gynecomastia in males because it:",
+  "o": [
+   "Increases estrogen synthesis",
+   "Blocks mineralocorticoid receptors only",
+   "Causes hyperkalemia",
+   "Blocks androgen receptors"
+  ],
+  "a": 3,
+  "e": "Anti-androgen activity is the price of its structure. Eplerenone was developed to avoid exactly this.",
+  "why": [
+   "It does not increase estrogen synthesis.",
+   "It blocks more than the mineralocorticoid receptor.",
+   "Hyperkalemia does not cause gynecomastia.",
+   "Correct: it blocks androgen receptors."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Spironolactone blocks androgen receptors causing endocrine abnormalities such as gynecomastia in male and menstrual irregularities in female."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 138",
+  "page": 138,
+  "q": "Hyperkalemia from amiloride is more likely in patients also taking:",
+  "o": [
+   "Vitamin D",
+   "ACE inhibitors or ARBs",
+   "Thiazides or loop diuretics at the same time",
+   "Calcium supplements"
+  ],
+  "a": 1,
+  "e": "Every one of these either reduces potassium excretion or shifts potassium out of cells. The combination is the classic trap.",
+  "why": [
+   "Vitamin D does not raise potassium.",
+   "Correct: ACE inhibitors or ARBs.",
+   "A thiazide or a loop lowers potassium.",
+   "Calcium supplements do not raise it."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Hyperkalemia and metabolic acidosis - Hyperkalemia occurs specially in patients with impaired renal function, in patients receiving K+-Supplements or in those given hyperkalemic agents as ACE inhibitors and ARBS."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "Why does spironolactone cause metabolic acidosis while loop and thiazide diuretics cause alkalosis?",
+  "o": [
+   "It causes diarrhea and loses alkali",
+   "It increases aldosterone release",
+   "It retains H+ by blocking aldosterone",
+   "It increases bicarbonate loss in the urine by inhibiting carbonic anhydrase"
+  ],
+  "a": 2,
+  "e": "Aldosterone drives both sodium reabsorption and hydrogen secretion. Block it and hydrogen is retained, so the pH falls while potassium rises.",
+  "why": [
+   "It does not cause diarrhea.",
+   "It blocks aldosterone; it does not increase it.",
+   "Correct: it retains H+ by blocking aldosterone.",
+   "Bicarbonate loss is not the mechanism."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "+ loop or thiazide diuretics to enhance the diuretic effect and prevent hypokalemia induced by loop or thiazides."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, Potassium-Sparing (pp. 136-139)",
+  "page": null,
+  "q": "Why is amiloride preferred over spironolactone in lithium-induced nephrogenic diabetes insipidus?",
+  "o": [
+   "It increases potassium loss",
+   "It is a stronger diuretic",
+   "It blocks the channel lithium uses to enter",
+   "It blocks aldosterone receptors more effectively than spironolactone does"
+  ],
+  "a": 2,
+  "e": "The benefit is a channel effect, not an aldosterone effect, so the channel blocker is the right tool.",
+  "why": [
+   "Amiloride spares potassium; it does not increase the loss.",
+   "It is not a stronger diuretic than spironolactone.",
+   "Correct: the book names amiloride as the drug of choice in lithium-induced nephrogenic diabetes insipidus.",
+   "It does not block aldosterone receptors at all."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, Potassium-Sparing (pp. 136-139)",
+  "page": null,
+  "q": "Why is Liddle's syndrome treated with amiloride or triamterene rather than spironolactone?",
+  "o": [
+   "Amiloride blocks aldosterone receptors better",
+   "Spironolactone causes hypokalemia",
+   "The defect is in the channel itself",
+   "Spironolactone is not a diuretic and has no renal action at all"
+  ],
+  "a": 2,
+  "e": "There is no excess aldosterone to antagonise, so receptor blockade achieves nothing. Blocking the overactive channel directly corrects the problem.",
+  "why": [
+   "Amiloride does not block the receptors.",
+   "Spironolactone spares potassium; it does not cause hypokalemia.",
+   "Correct: the book lists Liddle's syndrome among the uses of amiloride and triamterene, not spironolactone.",
+   "Spironolactone does act on the kidney."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 138",
+  "page": 138,
+  "q": "Adding spironolactone to a loop diuretic in edema does two things at once:",
+  "o": [
+   "More sodium excretion and less potassium loss",
+   "Less sodium excretion and more potassium loss",
+   "More sodium and more potassium loss",
+   "No change in either"
+  ],
+  "a": 0,
+  "e": "A second segment blocked and a potassium-sparing effect in the same drug. That double action is why the pair is standard.",
+  "why": [
+   "Correct: more sodium excretion and less potassium loss.",
+   "Sodium excretion rises; it does not fall.",
+   "Potassium loss falls; it does not rise.",
+   "Both change, so this line is wrong."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "with thiazides or loop diuretics (to enhance natriuresis & decrease the loss of potassium)."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.osmotic",
+  "src": "Pharmacology, Osmotic Diuretics (pp. 139-140)",
+  "page": null,
+  "q": "Osmotic diuretics increase the renal excretion of water:",
+  "o": [
+   "By blocking sodium reabsorption in the thick ascending limb",
+   "By inhibiting aldosterone in the collecting duct",
+   "By increasing the GFR",
+   "By osmotic pressure in the lumen"
+  ],
+  "a": 3,
+  "e": "Water follows the osmotic gradient, so the urine volume rises without a matching sodium loss. That is why they are described as water diuretics.",
+  "why": [
+   "The thick ascending limb is the loop site.",
+   "They do not inhibit aldosterone.",
+   "The GFR does not rise; the effect is in the lumen.",
+   "Correct: by osmotic pressure in the lumen."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.osmotic",
+  "src": "Pharmacology, p. 140",
+  "page": 140,
+  "q": "Why does excessive mannitol cause hypernatremia rather than hyponatremia?",
+  "o": [
+   "Mannitol contains sodium",
+   "Aldosterone increases",
+   "Free water is lost faster than sodium",
+   "Sodium is retained by the kidney under the influence of the osmotic load"
+  ],
+  "a": 2,
+  "e": "Early hyponatremia reflects dilution; later hypernatremia reflects free water loss. The two phases are often confused.",
+  "why": [
+   "Mannitol contains no sodium.",
+   "Aldosterone is not increased.",
+   "Correct: free water is lost faster than sodium.",
+   "Sodium is not retained; free water is lost in excess."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Osmotic diuretics are used to increase water excretion in preference to sodium excretion."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.mixed",
+  "src": "Pharmacology, Mixed Revision (pp. 128-140)",
+  "page": null,
+  "q": "A patient's blood shows low sodium, low potassium, high calcium, high glucose and high uric acid. Which diuretic is responsible?",
+  "o": [
+   "Mannitol",
+   "A thiazide",
+   "A loop diuretic",
+   "Spironolactone"
+  ],
+  "a": 1,
+  "e": "Calcium is the discriminator. Loop agents push calcium down; thiazides hold it up, and the rest of the panel is shared by both.",
+  "why": [
+   "Mannitol does not give this pattern.",
+   "Correct: a thiazide.",
+   "A loop lowers calcium, so it does not fit this picture.",
+   "Spironolactone raises potassium."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.mixed",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "A patient's blood shows low sodium, low potassium, low calcium, low magnesium and high uric acid. Which diuretic fits?",
+  "o": [
+   "Acetazolamide",
+   "A loop diuretic",
+   "A thiazide",
+   "Amiloride"
+  ],
+  "a": 1,
+  "e": "Four ions down together. Add the high urate and the picture is a loop agent; a thiazide would have raised the calcium instead.",
+  "why": [
+   "Acetazolamide does not give this pattern.",
+   "Correct: a loop diuretic.",
+   "A thiazide raises calcium, so it does not fit.",
+   "Amiloride raises potassium."
+  ],
+  "diff": "medium",
+  "cog": "understand",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "+ loop or thiazide diuretics to enhance the diuretic effect and prevent hypokalemia induced by loop or thiazides."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 131",
+  "page": 131,
+  "q": "A patient on chronic high dose furosemide develops a painful swollen first metatarsophalangeal joint. The most likely mechanism is:",
+  "o": [
+   "Increased urate production by the liver",
+   "Reduced renal blood flow alone",
+   "Metabolic alkalosis increasing urate solubility",
+   "Volume contraction increasing proximal urate reabsorption"
+  ],
+  "a": 3,
+  "e": "This is diuretic-induced gout. Hypovolemia drives urate reabsorption, and the drug competes with urate at the secretory transporter.",
+  "why": [
+   "Urate production is not increased by the diuretic.",
+   "Reduced renal blood flow alone does not explain the attack.",
+   "Alkalosis does not raise urate solubility enough to matter here.",
+   "Correct: volume contraction increases proximal urate reabsorption."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "This is caused by hypovolemia-associated enhancement of uric acid reabsorption in the proximal tubule."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, Loop Diuretics (pp. 128-131)",
+  "page": null,
+  "q": "Which combination carries the greatest risk of permanent hearing loss?",
+  "o": [
+   "Furosemide given rapidly IV with gentamicin",
+   "Furosemide with a potassium-sparing diuretic",
+   "Furosemide with an oral anticoagulant",
+   "Furosemide with lithium"
+  ],
+  "a": 0,
+  "e": "Rapid IV administration plus another ototoxic drug is the dangerous pair. Slow the infusion and avoid the aminoglycoside when you can.",
+  "why": [
+   "Correct: furosemide given rapidly intravenously with gentamicin.",
+   "That combination is used deliberately and safely.",
+   "There is no ototoxic link in that pair.",
+   "Lithium brings a different toxicity, not deafness."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, p. 128",
+  "page": 128,
+  "q": "A patient with sulfonamide allergy needs a potent diuretic for acute pulmonary edema. The safest loop agent is:",
+  "o": [
+   "Bumetanide",
+   "Torsemide",
+   "Ethacrynic acid",
+   "Furosemide"
+  ],
+  "a": 2,
+  "e": "Only ethacrynic acid lacks the sulfonamide moiety. Accept the higher ototoxicity risk as the trade-off, and give it slowly.",
+  "why": [
+   "Bumetanide is a sulfonamide.",
+   "Torsemide is a sulfonamide.",
+   "Correct: ethacrynic acid is the loop agent that is not a sulfonamide.",
+   "Furosemide is a sulfonamide."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Complete",
+  "quote": "Ethacrynic acid (Edecrine) which is old drug belongs to this group."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.loop",
+  "src": "Pharmacology, Loop Diuretics (pp. 128-131)",
+  "page": null,
+  "q": "A patient on digoxin and furosemide develops palpitations. The ECG shows frequent ectopics. The most likely cause is:",
+  "o": [
+   "Hyperkalemia caused by the diuretic itself",
+   "Hypercalcemia from distal reabsorption",
+   "Reduced absorption of the glycoside",
+   "Hypokalemia plus digitalis"
+  ],
+  "a": 3,
+  "e": "Two mechanisms stack: the diuretic lowers potassium, and low potassium sensitises the myocardium to the glycoside. Check potassium before blaming the digoxin dose.",
+  "why": [
+   "The diuretic causes hypokalemia, not hyperkalemia.",
+   "It lowers calcium rather than raising it.",
+   "Absorption of the glycoside is not reduced in a way that causes ectopics.",
+   "Correct: hypokalemia plus digitalis."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "Which patient is LEAST suitable for a thiazide as first line antihypertensive?",
+  "o": [
+   "A black patient with expanded plasma volume",
+   "A patient needing once daily dosing",
+   "A patient with a GFR of 25 ml/min",
+   "An obese elderly patient with low renin"
+  ],
+  "a": 2,
+  "e": "A GFR of 25 ml/min is below the 30-40 ml/min threshold where thiazides stop working. The other three are exactly the patients who respond best.",
+  "why": [
+   "That patient is a good candidate for a thiazide.",
+   "Once daily dosing suits the thiazide.",
+   "Correct: at a GFR of 25 ml/min the thiazide fails.",
+   "A low renin state responds well to a thiazide."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 132",
+  "page": 132,
+  "q": "A patient with severe heart failure and a GFR of 22 ml/min remains edematous on furosemide. Adding which drug is most logical?",
+  "o": [
+   "Chlorothiazide, because it is the classic thiazide",
+   "Chlorthalidone, because it lasts longest",
+   "Acetazolamide, because it acts proximally",
+   "Metolazone, because it still works at this GFR"
+  ],
+  "a": 3,
+  "e": "Metolazone is one of the two thiazides that hold their effect below 30 ml/min, and it blocks a second segment. Sequential blockade is the idea.",
+  "why": [
+   "Chlorothiazide fails at this GFR.",
+   "Chlorthalidone fails at this GFR too.",
+   "Acetazolamide is not used for oedema here.",
+   "Correct: metolazone still works at this GFR."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "Thiazides are ineffective if GFR is less than 30-40 ml / min (except metolazone and indapamide which are effective even the GFR is less than 30 ml / min.), so they are ineffective in severe heart and renal failure."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, Thiazide & Thiazide-Like (pp. 131-136)",
+  "page": null,
+  "q": "An elderly woman on a thiazide becomes confused and drowsy. Sodium is 124 mEq/L. The best explanation is:",
+  "o": [
+   "Thiazide-induced hyponatremia",
+   "Hypernatremia from water loss",
+   "Hypercalcemia from the thiazide",
+   "Hypokalemia alone"
+  ],
+  "a": 0,
+  "e": "Thiazides cause hyponatremia, and the elderly are most vulnerable. Confusion with a low sodium on a thiazide is a stop-and-check signal.",
+  "why": [
+   "Correct: thiazide-induced hyponatremia.",
+   "The sodium is low, not high.",
+   "Hypercalcemia does not explain a low serum sodium.",
+   "The book lists hyponatremia as the thiazide effect that fits this picture; hypokalemia is a separate line."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 131",
+  "page": 131,
+  "q": "A patient with resistant edema is on furosemide and metolazone. Which monitoring matters most?",
+  "o": [
+   "Electrolytes and renal function",
+   "Blood glucose and body weight only",
+   "Liver enzymes and clotting screen",
+   "Serum calcium and phosphate only"
+  ],
+  "a": 0,
+  "e": "Two diuretics acting at different segments produce a large sodium and potassium loss. Electrolytes and renal function are what you watch.",
+  "why": [
+   "Correct: electrolytes and renal function.",
+   "Glucose and weight are not the priority with two diuretics together.",
+   "Liver and clotting are not the risk here.",
+   "Calcium and phosphate alone miss the main danger."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "It is most common in patients who have diminished renal function or who are also receiving other ototoxic agents such as aminoglycoside antibiotics."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.thiazide",
+  "src": "Pharmacology, p. 137",
+  "page": 137,
+  "q": "Which combination is most logical in edema that has stopped responding to a loop diuretic alone?",
+  "o": [
+   "Two loop diuretics given together",
+   "A loop plus intravenous mannitol",
+   "A loop plus acetazolamide",
+   "Loop plus a thiazide"
+  ],
+  "a": 3,
+  "e": "Sodium that escapes the loop is reclaimed downstream, so blocking the next segment catches it. Two agents at two sites beat two agents at one.",
+  "why": [
+   "Two loop diuretics add toxicity without adding effect.",
+   "Mannitol is not the sequential block.",
+   "Acetazolamide is not used for this.",
+   "Correct: a loop plus a thiazide."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "+ loop or thiazide diuretics to enhance the diuretic effect and prevent hypokalemia induced by loop or thiazides."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, Potassium-Sparing (pp. 136-139)",
+  "page": null,
+  "q": "Which patient should NOT receive spironolactone?",
+  "o": [
+   "A patient with a GFR of 20 ml/min already on an ACE inhibitor",
+   "A patient with Conn's syndrome",
+   "A patient with cirrhotic ascites on a loop diuretic",
+   "A patient with resistant hypertension"
+  ],
+  "a": 0,
+  "e": "Two independent causes of potassium retention plus a kidney that cannot excrete it. That is the combination that produces fatal hyperkalemia.",
+  "why": [
+   "Correct: a very low GFR together with an ACE inhibitor risks dangerous hyperkalemia.",
+   "Conn's syndrome is where spironolactone is the drug of choice.",
+   "That combination is standard in cirrhotic ascites.",
+   "Spironolactone is used in resistant hypertension."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, Potassium-Sparing (pp. 136-139)",
+  "page": null,
+  "q": "Which patient carries the highest risk of dangerous hyperkalemia on spironolactone?",
+  "o": [
+   "A patient on a low potassium diet",
+   "GFR 30 plus an ACE inhibitor",
+   "A GFR of 90 on no other medication",
+   "A patient also taking a thiazide"
+  ],
+  "a": 1,
+  "e": "Three causes of potassium retention at once. Any one of them alone deserves caution; together they can be fatal.",
+  "why": [
+   "A low potassium diet lowers the risk.",
+   "Correct: a GFR of 30 plus an ACE inhibitor.",
+   "Normal function on no medication carries low risk.",
+   "A thiazide offsets the potassium rise."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following"
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.ks",
+  "src": "Pharmacology, p. 139",
+  "page": 139,
+  "q": "A patient on triamterene develops a macrocytic anemia. The most likely link is:",
+  "o": [
+   "There is no link, look elsewhere",
+   "Megaloblastic anemia",
+   "Iron deficiency from chronic blood loss",
+   "Hemolysis caused by the drug"
+  ],
+  "a": 1,
+  "e": "Megaloblastic anemia sits in the triamterene-specific list alongside leg cramps, stones, glucose intolerance and photosensitization.",
+  "why": [
+   "There is a link; it is the drug's effect on folate.",
+   "Correct: megaloblastic anemia.",
+   "Iron deficiency gives a microcytic anemia, not a macrocytic one.",
+   "Triamterene does not cause hemolysis."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "causes leg cramps, renal stones (as poorly soluble), glucose intolerance, megaloblastic anemia and photosensitization."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.osmotic",
+  "src": "Pharmacology, p. 140",
+  "page": 140,
+  "q": "A patient with head injury and a history of heart failure needs mannitol. The main risk is:",
+  "o": [
+   "Hyperkalemia from the cellular shift",
+   "Renal stones",
+   "Metabolic alkalosis",
+   "Pulmonary edema"
+  ],
+  "a": 3,
+  "e": "The osmotic load expands the circulation before diuresis. In a failing heart, that means pulmonary congestion.",
+  "why": [
+   "The potassium shift is not the main risk.",
+   "Renal stones are not the acute risk.",
+   "Metabolic alkalosis is not the risk.",
+   "Correct: pulmonary oedema from the volume expansion."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "-This effect can complicate heart failure and may produce pulmonary edema."
+ },
+ {
+  "id": "",
+  "t": "pharmDiuretics",
+  "c": "pharm.mixed",
+  "src": "Pharmacology, p. 130",
+  "page": 130,
+  "q": "A patient on furosemide and spironolactone has a normal serum potassium. The best explanation is:",
+  "o": [
+   "Furosemide does not affect potassium",
+   "The potassium lost at the loop is retained at the collecting duct",
+   "The two drugs cancel each other completely",
+   "Spironolactone increases potassium excretion"
+  ],
+  "a": 1,
+  "e": "Two opposite effects in two segments producing a normal number. That is the therapeutic point of the combination, and also why the potassium must still be checked.",
+  "why": [
+   "Furosemide does waste potassium.",
+   "Correct: the potassium lost at the loop is retained at the collecting duct.",
+   "They do not cancel completely; the sodium excretion adds up.",
+   "Spironolactone retains potassium."
+  ],
+  "diff": "hard",
+  "cog": "apply",
+  "shape": "",
+  "fam": "",
+  "sweep": false,
+  "form": "Which of the following",
+  "quote": "Loop diuretics increase delivery of salt and water to the collecting duct and thus enhance the renal secretion of H+, causing metabolic alkalosis."
+ }
+]
 
 const WRITTEN_PHARM = [
   {"s": "pharm", "q": "Enumerate the therapeutic uses of loop diuretics.", "a": "Acute pulmonary edema — improves pulmonary edema and left ventricular filling pressure, and these effects appear before the diuresis · Generalized edema — of renal, hepatic and cardiac failure, used with potassium-sparing diuretics, and useful when renal function is impaired · Hyperkalemia and hypercalcemia — they enhance urinary excretion of K+ and Ca++, an effect strengthened by giving NaCl and water · Acute renal failure — raise urine flow and K+ excretion, relieve intratubular obstruction and convert oliguric to nonoliguric failure · Hypertension — not for chronic use; reserved for hypertensive crisis as short term treatment, especially with renal dysfunction · Anion overdose — bromide, fluoride and iodide are reabsorbed in the thick ascending limb, so forced diuresis is used with saline to replace Na and Cl"},
