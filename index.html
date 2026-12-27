@@ -3742,6 +3742,55 @@ html#mp[data-theme="glassdark"] body .ringwrap{
   margin-top:18px !important;
   padding-top:16px !important;
 }
+
+/* ============================================================
+   step 3 — the subject tiles find their own light
+   Each tile carries a faint wash of its own accent in the top corner,
+   the icon sits in a small glass chip that glows with that accent,
+   and the grid breathes a little more. Accent light only, never
+   behind the words: the wash fades out well before the title.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .subjtile{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px !important;
+  padding:15px 14px 17px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.26),
+    inset 0 -1px 0 rgba(7,15,25,.55),
+    inset 0 0 0 1px rgba(168,191,208,.12),
+    0 10px 26px -14px rgba(4,10,18,.85) !important;
+}
+html#mp[data-theme="glassdark"] body .subjtile::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:
+    radial-gradient(70% 52% at 6% -8%, var(--c), rgba(0,0,0,0) 66%),
+    radial-gradient(90% 40% at 50% 112%, rgba(168,191,208,.10), rgba(0,0,0,0) 72%);
+  opacity:.20;
+  mix-blend-mode:screen;
+}
+html#mp[data-theme="glassdark"] body .subjtile > *{ position:relative; z-index:1; }
+html#mp[data-theme="glassdark"] body .subjtile .sticon{
+  background:
+    radial-gradient(120% 120% at 30% 12%, rgba(237,242,247,.16), rgba(7,15,25,.42) 70%) !important;
+  border:1px solid rgba(168,191,208,.28) !important;
+  border-radius:13px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.30),
+    0 0 16px -4px rgba(168,191,208,.35) !important;
+}
+html#mp[data-theme="glassdark"] body .subjtile .stname{ margin-top:12px !important; }
+html#mp[data-theme="glassdark"] body .subjgrid{ gap:12px !important; }
+
+/* the moon keeps its light but stops reading as a bright blob in the gaps */
+html#mp[data-theme="glassdark"] body .app::before{
+  background-position:50% 100%, 50% 100%, 12% 9%, 31% 21%, 63% 6%, 90% 33% !important;
+  background-size:100% 100%, 132px 132px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  opacity:.70;
+}
 </style>
 </head>
 <body>
@@ -3783,8 +3832,8 @@ html#mp[data-theme="glassdark"] body .ringwrap{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="02b9000c";</script>
-<script src="data.js?v=02b9000c"></script>
+<script>window.__BUILD="a397f59c";</script>
+<script src="data.js?v=a397f59c"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
