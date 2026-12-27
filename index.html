@@ -2786,7 +2786,7 @@ html#mp body img.logo.logomark{
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <img class="logo logomark" src="apple-touch-icon.png" alt="Mind Palace" width="34" height="34">
+      <img class="logo logomark" src="med_forest_192.png" alt="Mind Palace" width="34" height="34">
       <div class="brandtxt">
         <div class="bt1">Mind Palace</div>
         <div class="bt2">Renal Module</div>
@@ -2821,8 +2821,8 @@ html#mp body img.logo.logomark{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="69bcf9fe";</script>
-<script src="data.js?v=69bcf9fe"></script>
+<script>window.__BUILD="fe6412f3";</script>
+<script src="data.js?v=fe6412f3"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -4817,6 +4817,28 @@ function applyTheme(t){
       nv.style.removeProperty('-webkit-backdrop-filter');
       nv.style.removeProperty('backdrop-filter');
     }
+  }catch(e){}
+  /* each theme carries its own logo set: the header mark, the favicon sizes and the share image */
+  try{
+    var ASSET = {
+      paper:     {med:'med_forest_192.png',   f32:'icon_forest_32.png',   f64:'icon_forest_64.png',   f192:'icon_forest_192.png',   f512:'icon_forest_512.png'},
+      glassdark: {med:'med_sapphire_192.png', f32:'icon_sapphire_32.png', f64:'icon_sapphire_64.png', f192:'icon_sapphire_192.png', f512:'icon_sapphire_512.png'},
+      coffee:    {med:'med_bronze_192.png',   f32:'icon_bronze_32.png',   f64:'icon_bronze_64.png',   f192:'icon_bronze_192.png',   f512:'icon_bronze_512.png'},
+      fire:      {med:'med_ember_192.png',    f32:'icon_ember_32.png',    f64:'icon_ember_64.png',    f192:'icon_ember_192.png',    f512:'icon_ember_512.png'}
+    };
+    var a = ASSET[t] || ASSET.paper;
+    var mk = document.querySelector('img.logomark');
+    if(mk && mk.getAttribute('src') !== a.med) mk.setAttribute('src', a.med);
+    var l32 = document.querySelector('link[rel="icon"][sizes="32x32"]');
+    var l64 = document.querySelector('link[rel="icon"][sizes="64x64"]');
+    var l512 = document.querySelector('link[rel="icon"][sizes="512x512"]');
+    var at = document.querySelector('link[rel="apple-touch-icon"]');
+    if(l32) l32.setAttribute('href', a.f32);
+    if(l64) l64.setAttribute('href', a.f64);
+    if(l512) l512.setAttribute('href', a.f512);
+    if(at) at.setAttribute('href', a.f192);
+    var og = document.querySelector('meta[property="og:image"]');
+    if(og) og.setAttribute('content', 'https://abdullkamal820-cmd.github.io/renal/' + a.f512);
   }catch(e){}
   try{ localStorage.setItem('mp.theme', t); }catch(e){}
 }
