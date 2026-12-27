@@ -5512,7 +5512,7 @@ const EN_ANAT = [
   "cog": "remember",
   "fam": "deck fact",
   "sweep": true,
-  "quote": "Urine flows back from the bladder toward the kidney due to the"
+  "quote": "Vesicoureteral reflux ureterovesical attachment"
  },
  {
   "id": "anat.A-108.s",
