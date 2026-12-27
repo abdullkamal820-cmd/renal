@@ -2778,8 +2778,8 @@ html.noai .navgrid .navtile:nth-child(5){ grid-column:span 3; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="30a7dfbe";</script>
-<script src="data.js?v=30a7dfbe"></script>
+<script>window.__BUILD="bf5709d1";</script>
+<script src="data.js?v=bf5709d1"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3011,13 +3011,19 @@ const MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","mic
 const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
 Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q,i){ q.s = s; q.id = s+"-"+i; }); });
+/* histology ids follow the question, not its position, so a rebuilt bank cannot
+   carry an old answer onto a new question */
+BANK.histo.forEach(function(q){ q.id = "histo-" + (q.sweep ? "s-" : "b-") + qhash(q.q); });
+/* bank and sweep must never share an id, even when the same fact is asked in both */
 /* the microbiology bank gets cut and extended as he asks for it, so its ids follow
    the question text instead of its position: a saved answer can never slide onto a
    different question when the set changes size */
 function qhash(str){ let h = 2166136261; for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h>>>0).toString(36); }
 BANK.micro.forEach(function(q){ q.id = "micro-" + qhash(q.q); });
 var ALLQ = [];
-function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro','pharm'].forEach(function(sid){ ALLQ = ALLQ.concat(BANK[sid]||[]); }); }
+function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro','pharm'].forEach(function(sid){
+  /* the sweep set is its own thing: it never joins the bank, the random pools or "all questions" */
+  ALLQ = ALLQ.concat((BANK[sid]||[]).filter(function(q){ return !q.sweep; })); }); }
 const TOPICS = {}; const TOPICLIST = [];
 Object.keys(NOTES).forEach(function(s){ NOTES[s].forEach(function(t){ const o = Object.assign({s:s}, t); TOPICS[t.id] = o; TOPICLIST.push(o); }); });
 CARDS.forEach(function(c,i){ c.id = "c"+i; });
@@ -3593,6 +3599,9 @@ try{ window.GAME = GAME; }catch(e){}
 
 /* ===================== quiz engine ===================== */
 const BYID = {}; ALLQ.forEach(function(q){ BYID[q.id] = q; });
+/* the sweep items live outside ALLQ but still need a lookup, or a sweep set
+   would open on a question it cannot find and finish itself as 0 of N */
+try{ Object.keys(BANK).forEach(function(sid){ (BANK[sid]||[]).forEach(function(q){ BYID[q.id] = q; }); }); }catch(e){}
 let QZ = null;
 
 /* ---- the running session is part of the saved progress, not just memory ---- */
@@ -3670,7 +3679,7 @@ function startDaily(){
 }
 function quizSubject(sid){
   if(!(BANK[sid]||[]).length){ toast("أسئلة المادة دي لسه بتتترجم للإنجليزي"); return; }
-  startRun(pickUnseen(BANK[sid], 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice", "subj:"+sid);
+  startRun(pickUnseen((BANK[sid]||[]).filter(function(q){ return !q.sweep; }), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice", "subj:"+sid);
 }
 function quizTopic(tid, fresh){
   const key = "topic:" + tid;
@@ -3732,6 +3741,15 @@ function renderMistakes(){
   box.innerHTML = h.join("");
 }
 function examMeta(){ return {n:25, minutes:20}; }
+function sweepIds(sid){ return (BANK[sid]||[]).filter(function(q){ return !!q.sweep; }).map(function(q){ return q.id; }); }
+function startSweep(sid, part){
+  var all = sweepIds(sid);
+  if(!all.length){ toast("مفيش مراجعة شاملة للمادة دي"); return; }
+  /* handout order, first lecture then second, never shuffled */
+  if(part === 1) all = all.slice(0, 82);
+  if(part === 2) all = all.slice(82);
+  startQuiz(all, "مراجعة شاملة · " + SUB(sid).name + (part ? (" · محاضرة " + part) : ""), "practice", "sweep:" + sid + (part||""));
+}
 function startExam(){
   const m = examMeta();
   startQuiz(pickN(ALLQ, m.n).map(function(q){return q.id;}), "امتحان محاكاة", "exam", null, m.minutes*60000);
@@ -3758,7 +3776,7 @@ function renderQuiz(){
     h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · كل المواد</span><span class="aq-go">›</span></button>');
     h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
-      const b = BANK[s.id] || [];
+      const b = (BANK[s.id] || []).filter(function(q){ return !q.sweep; });
       const seen = b.filter(function(q){ return S.seenQ[q.id]; }).length;
       const pct = b.length ? Math.round(seen / b.length * 100) : 0;
       h.push('<div class="pickcell'+(b.length ? '' : ' empty')+'" onclick="openSubject(\''+s.id+'\')">');
@@ -3777,6 +3795,10 @@ function renderQuiz(){
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">الأخطاء</div><div class="mut" style="font-size:12.5px">'+(mrows.length ? mrows.length+' سؤال غلطت فيه · راجعه بصفحته' : 'مفيش أخطاء مسجّلة')+'</div></div>'+(mrows.length ? '<span class="tag amb ltr" dir="ltr">'+mrows.length+'</span>' : '')+'<button class="btn" onclick="openMistakes()">افتح</button></div></div>');
     if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة سنين سابقة</div><div class="mut" style="font-size:12.5px">'+(typeof PAST_SCORED!=="undefined"?PAST_SCORED.length+" سؤال محسوم من كتبك · "+PAST_PARKED.length+" في القسم المقفول":"")+'</div></div><button class="btn primary" onclick="go(\'past\')">افتح</button></div></div>');
+    if(typeof sweepIds==="function" && sweepIds('histo').length){
+      var _sn = sweepIds('histo').length;
+      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة شاملة · Histology</div><div class="mut" style="font-size:12.5px">'+_sn+' سؤال · واحدة لكل نقطة في الهاندأوت · مش جزء من بنك الأسئلة</div></div><button class="btn" onclick="startSweep(\'histo\')">ابدأ</button></div></div>');
+    }
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
     box.innerHTML = h.join("");
     return;
