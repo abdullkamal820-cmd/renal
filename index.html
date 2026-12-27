@@ -2755,6 +2755,10 @@ bdi{ unicode-bidi:isolate; }
 .opt.good{border-color:var(--teal)!important;background:rgba(13,148,136,.10)!important}
 .opt.bad{border-color:#C2410C!important;background:rgba(194,65,12,.08)!important}
 .opt[disabled]{cursor:default}
+
+/* the quoted source line under an answer */
+.srcline{margin:6px 0 8px;padding:7px 9px;border-left:2px solid var(--teal);background:rgba(13,148,136,.06);border-radius:2px;font-size:12.5px;line-height:1.65;color:var(--ink)}
+.srcline .ltr{unicode-bidi:isolate;direction:ltr;text-align:left;display:inline}
 </style>
 </head>
 <body>
@@ -2796,8 +2800,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="72bc1dc4";</script>
-<script src="data.js?v=72bc1dc4"></script>
+<script>window.__BUILD="05f8f3f3";</script>
+<script src="data.js?v=05f8f3f3"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3757,6 +3761,7 @@ function renderMistakes(){
       h.push('<div class="mist-key"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
       if(sec) h.push('<div class="mist-sec">'+esc(sec)+'</div>');
       if(page) h.push('<div class="mist-page ltr" dir="ltr">'+esc(page)+'</div>');
+      if(q.quote) h.push(quoteHtml(q));
       h.push('</div>');
     });
   }
@@ -3907,7 +3912,7 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+' <span class="lbl">صح</span>':ic("check","sm")+' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">'+esc(q.o[q.a])+'</bdi>')+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">'+esc(SUB(q.s).name)+', p. '+q.page+'</div>':''))+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+' <span class="lbl">صح</span>':ic("check","sm")+' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">'+esc(q.o[q.a])+'</bdi>')+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">'+esc(SUB(q.s).name)+', p. '+q.page+'</div>':''))+quoteHtml(q)+esc(q.e||"")+whyHtml+'</div>');
     var _tut = (typeof FEATURES !== "undefined" && FEATURES.ai);
     h.push('<div class="qfoot"><button class="btn primary '+(_tut?"grow":"wide")+'" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button>'+(_tut?'<button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button>':'')+'</div>');
   } else if(QZ.locked){
@@ -4120,6 +4125,7 @@ function finishQuiz(){
       h.push('<div class="wrongitem"><div class="q">'+(i3+1)+'. '+esc(q3.q)+'</div>'
         + (mine ? '<div class="a" style="color:'+(right?'var(--teal)':'var(--rose)')+'">'+(right?'✔ ':'✘ ')+esc(mine)+'</div>' : '<div class="a" style="color:var(--mut2)">— من غير إجابة</div>')
         + (right ? '' : '<div class="a">✔ '+esc(q3.o[q3.a])+'</div>')
+        + quoteHtml(q3)
         + (secs ? '<div class="e ltr" dir="ltr" style="font-size:11px;opacity:.75">'+secs+'s</div>' : '')
         + '<div class="e">'+esc(q3.e||"")+'</div></div>');
     });
@@ -4855,6 +4861,14 @@ try{ const qp=new URLSearchParams(location.search).get('theme'); if(qp && THEMES
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
+/* the source's own sentence, shown under the answer wherever an item carries one */
+function quoteHtml(q){
+  if(!q || !q.quote) return "";
+  const where = q.slide ? ("slide " + q.slide) : (q.page ? ("p. " + q.page) : "");
+  return '<div class="srcline"><span class="ltr" dir="ltr">"' + esc(q.quote) + '"</span>'
+       + (where ? ' <span class="mut2">· ' + esc(where) + '</span>' : '') + '</div>';
+}
+
 /* ===================== the moment layer =====================
    The big beats: a level-up that fills the screen for one beat,
    xp that counts up while he answers, and badges and quests that
@@ -5294,6 +5308,7 @@ function renderMistakes(){
       h.push('<div class="mist-key"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
       if(sec) h.push('<div class="mist-sec">'+esc(sec)+'</div>');
       if(page) h.push('<div class="mist-page ltr" dir="ltr">'+esc(page)+'</div>');
+      if(q.quote) h.push(quoteHtml(q));
       h.push('<div class="row mt"><button class="btn sm" onclick="markFixed(\''+r.id+'\')">عرفتها · شيلها</button></div>');
       h.push('</div>');
     });
