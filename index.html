@@ -2518,7 +2518,7 @@ html#mp.neo-b[data-theme="glassdark"] body .opt.wrong{
 }
 html[data-theme] .xpchip{ color:#FFC46A; }
 .xpchip.bump{ transform:scale(1.14); box-shadow:0 0 0 3px rgba(255,190,80,.18); }
-.xprow{ display:flex; justify-content:flex-start; margin:-4px 0 10px; }
+.xprow{ display:flex; align-items:center; gap:8px; margin:-4px 0 10px; }
 .xpfloat{
   position:fixed; left:50%; top:44%; transform:translate(-50%,0);
   z-index:60; pointer-events:none;
@@ -2650,8 +2650,8 @@ html#mp.neo-b[data-theme="fire"] .xpchip{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="a4685985";</script>
-<script src="data.js?v=a4685985"></script>
+<script>window.__BUILD="5d50259d";</script>
+<script src="data.js?v=5d50259d"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3082,6 +3082,7 @@ function renderHome(){
   h.push('</div>');
   h.push('<div class="savedline"><span class="dot"></span>'+savedAgo()+'</div>');
 
+  if(window.GAME) h.push(GAME.card());
   h.push('<div class="sechead"><h3>كمّل من حيث وقفت</h3></div>');
   if(lastTopic) h.push(qact("clock","كمّل من حيث وقفت","آخر حاجة فتحتها: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
   if(S.lastQ) h.push(qact("bolt","رجوع لآخر سؤال","سؤال في "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" · كمّل من مكانك", "resumeQuestion()"));
@@ -3160,6 +3161,7 @@ function subjectTile(s, st){
 
 function renderSubjects(){
   const h = ['<div class="sechead"><h3>المواد والكتب</h3><span class="mut2" style="font-size:12px">'+SUBJECTS.length+' مواد · '+BOOKS.length+' كتب</span></div>'];
+  if(window.GAME) h.push(GAME.stripBar());
   h.push('<div class="subjgrid">');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
@@ -3239,6 +3241,7 @@ function renderSubject(){
   if(pruned) pickSave();
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div>'+(s.en && s.en !== s.name ? '<div class="mut2" style="font-size:13px">'+s.en+'</div>' : '')+'</div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
+  if(window.GAME) h.push(GAME.stripBar());
   h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' تمت الإجابة</span><span class="aq-go">›</span></button>');
   h.push('<div class="pickgrid">');
   let firstNew = null;
@@ -3309,6 +3312,146 @@ function markRead(tid){
   toast(S.notesRead[tid]? "متعلّم كمقروء" : "اتشال التعلم");
   openTopic(tid);
 }
+
+/* ===================== the game layer =====================
+   One layer for the whole app: level, xp bar, a seven day strip,
+   two quests that reset each day, and badges for real milestones.
+   It draws only with the pieces the app already has: .card, .row,
+   .bar, .tag, .dot, .mut and the theme variables. No new look.
+   ========================================================== */
+const GAME = (function(){
+  const STEP = 250;                      /* xp per level */
+  const TITLES = ["مبتدئ","دارس","مداوم","متمكّن","خبير","أستاذ","أسطورة"];
+  const QUESTS = [
+    {id:"q20", t:"حل ٢٠ سؤال النهاردة", need:20, xp:50, of:function(d){ return d.answered; }},
+    {id:"s5",  t:"٥ صح على التوالي",     need:5,  xp:40, of:function(d){ return d.best; }}
+  ];
+  const BADGES = [
+    {id:"b10",  t:"أول ١٠ أسئلة",     ic:"target"},
+    {id:"b100", t:"١٠٠ سؤال",         ic:"book"},
+    {id:"bs5",  t:"٥ صح على التوالي", ic:"flame"},
+    {id:"bper", t:"جلسة كاملة صح",    ic:"trophy"},
+    {id:"bd5",  t:"٥ أيام متواصلة",   ic:"clock"},
+    {id:"bl5",  t:"المستوى ٥",        ic:"star"}
+  ];
+
+  function xp(){ return S.xp || 0; }
+  function level(){
+    const n = Math.floor(xp() / STEP) + 1;
+    return {n:n, into: xp() % STEP, need:STEP, title:TITLES[Math.min(n-1, TITLES.length-1)]};
+  }
+  function dkey(offset){
+    const d = new Date(); d.setDate(d.getDate() - (offset||0));
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function day(){
+    const k = dkey(0);
+    if(!S.quests || S.quests.d !== k){ S.quests = {d:k, answered:0, best:0, done:{}}; }
+    return S.quests;
+  }
+  function questRows(){
+    const d = day();
+    return QUESTS.map(function(q){
+      const v = Math.min(q.of(d), q.need);
+      return {id:q.id, t:q.t, v:v, need:q.need, xp:q.xp, done:!!d.done[q.id], pct:Math.round(v/q.need*100)};
+    });
+  }
+  function strip(days){
+    const out = [];
+    for(let i=(days||7)-1;i>=0;i--){
+      const k = dkey(i);
+      out.push({k:k, on:(S.days && S.days[k]) ? S.days[k] : 0,
+                label:["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"][new Date(k+"T12:00:00").getDay()]});
+    }
+    return out;
+  }
+  function earned(id){ return !!(S.ach && S.ach[id]); }
+  function award(id){
+    if(earned(id)) return;
+    if(!S.ach) S.ach = {};
+    S.ach[id] = Date.now();
+    const b = BADGES.filter(function(x){ return x.id === id; })[0];
+    if(b && typeof toast === "function") toast("شارة جديدة: " + b.t);
+    if(typeof fx === "function") fx("unlock");
+    save();
+  }
+  function checkBadges(){
+    const seen = Object.keys(S.seenQ || {}).length;
+    if(seen >= 10) award("b10");
+    if(seen >= 100) award("b100");
+    if(level().n >= 5) award("bl5");
+    if((S.streak||0) >= 5) award("bs5");
+    let run = 0, best = 0;
+    for(let i=0;i<14;i++){ if((S.days||{})[dkey(i)]){ run++; best = Math.max(best, run); } else run = 0; }
+    if(best >= 5) award("bd5");
+  }
+  function afterAnswer(good, streak){
+    const d = day();
+    d.answered++;
+    if(good && streak > d.best) d.best = streak;
+    if(good && streak >= 5) award("bs5");
+    QUESTS.forEach(function(q){
+      if(!d.done[q.id] && q.of(d) >= q.need){
+        d.done[q.id] = 1;
+        S.xp = (S.xp||0) + q.xp;
+        if(typeof toast === "function") toast("مهمة خلصت: " + q.t + " · +" + q.xp + " XP");
+        if(typeof fx === "function") fx("unlock");
+      }
+    });
+    checkBadges();
+    save();
+  }
+  function afterSet(pct){
+    if(pct === 100) award("bper");
+    checkBadges();
+  }
+
+  /* ---------- markup, built from what the app already has ---------- */
+  function bar(width, extra){
+    return '<div class="bar' + (extra||'') + '"><i style="width:' + width + '%"></i></div>';
+  }
+  function pill(){
+    const L = level();
+    return '<span class="tag amb ltr" dir="ltr" style="white-space:nowrap">Lv ' + L.n + ' · ' + xp() + ' XP</span>';
+  }
+  function dots(){
+    return strip(7).map(function(d){
+      return '<span class="mut2" style="font-size:9.5px;text-align:center;flex:1">' + d.label +
+             '<br><span style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-top:4px;' +
+             (d.on ? 'background:var(--teal)' : 'background:var(--line)') + '"></span></span>';
+    }).join("");
+  }
+  /* one compact line, for the top of the bank, the library and the section cards */
+  function stripBar(){
+    const L = level();
+    return '<div class="row mb" style="gap:8px;align-items:center">'
+      + pill()
+      + '<div class="grow">' + bar(Math.round(L.into / L.need * 100)) + '</div>'
+      + '</div>';
+  }
+  function card(){
+    const L = level();
+    const pct = Math.round(L.into / L.need * 100);
+    const qs = questRows();
+    const h = [];
+    h.push('<div class="card">');
+    h.push('<div class="row" style="justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:15px">المستوى ' + L.n + ' · ' + L.title + '</div><div class="mut2" style="font-size:12px">' + L.into + ' / ' + L.need + ' XP للمستوى اللي بعده</div></div><span class="tag amb ltr" dir="ltr">' + xp() + ' XP</span></div>');
+    h.push(bar(pct, ' mt'));
+    h.push('<div class="row mt" style="gap:4px">' + dots() + '</div>');
+    qs.forEach(function(q){
+      h.push('<div class="row mt" style="justify-content:space-between;align-items:center"><span class="mut" style="font-size:12.5px">' + (q.done ? "✔ " : "") + q.t + '</span><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">' + q.v + '/' + q.need + ' · +' + q.xp + ' XP</span></div>');
+      h.push(bar(q.pct));
+    });
+    h.push('<div class="row mt" style="gap:6px;flex-wrap:wrap">' + BADGES.map(function(b){
+      return '<span class="tag' + (earned(b.id) ? ' amb' : '') + '" title="' + b.t + '" style="' + (earned(b.id) ? '' : 'opacity:.35') + '">' + (typeof ic === "function" ? ic(b.ic, "sm") : "") + ' ' + b.t + '</span>';
+    }).join("") + '</div>');
+    h.push('</div>');
+    return h.join("");
+  }
+  return {xp:xp, level:level, day:day, questRows:questRows, strip:strip, card:card, stripBar:stripBar, bar:bar, pill:pill,
+          afterAnswer:afterAnswer, afterSet:afterSet, checkBadges:checkBadges, BADGES:BADGES, earned:earned};
+})();
+try{ window.GAME = GAME; }catch(e){}
 
 /* ===================== quiz engine ===================== */
 const BYID = {}; ALLQ.forEach(function(q){ BYID[q.id] = q; });
@@ -3456,6 +3599,7 @@ function renderQuiz(){
   if(!QZ){
     const h = [];
     h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
+    if(window.GAME) h.push(GAME.stripBar());
     if(S.quiz && S.quiz.ids && S.quiz.i < S.quiz.ids.length){
       const z = S.quiz;
       h.push('<div class="card tight resumeq"><div class="spread"><div><div style="font-weight:800;font-size:15px">كمّل جلستك</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(z.title||"جلسة")+' · سؤال <bdi class="ltr">'+((z.i||0)+1)+'</bdi> من <bdi class="ltr">'+z.ids.length+'</bdi></div></div><button class="btn primary sm" onclick="resumeQuestion()">كمّل</button></div></div>');
@@ -3498,7 +3642,7 @@ function renderQuiz(){
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
-  if((S.xp||0)>0) h.push('<div class="xprow"><span class="xpchip ltr" dir="ltr">'+(S.xp||0)+' XP</span></div>');
+  if(window.GAME){ var _L=GAME.level(); h.push('<div class="xprow">'+GAME.pill()+'<div class="grow">'+GAME.bar(Math.round(_L.into/_L.need*100))+'</div></div>'); }
   if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
   if(S.seenQ && S.seenQ[q.id]) h.push('<div class="qprior">'+priorPill(q)+'</div>');
@@ -3572,6 +3716,7 @@ function answer(idx){
     xpPop(gain);
     if(QZ.streak % 5 === 0) celebrateStreak(QZ.streak);
   } else { QZ.streak = 0; }
+  try{ if(window.GAME) GAME.afterAnswer(good, QZ.streak||0); }catch(e){}
   /* past-year items keep their own section, so they do not move the subject counters */
   if(!q.past){
     if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
@@ -3615,6 +3760,7 @@ function finishQuiz(){
   const total = QZ.ids.length, ok = QZ.ok;
   const pct = Math.round(ok/total*100);
   addXp();
+  try{ if(window.GAME) GAME.afterSet(pct); }catch(e){}
   S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode});
   S.history = S.history.slice(0, 30);
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
