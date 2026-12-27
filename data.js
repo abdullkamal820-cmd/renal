@@ -899,128 +899,5558 @@ C('histo12','مصلية المثانة','على القاع فقط')
 ];
 
 /* ============================================================
-   HISTOLOGY · Lecture 1 — the urinary system from the start of the
-   handout to page 29: the kidney, the renal corpuscle, the barrier,
-   the proximal and distal tubules, and the juxtaglomerular apparatus.
-   Every item is answerable from the handout alone; the page under each
-   item is the printed page of Dr. Aya Abdelsattar's handout.
+   HISTOLOGY - the exam bank, two lectures.
+   Lecture 1: printed pp. 22-29. Lecture 2: printed pp. 30-34.
+   Every item is answerable from Dr. Aya Abdelsattar's handout alone;
+   the page under each item is its printed page. No application items,
+   no vignettes, nothing outside the source.
    ============================================================ */
 const EN_HISTO = [
-  {"id": "histo.organs.1", "t": "histo1", "c": "histo.organs", "src": "Histology handout, p. 22", "page": 22, "q": "The urinary system is formed of which organs?", "o": ["Two kidneys, two ureters, the urinary bladder and the urethra", "Two kidneys and two ureters only", "The kidneys, the bladder and the urethra", "The kidneys, the ureters and the colon"], "a": 0, "e": "The handout lists the urinary system as two kidneys, two ureters, the urinary bladder and the urethra.", "why": ["Correct: two kidneys, two ureters, bladder and urethra.", "The ureters do not stand alone; the bladder and urethra are part of the system.", "The ureters are missing from this list.", "The colon is not part of the urinary system."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "organ list", "sweep": false},
-  {"id": "histo.function.1", "t": "histo1", "c": "histo.function", "src": "Histology handout, p. 22", "page": 22, "q": "The main function of the urinary system is:", "o": ["Production of bile", "Storage of glycogen", "Absorption of nutrients", "Excretion of urine"], "a": 3, "e": "The handout gives excretion of urine as the main function, with other functions following it.", "why": ["Bile is produced by the liver.", "Glycogen is stored in the liver and muscle.", "Nutrient absorption belongs to the gut.", "Correct: excretion of urine."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "organ function", "sweep": false},
-  {"id": "histo.parenchyma.1", "t": "histo1", "c": "histo.parenchyma", "src": "Histology handout, p. 22", "page": 22, "q": "The kidney is a parenchymatous organ formed of:", "o": ["Cortex only", "Stroma and parenchyma", "Medulla only", "Capsule and fat only"], "a": 1, "e": "The kidney is parenchymatous: a stroma of capsule and interstitium, and a parenchyma divided into lobes and lobules.", "why": ["The cortex is part of the parenchyma, not the whole organ.", "Correct: stroma and parenchyma.", "The medulla is part of the parenchyma too.", "The capsule and fat belong to the stroma alone."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "organ structure", "sweep": false},
-  {"id": "histo.stroma.1", "t": "histo1", "c": "histo.stroma", "src": "Histology handout, p. 22", "page": 22, "q": "The stroma of the kidney is formed of:", "o": ["The medullary pyramids", "The renal corpuscles", "The collecting ducts", "A CT capsule with perirenal fat and the renal interstitium"], "a": 3, "e": "The stroma is the CT capsule surrounded by perirenal fat, plus the delicate renal interstitium inside the parenchyma.", "why": ["The pyramids are parenchyma.", "The corpuscles are parenchyma.", "The collecting ducts are parenchyma.", "Correct: capsule, perirenal fat and interstitium."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "stroma versus parenchyma", "sweep": false},
-  {"id": "histo.lobe.1", "t": "histo1", "c": "histo.lobe", "src": "Histology handout, p. 22", "page": 22, "q": "A renal lobe is formed of:", "o": ["A medullary pyramid and its overlying cortical tissue", "A medullary ray and its surrounding cortex", "One nephron with its collecting tubule", "A single renal corpuscle"], "a": 0, "e": "A lobe is a medullary pyramid plus the cortical tissue over it; a lobule is a medullary ray plus its cortex.", "why": ["Correct: pyramid with its overlying cortex.", "That describes a lobule.", "That describes the uriniferous tubule.", "A corpuscle is far too small to define a lobe."], "diff": "medium", "shape": "definition", "cog": "remember", "fam": "lobe versus lobule", "sweep": false},
-  {"id": "histo.lobule.1", "t": "histo1", "c": "histo.lobule", "src": "Histology handout, p. 22", "page": 22, "q": "A renal lobule is formed of:", "o": ["A medullary pyramid and its cortex", "The whole cortex", "A medullary ray and its surrounding cortical tissue", "A loop of Henle with its collecting tubule"], "a": 2, "e": "The lobule is the medullary ray with the cortical tissue around it.", "why": ["That is the lobe.", "The cortex as a whole contains many lobules.", "Correct: a medullary ray and its surrounding cortex.", "A loop with a collecting tubule is not a lobule."], "diff": "medium", "shape": "definition", "cog": "remember", "fam": "lobe versus lobule", "sweep": false},
-  {"id": "histo.unit.1", "t": "histo1", "c": "histo.unit", "src": "Histology handout, p. 22", "page": 22, "q": "The structural and functional unit of the kidney is the:", "o": ["Renal corpuscle", "Loop of Henle", "Collecting duct", "Uriniferous tubule"], "a": 3, "e": "The uriniferous tubule is the unit: the nephron plus the collecting tubule.", "why": ["The corpuscle is only the first part of the nephron.", "The loop is one segment of the nephron.", "The collecting duct is the last part of the unit.", "Correct: the uriniferous tubule."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "unit of the kidney", "sweep": false},
-  {"id": "histo.unit.2", "t": "histo2", "c": "histo.unit", "src": "Histology handout, p. 22", "page": 22, "q": "The uriniferous tubule is formed of:", "o": ["The nephron and the collecting tubule", "The nephron alone", "The collecting tubule alone", "Two nephrons sharing one duct"], "a": 0, "e": "The handout defines the uriniferous tubule as the nephron plus the collecting tubule.", "why": ["Correct: nephron plus collecting tubule.", "The nephron alone is not the whole unit.", "The collecting tubule alone is not the unit either.", "One duct serves many nephrons; it is not part of a pair."], "diff": "medium", "shape": "definition", "cog": "remember", "fam": "unit of the kidney", "sweep": false},
-  {"id": "histo.nephron.1", "t": "histo2", "c": "histo.nephron", "src": "Histology handout, p. 22", "page": 22, "q": "Which sequence gives the parts of the nephron in order?", "o": ["Proximal tubule, corpuscle, distal tubule, loop of Henle", "Renal corpuscle, neck, proximal tubule, loop of Henle, distal tubule", "Collecting tubule, loop of Henle, proximal tubule, corpuscle", "Renal corpuscle, distal tubule, loop of Henle, proximal tubule"], "a": 1, "e": "The handout lists the nephron as corpuscle, neck, proximal tubule, loop of Henle and distal tubule, which drains into the collecting tubule.", "why": ["The corpuscle comes first, not after the proximal tubule.", "Correct: corpuscle, neck, proximal, loop, distal.", "The collecting tubule is not part of the nephron.", "The distal tubule follows the loop, it does not precede it."], "diff": "medium", "shape": "order", "cog": "remember", "fam": "nephron order", "sweep": false},
-  {"id": "histo.bellini.1", "t": "histo2", "c": "histo.bellini", "src": "Histology handout, p. 22", "page": 22, "q": "The larger collecting ducts of Bellini are located in the:", "o": ["Cortex", "Medulla", "Capsule", "Perirenal fat"], "a": 1, "e": "The collecting tubules drain into the larger collecting ducts of Bellini, which the handout places in the medulla.", "why": ["The cortex holds the corpuscles and convoluted tubules.", "Correct: the medulla.", "The capsule is the outer CT coat.", "The perirenal fat surrounds the capsule."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "duct position", "sweep": false},
-  {"id": "histo.corpuscle.1", "t": "histo3", "c": "histo.corpuscle", "src": "Histology handout, p. 23", "page": 23, "q": "The renal corpuscle is:", "o": ["The dilated initial part of the nephron, where blood is ultrafiltered", "The last part of the nephron before the duct", "A collecting duct in the medulla", "A capillary of the medullary ray"], "a": 0, "e": "The corpuscle is the dilated initial part of the nephron and the site of ultrafiltration.", "why": ["Correct: the dilated initial part, site of ultrafiltration.", "The distal tubule is the last part, not the corpuscle.", "The collecting duct is not a corpuscle.", "The medullary ray holds straight tubules, not corpuscles."], "diff": "easy", "shape": "definition", "cog": "remember", "fam": "corpuscle definition", "sweep": false},
-  {"id": "histo.poles.1", "t": "histo3", "c": "histo.poles", "src": "Histology handout, p. 23", "page": 23, "q": "The two poles of the renal corpuscle are the:", "o": ["Cortical pole and the medullary pole", "Vascular pole and the urinary pole", "Afferent pole and the efferent pole", "Apical pole and the basal pole"], "a": 1, "e": "The corpuscle has a vascular pole and a urinary pole.", "why": ["The corpuscle sits in the cortex; it has no medullary pole.", "Correct: vascular and urinary.", "Afferent and efferent are the two arterioles at the vascular pole.", "Apical and basal describe a cell, not the corpuscle."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "corpuscle poles", "sweep": false},
-  {"id": "histo.parietal.1", "t": "histo3", "c": "histo.parietal", "src": "Histology handout, p. 23", "page": 23, "q": "The parietal layer of Bowman's capsule is lined by:", "o": ["Simple cuboidal epithelium", "Simple squamous epithelium", "Podocytes", "Transitional epithelium"], "a": 1, "e": "The parietal layer is simple squamous; the visceral layer is formed of podocytes.", "why": ["Cuboidal epithelium lines the tubules, not this layer.", "Correct: simple squamous epithelium.", "Podocytes form the visceral layer.", "Transitional epithelium lines the ureter and bladder."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "capsule layers", "sweep": false},
-  {"id": "histo.visceral.1", "t": "histo3", "c": "histo.visceral", "src": "Histology handout, p. 23", "page": 23, "q": "The visceral layer of Bowman's capsule is formed of:", "o": ["Simple squamous cells", "Mesangial cells", "Podocytes", "Endothelial cells"], "a": 2, "e": "The visceral layer dips between the capillaries and is made of the branched podocytes.", "why": ["Simple squamous cells form the parietal layer.", "Mesangial cells sit between the capillaries, not in this layer.", "Correct: podocytes.", "Endothelial cells line the capillaries themselves."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "capsule layers", "sweep": false},
-  {"id": "histo.space.1", "t": "histo3", "c": "histo.space", "src": "Histology handout, p. 23", "page": 23, "q": "The space enclosed between the two layers of Bowman's capsule is called:", "o": ["The subpodocytic space", "The filtration slit", "The peritubular space", "Capsular, urinary or Bowman's space"], "a": 3, "e": "The two layers enclose the capsular space, also called the urinary or Bowman's space.", "why": ["The subpodocytic spaces lie under the primary processes.", "The filtration slits are between pedicles.", "The peritubular space is around the tubules.", "Correct: capsular, urinary or Bowman's space."], "diff": "medium", "shape": "definition", "cog": "remember", "fam": "space names", "sweep": false},
-  {"id": "histo.afferent.1", "t": "histo3", "c": "histo.afferent", "src": "Histology handout, p. 23", "page": 23, "q": "The afferent arteriole is wider than the efferent because:", "o": ["It carries more oxygen", "It drains the medulla", "It creates a pressure gradient that drives filtration", "It supplies the capsule"], "a": 2, "e": "The wider afferent arteriole creates the pressure gradient that drives the formation of glomerular filtrate.", "why": ["Oxygen supply is not the reason given.", "The efferent side drains the tuft; the medulla is drained by other vessels.", "Correct: the pressure gradient that drives filtration.", "The capsule is not supplied by the afferent arteriole."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "filtration pressure", "sweep": false},
-  {"id": "histo.corpuscleLM.1", "t": "histo3", "c": "histo.corpuscleLM", "src": "Histology handout, p. 23", "page": 23, "q": "On light microscopy, the renal corpuscles are the largest structures in the cortex, reaching up to:", "o": ["200 μm", "40 μm", "20 μm", "15 μm"], "a": 0, "e": "The corpuscles are the largest cortical structures, up to 200 μm in diameter.", "why": ["Correct: 200 μm.", "40 μm is the diameter of a proximal tubule.", "20 μm is the lower end of the distal tubule range.", "15 μm is the diameter of a thin segment."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "diameters", "sweep": false},
-  {"id": "histo.corpuscleLM.2", "t": "histo3", "c": "histo.corpuscleLM", "src": "Histology handout, p. 23", "page": 23, "q": "The renal corpuscles are located in the:", "o": ["Medullary ray", "Renal medulla", "Cortical labyrinth", "Renal capsule"], "a": 2, "e": "The corpuscles lie in the cortical labyrinth, and appear double walled enclosing a space.", "why": ["The medullary ray holds straight tubules and collecting tubules.", "The medulla holds loops and collecting ducts.", "Correct: the cortical labyrinth.", "The capsule is the outer coat of the kidney."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "kidney zones", "sweep": false},
-  {"id": "histo.podo.1", "t": "histo4", "c": "histo.podo", "src": "Histology handout, p. 24", "page": 24, "q": "Podocytes are best described as:", "o": ["Modified stellate epithelial cells of the visceral layer", "Smooth muscle cells of the arteriole", "Endothelial cells of the capillary", "Fibroblasts of the interstitium"], "a": 0, "e": "Podocytes are modified epithelial cells lining the visceral layer, stellate in shape, wrapping around the capillaries.", "why": ["Correct: modified stellate epithelial cells.", "Smooth muscle cells belong to the arteriole wall.", "Endothelial cells line the capillary lumen.", "Interstitial fibroblasts are not podocytes."], "diff": "easy", "shape": "definition", "cog": "remember", "fam": "podocyte identity", "sweep": false},
-  {"id": "histo.podo.2", "t": "histo4", "c": "histo.podo", "src": "Histology handout, p. 24", "page": 24, "q": "The primary processes of podocytes:", "o": ["Lie away from the capillaries, and subpodocytic spaces lie under them", "Touch the capillaries directly", "Form the basement membrane", "Line the parietal layer"], "a": 0, "e": "Primary processes lie away from the capillaries, and the subpodocytic spaces between them and the capillaries are the passage of the filtrate.", "why": ["Correct: they lie away, with subpodocytic spaces beneath them.", "It is the secondary processes that touch the capillaries.", "The basement membrane is formed by fusion of two BMs, not by processes.", "The parietal layer is simple squamous."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "podocyte processes", "sweep": false},
-  {"id": "histo.podo.3", "t": "histo4", "c": "histo.podo", "src": "Histology handout, p. 24", "page": 24, "q": "The secondary processes of podocytes are also called:", "o": ["Subpodocytic spaces", "Pedicles, and they contact the capillaries", "Filtration slit membranes", "Basal infoldings"], "a": 1, "e": "The secondary processes are the pedicles or foot processes, and they are in contact with the glomerular capillaries.", "why": ["The subpodocytic spaces are spaces, not processes.", "Correct: pedicles in contact with the capillaries.", "The slit membrane spans between pedicles.", "Basal infoldings belong to the tubule cells."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "podocyte processes", "sweep": false},
-  {"id": "histo.podo.4", "t": "histo4", "c": "histo.podo", "src": "Histology handout, p. 24", "page": 24, "q": "The width of a filtration slit between pedicles is:", "o": ["60 nm", "200 nm", "25 nm", "340 nm"], "a": 2, "e": "The narrow spaces between pedicles are the filtration slits, 25 nm wide.", "why": ["60 nm is the lower end of the fenestrae range.", "200 nm is not a slit measurement here.", "Correct: 25 nm.", "340 nm is the upper end of the basement membrane thickness."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "filtration numbers", "sweep": false},
-  {"id": "histo.podo.5", "t": "histo4", "c": "histo.podo", "src": "Histology handout, p. 24", "page": 24, "q": "By electron microscopy, the cell body of a podocyte contains actin and myosin, which explain its:", "o": ["Phagocytic function", "Contractile function", "Barrier function", "Secretory function"], "a": 1, "e": "Actin and myosin in the podocyte body underlie its contractile function, controlling glomerular blood flow.", "why": ["Phagocytosis is a separate function of the cell.", "Correct: the contractile function.", "The barrier role comes from its position, not from these filaments.", "Secretion is not a podocyte function here."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "podocyte functions", "sweep": false},
-  {"id": "histo.podo.6", "t": "histo4", "c": "histo.podo", "src": "Histology handout, p. 24", "page": 24, "q": "Which is a function of podocytes?", "o": ["Phagocytic entrapment of large molecules", "Secretion of renin", "Reabsorption of glucose", "Production of ADH"], "a": 0, "e": "The handout gives three podocyte functions: barrier formation, contraction, and phagocytic entrapment of large molecules.", "why": ["Correct: phagocytic entrapment of large molecules.", "Renin comes from the JG cells.", "Glucose reabsorption belongs to the proximal tubule.", "ADH is secreted by the hypothalamus and released by the posterior pituitary."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "podocyte functions", "sweep": false},
-  {"id": "histo.cap.1", "t": "histo5", "c": "histo.cap", "src": "Histology handout, p. 24", "page": 24, "q": "The glomerular capillaries are:", "o": ["Continuous, with tight junctions", "Sinusoidal, with a discontinuous BM", "Fenestrated, without a pore diaphragm", "Fenestrated, with a diaphragm"], "a": 2, "e": "The glomerular capillaries are fenestrated with fenestrae of 60-100 nm and no pore diaphragm, to facilitate filtration.", "why": ["They are not continuous.", "They are fenestrated, not sinusoidal.", "Correct: fenestrated and without a diaphragm.", "The handout states there is no pore diaphragm."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "capillary type", "sweep": false},
-  {"id": "histo.gbm.1", "t": "histo5", "c": "histo.gbm", "src": "Histology handout, p. 24", "page": 24, "q": "The thickness of the glomerular basement membrane is:", "o": ["25 nm", "240-340 nm", "60-100 nm", "40-50 μm"], "a": 1, "e": "The glomerular BM is unusually thick, 240-340 nm, three times thicker than BM elsewhere.", "why": ["25 nm is the filtration slit width.", "Correct: 240-340 nm.", "60-100 nm is the fenestrae size.", "40-50 μm is the proximal tubule diameter."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "filtration numbers", "sweep": false},
-  {"id": "histo.gbm.2", "t": "histo5", "c": "histo.gbm", "src": "Histology handout, p. 25", "page": 25, "q": "The glomerular basement membrane is formed by:", "o": ["Fusion of the capillary BM and the podocyte BM", "Secretion by mesangial cells alone", "Fusion of two endothelial layers", "Deposition of collagen by podocytes only"], "a": 0, "e": "The membrane is formed by fusion of both the BM of the glomerular capillaries and the BM of the podocytes.", "why": ["Correct: fusion of the two basement membranes.", "Mesangial cells do not form it.", "Endothelial layers are cells, not membranes to fuse.", "Podocytes contribute their BM, but not alone."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "GBM formation", "sweep": false},
-  {"id": "histo.gbm.3", "t": "histo5", "c": "histo.gbm", "src": "Histology handout, p. 25", "page": 25, "q": "Which layer of the filtration barrier is the only continuous one?", "o": ["The fenestrated endothelium", "The filtration slit membrane", "The glomerular basement membrane", "The podocyte cell body"], "a": 2, "e": "The glomerular BM is the only continuous layer and the main component of the barrier.", "why": ["The endothelium is fenestrated, so it is not continuous.", "The slit membrane lies only between pedicles.", "Correct: the glomerular BM.", "The podocyte body is not a continuous layer."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "barrier layers", "sweep": false},
-  {"id": "histo.gbm.4", "t": "histo5", "c": "histo.gbm", "src": "Histology handout, p. 25", "page": 25, "q": "The layers of the glomerular basement membrane are:", "o": ["A central lamina densa with a lamina rara interna and externa", "Two dense layers with a lucent centre", "A single homogeneous layer", "A lamina lucida only"], "a": 0, "e": "There is a central electron-dense lamina densa and two peripheral electron-lucent laminae rarae.", "why": ["Correct: densa in the centre, two rarae at the sides.", "The centre is the dense layer.", "It is not a single homogeneous layer.", "A lucent layer alone is incomplete."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "GBM layers", "sweep": false},
-  {"id": "histo.gbm.5", "t": "histo5", "c": "histo.gbm", "src": "Histology handout, p. 25", "page": 25, "q": "The lamina rara interna of the glomerular BM lies towards the:", "o": ["Podocytes", "Glomerular capillaries", "Bowman's space", "Mesangial matrix"], "a": 1, "e": "The lamina rara interna faces the capillaries, and the lamina rara externa faces the podocytes.", "why": ["That is the lamina rara externa.", "Correct: towards the capillaries.", "Bowman's space lies beyond the podocytes.", "The mesangial matrix is between the capillary loops."], "diff": "hard", "shape": "recall", "cog": "remember", "fam": "GBM layers", "sweep": false},
-  {"id": "histo.mes.2", "t": "histo6", "c": "histo.mes", "src": "Histology handout, p. 25", "page": 25, "q": "Mesangial cells are described as:", "o": ["Stellate cells resembling fibroblasts, lying between the capillaries", "Columnar cells lining a duct", "Smooth muscle cells of the arteriole", "Squamous cells of the parietal layer"], "a": 0, "e": "They are stellate cells resembling fibroblasts, found between the glomerular capillaries.", "why": ["Correct: stellate, fibroblast-like, between the capillaries.", "No duct is lined by mesangial cells.", "The arteriole's smooth muscle is a different cell.", "The parietal layer is squamous epithelium."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "mesangium", "sweep": false},
-  {"id": "histo.mes.3", "t": "histo6", "c": "histo.mes", "src": "Histology handout, p. 25", "page": 25, "q": "The functions of the internal mesangial cells are:", "o": ["Secretory and absorptive", "Barrier and conducting", "Endocrine and exocrine", "Supportive, contractile and phagocytic"], "a": 3, "e": "The handout gives the mesangial cells supportive, contractile and phagocytic functions.", "why": ["They are not absorptive cells.", "They do not conduct urine.", "They are not an endocrine or exocrine gland.", "Correct: supportive, contractile, phagocytic."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "mesangium", "sweep": false},
-  {"id": "histo.bar.1", "t": "histo6", "c": "histo.bar", "src": "Histology handout, p. 26", "page": 26, "q": "The glomerular filtration barrier lies between:", "o": ["The afferent and efferent arterioles", "The proximal and distal tubules", "The cortex and the medulla", "Blood in the capillaries and urine in Bowman's space"], "a": 3, "e": "It is the barrier between blood in the glomerular capillaries and urine in Bowman's space.", "why": ["The arterioles are vessels at the vascular pole.", "The tubules lie beyond the corpuscle.", "The cortex and medulla are kidney zones.", "Correct: between blood and Bowman's space."], "diff": "easy", "shape": "definition", "cog": "remember", "fam": "barrier definition", "sweep": false},
-  {"id": "histo.bar.2", "t": "histo6", "c": "histo.bar", "src": "Histology handout, p. 26", "page": 26, "q": "Which is the first component of the filtration barrier that holds the blood cells back?", "o": ["The glomerular basement membrane", "The fenestrated endothelium without a diaphragm", "The filtration slit membrane", "The mesangial matrix"], "a": 1, "e": "The fenestrated capillaries without a pore diaphragm are the first component and they hold the blood cells.", "why": ["The BM is the continuous layer behind the endothelium.", "Correct: the fenestrated capillaries.", "The slit membrane is the last component.", "The mesangial matrix is not part of the barrier's layers."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "barrier layers", "sweep": false},
-  {"id": "histo.bar.3", "t": "histo6", "c": "histo.bar", "src": "Histology handout, p. 26", "page": 26, "q": "The charge barrier of the glomerular BM repels plasma proteins because it is:", "o": ["Positively charged", "Neutral", "Positively and negatively charged in patches", "Negatively charged"], "a": 3, "e": "The BM carries negative charges that repel the negatively charged plasma proteins.", "why": ["A positive charge would attract the proteins.", "A neutral barrier would not repel them.", "The handout describes a negative charge barrier.", "Correct: negatively charged."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "charge barrier", "sweep": false},
-  {"id": "histo.bar.4", "t": "histo6", "c": "histo.bar", "src": "Histology handout, p. 26", "page": 26, "q": "The three components of the filtration barrier are:", "o": ["Podocytes, mesangial cells and endothelium", "Capillary BM, mesangial matrix and slit pores", "Fenestrated capillaries, glomerular BM and filtration slit membrane", "Endothelium, lamina densa and pedicles"], "a": 2, "e": "The handout lists the fenestrated capillaries, the glomerular BM with its three layers, and the filtration slit membrane between pedicles.", "why": ["Cells share in the barrier but are not its three layers.", "The mesangial matrix is not one of the three.", "Correct: capillaries, BM and slit membrane.", "Pedicles are cells, not a barrier layer."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "barrier layers", "sweep": false},
-  {"id": "histo.bar.5", "t": "histo6", "c": "histo.bar", "src": "Histology handout, p. 26", "page": 26, "q": "Besides forming the barrier, podocytes and mesangial cells share in it by their:", "o": ["Phagocytic activity", "Contractile activity", "Secretory activity", "Ciliary activity"], "a": 0, "e": "The handout states that both podocytes and mesangial cells share in the barrier by their phagocytic activity.", "why": ["Correct: phagocytic activity.", "Contraction controls blood flow, not the barrier.", "Secretion is not their barrier role.", "Neither cell has cilia."], "diff": "hard", "shape": "recall", "cog": "remember", "fam": "barrier cells", "sweep": false},
-  {"id": "histo.pt.1", "t": "histo7", "c": "histo.pt", "src": "Histology handout, p. 27", "page": 27, "q": "The proximal tubule is continuous with the renal corpuscle at the:", "o": ["Vascular pole", "Macula densa", "Medullary ray", "Urinary pole"], "a": 3, "e": "The proximal tubules are continuous with the corpuscles at the urinary pole.", "why": ["The vascular pole carries the arterioles.", "The macula densa belongs to the distal tubule.", "The medullary ray holds straight tubules.", "Correct: the urinary pole."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "tubule continuity", "sweep": false},
-  {"id": "histo.pt.2", "t": "histo7", "c": "histo.pt", "src": "Histology handout, p. 27", "page": 27, "q": "In the cortical labyrinth, the most abundant tubules are the:", "o": ["Distal tubules", "Collecting tubules", "Proximal tubules", "Thin segments"], "a": 2, "e": "Proximal tubules are the most abundant in the cortical labyrinth because they are the longest and the most convoluted.", "why": ["Distal tubules are shorter and less convoluted, so fewer sections.", "Collecting tubules lie mainly in the medulla and medullary rays.", "Correct: the proximal tubules.", "Thin segments are in the medulla."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "tubule abundance", "sweep": false},
-  {"id": "histo.pt.3", "t": "histo7", "c": "histo.pt", "src": "Histology handout, p. 27", "page": 27, "q": "The diameter of a proximal tubule in transverse section is:", "o": ["20-50 μm", "15 μm", "200 μm", "40-50 μm"], "a": 3, "e": "The handout gives 40-50 μm for the proximal tubule in TS.", "why": ["20-50 μm is the distal tubule range.", "15 μm is a thin segment.", "200 μm is the corpuscle.", "Correct: 40-50 μm."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "diameters", "sweep": false},
-  {"id": "histo.pt.4", "t": "histo7", "c": "histo.pt", "src": "Histology handout, p. 27", "page": 27, "q": "In a transverse section, a proximal tubule contains how many cells?", "o": ["5-8 cells", "8-12 cells", "1-2 cells", "3-5 cells"], "a": 3, "e": "The proximal tubule shows 3-5 large cells with ill-defined boundaries and a narrow lumen.", "why": ["5-8 cells is the distal tubule count.", "8-12 is above either range.", "1-2 cells is too few for a tubule section.", "Correct: 3-5 cells."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "cell counts", "sweep": false},
-  {"id": "histo.pt.5", "t": "histo7", "c": "histo.pt", "src": "Histology handout, p. 27", "page": 27, "q": "The cytoplasm of proximal tubule cells is:", "o": ["Basophilic and clear, without a brush border", "Acidophilic and granular, with a brush border", "Acidophilic with well-defined borders", "Clear with distinct boundaries"], "a": 1, "e": "Proximal cells are acidophilic and granular, with an apical brush border and basal acidophilic striations.", "why": ["They are not basophilic, and they do have a brush border.", "Correct: acidophilic, granular, with a brush border.", "Their borders are ill defined, not well defined.", "Clear cells with distinct borders describe collecting tubules."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "tubule cytology", "sweep": false},
-  {"id": "histo.pt.7", "t": "histo7", "c": "histo.pt", "src": "Histology handout, p. 27", "page": 27, "q": "The apical cytoplasm of the proximal tubule cell shows pinocytic vesicles and lysosomes, which serve:", "o": ["Reabsorption and degradation of macromolecules", "Secretion of renin", "Formation of the BM", "Production of mucus"], "a": 0, "e": "The vesicles are for reabsorption and the lysosomes degrade macromolecules, with a well-developed supranuclear Golgi releasing lysosomes.", "why": ["Correct: reabsorption and degradation.", "Renin is a JG cell product.", "The BM is formed by fusion of two membranes.", "Mucus is produced by other epithelia."], "diff": "medium", "shape": "function", "cog": "understand", "fam": "tubule organelles", "sweep": false},
-  {"id": "histo.dt.1", "t": "histo8", "c": "histo.dt", "src": "Histology handout, p. 28", "page": 28, "q": "Compared with proximal tubules, distal tubules are:", "o": ["Longer and more convoluted", "Equal in length but wider", "Absent from the cortex", "Shorter and less convoluted, so fewer sections are seen"], "a": 3, "e": "Distal tubules are shorter and less convoluted than proximal ones, so the cortex holds fewer sections of them.", "why": ["That describes the proximal tubules.", "They are not equal in length.", "They are found in the cortex.", "Correct: shorter, less convoluted, fewer sections."], "diff": "easy", "shape": "comparison", "cog": "understand", "fam": "PT versus DT", "sweep": false},
-  {"id": "histo.dt.2", "t": "histo8", "c": "histo.dt", "src": "Histology handout, p. 28", "page": 28, "q": "The diameter of a distal tubule in transverse section is:", "o": ["40-50 μm", "15 μm", "20-50 μm", "200 μm"], "a": 2, "e": "The handout gives 20-50 μm for the distal tubule.", "why": ["40-50 μm is the proximal tubule.", "15 μm is a thin segment.", "Correct: 20-50 μm.", "200 μm is the corpuscle."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "diameters", "sweep": false},
-  {"id": "histo.dt.4", "t": "histo8", "c": "histo.dt", "src": "Histology handout, p. 28", "page": 28, "q": "The distal tubule differs from the proximal in that it has:", "o": ["No brush border and no striations, with well-delineated borders", "A brush border but no striations", "Striations but no brush border", "Neither a lumen nor borders"], "a": 0, "e": "The distal tubule has no brush border or striations, and its cell borders are well delineated.", "why": ["Correct: no brush border, no striations, clear borders.", "It has no brush border at all.", "It has no striations either.", "It has a lumen."], "diff": "medium", "shape": "comparison", "cog": "understand", "fam": "PT versus DT", "sweep": false},
-  {"id": "histo.dt.5", "t": "histo8", "c": "histo.dt", "src": "Histology handout, p. 28", "page": 28, "q": "By electron microscopy, the distal tubule cells show:", "o": ["More prominent transport criteria than the proximal cells", "No junctions between cells", "Less prominent transport criteria, with fewer microvilli and mitochondria", "Large numbers of pinocytic vesicles"], "a": 2, "e": "Distal cells are ion transport cells with less prominent criteria: fewer microvilli, fewer basal infoldings and mitochondria, and few vesicles.", "why": ["The criteria are less prominent than in proximal cells.", "They are joined by tripartite junctions.", "Correct: less prominent transport criteria.", "Vesicles are few, not numerous."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "tubule EM", "sweep": false},
-  {"id": "histo.jga.1", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 28", "page": 28, "q": "The juxtaglomerular apparatus forms where:", "o": ["Two corpuscles lie side by side", "A distal tubule comes in contact with the vascular pole of its own corpuscle", "A proximal tubule meets a collecting duct", "A loop of Henle enters the medulla"], "a": 1, "e": "When a distal tubule touches the vascular pole of the corpuscle of the same nephron, the modifications there form the JGA.", "why": ["Two corpuscles do not form a JGA.", "Correct: distal tubule at the vascular pole.", "The proximal tubule starts at the urinary pole.", "The loop's entry into the medulla is not the JGA."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "JGA definition", "sweep": false},
-  {"id": "histo.jga.3", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 29", "page": 29, "q": "The JG cells are:", "o": ["Endothelial cells of the efferent arteriole", "Cells of the distal tubule", "Modified smooth muscle cells of the afferent arteriole media", "Mesangial cells outside the corpuscle"], "a": 2, "e": "JG cells are modified smooth muscle cells of the tunica media of the afferent arteriole.", "why": ["They are not endothelial cells.", "The distal tubule contributes the macula densa.", "Correct: modified smooth muscle of the afferent arteriole.", "Lacis cells are the extraglomerular mesangial cells."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "JGA components", "sweep": false},
-  {"id": "histo.jga.4", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 29", "page": 29, "q": "By light microscopy, JG cells become rounded and are filled with:", "o": ["Basophilic granules", "Acidophilic renin granules", "Clear vacuoles", "Lipid droplets"], "a": 1, "e": "They change from fusiform muscle cells to rounded cells filled with acidophilic granules, the renin granules.", "why": ["The granules are acidophilic.", "Correct: acidophilic renin granules.", "The cells are filled with granules, not vacuoles.", "Lipid droplets are not described."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "JGA components", "sweep": false},
-  {"id": "histo.jga.5", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 29", "page": 29, "q": "The JG cells act as baroreceptors that secrete renin in response to:", "o": ["High blood pressure", "Low tubular ions", "Low blood pressure", "High tubular osmolarity"], "a": 2, "e": "They monitor the stretch of the arteriolar wall and secrete renin in response to low blood pressure.", "why": ["High pressure would reduce renin release.", "Tubular ions are read by the macula densa.", "Correct: low blood pressure.", "Tubular osmolarity is the macula densa's signal too."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "JGA function", "sweep": false},
-  {"id": "histo.jga.6", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 29", "page": 29, "q": "The macula densa is formed of cells of the:", "o": ["Afferent arteriole media", "Extraglomerular mesangium", "Distal tubule in contact with the vascular pole", "Parietal layer of Bowman's capsule"], "a": 2, "e": "The macula densa is the tubular element of the JGA: distal tubule cells in contact with the vascular pole.", "why": ["The arteriole contributes the JG cells.", "The lacis cells are the extraglomerular mesangial element.", "Correct: distal tubule cells.", "The parietal layer is not part of the JGA."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "JGA components", "sweep": false},
-  {"id": "histo.jga.7", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 29", "page": 29, "q": "By light microscopy, the macula densa cells are:", "o": ["Flat squamous cells with a clear lumen", "Tall columnar, crowded, with apical crowded nuclei and no underlying BM", "Rounded cells filled with acidophilic granules", "Stellate cells between the capillaries"], "a": 1, "e": "The macula densa shows tall columnar, narrow, closely packed cells with apical crowded nuclei, and the underlying BM disappears.", "why": ["That describes a squamous lining.", "Correct: tall columnar, crowded, apical nuclei, no BM.", "That describes the JG cells.", "That describes the lacis cells."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "JGA components", "sweep": false},
-  {"id": "histo.jga.8", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 29", "page": 29, "q": "The macula densa acts as a chemoreceptor and, in response to elevated ions in the lumen, it:", "o": ["Relaxes the afferent arteriole and raises the GFR", "Secretes renin directly", "Secretes ADH", "Triggers contraction of the afferent arteriole and lowers the GFR"], "a": 3, "e": "The macula densa senses ion changes and signals the afferent arteriole to contract, lowering the GFR.", "why": ["That is the opposite of what the handout describes.", "Renin comes from the JG cells.", "ADH is not secreted here.", "Correct: afferent contraction with a fall in GFR."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "JGA function", "sweep": false},
-  {"id": "histo.jga.9", "t": "histo9", "c": "histo.jga", "src": "Histology handout, p. 29", "page": 29, "q": "The lacis cells occupy the triangular area between the:", "o": ["Proximal and distal tubules", "Capillary loops and the podocytes", "Cortex and the medulla", "Afferent and efferent arterioles and the distal tubule"], "a": 3, "e": "The extraglomerular mesangial cells lie between the afferent and efferent arterioles and the distal tubule, and are supportive, phagocytic and contractile.", "why": ["That space is not where they sit.", "That is the mesangium inside the corpuscle.", "The corticomedullary junction is elsewhere.", "Correct: between the two arterioles and the distal tubule."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "JGA components", "sweep": false}
+ {
+  "id": "histo.b.h1-01",
+  "t": "histo1",
+  "c": "H1-01",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The urinary system is formed of two kidneys, two ureters, the urinary bladder and the ....................",
+  "o": [
+   "Collecting duct",
+   "Renal pelvis",
+   "Urethra",
+   "Urachus"
+  ],
+  "a": 2,
+  "e": "The handout lists the urinary system as two kidneys, two ureters, the urinary bladder and the urethra.",
+  "why": [
+   "The collecting duct is the last part of the nephron, inside the kidney.",
+   "The renal pelvis is part of the kidney, not a separate organ of the system.",
+   "Correct: The handout lists the urinary system as two kidneys, two ureters, the urinary bladder and the urethra.",
+   "The urachus is an embryonic remnant, not part of the urinary system."
+  ],
+  "diff": "easy",
+  "shape": "dotted completion",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-02",
+  "t": "histo1",
+  "c": "H1-02",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The main function of the urinary system is .........",
+  "o": [
+   "Storage of bile",
+   "Absorption of glucose",
+   "Excretion of urine",
+   "Secretion of insulin"
+  ],
+  "a": 2,
+  "e": "The handout states that the main function of the urinary system is excretion of urine.",
+  "why": [
+   "Bile is stored in the gallbladder.",
+   "Glucose absorption belongs to the small intestine.",
+   "Correct: The handout states that the main function of the urinary system is excretion of urine.",
+   "Insulin is secreted by the pancreatic islets."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-03",
+  "t": "histo1",
+  "c": "H1-03",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The kidney is a parenchymatous organ formed of .................... and parenchyma.",
+  "o": [
+   "Capsule",
+   "Stroma",
+   "Cortex",
+   "Medulla"
+  ],
+  "a": 1,
+  "e": "The handout describes the kidney as parenchymatous, formed of stroma and parenchyma.",
+  "why": [
+   "The capsule is a covering, not the second component of the organ.",
+   "Correct: The handout describes the kidney as parenchymatous, formed of stroma and parenchyma.",
+   "The cortex is part of the parenchyma itself.",
+   "The medulla is part of the parenchyma itself."
+  ],
+  "diff": "easy",
+  "shape": "dotted completion",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-05",
+  "t": "histo1",
+  "c": "H1-05",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The renal interstitium is .........",
+  "o": [
+   "Fat around the fibrous capsule",
+   "Delicate CT in parenchyma",
+   "CT of the renal pelvis",
+   "The fibrous capsule itself"
+  ],
+  "a": 1,
+  "e": "The renal interstitium is the delicate CT within the renal parenchyma; the perirenal fat lies outside the capsule.",
+  "why": [
+   "The perirenal fat surrounds the capsule, outside the organ.",
+   "Correct: The renal interstitium is the delicate CT within the renal parenchyma; the perirenal fat lies outside the capsule.",
+   "The renal pelvis is the expanded upper ureter.",
+   "The capsule is the stroma's outer covering, not the interstitium."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "understanding",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-08",
+  "t": "histo1",
+  "c": "H1-08",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "A renal lobule is formed of:",
+  "o": [
+   "A medullary pyramid and cortex",
+   "A pyramid and the pelvis",
+   "A medullary ray and cortex",
+   "A ray and the capsule"
+  ],
+  "a": 2,
+  "e": "A renal lobule is a medullary ray and its surrounding cortical tissue; the lobe is the pyramid with its cortex.",
+  "why": [
+   "That is the renal lobe, built on a medullary pyramid.",
+   "The pelvis is not a component of the lobule.",
+   "Correct: A renal lobule is a medullary ray and its surrounding cortical tissue; the lobe is the pyramid with its cortex.",
+   "The capsule does not take part in the lobule."
+  ],
+  "diff": "easy",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-09",
+  "t": "histo2",
+  "c": "H1-09",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The structural and functional unit of the kidney is the:",
+  "o": [
+   "Nephron",
+   "Uriniferous tubule",
+   "Collecting tubule system",
+   "Renal corpuscle"
+  ],
+  "a": 1,
+  "e": "The handout names the uriniferous tubule as the structural and functional unit; it is the nephron plus the collecting tubule.",
+  "why": [
+   "The nephron is only one part of the unit.",
+   "Correct: The handout names the uriniferous tubule as the structural and functional unit; it is the nephron plus the collecting tubule.",
+   "The collecting tubule alone does not complete the unit.",
+   "The corpuscle is the first part of the nephron."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-10",
+  "t": "histo2",
+  "c": "H1-10",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The uriniferous tubule is formed of the following EXCEPT:",
+  "o": [
+   "Collecting tubule",
+   "Nephron",
+   "Renal pelvis",
+   "Renal corpuscle"
+  ],
+  "a": 2,
+  "e": "The uriniferous tubule is the nephron plus the collecting tubule; the renal pelvis is not part of it.",
+  "why": [
+   "The collecting tubule is the second component.",
+   "The nephron is the first component.",
+   "Correct: The uriniferous tubule is the nephron plus the collecting tubule; the renal pelvis is not part of it.",
+   "The renal corpuscle is the start of the nephron."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-12",
+  "t": "histo2",
+  "c": "H1-12",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The nephron opens into the:",
+  "o": [
+   "Renal pelvis",
+   "Collecting tubule",
+   "Ducts of Bellini",
+   "Peritubular capillaries"
+  ],
+  "a": 1,
+  "e": "The nephron drains into the collecting tubule, which joins larger collecting ducts of Bellini in the medulla.",
+  "why": [
+   "The pelvis receives urine after the collecting ducts.",
+   "Correct: The nephron drains into the collecting tubule, which joins larger collecting ducts of Bellini in the medulla.",
+   "The ducts of Bellini come after the collecting tubule.",
+   "Peritubular capillaries are blood vessels around the tubules."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-13",
+  "t": "histo2",
+  "c": "H1-13",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal cortex contains all of the following EXCEPT:",
+  "o": [
+   "Convoluted tubule parts",
+   "Renal corpuscles",
+   "Loops of Henle",
+   "Medullary rays"
+  ],
+  "a": 2,
+  "e": "The cortex holds the corpuscles, the convoluted parts and the medullary rays; the loops of Henle lie in the medulla.",
+  "why": [
+   "The convoluted portions of both tubules are cortical.",
+   "The corpuscles are the largest cortical structures.",
+   "Correct: The cortex holds the corpuscles, the convoluted parts and the medullary rays; the loops of Henle lie in the medulla.",
+   "The medullary rays run through the cortex."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-14",
+  "t": "histo2",
+  "c": "H1-14",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "Medullary rays contain:",
+  "o": [
+   "Renal corpuscles",
+   "Straight portions",
+   "Convoluted portions",
+   "Vascular poles"
+  ],
+  "a": 1,
+  "e": "Medullary rays carry the straight portions of the proximal and distal tubules and the collecting tubules.",
+  "why": [
+   "Corpuscles lie in the cortical labyrinth, not the rays.",
+   "Correct: Medullary rays carry the straight portions of the proximal and distal tubules and the collecting tubules.",
+   "Convoluted portions stay in the labyrinth.",
+   "Vascular poles belong to the corpuscles."
+  ],
+  "diff": "easy",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-15",
+  "t": "histo2",
+  "c": "H1-15",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal medulla contains all the following EXCEPT:",
+  "o": [
+   "Loops of Henle",
+   "Collecting tubules",
+   "Convoluted tubules",
+   "Straight tubule parts"
+  ],
+  "a": 2,
+  "e": "The medulla holds the straight parts, the loops of Henle and the collecting tubules; convoluted parts are cortical.",
+  "why": [
+   "The loops of Henle are medullary.",
+   "Collecting tubules are mainly medullary.",
+   "Correct: The medulla holds the straight parts, the loops of Henle and the collecting tubules; convoluted parts are cortical.",
+   "Straight portions pass through the medulla."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-16",
+  "t": "histo3",
+  "c": "H1-16",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal corpuscle is the site of:",
+  "o": [
+   "Tubular reabsorption",
+   "Ultrafiltration",
+   "Urine concentration",
+   "Tubular secretion"
+  ],
+  "a": 1,
+  "e": "The renal corpuscle is the site of ultrafiltration of the blood to form urine.",
+  "why": [
+   "Reabsorption happens along the tubules.",
+   "Correct: The renal corpuscle is the site of ultrafiltration of the blood to form urine.",
+   "Concentration happens in the collecting tubules.",
+   "Secretion happens in the tubules."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-17",
+  "t": "histo3",
+  "c": "H1-17",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal corpuscle is formed of Bowman's capsule and the:",
+  "o": [
+   "Afferent arteriole",
+   "Mesangial matrix",
+   "Peritubular capillaries",
+   "Glomerulus"
+  ],
+  "a": 3,
+  "e": "The renal corpuscle is Bowman's capsule plus the renal glomerulus.",
+  "why": [
+   "The arteriole feeds the tuft, it is not the tuft.",
+   "The matrix supports the tuft but is not the second part.",
+   "Peritubular capillaries surround the tubules.",
+   "Correct: The renal corpuscle is Bowman's capsule plus the renal glomerulus."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-18",
+  "t": "histo3",
+  "c": "H1-18",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The two poles of the renal corpuscle are the vascular pole and the:",
+  "o": [
+   "Cortical pole",
+   "Medullary pole",
+   "Urinary pole",
+   "Tubular pole"
+  ],
+  "a": 2,
+  "e": "The renal corpuscle has a vascular pole and a urinary pole.",
+  "why": [
+   "There is no cortical pole.",
+   "There is no medullary pole.",
+   "Correct: The renal corpuscle has a vascular pole and a urinary pole.",
+   "The urinary pole is where the tubule begins, not a tubular pole."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-21",
+  "t": "histo3",
+  "c": "H1-21",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "Compared with the parietal layer, the visceral layer of Bowman's capsule is formed of:",
+  "o": [
+   "Simple squamous cells",
+   "Podocytes",
+   "Simple cuboidal cells",
+   "Transitional cells"
+  ],
+  "a": 1,
+  "e": "The parietal layer is lined by simple squamous epithelium; the visceral layer is formed of podocytes.",
+  "why": [
+   "Simple squamous epithelium is the parietal layer, not the visceral.",
+   "Correct: The parietal layer is lined by simple squamous epithelium; the visceral layer is formed of podocytes.",
+   "Cuboidal cells line the tubules.",
+   "Transitional epithelium lines the ureter and bladder."
+  ],
+  "diff": "medium",
+  "shape": "compared with X, Y is",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-29",
+  "t": "histo4",
+  "c": "H1-29",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "Podocytes line the ......... layer of Bowman's capsule.",
+  "o": [
+   "Visceral",
+   "Parietal",
+   "Outer",
+   "Basal"
+  ],
+  "a": 0,
+  "e": "Podocytes are the modified epithelial cells of the visceral layer.",
+  "why": [
+   "Correct: Podocytes are the modified epithelial cells of the visceral layer.",
+   "The parietal layer is simple squamous.",
+   "No outer layer is described.",
+   "No basal layer is described."
+  ],
+  "diff": "easy",
+  "shape": "dotted completion",
+  "cog": "recall",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-22",
+  "t": "histo3",
+  "c": "H1-22",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": ".................... is the space enclosed by the two layers of Bowman's capsule.",
+  "o": [
+   "Subpodocytic space",
+   "Bowman's space",
+   "The filtration slit",
+   "Peritubular space"
+  ],
+  "a": 1,
+  "e": "The two layers enclose the capsular, urinary or Bowman's space.",
+  "why": [
+   "Subpodocytic spaces lie between the primary processes and the capillaries.",
+   "Correct: The two layers enclose the capsular, urinary or Bowman's space.",
+   "Filtration slits are between pedicles.",
+   "There is no peritubular space."
+  ],
+  "diff": "medium",
+  "shape": "dotted completion",
+  "cog": "understanding",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-24",
+  "t": "histo3",
+  "c": "H1-24",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The afferent arteriole differs from the efferent arteriole by being:",
+  "o": [
+   "Narrower",
+   "Fenestrated",
+   "Wider",
+   "Longer"
+  ],
+  "a": 2,
+  "e": "The afferent arteriole is wider, which creates the pressure gradient that drives filtration.",
+  "why": [
+   "It is the wider of the two, not the narrower.",
+   "Fenestration belongs to the glomerular capillaries.",
+   "Correct: The afferent arteriole is wider, which creates the pressure gradient that drives filtration.",
+   "The handout gives no length difference."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-26",
+  "t": "histo3",
+  "c": "H1-26",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The intraglomerular mesangium is formed of mesangial cells and:",
+  "o": [
+   "Collagen fibres",
+   "Matrix",
+   "Elastic lamellae",
+   "Reticular fibres"
+  ],
+  "a": 1,
+  "e": "The intraglomerular mesangium is formed of matrix and internal mesangial cells.",
+  "why": [
+   "The handout names matrix, not collagen fibres.",
+   "Correct: The intraglomerular mesangium is formed of matrix and internal mesangial cells.",
+   "Elastic lamellae are not described here.",
+   "Reticular fibres are not described here."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-27",
+  "t": "histo3",
+  "c": "H1-27",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "By light microscopy the renal corpuscles are the largest structures in the .........",
+  "o": [
+   "Medulla",
+   "Medullary ray",
+   "Renal papilla",
+   "Cortex"
+  ],
+  "a": 3,
+  "e": "By LM the corpuscles lie in the cortical labyrinth and are the largest structures in the cortex, up to 200 um.",
+  "why": [
+   "The medulla holds loops and collecting tubules.",
+   "The rays hold straight portions.",
+   "The papilla is the medullary apex.",
+   "Correct: By LM the corpuscles lie in the cortical labyrinth and are the largest structures in the cortex, up to 200 um."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-29",
+  "t": "histo4",
+  "c": "H1-29",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The podocyte differs from the mesangial cell in having:",
+  "o": [
+   "Foot processes",
+   "A stellate shape",
+   "A contractile role",
+   "A phagocytic role"
+  ],
+  "a": 0,
+  "e": "Podocytes wrap the capillaries with primary processes and pedicles; both cells are stellate, contractile and phagocytic, so the pedicles are what separates them.",
+  "why": [
+   "Correct: Podocytes wrap the capillaries with primary processes and pedicles; both cells are stellate, contractile and phagocytic, so the pedicles are what separates them.",
+   "Mesangial cells are also stellate.",
+   "Both cells contract.",
+   "Both cells are phagocytic."
+  ],
+  "diff": "medium",
+  "shape": "compared with X, Y is",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-30",
+  "t": "histo4",
+  "c": "H1-30",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The secondary processes of podocytes are called:",
+  "o": [
+   "Microvilli",
+   "Pedicles",
+   "Stereocilia",
+   "Basal folds"
+  ],
+  "a": 1,
+  "e": "The primary processes give numerous small secondary processes, the foot processes or pedicles.",
+  "why": [
+   "Microvilli form the brush border of the proximal tubule.",
+   "Correct: The primary processes give numerous small secondary processes, the foot processes or pedicles.",
+   "Stereocilia are not described in the corpuscle.",
+   "Basal folds belong to the tubule cells."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-31",
+  "t": "histo4",
+  "c": "H1-31",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The subpodocytic spaces lie between the primary processes and the:",
+  "o": [
+   "Pedicles",
+   "Basal lamina",
+   "Capillaries",
+   "Mesangial cells"
+  ],
+  "a": 2,
+  "e": "The subpodocytic spaces between the primary processes and the capillaries are the passage of the filtrate.",
+  "why": [
+   "Pedicles are the secondary processes themselves.",
+   "The basal lamina is not the space described.",
+   "Correct: The subpodocytic spaces between the primary processes and the capillaries are the passage of the filtrate.",
+   "Mesangial cells sit inside the tuft."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-33",
+  "t": "histo4",
+  "c": "H1-33",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The filtration slits between pedicles measure:",
+  "o": [
+   "25 nm",
+   "60 nm",
+   "100 nm",
+   "240 nm"
+  ],
+  "a": 0,
+  "e": "The filtration slits between pedicles are 25 nm wide.",
+  "why": [
+   "Correct: The filtration slits between pedicles are 25 nm wide.",
+   "60 nm is the lower limit of the fenestrae.",
+   "100 nm is the upper limit of the fenestrae.",
+   "240 nm is the lower limit of the glomerular BM."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "near-miss number",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-32",
+  "t": "histo4",
+  "c": "H1-32",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The pedicles increase the surface area for:",
+  "o": [
+   "Reabsorption",
+   "Secretion",
+   "Concentration",
+   "Filtration"
+  ],
+  "a": 3,
+  "e": "The pedicles are in contact with the capillaries and increase the surface area for ultrafiltration.",
+  "why": [
+   "Reabsorption belongs to the tubules.",
+   "Secretion belongs to the tubules.",
+   "Concentration belongs to the collecting tubules.",
+   "Correct: The pedicles are in contact with the capillaries and increase the surface area for ultrafiltration."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-34",
+  "t": "histo4",
+  "c": "H1-34",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The podocyte cell body contains actin and:",
+  "o": [
+   "Keratin",
+   "Myosin",
+   "Collagen",
+   "Elastin"
+  ],
+  "a": 1,
+  "e": "The podocyte cell body shows actin and myosin among its organelles.",
+  "why": [
+   "Keratin filaments are described in the urothelium.",
+   "Correct: The podocyte cell body shows actin and myosin among its organelles.",
+   "Collagen is not listed in the podocyte body.",
+   "Elastin is not listed in the podocyte body."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-35",
+  "t": "histo4",
+  "c": "H1-35",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The pedicles contain microtubules and:",
+  "o": [
+   "Keratin filaments",
+   "Collagen fibres",
+   "Microfilaments",
+   "Elastic fibres"
+  ],
+  "a": 2,
+  "e": "Pedicles show microtubules and microfilaments.",
+  "why": [
+   "Keratin filaments belong to the urothelium.",
+   "Collagen fibres are not described in pedicles.",
+   "Correct: Pedicles show microtubules and microfilaments.",
+   "Elastic fibres are not described in pedicles."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-36",
+  "t": "histo4",
+  "c": "H1-36",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "Besides forming part of the barrier, podocytes have a ......... function.",
+  "o": [
+   "Phagocytic",
+   "Secretory",
+   "Absorptive role",
+   "Endocrine"
+  ],
+  "a": 0,
+  "e": "Podocytes share in the barrier, contract to control glomerular blood flow and are phagocytic.",
+  "why": [
+   "Correct: Podocytes share in the barrier, contract to control glomerular blood flow and are phagocytic.",
+   "The handout gives no secretory function to podocytes.",
+   "Absorption is a tubular function.",
+   "No endocrine function is given to podocytes."
+  ],
+  "diff": "medium",
+  "shape": "dotted completion",
+  "cog": "understanding",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-34",
+  "t": "histo4",
+  "c": "H1-34",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "Podocytes show all the following EXCEPT:",
+  "o": [
+   "Microtubules",
+   "Microfilaments",
+   "Actin and myosin",
+   "Keratin bundles"
+  ],
+  "a": 3,
+  "e": "Pedicles show microtubules and microfilaments and the cell body shows actin and myosin; keratin is not described in podocytes.",
+  "why": [
+   "Microtubules are in the pedicles.",
+   "Microfilaments are in the pedicles.",
+   "Actin and myosin are in the cell body.",
+   "Correct: Pedicles show microtubules and microfilaments and the cell body shows actin and myosin; keratin is not described in podocytes."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-40",
+  "t": "histo5",
+  "c": "H1-40",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The only continuous layer of the filtration barrier is the:",
+  "o": [
+   "Fenestrated capillary",
+   "Slit membrane",
+   "Podocyte layer",
+   "Glomerular BM"
+  ],
+  "a": 3,
+  "e": "The glomerular BM is the only continuous layer and the main component of the barrier.",
+  "why": [
+   "The capillaries are fenestrated, so not continuous.",
+   "The slit membrane is interrupted between pedicles.",
+   "Podocytes are discontinuous, with slits between pedicles.",
+   "Correct: The glomerular BM is the only continuous layer and the main component of the barrier."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-41",
+  "t": "histo5",
+  "c": "H1-41",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "Compared with the laminae rarae, the lamina densa i is:",
+  "o": [
+   "Electron dense",
+   "Electron lucent",
+   "Towards the capillaries",
+   "Towards the podocytes"
+  ],
+  "a": 0,
+  "e": "The lamina densa is the central electron dense layer; the two laminae rarae are the peripheral electron lucent areas.",
+  "why": [
+   "Correct: The lamina densa is the central electron dense layer; the two laminae rarae are the peripheral electron lucent areas.",
+   "The laminae rarae are the lucent ones.",
+   "The interna faces the capillaries.",
+   "The externa faces the podocytes."
+  ],
+  "diff": "medium",
+  "shape": "compared with X, Y is",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-42",
+  "t": "histo5",
+  "c": "H1-42",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The lamina rara interna lies towards the:",
+  "o": [
+   "Podocytes",
+   "Capillaries",
+   "Mesangial cells",
+   "Urinary space"
+  ],
+  "a": 1,
+  "e": "The lamina rara interna faces the glomerular capillaries; the externa faces the podocytes.",
+  "why": [
+   "The externa faces the podocytes.",
+   "Correct: The lamina rara interna faces the glomerular capillaries; the externa faces the podocytes.",
+   "The laminae rarae lie within the BM.",
+   "The urinary space is beyond the podocytes."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-43",
+  "t": "histo6",
+  "c": "H1-43",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The intraglomerular mesangium does all the following EXCEPT:",
+  "o": [
+   "Supports the glomerulus",
+   "Contains mesangial cells",
+   "Has a matrix",
+   "Contains podocytes"
+  ],
+  "a": 3,
+  "e": "The intraglomerular mesangium supports the glomerulus and is formed of matrix and internal mesangial cells; podocytes belong to the visceral layer.",
+  "why": [
+   "Support is its stated role.",
+   "Internal mesangial cells are its cells.",
+   "It is formed of matrix and cells.",
+   "Correct: The intraglomerular mesangium supports the glomerulus and is formed of matrix and internal mesangial cells; podocytes belong to the visceral layer."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-44",
+  "t": "histo6",
+  "c": "H1-44",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "Internal mesangial cells resemble:",
+  "o": [
+   "Smooth muscle",
+   "Endothelial cells",
+   "Macrophages",
+   "Fibroblasts"
+  ],
+  "a": 3,
+  "e": "Internal mesangial cells are stellate cells resembling fibroblasts, with supportive, contractile and phagocytic functions.",
+  "why": [
+   "They are contractile but not smooth muscle cells.",
+   "Endothelial cells line the capillaries.",
+   "They are phagocytic but not macrophages.",
+   "Correct: Internal mesangial cells are stellate cells resembling fibroblasts, with supportive, contractile and phagocytic functions."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-46",
+  "t": "histo6",
+  "c": "H1-46",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "The filtration barrier is formed of fenestrated capillaries, the glomerular BM and the:",
+  "o": [
+   "Podocyte bodies",
+   "Slit membrane",
+   "Mesangial matrix",
+   "Basal lamina"
+  ],
+  "a": 1,
+  "e": "The three components are the fenestrated capillaries, the glomerular BM and the filtration slit membrane.",
+  "why": [
+   "The podocyte bodies lie outside the slit membrane.",
+   "Correct: The three components are the fenestrated capillaries, the glomerular BM and the filtration slit membrane.",
+   "The mesangial matrix supports the tuft.",
+   "The basal lamina is part of the BM already counted."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-47",
+  "t": "histo6",
+  "c": "H1-47",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "The blood cells are held back from the filtrate by the .........",
+  "o": [
+   "Fenestrations",
+   "Lamina densa",
+   "Filtration slits",
+   "Lamina rara"
+  ],
+  "a": 0,
+  "e": "The fenestrated capillaries without a diaphragm hold back the blood cells; the BM is a physical and charge barrier against protein.",
+  "why": [
+   "Correct: The fenestrated capillaries without a diaphragm hold back the blood cells; the BM is a physical and charge barrier against protein.",
+   "The lamina densa is the physical and charge barrier.",
+   "The slits come after the cells are held.",
+   "The lamina rara is one pale BM layer."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-48",
+  "t": "histo6",
+  "c": "H1-48",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "Compared with the fenestrae, the glomerular BM acts on plasma proteins as a:",
+  "o": [
+   "Charge barrier",
+   "Size filter",
+   "Cell filter",
+   "Support layer role"
+  ],
+  "a": 0,
+  "e": "The glomerular BM forms a physical barrier and a charge barrier whose negative charges repel the negatively charged plasma proteins.",
+  "why": [
+   "Correct: The glomerular BM forms a physical barrier and a charge barrier whose negative charges repel the negatively charged plasma proteins.",
+   "Size filtering is the job of the fenestrae and slits.",
+   "Cells are held by the fenestrated capillaries.",
+   "Support is the mesangial role."
+  ],
+  "diff": "medium",
+  "shape": "compared with X, Y is",
+  "cog": "discrimination",
+  "fam": "wrong direction of change",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-52",
+  "t": "histo7",
+  "c": "H1-52",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "Compared with the distal tubule, the proximal tubule i is:",
+  "o": [
+   "Longer, more convoluted",
+   "Shorter, less convoluted",
+   "Wider lumen",
+   "Fewer cells per section"
+  ],
+  "a": 0,
+  "e": "The proximal tubule is the longest and most convoluted tubule, which is why it appears most often in the cortical labyrinth.",
+  "why": [
+   "Correct: The proximal tubule is the longest and most convoluted tubule, which is why it appears most often in the cortical labyrinth.",
+   "That describes the distal tubule.",
+   "The distal tubule has the wider lumen.",
+   "The distal tubule has more cells per section."
+  ],
+  "diff": "medium",
+  "shape": "compared with X, Y is",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-54",
+  "t": "histo7",
+  "c": "H1-54",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "Compared with the distal tubule, the proximal tubule has:",
+  "o": [
+   "More cells per section",
+   "A wider lumen",
+   "No brush border",
+   "Fewer cells"
+  ],
+  "a": 3,
+  "e": "The proximal tubule has 3-5 large cells per section and a narrow lumen; the distal has 5-8 cells and a wider lumen.",
+  "why": [
+   "The distal tubule has more cells per section.",
+   "The distal lumen is the wider one.",
+   "The brush border belongs to the proximal tubule.",
+   "Correct: The proximal tubule has 3-5 large cells per section and a narrow lumen; the distal has 5-8 cells and a wider lumen."
+  ],
+  "diff": "medium",
+  "shape": "compared with X, Y is",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-55",
+  "t": "histo7",
+  "c": "H1-55",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubule cell shows all the following EXCEPT:",
+  "o": [
+   "Clear pale cytoplasm",
+   "Acidophilic cytoplasm",
+   "A brush border",
+   "Basal striations"
+  ],
+  "a": 0,
+  "e": "The proximal cell is acidophilic and granular with a brush border and basal striations; clear pale cells are the collecting tubule cells.",
+  "why": [
+   "Correct: The proximal cell is acidophilic and granular with a brush border and basal striations; clear pale cells are the collecting tubule cells.",
+   "The cytoplasm is acidophilic.",
+   "The brush border is present.",
+   "Basal striations are present."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-58",
+  "t": "histo7",
+  "c": "H1-58",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The basal striations of the proximal tubule are:",
+  "o": [
+   "Basal microvilli rows",
+   "Basal cilia",
+   "Basal desmosomes",
+   "Basal infoldings"
+  ],
+  "a": 3,
+  "e": "The basal striations are basal infoldings containing longitudinally oriented mitochondria.",
+  "why": [
+   "Microvilli are apical.",
+   "Cilia are not described here.",
+   "Desmosomes are not described here.",
+   "Correct: The basal striations are basal infoldings containing longitudinally oriented mitochondria."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-59",
+  "t": "histo7",
+  "c": "H1-59",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "Microvilli, basal infoldings and interdigitations are the criteria of cells that:",
+  "o": [
+   "Transport ions, water",
+   "Secrete protein and mucus",
+   "Phagocytose debris",
+   "Store fat"
+  ],
+  "a": 0,
+  "e": "These three features are the criteria of ion and water transport cells.",
+  "why": [
+   "Correct: These three features are the criteria of ion and water transport cells.",
+   "Protein secreting cells show rER and Golgi.",
+   "Phagocytes show lysosomes and vesicles.",
+   "No fat storage criteria are described."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-61",
+  "t": "histo7",
+  "c": "H1-61",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The supranuclear cytoplasm of the proximal tubule cell is NOT characterized by:",
+  "o": [
+   "Golgi bodies",
+   "Vesicles",
+   "Myofibrils",
+   "Lysosomes"
+  ],
+  "a": 2,
+  "e": "The supranuclear cytoplasm shows well developed Golgi releasing lysosomes and other vesicles; myofibrils are not described.",
+  "why": [
+   "Golgi bodies are described there.",
+   "Vesicles are released there.",
+   "Correct: The supranuclear cytoplasm shows well developed Golgi releasing lysosomes and other vesicles; myofibrils are not described.",
+   "Lysosomes are released there."
+  ],
+  "diff": "medium",
+  "shape": "is NOT characterized by",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-62",
+  "t": "histo7",
+  "c": "H1-62",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubules are surrounded by all the following EXCEPT:",
+  "o": [
+   "Peritubular capillaries",
+   "A basement membrane",
+   "Interstitial CT",
+   "Adipose tissue"
+  ],
+  "a": 3,
+  "e": "The tubules are surrounded by a network of peritubular capillaries; the handout describes no adipose tissue around them.",
+  "why": [
+   "Peritubular capillaries are described.",
+   "Each tubule has its own BM.",
+   "Delicate interstitial CT surrounds the tubules.",
+   "Correct: The tubules are surrounded by a network of peritubular capillaries; the handout describes no adipose tissue around them."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-63",
+  "t": "histo8",
+  "c": "H1-63",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "Distal tubules are shorter and less convoluted, so in the cortex there are:",
+  "o": [
+   "Fewer sections",
+   "Many more sections",
+   "Larger sections",
+   "Wider sections"
+  ],
+  "a": 0,
+  "e": "Because they are shorter and less convoluted, fewer sections of distal tubules appear in the renal cortex.",
+  "why": [
+   "Correct: Because they are shorter and less convoluted, fewer sections of distal tubules appear in the renal cortex.",
+   "Fewer sections, not more.",
+   "The sections are not larger.",
+   "Width is a separate feature, not the consequence."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "wrong direction of change",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-66",
+  "t": "histo8",
+  "c": "H1-66",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "Compared with the proximal tubule, the distal tubule cell i is:",
+  "o": [
+   "More acidophilic",
+   "Larger and rounder",
+   "Rich in brush border",
+   "Less acidophilic"
+  ],
+  "a": 3,
+  "e": "Distal tubule cells are less acidophilic than proximal cells and have no brush border or striations.",
+  "why": [
+   "It is less acidophilic, not more.",
+   "The cells are smaller and flatter.",
+   "The distal tubule has no brush border.",
+   "Correct: Distal tubule cells are less acidophilic than proximal cells and have no brush border or striations."
+  ],
+  "diff": "medium",
+  "shape": "compared with X, Y is",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-67",
+  "t": "histo8",
+  "c": "H1-67",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "Distal tubule cells are ion transport cells with:",
+  "o": [
+   "Fewer criteria",
+   "More prominent criteria",
+   "No criteria",
+   "Only basal criteria"
+  ],
+  "a": 0,
+  "e": "The distal tubule cells are ion transport cells but with less prominent criteria than proximal cells.",
+  "why": [
+   "Correct: The distal tubule cells are ion transport cells but with less prominent criteria than proximal cells.",
+   "Their criteria are less prominent, not more.",
+   "They still show the criteria, only fewer.",
+   "All the criteria are reduced, not only the basal ones."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "wrong direction of change",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-68",
+  "t": "histo8",
+  "c": "H1-68",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The distal tubule shows all the following EXCEPT:",
+  "o": [
+   "Fewer microvilli",
+   "A brush border",
+   "Fewer mitochondria",
+   "Fewer interdigitations"
+  ],
+  "a": 1,
+  "e": "The distal tubule has fewer microvilli, fewer basal infoldings with fewer mitochondria and fewer interdigitations, and no brush border.",
+  "why": [
+   "Microvilli are fewer than in the proximal tubule.",
+   "Correct: The distal tubule has fewer microvilli, fewer basal infoldings with fewer mitochondria and fewer interdigitations, and no brush border.",
+   "Mitochondria are fewer.",
+   "Interdigitations are fewer."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-75",
+  "t": "histo9",
+  "c": "H1-75",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The granules filling the JG cells are:",
+  "o": [
+   "Basophilic",
+   "Neutral",
+   "Metachromatic",
+   "Acidophilic"
+  ],
+  "a": 3,
+  "e": "The JG cells become rounded and are filled with acidophilic granules, the renin granules.",
+  "why": [
+   "The granules are acidophilic, not basophilic.",
+   "No neutral granules are described.",
+   "Metachromasia is not described here.",
+   "Correct: The JG cells become rounded and are filled with acidophilic granules, the renin granules."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-77",
+  "t": "histo9",
+  "c": "H1-77",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The JG cells act as:",
+  "o": [
+   "Baroreceptors",
+   "Chemoreceptors",
+   "Photoreceptors",
+   "Thermoreceptors"
+  ],
+  "a": 0,
+  "e": "The JG cells act as baroreceptors monitoring the stretch of the arteriolar wall and secrete renin in response to low blood pressure.",
+  "why": [
+   "Correct: The JG cells act as baroreceptors monitoring the stretch of the arteriolar wall and secrete renin in response to low blood pressure.",
+   "The macula densa is the chemoreceptor.",
+   "No photoreceptor role is described.",
+   "No thermoreceptor role is described."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-79",
+  "t": "histo9",
+  "c": "H1-79",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The macula densa cells are:",
+  "o": [
+   "Flat and scattered",
+   "Cuboidal and clear",
+   "Tall columnar, crowded",
+   "Squamous and binucleated"
+  ],
+  "a": 2,
+  "e": "The macula densa cells are tall columnar, narrow and closely packed with apically located crowded nuclei.",
+  "why": [
+   "They are tall and crowded, not flat.",
+   "Clear cuboidal cells are the collecting tubules.",
+   "Correct: The macula densa cells are tall columnar, narrow and closely packed with apically located crowded nuclei.",
+   "Squamous cells line the parietal layer."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-79",
+  "t": "histo9",
+  "c": "H1-79",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The basement membrane underlying the macula densa:",
+  "o": [
+   "Is thickened",
+   "Becomes bilayered",
+   "Calcifies",
+   "Disappears"
+  ],
+  "a": 3,
+  "e": "The underlying BM of the macula densa disappears.",
+  "why": [
+   "It is not thickened.",
+   "It does not become bilayered.",
+   "No calcification is described.",
+   "Correct: The underlying BM of the macula densa disappears."
+  ],
+  "diff": "medium",
+  "shape": "about X, which is true",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-80",
+  "t": "histo9",
+  "c": "H1-80",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "Elevated ions in the tubular lumen at the macula densa lead to:",
+  "o": [
+   "Afferent contraction",
+   "Efferent arteriole dilation",
+   "Renin release",
+   "No change in GFR"
+  ],
+  "a": 0,
+  "e": "The macula densa signals contraction of the afferent arteriole to decrease the glomerular filtration rate when ions in the lumen are elevated.",
+  "why": [
+   "Correct: The macula densa signals contraction of the afferent arteriole to decrease the glomerular filtration rate when ions in the lumen are elevated.",
+   "The efferent arteriole is not described as dilating.",
+   "Renin comes from the JG cells in response to low pressure.",
+   "The GFR falls."
+  ],
+  "diff": "medium",
+  "shape": "identify from a description",
+  "cog": "discrimination",
+  "fam": "wrong direction of change",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-06",
+  "t": "histo1",
+  "c": "H1-06",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The renal parenchyma is divided by CT into all the following EXCEPT:",
+  "o": [
+   "Renal pelvis",
+   "Renal lobes",
+   "Renal lobules",
+   "Medullary rays"
+  ],
+  "a": 0,
+  "e": "The parenchyma is divided by CT into renal lobes and renal lobules; the pelvis is not a division of the parenchyma.",
+  "why": [
+   "Correct: The parenchyma is divided by CT into renal lobes and renal lobules; the pelvis is not a division of the parenchyma.",
+   "Lobes are one of the two divisions.",
+   "Lobules are the other division.",
+   "Rays sit within the lobules."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "wrong site",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h1-07",
+  "t": "histo1",
+  "c": "H1-07",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "A renal lobe is characterized by all the following EXCEPT:",
+  "o": [
+   "A medullary pyramid",
+   "Overlying cortical tissue",
+   "A CT partition",
+   "A medullary ray"
+  ],
+  "a": 3,
+  "e": "A renal lobe is a medullary pyramid with its overlying cortical tissue, separated by CT; the medullary ray belongs to the lobule.",
+  "why": [
+   "The pyramid is the core of the lobe.",
+   "The cortex overlies the pyramid.",
+   "CT separates the lobes.",
+   "Correct: A renal lobe is a medullary pyramid with its overlying cortical tissue, separated by CT; the medullary ray belongs to the lobule."
+  ],
+  "diff": "medium",
+  "shape": "EXCEPT",
+  "cog": "discrimination",
+  "fam": "one-word reversal",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-01",
+  "t": "histo10",
+  "c": "H2-01",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The loop of Henle lies between the ......... and the distal tubule.",
+  "o": [
+   "Collecting tubule",
+   "Proximal tubule",
+   "Renal corpuscle",
+   "Papillary duct"
+  ],
+  "a": 1,
+  "e": "It is the U-shaped portion between the proximal and distal tubules.",
+  "why": [
+   "The collecting tubule comes after the distal.",
+   "Correct: It is the U-shaped portion between the proximal and distal tubules.",
+   "The corpuscle is the start of the nephron.",
+   "Papillary ducts are the medullary end."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-02",
+  "t": "histo10",
+  "c": "H2-02",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The loop of Henle has all the following segments EXCEPT:",
+  "o": [
+   "A thin ascending",
+   "A thick ascending",
+   "A thick descending",
+   "A thin collecting"
+  ],
+  "a": 3,
+  "e": "The four segments are thick descending, thin descending, thin ascending and thick ascending.",
+  "why": [
+   "The thin ascending is a named segment.",
+   "The thick ascending is a named segment.",
+   "The thick descending is a named segment.",
+   "Correct: The four segments are thick descending, thin descending, thin ascending and thick ascending."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-03",
+  "t": "histo10",
+  "c": "H2-03",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Compared with the thin segments, the thick segments are lined by:",
+  "o": [
+   "Transitional",
+   "Simple squamous cells",
+   "Simple cuboidal",
+   "Columnar"
+  ],
+  "a": 2,
+  "e": "Thick segments are simple cuboidal; thin segments are simple squamous.",
+  "why": [
+   "Transitional lines the passages.",
+   "Squamous is the thin segment.",
+   "Correct: Thick segments are simple cuboidal; thin segments are simple squamous.",
+   "Columnar is not described here."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-04",
+  "t": "histo10",
+  "c": "H2-04",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The thin segments of the loop measure:",
+  "o": [
+   "25 nm",
+   "15 um",
+   "40-50 um",
+   "240 nm"
+  ],
+  "a": 1,
+  "e": "Thin segments are 15 um wide.",
+  "why": [
+   "25 nm is the filtration slit.",
+   "Correct: Thin segments are 15 um wide.",
+   "40-50 um is the proximal tubule.",
+   "240 nm is the BM lower limit."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-05",
+  "t": "histo10",
+  "c": "H2-05",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Thin segments are told from peritubular capillaries by all the following EXCEPT:",
+  "o": [
+   "Bulging nuclei",
+   "A rounded lumen",
+   "Fenestrae",
+   "No RBCs in the lumen"
+  ],
+  "a": 2,
+  "e": "The three criteria are a rounded lumen, bulging nuclei and absence of RBCs; fenestrae are a capillary feature.",
+  "why": [
+   "Bulging nuclei are one criterion.",
+   "A rounded lumen is one criterion.",
+   "Correct: The three criteria are a rounded lumen, bulging nuclei and absence of RBCs; fenestrae are a capillary feature.",
+   "No RBCs is one criterion."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-06",
+  "t": "histo10",
+  "c": "H2-06",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The loop of Henle maintains the hyperosmolarity of the medullary .........",
+  "o": [
+   "Pelvis",
+   "Cortex",
+   "Capsule cells",
+   "Interstitium"
+  ],
+  "a": 3,
+  "e": "It maintains medullary interstitial hyperosmolarity and so concentrates urine.",
+  "why": [
+   "The pelvis collects urine.",
+   "The cortex is not hyperosmolar.",
+   "The capsule is outside.",
+   "Correct: It maintains medullary interstitial hyperosmolarity and so concentrates urine."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-07",
+  "t": "histo10",
+  "c": "H2-07",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Compared with the juxtamedullary nephron, the cortical nephron has:",
+  "o": [
+   "A long loop",
+   "A short loop",
+   "A thin ascending segment",
+   "A deep medullary loop"
+  ],
+  "a": 1,
+  "e": "Cortical nephrons have a short loop that lacks the thin ascending segment.",
+  "why": [
+   "The long loop belongs to the juxtamedullary nephron.",
+   "Correct: Cortical nephrons have a short loop that lacks the thin ascending segment.",
+   "The cortical loop lacks the thin ascending segment.",
+   "The deep loop is juxtamedullary."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-08",
+  "t": "histo10",
+  "c": "H2-08",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Juxtamedullary nephrons are ......... percent of nephrons.",
+  "o": [
+   "50",
+   "85 cells",
+   "15",
+   "60"
+  ],
+  "a": 2,
+  "e": "They are 15 percent.",
+  "why": [
+   "Not half.",
+   "85 percent are cortical.",
+   "Correct: They are 15 percent.",
+   "Not 60."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-09",
+  "t": "histo10",
+  "c": "H2-09",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Juxtamedullary nephrons keep the medullary hyperosmolarity by the:",
+  "o": [
+   "Pressure gradient",
+   "Counter current exchanger cells",
+   "Ion pump",
+   "Counter current multiplier"
+  ],
+  "a": 3,
+  "e": "They work through the counter current multiplier due to their blood supply.",
+  "why": [
+   "No pressure gradient is named.",
+   "The exchanger is not the mechanism named here.",
+   "No ion pump is named.",
+   "Correct: They work through the counter current multiplier due to their blood supply."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-10",
+  "t": "histo11",
+  "c": "H2-10",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Collecting tubules measure:",
+  "o": [
+   "20-50 um cells",
+   "40-200 um",
+   "40-50 um",
+   "15 um"
+  ],
+  "a": 1,
+  "e": "Collecting tubules are 40-200 um long.",
+  "why": [
+   "20-50 um is the distal tubule.",
+   "Correct: Collecting tubules are 40-200 um long.",
+   "40-50 um is the proximal tubule.",
+   "15 um is the thin segment."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-11",
+  "t": "histo11",
+  "c": "H2-11",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Compared with the proximal tubule cells, the collecting tubule cells are:",
+  "o": [
+   "Rich in brush border",
+   "Acidophilic and granular cells",
+   "Clear with distinct borders",
+   "With basal striations"
+  ],
+  "a": 2,
+  "e": "Collecting cells are clear with well distinct boundaries.",
+  "why": [
+   "The brush border is proximal.",
+   "Acidophilic granular cells are proximal.",
+   "Correct: Collecting cells are clear with well distinct boundaries.",
+   "Striations are proximal."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-12",
+  "t": "histo11",
+  "c": "H2-12",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Collecting tubules lie mainly in the medulla and the medullary .........",
+  "o": [
+   "Papilla",
+   "Columns",
+   "Sinus",
+   "Rays"
+  ],
+  "a": 3,
+  "e": "They lie in the medulla or the medullary rays.",
+  "why": [
+   "The papilla is the medullary apex.",
+   "Columns are cortical.",
+   "The sinus is the hilum space.",
+   "Correct: They lie in the medulla or the medullary rays."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-13",
+  "t": "histo11",
+  "c": "H2-13",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "The collecting tubules share in all the following EXCEPT:",
+  "o": [
+   "Water reabsorption",
+   "Protein secretion",
+   "Urine concentration",
+   "Acid base homeostasis"
+  ],
+  "a": 1,
+  "e": "They share in water reabsorption, concentration and acid base homeostasis, not protein secretion.",
+  "why": [
+   "Water reabsorption is theirs.",
+   "Correct: They share in water reabsorption, concentration and acid base homeostasis, not protein secretion.",
+   "Concentration is theirs.",
+   "Acid base balance is theirs."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-14",
+  "t": "histo11",
+  "c": "H2-14",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "The collecting tubules are controlled by:",
+  "o": [
+   "Insulin",
+   "Renin",
+   "ADH",
+   "Erythropoietin"
+  ],
+  "a": 2,
+  "e": "They are under the control of antidiuretic hormone.",
+  "why": [
+   "Insulin is not named here.",
+   "Renin comes from JG cells.",
+   "Correct: They are under the control of antidiuretic hormone.",
+   "Erythropoietin is not named here."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-15",
+  "t": "histo11",
+  "c": "H2-15",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "The wall of the urinary passages is mucosa, musculosa and:",
+  "o": [
+   "Serosa only",
+   "Endothelium",
+   "Perimysium",
+   "Adventitia"
+  ],
+  "a": 3,
+  "e": "The outer layer is adventitia, called serosa when peritoneum covers it.",
+  "why": [
+   "Serosa is the name only where peritoneum covers it.",
+   "Endothelium is a lining.",
+   "Perimysium is muscle connective tissue.",
+   "Correct: The outer layer is adventitia, called serosa when peritoneum covers it."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-16",
+  "t": "histo12",
+  "c": "H2-16",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "Compared with the bladder, the ureter lumen is:",
+  "o": [
+   "Wide and folded",
+   "Narrow and star shaped",
+   "Round and smooth cells layer",
+   "Oval and slit"
+  ],
+  "a": 1,
+  "e": "The ureter lumen is narrow and star shaped.",
+  "why": [
+   "The wide folded lumen is the bladder.",
+   "Correct: The ureter lumen is narrow and star shaped.",
+   "The lumen is not smooth.",
+   "It is star shaped, not oval."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-17",
+  "t": "histo12",
+  "c": "H2-17",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "The ureter mucosa is lined by ......... epithelium.",
+  "o": [
+   "Simple cuboidal",
+   "Simple squamous",
+   "Transitional",
+   "Pseudostratified"
+  ],
+  "a": 2,
+  "e": "It is transitional epithelium over a lamina propria.",
+  "why": [
+   "Simple cuboidal is not the ureter lining.",
+   "Simple squamous is not the ureter lining.",
+   "Correct: It is transitional epithelium over a lamina propria.",
+   "Pseudostratified lines the airways."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-18",
+  "t": "histo12",
+  "c": "H2-18",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "The ureter musculosa has a middle ......... layer.",
+  "o": [
+   "Spiral",
+   "Longitudinal",
+   "Oblique",
+   "Circular"
+  ],
+  "a": 3,
+  "e": "It has inner and outer longitudinal with a middle circular layer.",
+  "why": [
+   "No spiral layer is described.",
+   "Longitudinal is inner and outer.",
+   "No oblique layer is described.",
+   "Correct: It has inner and outer longitudinal with a middle circular layer."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-19",
+  "t": "histo12",
+  "c": "H2-19",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "Compared with the bladder, the ureter is mostly covered by:",
+  "o": [
+   "Adventitia",
+   "Serosa",
+   "Peritoneum only",
+   "Endothelium"
+  ],
+  "a": 1,
+  "e": "The ureter is mostly covered with serosa.",
+  "why": [
+   "Adventitia covers most of the bladder.",
+   "Correct: The ureter is mostly covered with serosa.",
+   "Peritoneum is the source of the serosa.",
+   "Endothelium lines vessels."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-20",
+  "t": "histo12",
+  "c": "H2-20",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "Compared with the ureter, the bladder lumen is:",
+  "o": [
+   "Star shaped",
+   "Narrower",
+   "Wider",
+   "Absent"
+  ],
+  "a": 2,
+  "e": "The bladder lumen is wider.",
+  "why": [
+   "Star shaped is the ureter.",
+   "It is wider, not narrower.",
+   "Correct: The bladder lumen is wider.",
+   "The bladder has a lumen."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-21",
+  "t": "histo12",
+  "c": "H2-21",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The bladder mucosa shows primary and ......... folds.",
+  "o": [
+   "Longitudinal",
+   "Tertiary",
+   "Radial",
+   "Secondary"
+  ],
+  "a": 3,
+  "e": "It is highly folded with primary and secondary folds.",
+  "why": [
+   "Not longitudinal folds.",
+   "No tertiary folds are described.",
+   "Not radial folds.",
+   "Correct: It is highly folded with primary and secondary folds."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-22",
+  "t": "histo12",
+  "c": "H2-22",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "Compared with the ureter, the bladder musculosa is:",
+  "o": [
+   "Thick, interdigitating fibres",
+   "Thin, parallel fibres",
+   "Circular only",
+   "Longitudinal only"
+  ],
+  "a": 0,
+  "e": "The bladder musculosa is thick with interdigitating longitudinal and circular fibres.",
+  "why": [
+   "Correct: The bladder musculosa is thick with interdigitating longitudinal and circular fibres.",
+   "The fibres are not parallel.",
+   "It is not circular only.",
+   "It is not longitudinal only."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-23",
+  "t": "histo12",
+  "c": "H2-23",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The serosa covers only the bladder:",
+  "o": [
+   "Apex",
+   "Body cells",
+   "Fundus",
+   "Neck"
+  ],
+  "a": 2,
+  "e": "Only the fundus is covered with serosa; the rest has adventitia.",
+  "why": [
+   "The apex has adventitia.",
+   "The body has adventitia.",
+   "Correct: Only the fundus is covered with serosa; the rest has adventitia.",
+   "The neck has adventitia."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-24",
+  "t": "histo12",
+  "c": "H2-24",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "Transitional epithelium of the urinary passages is called the:",
+  "o": [
+   "Epithelium",
+   "Endothelium",
+   "Mesothelium",
+   "Urothelium"
+  ],
+  "a": 3,
+  "e": "It is the urothelium.",
+  "why": [
+   "Epithelium is the general term.",
+   "Endothelium lines vessels.",
+   "Mesothelium lines serous cavities.",
+   "Correct: It is the urothelium."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-25",
+  "t": "histo12",
+  "c": "H2-25",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "Compared with the distended bladder, the empty bladder urothelium has:",
+  "o": [
+   "Fewer layers",
+   "More layers",
+   "No layers",
+   "One layer"
+  ],
+  "a": 1,
+  "e": "The empty bladder has 5-6 layers; distension reduces it to 3-4.",
+  "why": [
+   "Distension reduces the layers.",
+   "Correct: The empty bladder has 5-6 layers; distension reduces it to 3-4.",
+   "The urothelium is always layered.",
+   "It is never one layer."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-26",
+  "t": "histo12",
+  "c": "H2-26",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The basal layer of the urothelium is cuboidal or ......... cells.",
+  "o": [
+   "Low columnar",
+   "Squamous",
+   "Dome shaped cells",
+   "Binucleated"
+  ],
+  "a": 0,
+  "e": "The basal layer is cuboidal or low columnar.",
+  "why": [
+   "Correct: The basal layer is cuboidal or low columnar.",
+   "Squamous is the parietal layer.",
+   "Dome cells are superficial.",
+   "Binucleation is superficial."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-27",
+  "t": "histo12",
+  "c": "H2-27",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The intermediate urothelial layers are layers of ......... cells.",
+  "o": [
+   "Polyhedral",
+   "Squamous cells",
+   "Columnar",
+   "Dome"
+  ],
+  "a": 0,
+  "e": "They are multiple layers of polyhedral cells.",
+  "why": [
+   "Correct: They are multiple layers of polyhedral cells.",
+   "Not squamous.",
+   "Not columnar.",
+   "Dome cells are superficial."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-28",
+  "t": "histo12",
+  "c": "H2-28",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "The superficial urothelial cells are called:",
+  "o": [
+   "Umbrella cells",
+   "Basal cells",
+   "Parietal cells layer",
+   "Chief cells"
+  ],
+  "a": 0,
+  "e": "They are the dome shaped or umbrella cells.",
+  "why": [
+   "Correct: They are the dome shaped or umbrella cells.",
+   "Basal cells form the basal layer.",
+   "Parietal cells belong to Bowman's capsule.",
+   "Chief cells are gastric."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-29",
+  "t": "histo12",
+  "c": "H2-29",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "Umbrella cells have a large rounded vesicular nucleus and are sometimes:",
+  "o": [
+   "Binucleated",
+   "Multinucleated",
+   "Anucleate",
+   "Folded"
+  ],
+  "a": 0,
+  "e": "They may be binucleated.",
+  "why": [
+   "Correct: They may be binucleated.",
+   "Not multinucleated.",
+   "They are nucleated.",
+   "Nuclei are not described as folded."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-30",
+  "t": "histo12",
+  "c": "H2-30",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "In the distended bladder the urothelium is reduced to:",
+  "o": [
+   "3-4 layers",
+   "5-6 layers",
+   "1-2 layers",
+   "8-10 layers"
+  ],
+  "a": 0,
+  "e": "It is reduced to 3-4 layers by cells sliding over each other.",
+  "why": [
+   "Correct: It is reduced to 3-4 layers by cells sliding over each other.",
+   "5-6 is the empty bladder.",
+   "Too few.",
+   "Too many."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-31",
+  "t": "histo12",
+  "c": "H2-31",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "Superficial cells carry cuticle plaques ......... thick.",
+  "o": [
+   "12 nm",
+   "25 nm",
+   "60 nm",
+   "240 nm"
+  ],
+  "a": 0,
+  "e": "The cuticle plaques are 12 nm thick with glycocalyx.",
+  "why": [
+   "Correct: The cuticle plaques are 12 nm thick with glycocalyx.",
+   "25 nm is the filtration slit.",
+   "60 nm is the fenestra lower limit.",
+   "240 nm is the BM lower limit."
+  ],
+  "diff": "easy",
+  "shape": "which of the following",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-32",
+  "t": "histo12",
+  "c": "H2-32",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "The fusiform vesicles of superficial cells are assembled in the:",
+  "o": [
+   "Golgi",
+   "rER",
+   "Mitochondria",
+   "Lysosomes"
+  ],
+  "a": 0,
+  "e": "They are formed in Golgi bodies.",
+  "why": [
+   "Correct: They are formed in Golgi bodies.",
+   "Not in rER.",
+   "Not in mitochondria.",
+   "Not in lysosomes."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-33",
+  "t": "histo12",
+  "c": "H2-33",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "The fusiform vesicles serve as ......... membrane plaques during stretch.",
+  "o": [
+   "Reserve",
+   "Secretory",
+   "Digestive",
+   "Contractile"
+  ],
+  "a": 0,
+  "e": "They are reserve plaques joining the apical membrane in an accordion manner.",
+  "why": [
+   "Correct: They are reserve plaques joining the apical membrane in an accordion manner.",
+   "No secretory role.",
+   "No digestive role.",
+   "No contractile role."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ },
+ {
+  "id": "histo.b.h2-34",
+  "t": "histo12",
+  "c": "H2-34",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "The apical junctions of the urothelium prevent urine .........",
+  "o": [
+   "Leakage",
+   "Filtration",
+   "Reabsorption",
+   "Secretion"
+  ],
+  "a": 0,
+  "e": "They prevent leakage, supported by keratin filaments.",
+  "why": [
+   "Correct: They prevent leakage, supported by keratin filaments.",
+   "Filtration is glomerular.",
+   "Reabsorption is tubular.",
+   "Secretion is tubular."
+  ],
+  "diff": "medium",
+  "shape": "which of the following",
+  "cog": "discrimination",
+  "fam": "same-class siblings",
+  "sweep": false
+ }
 ];
 
 /* ============================================================
-   HISTOLOGY · Lecture 2 — page 30 to the end of the handout:
-   the loop of Henle, the collecting tubules, the ureter, the bladder
-   and the transitional epithelium. Every item is answerable from the
-   handout alone, and the page under each item is its printed page.
+   HISTOLOGY - the revision sweep, one direct item per concept, in the
+   handout's own order. Separate from the exam bank: the bank tests
+   discrimination, this one proves coverage. The two are never mixed.
    ============================================================ */
-const EN_HISTO2 = [
-  {"id": "histo.loop.1", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "The loop of Henle is the portion of the nephron that lies between the:", "o": ["Corpuscle and the proximal tubule", "Distal tubule and the collecting tubule", "Proximal and distal tubules, as a U-shaped loop", "Two collecting ducts"], "a": 2, "e": "It is the U-shaped portion between the proximal and the distal tubules.", "why": ["The corpuscle and proximal tubule meet at the urinary pole.", "The distal tubule drains into the collecting tubule, not a loop.", "Correct: between the proximal and distal tubules.", "Two collecting ducts do not form a loop."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "loop position", "sweep": false},
-  {"id": "histo.loop.2", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "The loop of Henle is formed of how many segments?", "o": ["Two: descending and ascending", "Three: thick, thin and ascending", "Five: one for each straight tubule", "Four: thick descending, thin descending, thin ascending, thick ascending"], "a": 3, "e": "The handout gives four segments: thick descending, thin descending, thin ascending and thick ascending.", "why": ["Two ignores the thick and thin division.", "Three misses one segment.", "There are four, not five.", "Correct: four segments."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "loop segments", "sweep": false},
-  {"id": "histo.loop.3", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "The thick segments of the loop of Henle are lined by:", "o": ["Simple squamous epithelium", "Simple cuboidal epithelium", "Transitional epithelium", "Pseudostratified columnar epithelium"], "a": 1, "e": "The thick segments are lined by simple cuboidal epithelium, while the thin segments are simple squamous.", "why": ["Simple squamous lines the thin segments.", "Correct: simple cuboidal.", "Transitional epithelium lines the lower tract.", "Pseudostratified columnar is not found in the loop."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "loop epithelium", "sweep": false},
-  {"id": "histo.loop.4", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "The diameter of a thin segment of the loop is:", "o": ["15 μm", "40-50 μm", "20-50 μm", "200 μm"], "a": 0, "e": "The thin segments are 15 μm wide and lined by simple squamous epithelium.", "why": ["Correct: 15 μm.", "40-50 μm is the proximal tubule.", "20-50 μm is the distal tubule.", "200 μm is the renal corpuscle."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "diameters", "sweep": false},
-  {"id": "histo.loop.5", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "Which feature helps distinguish a thin segment from a peritubular capillary?", "o": ["A regularly rounded lumen with bulging nuclei and no red cells inside", "A star-shaped lumen", "A brush border", "An acidophilic granular cytoplasm"], "a": 0, "e": "The handout gives three points: a regularly rounded lumen, bulging nuclei of the epithelium, and absence of red cells inside.", "why": ["Correct: rounded lumen, bulging nuclei, no red cells.", "A star-shaped lumen belongs to the ureter.", "A brush border belongs to the proximal tubule.", "Acidophilic granular cytoplasm is the proximal tubule's."], "diff": "medium", "shape": "comparison", "cog": "understand", "fam": "thin segment versus capillary", "sweep": false},
-  {"id": "histo.loop.6", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "The loop of Henle is important in urine concentration because it maintains:", "o": ["The high pressure of the glomerulus", "The acidity of the cortex", "The volume of Bowman's space", "The hyperosmolarity of the medullary interstitium"], "a": 3, "e": "The loop keeps the medullary interstitium hyperosmolar, which is what concentrates the urine.", "why": ["Glomerular pressure is set at the vascular pole.", "The cortex is not acidified by the loop.", "Bowman's space is not maintained by the loop.", "Correct: medullary hyperosmolarity."], "diff": "medium", "shape": "function", "cog": "understand", "fam": "loop function", "sweep": false},
-  {"id": "histo.loop.7", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "Cortical nephrons make up what percentage of nephrons?", "o": ["15%", "85%", "50%", "100%"], "a": 1, "e": "Cortical nephrons are 85% and juxtamedullary nephrons 15%.", "why": ["15% is the juxtamedullary share.", "Correct: 85%.", "The split is not equal.", "Not all nephrons are cortical."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "nephron types", "sweep": false},
-  {"id": "histo.loop.8", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "Which segment is lacking in the short loop of a cortical nephron?", "o": ["The thick descending segment", "The thin descending segment", "The thick ascending segment", "The thin ascending segment"], "a": 3, "e": "Cortical nephrons have a short loop that lacks the thin ascending segment.", "why": ["The thick descending segment is present.", "The thin descending segment is present.", "The thick ascending segment is present.", "Correct: the thin ascending segment."], "diff": "hard", "shape": "recall", "cog": "remember", "fam": "nephron types", "sweep": false},
-  {"id": "histo.loop.9", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "The renal corpuscles of juxtamedullary nephrons lie at the:", "o": ["Surface of the cortex", "Medullary ray", "Renal capsule", "Corticomedullary junction"], "a": 3, "e": "Juxtamedullary corpuscles sit at the corticomedullary junction, with a long loop that descends deep into the medulla.", "why": ["Cortical nephrons lie high in the cortex.", "The medullary ray holds straight tubules.", "The capsule is the outer coat.", "Correct: the corticomedullary junction."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "nephron types", "sweep": false},
-  {"id": "histo.loop.10", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "Juxtamedullary nephrons maintain the medullary hyperosmolarity through the:", "o": ["Glomerular filtration barrier", "Macula densa only", "Counter-current multiplier mechanism", "Peritubular capillaries only"], "a": 2, "e": "They play the main role through the counter-current multiplier, made possible by their special blood supply.", "why": ["The barrier filters plasma; it does not set medullary osmolarity.", "The macula densa senses ions.", "Correct: the counter-current multiplier.", "The capillaries alone do not multiply the gradient."], "diff": "medium", "shape": "mechanism", "cog": "understand", "fam": "loop function", "sweep": false},
-  {"id": "histo.loop.11", "t": "histo10", "c": "histo.loop", "src": "Histology handout, p. 30", "page": 30, "q": "The thin segments of the loop are lined by:", "o": ["Simple cuboidal epithelium", "Simple columnar epithelium", "Simple squamous epithelium", "Transitional epithelium"], "a": 2, "e": "Thin segments are simple squamous; the thick ones are simple cuboidal.", "why": ["Cuboidal lines the thick segments.", "Columnar is not found in the loop.", "Correct: simple squamous.", "Transitional epithelium lines the lower tract."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "loop epithelium", "sweep": false},
-  {"id": "histo.col.1", "t": "histo11", "c": "histo.col", "src": "Histology handout, p. 31", "page": 31, "q": "Collecting tubules are long tubules measuring:", "o": ["15 μm, lined by simple squamous epithelium", "40-200 μm, lined by simple cuboidal epithelium", "200 μm, lined by transitional epithelium", "40-50 μm, lined by columnar epithelium"], "a": 1, "e": "They are long tubules of 40-200 μm lined by simple cuboidal epithelium.", "why": ["15 μm is a thin segment.", "Correct: 40-200 μm, simple cuboidal.", "200 μm is the corpuscle.", "40-50 μm is the proximal tubule."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "collecting tubule", "sweep": false},
-  {"id": "histo.col.2", "t": "histo11", "c": "histo.col", "src": "Histology handout, p. 31", "page": 31, "q": "The cells of the collecting tubules are described as:", "o": ["Acidophilic and granular with a brush border", "Clear with well distinct boundaries", "Tall columnar with crowded apical nuclei", "Stellate and phagocytic"], "a": 1, "e": "Collecting tubule cells are clear and their boundaries are well distinct.", "why": ["That describes the proximal tubule.", "Correct: clear cells with distinct boundaries.", "That describes the macula densa.", "That describes mesangial cells."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "collecting tubule", "sweep": false},
-  {"id": "histo.col.3", "t": "histo11", "c": "histo.col", "src": "Histology handout, p. 31", "page": 31, "q": "Collecting tubules are found mainly in the:", "o": ["Cortical labyrinth only", "Renal capsule", "Glomerular tuft", "Medulla and the medullary rays"], "a": 3, "e": "They lie mainly in the medulla or in the medullary rays.", "why": ["The cortical labyrinth holds corpuscles and convoluted tubules.", "The capsule is the outer coat.", "The tuft is the glomerulus.", "Correct: medulla and medullary rays."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "collecting tubule", "sweep": false},
-  {"id": "histo.col.4", "t": "histo11", "c": "histo.col", "src": "Histology handout, p. 31", "page": 31, "q": "The functions of the collecting tubules include:", "o": ["Ultrafiltration of plasma", "Secretion of renin", "Water reabsorption, urine concentration and acid-base homeostasis", "Formation of the filtration barrier"], "a": 2, "e": "They share in water reabsorption, urine concentration and acid-base balance, under the control of ADH.", "why": ["Ultrafiltration happens in the corpuscle.", "Renin comes from the JG cells.", "Correct: water reabsorption, concentration, acid-base.", "The barrier is built at the glomerulus."], "diff": "medium", "shape": "function", "cog": "remember", "fam": "collecting tubule", "sweep": false},
-  {"id": "histo.col.5", "t": "histo11", "c": "histo.col", "src": "Histology handout, p. 31", "page": 31, "q": "The collecting tubules are under the control of:", "o": ["Antidiuretic hormone", "Renin", "Aldosterone alone", "Parathormone"], "a": 0, "e": "The handout states that the collecting tubules are under the control of antidiuretic hormone.", "why": ["Correct: antidiuretic hormone.", "Renin is a JG cell secretion.", "Aldosterone alone is not the control given here.", "Parathormone controls calcium handling in the distal tubule."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "collecting tubule", "sweep": false},
-  {"id": "histo.col.6", "t": "histo11", "c": "histo.col", "src": "Histology handout, p. 31", "page": 31, "q": "In a transverse section, the wall of the collecting tubule shows which layers?", "o": ["Mucosa, musculosa and adventitia, which is serosa where peritoneum covers it", "Mucosa and adventitia only", "Musculosa and serosa only", "Epithelium only"], "a": 0, "e": "The handout gives mucosa (transitional epithelium and lamina propria), musculosa, and adventitia, which is called serosa when covered by peritoneum.", "why": ["Correct: mucosa, musculosa, adventitia or serosa.", "The musculosa is part of the wall.", "The mucosa is part of the wall.", "The wall has three layers, not one."], "diff": "hard", "shape": "recall", "cog": "remember", "fam": "wall layers", "sweep": false},
-  {"id": "histo.ureter.1", "t": "histo12", "c": "histo.ureter", "src": "Histology handout, p. 32", "page": 32, "q": "The lumen of the ureter is:", "o": ["Wide and rounded", "Narrow and regularly rounded", "Narrow and star-shaped", "Absent"], "a": 2, "e": "The ureter has a narrow star-shaped lumen.", "why": ["That describes the bladder.", "A regularly rounded lumen describes a thin segment.", "Correct: narrow and star-shaped.", "The lumen is present."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "ureter versus bladder", "sweep": false},
-  {"id": "histo.ureter.2", "t": "histo12", "c": "histo.ureter", "src": "Histology handout, p. 32", "page": 32, "q": "The mucosa of the ureter is:", "o": ["Smooth, lined by simple columnar epithelium", "Folded, lined by transitional epithelium over a lamina propria", "Folded, lined by simple squamous epithelium", "Smooth, lined by pseudostratified epithelium"], "a": 1, "e": "The ureter's mucosa is folded and lined by transitional epithelium with an underlying lamina propria.", "why": ["The epithelium is transitional, not columnar.", "Correct: folded, transitional epithelium with lamina propria.", "Squamous does not line the ureter.", "The mucosa is folded, not smooth."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "ureter layers", "sweep": false},
-  {"id": "histo.ureter.3", "t": "histo12", "c": "histo.ureter", "src": "Histology handout, p. 32", "page": 32, "q": "The musculosa of the ureter is formed of:", "o": ["An outer and inner longitudinal layer with a middle circular layer", "An inner circular layer only", "Three circular layers", "Longitudinal fibres only"], "a": 0, "e": "The handout gives an outer and inner longitudinal layer with a middle circular one.", "why": ["Correct: longitudinal outside and inside, circular in the middle.", "The circular layer is in the middle, not alone.", "There are three layers, not three circular ones.", "Both fibre directions are present."], "diff": "hard", "shape": "recall", "cog": "remember", "fam": "ureter layers", "sweep": false},
-  {"id": "histo.ureter.4", "t": "histo12", "c": "histo.ureter", "src": "Histology handout, p. 32", "page": 32, "q": "The ureter is mostly covered by:", "o": ["Adventitia only", "Transitional epithelium", "Perirenal fat", "Serosa"], "a": 3, "e": "The ureter is mostly covered with serosa.", "why": ["That is the bladder's covering except at the fundus.", "The epithelium lines the lumen, not the outside.", "Perirenal fat surrounds the kidney.", "Correct: serosa."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "covering layers", "sweep": false},
-  {"id": "histo.ureter.5", "t": "histo12", "c": "histo.ureter", "src": "Histology handout, p. 32", "page": 32, "q": "Which epithelium lines the mucosa of the ureter?", "o": ["Simple cuboidal epithelium", "Stratified squamous epithelium", "Transitional epithelium", "Simple columnar epithelium"], "a": 2, "e": "The ureter's mucosa is lined by transitional epithelium.", "why": ["Cuboidal lines the tubules.", "Stratified squamous is skin and oesophagus.", "Correct: transitional epithelium.", "Columnar is not the lining here."], "diff": "easy", "shape": "recall", "cog": "remember", "fam": "urothelium distribution", "sweep": false},
-  {"id": "histo.bladder.1", "t": "histo12", "c": "histo.bladder", "src": "Histology handout, p. 33", "page": 33, "q": "Compared with the ureter, the lumen of the urinary bladder is:", "o": ["Narrower and star-shaped", "The same size", "Absent when empty", "Wider"], "a": 3, "e": "The bladder has a wider lumen than the ureter's narrow star-shaped one.", "why": ["Narrow and star-shaped is the ureter.", "The two differ.", "The lumen is present, folded when empty.", "Correct: wider."], "diff": "easy", "shape": "comparison", "cog": "understand", "fam": "ureter versus bladder", "sweep": false},
-  {"id": "histo.bladder.2", "t": "histo12", "c": "histo.bladder", "src": "Histology handout, p. 33", "page": 33, "q": "The mucosa of the bladder is:", "o": ["Smooth and flat", "Highly folded, with primary and secondary folds", "Folded with a single fold type", "Absent"], "a": 1, "e": "The bladder mucosa is highly folded with primary and secondary folds, lined by transitional epithelium over a lamina propria.", "why": ["It is folded, not smooth.", "Correct: highly folded with primary and secondary folds.", "Two orders of folds are described.", "A mucosa is present."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "bladder layers", "sweep": false},
-  {"id": "histo.bladder.3", "t": "histo12", "c": "histo.bladder", "src": "Histology handout, p. 33", "page": 33, "q": "The musculosa of the bladder is:", "o": ["Thick, with interdigitating longitudinal and circular fibres", "Thin, with two clean layers", "Formed of skeletal muscle", "Absent"], "a": 0, "e": "The bladder's musculosa is thick, with interdigitating longitudinal and circular muscle fibres.", "why": ["Correct: thick with interdigitating fibres.", "It is thick, and the fibres interdigitate.", "It is smooth muscle.", "A musculosa is present."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "bladder layers", "sweep": false},
-  {"id": "histo.bladder.4", "t": "histo12", "c": "histo.bladder", "src": "Histology handout, p. 33", "page": 33, "q": "Which part of the bladder is covered by serosa?", "o": ["The whole organ", "The apex only", "The fundus only; the rest is covered by adventitia", "No part of it"], "a": 2, "e": "Only the fundus is covered with serosa; the rest of the bladder is covered with adventitia.", "why": ["The rest has adventitia.", "The apex is not the serosal part described.", "Correct: the fundus only.", "Part of it is serosal."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "covering layers", "sweep": false},
-  {"id": "histo.uro.1", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 33", "page": 33, "q": "Transitional epithelium is best described as:", "o": ["A single layer of cuboidal cells", "A keratinised stratified squamous epithelium", "A pseudostratified columnar epithelium", "A stretchable stratified epithelium lining the urinary passages"], "a": 3, "e": "It is a special stretchable stratified epithelium lining the urinary passages, and it is called the urothelium.", "why": ["It is stratified, not single layered.", "It is not keratinised.", "It is not pseudostratified columnar.", "Correct: stretchable stratified epithelium of the urinary passages."], "diff": "easy", "shape": "definition", "cog": "remember", "fam": "urothelium", "sweep": false},
-  {"id": "histo.uro.2", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 33", "page": 33, "q": "In the empty, non-stretched bladder the urothelium has:", "o": ["3-4 layers of cells", "5-6 layers of cells", "2 layers of cells", "A single layer"], "a": 1, "e": "In the empty bladder the epithelium has 5-6 layers; in the distended bladder it is reduced to 3-4.", "why": ["3-4 layers is the distended bladder.", "Correct: 5-6 layers.", "Two layers is not described.", "It is a stratified epithelium."], "diff": "medium", "shape": "number", "cog": "remember", "fam": "urothelium layers", "sweep": false},
-  {"id": "histo.uro.3", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 33", "page": 33, "q": "The basal layer of the urothelium is formed of:", "o": ["Multiple layers of polyhedral cells", "A single layer of cuboidal or low columnar cells", "Large dome-shaped cells", "Flattened squamous cells"], "a": 1, "e": "The basal layer is a single layer of cuboidal or low columnar cells.", "why": ["The intermediate layers are the polyhedral ones.", "Correct: one layer, cuboidal or low columnar.", "Dome-shaped cells are the superficial layer.", "Flattened cells appear when the bladder is distended."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "urothelium layers", "sweep": false},
-  {"id": "histo.uro.4", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 33", "page": 33, "q": "The intermediate layers of the urothelium are formed of:", "o": ["A single layer of cuboidal cells", "Large umbrella cells", "Multiple layers of polyhedral cells", "Keratinised cells"], "a": 2, "e": "The intermediate layers are multiple layers of polyhedral cells.", "why": ["The basal layer is the single cuboidal one.", "Umbrella cells form the superficial layer.", "Correct: multiple polyhedral layers.", "The urothelium is not keratinised."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "urothelium layers", "sweep": false},
-  {"id": "histo.uro.5", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "The superficial layer of the urothelium is formed of:", "o": ["Large cuboidal cells with a dome-shaped apex, called umbrella cells", "Flattened squamous cells only", "A single layer of columnar cells", "Keratinised squamous cells"], "a": 0, "e": "The superficial layer is one layer of large cuboidal cells with a rounded dome-shaped apex bulging into the lumen: the umbrella cells.", "why": ["Correct: large dome-shaped umbrella cells.", "Flattening happens in the distended bladder.", "They are cuboidal, not columnar.", "They are not keratinised."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "urothelium layers", "sweep": false},
-  {"id": "histo.uro.6", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "The nucleus of a superficial umbrella cell is:", "o": ["Large, rounded and vesicular, sometimes binucleated", "Small and dense", "Elongated and flat", "Absent"], "a": 0, "e": "Umbrella cells have a large rounded vesicular nucleus and are sometimes binucleated.", "why": ["Correct: large, rounded, vesicular, sometimes binucleated.", "It is large and vesicular, not small and dense.", "It is rounded, not elongated.", "The nucleus is present."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "urothelium cells", "sweep": false},
-  {"id": "histo.uro.7", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "In the distended bladder the urothelium is reduced to:", "o": ["5-6 cell layers", "A single layer", "Eight layers", "3-4 cell layers, with flattening of the superficial cells"], "a": 3, "e": "Stretching reduces the epithelium to 3-4 layers as cells slide over each other, and the superficial cells flatten.", "why": ["5-6 layers is the empty bladder.", "It stays stratified.", "Eight layers is more than the empty bladder.", "Correct: 3-4 layers with flattened superficial cells."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "urothelium layers", "sweep": false},
-  {"id": "histo.uro.8", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "By electron microscopy, the superficial urothelial cells are covered by:", "o": ["A brush border of microvilli", "Thick plates or plaques of cuticle, 12 nm thick, with glycocalyx", "Cilia", "Keratinised scales"], "a": 1, "e": "The superficial cells carry thick plates or plaques of cuticle 12 nm thick, plus glycocalyx, for protection.", "why": ["A brush border belongs to the proximal tubule.", "Correct: cuticle plaques 12 nm with glycocalyx.", "The urothelium is not ciliated.", "Keratinised scales are not described."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "urothelium EM", "sweep": false},
-  {"id": "histo.uro.9", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "The fusiform vesicles of the superficial urothelial cells are assembled in the:", "o": ["Mitochondria", "Golgi bodies", "Lysosomes", "Nucleus"], "a": 1, "e": "The fusiform vesicles lie under the apical membrane and are assembled in the Golgi; they act as reserve membrane plaques during stretch.", "why": ["Mitochondria do not assemble membranes.", "Correct: the Golgi bodies.", "Lysosomes degrade material.", "The nucleus does not assemble vesicles."], "diff": "medium", "shape": "recall", "cog": "remember", "fam": "urothelium EM", "sweep": false},
-  {"id": "histo.uro.10", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "The fusiform vesicles of the urothelium serve as:", "o": ["Reserve membrane plaques that join the apical membrane during stretch", "Enzymes for digestion", "Stores of glycogen", "Pigment granules"], "a": 0, "e": "They are reserve membrane plaques that join the apical membrane during stretch in an accordion-like manner.", "why": ["Correct: reserve membrane plaques.", "They are membrane, not enzymes.", "Glycogen is not stored in them.", "They carry no pigment."], "diff": "medium", "shape": "function", "cog": "understand", "fam": "urothelium EM", "sweep": false},
-  {"id": "histo.uro.11", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "The apical junctions of the urothelium are supported by:", "o": ["Thin and intermediate keratin filaments", "Collagen bundles", "Elastic fibres", "Microvilli"], "a": 0, "e": "The apical junctions are supported by both thin and intermediate keratin filaments, and they prevent urine leakage into the intercellular space.", "why": ["Correct: thin and intermediate keratin filaments.", "Collagen is not the support named.", "Elastic fibres are not described here.", "Microvilli belong to the proximal tubule."], "diff": "hard", "shape": "recall", "cog": "remember", "fam": "urothelium EM", "sweep": false},
-  {"id": "histo.uro.12", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "The apical junctions of the urothelium prevent:", "o": ["Loss of the cuticle", "Reabsorption of water", "Entry of red cells", "Leakage of urine into the intercellular space"], "a": 3, "e": "The junctions prevent urine from leaking into the intercellular space.", "why": ["The cuticle is a surface layer, not held by junctions.", "Water reabsorption is a tubular function.", "Red cells are held back at the glomerulus.", "Correct: leakage of urine into the intercellular space."], "diff": "medium", "shape": "function", "cog": "understand", "fam": "urothelium function", "sweep": false},
-  {"id": "histo.uro.13", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 34", "page": 34, "q": "Keratin filaments in the superficial urothelial cells are:", "o": ["Absent", "Confined to the nucleus", "Numerous throughout the cytoplasm", "Only in the basal layer"], "a": 2, "e": "Besides supporting the apical junctions, keratin filaments are numerous throughout the cytoplasm.", "why": ["They are present.", "They are cytoplasmic, not nuclear.", "Correct: numerous throughout the cytoplasm.", "They are in the superficial cells."], "diff": "hard", "shape": "recall", "cog": "remember", "fam": "urothelium EM", "sweep": false},
-  {"id": "histo.uro.14", "t": "histo12", "c": "histo.uro", "src": "Histology handout, p. 33", "page": 33, "q": "The urothelium lines the urinary passages and is also called the:", "o": ["Endothelium", "Mesothelium", "Urothelium, a stretchable stratified epithelium", "Neurothelium"], "a": 2, "e": "It is called the urothelium; it is a stretchable stratified epithelium lining the urinary passages.", "why": ["Endothelium lines vessels.", "Mesothelium lines serous cavities.", "Correct: the urothelium.", "There is no neurothelium in this context."], "diff": "easy", "shape": "definition", "cog": "remember", "fam": "urothelium", "sweep": false}
+const EN_HISTO_SWEEP = [
+ {
+  "id": "histo.s.h1-01",
+  "t": "histo1",
+  "c": "H1-01",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The urinary system is formed of two kidneys, two ureters, the bladder and the .........",
+  "o": [
+   "Urachus",
+   "Urethra",
+   "Renal pelvis",
+   "Collecting duct"
+  ],
+  "a": 1,
+  "e": "The urinary system is two kidneys, two ureters, the urinary bladder and the urethra.",
+  "why": [
+   "The urachus is an embryonic remnant.",
+   "Correct: The urinary system is two kidneys, two ureters, the urinary bladder and the urethra.",
+   "The pelvis is part of the kidney.",
+   "The collecting duct is inside the kidney."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-02",
+  "t": "histo1",
+  "c": "H1-02",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The main function of the urinary system is:",
+  "o": [
+   "Absorption of glucose",
+   "Storage of bile",
+   "Excretion of urine",
+   "Secretion of insulin"
+  ],
+  "a": 2,
+  "e": "The main function is excretion of urine.",
+  "why": [
+   "Glucose absorption is intestinal.",
+   "Bile is stored in the gallbladder.",
+   "Correct: The main function is excretion of urine.",
+   "Insulin comes from the pancreatic islets."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-03",
+  "t": "histo1",
+  "c": "H1-03",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The kidney is formed of stroma and .........",
+  "o": [
+   "Fat",
+   "Fibrous capsule",
+   "Pelvis",
+   "Parenchyma"
+  ],
+  "a": 3,
+  "e": "The kidney is a parenchymatous organ formed of stroma and parenchyma.",
+  "why": [
+   "Fat surrounds the capsule.",
+   "The capsule is part of the stroma.",
+   "The pelvis is an excretory passage.",
+   "Correct: The kidney is a parenchymatous organ formed of stroma and parenchyma."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-04",
+  "t": "histo1",
+  "c": "H1-04",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The renal stroma is the CT capsule plus the renal .........",
+  "o": [
+   "Pelvis",
+   "Interstitium",
+   "Renal papilla",
+   "Sinus"
+  ],
+  "a": 1,
+  "e": "The stroma is the CT capsule with the renal interstitium.",
+  "why": [
+   "The pelvis is not stroma.",
+   "Correct: The stroma is the CT capsule with the renal interstitium.",
+   "The papilla is parenchyma.",
+   "The sinus holds fat and vessels, not the stroma proper."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-05",
+  "t": "histo1",
+  "c": "H1-05",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The renal interstitium is the delicate CT within the renal .........",
+  "o": [
+   "Pelvis",
+   "Fibrous capsule",
+   "Parenchyma",
+   "Artery"
+  ],
+  "a": 2,
+  "e": "The renal interstitium is the delicate CT within the renal parenchyma.",
+  "why": [
+   "The pelvis is a passage.",
+   "The capsule is outside.",
+   "Correct: The renal interstitium is the delicate CT within the renal parenchyma.",
+   "The artery is a vessel."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-06",
+  "t": "histo1",
+  "c": "H1-06",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The parenchyma is divided by CT into renal lobes and renal .........",
+  "o": [
+   "Papillae",
+   "Rays",
+   "Columns",
+   "Lobules"
+  ],
+  "a": 3,
+  "e": "The parenchyma is divided into renal lobes and renal lobules.",
+  "why": [
+   "Papillae are medullary apexes.",
+   "Rays are part of the lobule.",
+   "Columns are cortical tissue between pyramids.",
+   "Correct: The parenchyma is divided into renal lobes and renal lobules."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-07",
+  "t": "histo1",
+  "c": "H1-07",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "A renal lobe is a medullary pyramid with its overlying .........",
+  "o": [
+   "Ray",
+   "Cortex",
+   "Capsule",
+   "Pelvis"
+  ],
+  "a": 1,
+  "e": "A renal lobe is a medullary pyramid and its overlying cortical tissue.",
+  "why": [
+   "A ray belongs to the lobule.",
+   "Correct: A renal lobe is a medullary pyramid and its overlying cortical tissue.",
+   "The capsule surrounds the organ.",
+   "The pelvis is separate."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-08",
+  "t": "histo1",
+  "c": "H1-08",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "A renal lobule is a medullary ray with its surrounding .........",
+  "o": [
+   "Papilla",
+   "Pyramid",
+   "Cortex",
+   "Sinus"
+  ],
+  "a": 2,
+  "e": "A renal lobule is a medullary ray and its surrounding cortical tissue.",
+  "why": [
+   "The papilla is medullary.",
+   "A pyramid belongs to the lobe.",
+   "Correct: A renal lobule is a medullary ray and its surrounding cortical tissue.",
+   "The sinus is the hilum space."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-09",
+  "t": "histo2",
+  "c": "H1-09",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The structural and functional unit of the kidney is the .........",
+  "o": [
+   "Loop of Henle",
+   "Renal corpuscle portion",
+   "Collecting duct",
+   "Uriniferous tubule"
+  ],
+  "a": 3,
+  "e": "The uriniferous tubule is the structural and functional unit.",
+  "why": [
+   "The loop is one segment.",
+   "The corpuscle is only its first part.",
+   "The collecting duct is one component.",
+   "Correct: The uriniferous tubule is the structural and functional unit."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-10",
+  "t": "histo2",
+  "c": "H1-10",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The uriniferous tubule is the nephron plus the .........",
+  "o": [
+   "Renal pelvis",
+   "Collecting tubule",
+   "Loop of Henle portion",
+   "Distal tubule"
+  ],
+  "a": 1,
+  "e": "It is formed of the nephron and the collecting tubule.",
+  "why": [
+   "The pelvis is not part of it.",
+   "Correct: It is formed of the nephron and the collecting tubule.",
+   "The loop is inside the nephron.",
+   "The distal tubule is inside the nephron."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-11",
+  "t": "histo2",
+  "c": "H1-11",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The nephron begins with the renal corpuscle and ends with the .........",
+  "o": [
+   "Loop of Henle",
+   "Collecting duct",
+   "Distal tubule",
+   "Proximal tubule"
+  ],
+  "a": 2,
+  "e": "The nephron is the corpuscle, neck, proximal tubule, loop and distal tubule.",
+  "why": [
+   "The loop is midway.",
+   "The collecting duct follows the nephron.",
+   "Correct: The nephron is the corpuscle, neck, proximal tubule, loop and distal tubule.",
+   "The proximal tubule is early."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-12",
+  "t": "histo2",
+  "c": "H1-12",
+  "src": "Histology handout, p. 22",
+  "page": 22,
+  "q": "The nephron drains into the collecting tubule and then into the ducts of .........",
+  "o": [
+   "Rivinus",
+   "Wirsung portion",
+   "Stensen",
+   "Bellini"
+  ],
+  "a": 3,
+  "e": "The collecting tubules open into the ducts of Bellini in the medulla.",
+  "why": [
+   "Rivinus are sublingual.",
+   "Wirsung is pancreatic.",
+   "Stensen is parotid.",
+   "Correct: The collecting tubules open into the ducts of Bellini in the medulla."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-13",
+  "t": "histo2",
+  "c": "H1-13",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal cortex contains the corpuscles and the ......... portions of the tubules.",
+  "o": [
+   "Straight",
+   "Convoluted",
+   "Thin",
+   "Papillary ducts"
+  ],
+  "a": 1,
+  "e": "The cortex holds the corpuscles and the convoluted portions.",
+  "why": [
+   "Straight portions are in the rays and medulla.",
+   "Correct: The cortex holds the corpuscles and the convoluted portions.",
+   "Thin segments are medullary.",
+   "Papillary ducts are medullary."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-14",
+  "t": "histo2",
+  "c": "H1-14",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "Medullary rays contain the straight portions of the tubules and the .........",
+  "o": [
+   "Convoluted parts portion",
+   "Corpuscles",
+   "Collecting tubules",
+   "Vascular poles"
+  ],
+  "a": 2,
+  "e": "Rays hold straight portions and collecting tubules.",
+  "why": [
+   "Convoluted parts are cortical.",
+   "Corpuscles are in the labyrinth.",
+   "Correct: Rays hold straight portions and collecting tubules.",
+   "Vascular poles belong to corpuscles."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-15",
+  "t": "histo2",
+  "c": "H1-15",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal medulla contains the loops of Henle and the .........",
+  "o": [
+   "Medullary rays",
+   "Corpuscles",
+   "Convoluted parts portion",
+   "Collecting tubules"
+  ],
+  "a": 3,
+  "e": "The medulla holds straight parts, loops and collecting tubules.",
+  "why": [
+   "Rays are cortical.",
+   "Corpuscles are cortical.",
+   "Convoluted parts are cortical.",
+   "Correct: The medulla holds straight parts, loops and collecting tubules."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-16",
+  "t": "histo3",
+  "c": "H1-16",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal corpuscle is the site of ......... of the blood.",
+  "o": [
+   "Reabsorption",
+   "Ultrafiltration",
+   "Secretion",
+   "Concentration portion"
+  ],
+  "a": 1,
+  "e": "The corpuscle is the site of ultrafiltration.",
+  "why": [
+   "Reabsorption is tubular.",
+   "Correct: The corpuscle is the site of ultrafiltration.",
+   "Secretion is tubular.",
+   "Concentration is collecting."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-17",
+  "t": "histo3",
+  "c": "H1-17",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The renal corpuscle is Bowman's capsule plus the .........",
+  "o": [
+   "Arteriole",
+   "Mesangium",
+   "Glomerulus",
+   "Collecting duct"
+  ],
+  "a": 2,
+  "e": "It is Bowman's capsule and the renal glomerulus.",
+  "why": [
+   "The arteriole feeds the tuft.",
+   "The mesangium supports the tuft.",
+   "Correct: It is Bowman's capsule and the renal glomerulus.",
+   "The collecting duct is downstream."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-18",
+  "t": "histo3",
+  "c": "H1-18",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The two poles of the renal corpuscle are the vascular and the ......... pole.",
+  "o": [
+   "Tubular",
+   "Cortical",
+   "Medullary",
+   "Urinary"
+  ],
+  "a": 3,
+  "e": "The corpuscle has a vascular pole and a urinary pole.",
+  "why": [
+   "The tubular pole is not the handout's term.",
+   "There is no cortical pole.",
+   "There is no medullary pole.",
+   "Correct: The corpuscle has a vascular pole and a urinary pole."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-19",
+  "t": "histo3",
+  "c": "H1-19",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "Bowman's capsule is a double walled ......... sac.",
+  "o": [
+   "Flask shaped",
+   "Cup shaped",
+   "Funnel shaped",
+   "Tube shaped"
+  ],
+  "a": 1,
+  "e": "It is a double walled cup shaped epithelial sac.",
+  "why": [
+   "Not flask shaped.",
+   "Correct: It is a double walled cup shaped epithelial sac.",
+   "Not funnel shaped.",
+   "Not tube shaped."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-20",
+  "t": "histo3",
+  "c": "H1-20",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The parietal layer of Bowman's capsule is lined by simple ......... epithelium.",
+  "o": [
+   "Columnar",
+   "Cuboidal",
+   "Squamous",
+   "Pseudostratified"
+  ],
+  "a": 2,
+  "e": "The parietal layer is simple squamous.",
+  "why": [
+   "Columnar is not found here.",
+   "Cuboidal lines the tubules.",
+   "Correct: The parietal layer is simple squamous.",
+   "Pseudostratified lines the airways."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-21",
+  "t": "histo3",
+  "c": "H1-21",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The visceral layer of Bowman's capsule is formed of .........",
+  "o": [
+   "Endothelial cells",
+   "Squamous cells",
+   "Mesangial cells",
+   "Podocytes"
+  ],
+  "a": 3,
+  "e": "The visceral layer is formed of podocytes.",
+  "why": [
+   "Endothelial cells line capillaries.",
+   "Squamous cells form the parietal layer.",
+   "Mesangial cells are inside the tuft.",
+   "Correct: The visceral layer is formed of podocytes."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-22",
+  "t": "histo3",
+  "c": "H1-22",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The two layers of Bowman's capsule enclose the ......... space.",
+  "o": [
+   "Subpodocytic",
+   "Capsular",
+   "Peritubular",
+   "Perivascular"
+  ],
+  "a": 1,
+  "e": "They enclose the capsular, urinary or Bowman's space.",
+  "why": [
+   "Subpodocytic spaces are deeper.",
+   "Correct: They enclose the capsular, urinary or Bowman's space.",
+   "There is no peritubular space.",
+   "Perivascular spaces surround vessels."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-23",
+  "t": "histo3",
+  "c": "H1-23",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The glomerulus is a tuft of capillaries between the afferent and efferent .........",
+  "o": [
+   "Lymphatics portion",
+   "Venules",
+   "Arterioles",
+   "Nerves"
+  ],
+  "a": 2,
+  "e": "The tuft lies between the two arterioles.",
+  "why": [
+   "No lymphatics there.",
+   "No venules at the poles.",
+   "Correct: The tuft lies between the two arterioles.",
+   "No nerves there."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-24",
+  "t": "histo3",
+  "c": "H1-24",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The afferent arteriole is ......... than the efferent.",
+  "o": [
+   "Thinner",
+   "Narrower",
+   "Longer",
+   "Wider"
+  ],
+  "a": 3,
+  "e": "The afferent is wider, creating the pressure gradient.",
+  "why": [
+   "It is not thinner.",
+   "It is wider, not narrower.",
+   "No length difference is given.",
+   "Correct: The afferent is wider, creating the pressure gradient."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-25",
+  "t": "histo3",
+  "c": "H1-25",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The capillary tuft is supported by the intraglomerular .........",
+  "o": [
+   "Capsule",
+   "Mesangium",
+   "Matrix",
+   "Interstitium"
+  ],
+  "a": 1,
+  "e": "The intraglomerular mesangium supports the tuft.",
+  "why": [
+   "The capsule encloses it.",
+   "Correct: The intraglomerular mesangium supports the tuft.",
+   "Matrix is part of the mesangium.",
+   "The interstitium is between tubules."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-26",
+  "t": "histo3",
+  "c": "H1-26",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "The intraglomerular mesangium is matrix plus mesangial .........",
+  "o": [
+   "Vessels",
+   "Fibres",
+   "Cells",
+   "Nerves"
+  ],
+  "a": 2,
+  "e": "It is formed of matrix and internal mesangial cells.",
+  "why": [
+   "No vessels inside it.",
+   "No fibres are named.",
+   "Correct: It is formed of matrix and internal mesangial cells.",
+   "No nerves described."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-27",
+  "t": "histo3",
+  "c": "H1-27",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "By LM the renal corpuscles are the largest structures in the .........",
+  "o": [
+   "Papilla",
+   "Medulla",
+   "Ray",
+   "Cortex"
+  ],
+  "a": 3,
+  "e": "They are the largest cortical structures, up to 200 um.",
+  "why": [
+   "The papilla is medullary.",
+   "The medulla has no corpuscles.",
+   "Rays have no corpuscles.",
+   "Correct: They are the largest cortical structures, up to 200 um."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-28",
+  "t": "histo3",
+  "c": "H1-28",
+  "src": "Histology handout, p. 23",
+  "page": 23,
+  "q": "By LM the renal corpuscle appears ......... walled enclosing a space.",
+  "o": [
+   "Single portion",
+   "Double",
+   "Triple",
+   "Partly"
+  ],
+  "a": 1,
+  "e": "It appears double walled enclosing a space.",
+  "why": [
+   "It is double, not single.",
+   "Correct: It appears double walled enclosing a space.",
+   "Not triple.",
+   "Not partly."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-29",
+  "t": "histo4",
+  "c": "H1-29",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "Podocytes line the ......... layer of Bowman's capsule.",
+  "o": [
+   "Outer",
+   "Parietal portion",
+   "Visceral",
+   "Basal"
+  ],
+  "a": 2,
+  "e": "Podocytes line the visceral layer.",
+  "why": [
+   "No outer layer is described.",
+   "The parietal layer is squamous.",
+   "Correct: Podocytes line the visceral layer.",
+   "No basal layer is described."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-30",
+  "t": "histo4",
+  "c": "H1-30",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The secondary processes of podocytes are called .........",
+  "o": [
+   "Stereocilia",
+   "Microvilli",
+   "Cilia",
+   "Pedicles"
+  ],
+  "a": 3,
+  "e": "They are the foot processes or pedicles.",
+  "why": [
+   "Stereocilia are not described here.",
+   "Microvilli form the brush border.",
+   "Cilia are not described here.",
+   "Correct: They are the foot processes or pedicles."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-31",
+  "t": "histo4",
+  "c": "H1-31",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The subpodocytic spaces are the passage of the glomerular .........",
+  "o": [
+   "Blood portion",
+   "Filtrate",
+   "Lymph",
+   "Urine"
+  ],
+  "a": 1,
+  "e": "They are the sites of passage of the glomerular filtrate.",
+  "why": [
+   "Blood stays in the capillaries.",
+   "Correct: They are the sites of passage of the glomerular filtrate.",
+   "No lymph there.",
+   "Urine forms beyond them."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-32",
+  "t": "histo4",
+  "c": "H1-32",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The pedicles increase the surface area for .........",
+  "o": [
+   "Secretion",
+   "Reabsorption portion",
+   "Ultrafiltration",
+   "Diffusion"
+  ],
+  "a": 2,
+  "e": "Pedicles increase the surface area for ultrafiltration.",
+  "why": [
+   "Secretion is tubular.",
+   "Reabsorption is tubular.",
+   "Correct: Pedicles increase the surface area for ultrafiltration.",
+   "No diffusion role is given."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-33",
+  "t": "histo4",
+  "c": "H1-33",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The filtration slits between pedicles measure .........",
+  "o": [
+   "240 nm",
+   "60 nm",
+   "100 nm",
+   "25 nm"
+  ],
+  "a": 3,
+  "e": "The slits are 25 nm wide.",
+  "why": [
+   "240 nm is the BM lower limit.",
+   "60 nm is the fenestra lower limit.",
+   "100 nm is the fenestra upper limit.",
+   "Correct: The slits are 25 nm wide."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-34",
+  "t": "histo4",
+  "c": "H1-34",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The podocyte cell body contains actin and .........",
+  "o": [
+   "Keratin",
+   "Myosin",
+   "Collagen",
+   "Elastin"
+  ],
+  "a": 1,
+  "e": "The body shows actin and myosin.",
+  "why": [
+   "Keratin is in the urothelium.",
+   "Correct: The body shows actin and myosin.",
+   "No collagen is listed.",
+   "No elastin is listed."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-35",
+  "t": "histo4",
+  "c": "H1-35",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The pedicles contain microtubules and .........",
+  "o": [
+   "Collagen fibres",
+   "Keratin",
+   "Microfilaments",
+   "Elastin"
+  ],
+  "a": 2,
+  "e": "Pedicles show microtubules and microfilaments.",
+  "why": [
+   "No collagen there.",
+   "Keratin is not in pedicles.",
+   "Correct: Pedicles show microtubules and microfilaments.",
+   "No elastin there."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-36",
+  "t": "histo4",
+  "c": "H1-36",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "Podocytes share in the barrier, contract, and are .........",
+  "o": [
+   "Endocrine",
+   "Secretory",
+   "Absorptive activity",
+   "Phagocytic"
+  ],
+  "a": 3,
+  "e": "Their functions are barrier, contraction and phagocytosis.",
+  "why": [
+   "No endocrine role is given.",
+   "No secretory role is given.",
+   "Absorption is tubular.",
+   "Correct: Their functions are barrier, contraction and phagocytosis."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-37",
+  "t": "histo5",
+  "c": "H1-37",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The glomerular capillaries are fenestrated and have no pore .........",
+  "o": [
+   "Lumen",
+   "Diaphragm",
+   "Endothelium",
+   "Basement"
+  ],
+  "a": 1,
+  "e": "The fenestrae have no pore diaphragm.",
+  "why": [
+   "They have a lumen.",
+   "Correct: The fenestrae have no pore diaphragm.",
+   "They have endothelium.",
+   "They have a BM."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-38",
+  "t": "histo5",
+  "c": "H1-38",
+  "src": "Histology handout, p. 24",
+  "page": 24,
+  "q": "The glomerular BM measures ......... nm.",
+  "o": [
+   "240-340",
+   "60-100 portion",
+   "25-40",
+   "15-20"
+  ],
+  "a": 0,
+  "e": "The glomerular BM is 240-340 nm thick.",
+  "why": [
+   "Correct: The glomerular BM is 240-340 nm thick.",
+   "60-100 nm is the fenestra width.",
+   "Too thin for the BM.",
+   "Too thin for the BM."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-39",
+  "t": "histo5",
+  "c": "H1-39",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The glomerular BM is formed by fusion of the capillary BM and the ......... BM.",
+  "o": [
+   "Podocyte",
+   "Mesangial",
+   "Endothelial",
+   "Tubular"
+  ],
+  "a": 0,
+  "e": "It fuses the capillary and podocyte BMs.",
+  "why": [
+   "Correct: It fuses the capillary and podocyte BMs.",
+   "Mesangial cells have no BM here.",
+   "Endothelial shares the capillary BM.",
+   "No tubular BM is involved."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-40",
+  "t": "histo5",
+  "c": "H1-40",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The only continuous layer of the filtration barrier is the glomerular .........",
+  "o": [
+   "BM",
+   "Capillary",
+   "Slit",
+   "Podocyte"
+  ],
+  "a": 0,
+  "e": "The glomerular BM is the only continuous layer.",
+  "why": [
+   "Correct: The glomerular BM is the only continuous layer.",
+   "The capillary is fenestrated.",
+   "The slits are gaps.",
+   "Podocytes are discontinuous."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-41",
+  "t": "histo5",
+  "c": "H1-41",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The central electron dense layer of the glomerular BM is the lamina .........",
+  "o": [
+   "Densa",
+   "Rara interna",
+   "Rara externa",
+   "Fenestra"
+  ],
+  "a": 0,
+  "e": "The lamina densa is the central dense layer.",
+  "why": [
+   "Correct: The lamina densa is the central dense layer.",
+   "The interna is lucent.",
+   "The externa is lucent.",
+   "The fenestra is in the capillary."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-42",
+  "t": "histo5",
+  "c": "H1-42",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The lamina rara interna lies towards the .........",
+  "o": [
+   "Capillaries",
+   "Podocytes portion",
+   "Mesangium",
+   "Capsule"
+  ],
+  "a": 0,
+  "e": "The interna faces the capillaries.",
+  "why": [
+   "Correct: The interna faces the capillaries.",
+   "The externa faces podocytes.",
+   "The mesangium is between capillaries.",
+   "The capsule is outside."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-43",
+  "t": "histo6",
+  "c": "H1-43",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "The intraglomerular mesangium ......... the glomerulus.",
+  "o": [
+   "Supports",
+   "Drains",
+   "Secretes portion",
+   "Lines"
+  ],
+  "a": 0,
+  "e": "It supports the glomerulus.",
+  "why": [
+   "Correct: It supports the glomerulus.",
+   "It does not drain.",
+   "No secretion is described.",
+   "It does not line the tuft."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-44",
+  "t": "histo6",
+  "c": "H1-44",
+  "src": "Histology handout, p. 25",
+  "page": 25,
+  "q": "Internal mesangial cells are stellate cells resembling .........",
+  "o": [
+   "Fibroblasts",
+   "Myocytes",
+   "Macrophages",
+   "Endothelial cells"
+  ],
+  "a": 0,
+  "e": "They resemble fibroblasts and are supportive, contractile and phagocytic.",
+  "why": [
+   "Correct: They resemble fibroblasts and are supportive, contractile and phagocytic.",
+   "They are not myocytes.",
+   "They are phagocytic but not macrophages.",
+   "They are not endothelial."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-45",
+  "t": "histo6",
+  "c": "H1-45",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "The filtration barrier lies between blood in the capillaries and urine in .........",
+  "o": [
+   "Bowman's space",
+   "The proximal tubule",
+   "The collecting tubule",
+   "The pelvis"
+  ],
+  "a": 0,
+  "e": "It lies between blood and urine in Bowman's space.",
+  "why": [
+   "Correct: It lies between blood and urine in Bowman's space.",
+   "The proximal tubule is downstream.",
+   "The collecting tubule is far downstream.",
+   "The pelvis is far downstream."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-46",
+  "t": "histo6",
+  "c": "H1-46",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "The filtration barrier is fenestrated capillaries, the glomerular BM and the .........",
+  "o": [
+   "Slit membrane",
+   "Mesangial matrix",
+   "Podocyte body",
+   "Basal lamina"
+  ],
+  "a": 0,
+  "e": "The third component is the filtration slit membrane.",
+  "why": [
+   "Correct: The third component is the filtration slit membrane.",
+   "The matrix supports the tuft.",
+   "The podocyte body is outside.",
+   "The basal lamina is part of the BM."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-47",
+  "t": "histo6",
+  "c": "H1-47",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "The fenestrated capillaries hold back the blood .........",
+  "o": [
+   "Cells",
+   "Proteins",
+   "Water",
+   "Ions"
+  ],
+  "a": 0,
+  "e": "They hold back the blood cells.",
+  "why": [
+   "Correct: They hold back the blood cells.",
+   "Proteins are held by the charge barrier.",
+   "Water passes.",
+   "Ions pass."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-48",
+  "t": "histo6",
+  "c": "H1-48",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "The glomerular BM repels plasma proteins by its ......... charges.",
+  "o": [
+   "Negative",
+   "Positive charges",
+   "Neutral",
+   "Mixed"
+  ],
+  "a": 0,
+  "e": "Its negative charges repel the negatively charged proteins.",
+  "why": [
+   "Correct: Its negative charges repel the negatively charged proteins.",
+   "Positive charges would attract them.",
+   "Neutral would not repel.",
+   "Mixed is not described."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-49",
+  "t": "histo6",
+  "c": "H1-49",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "The filtration slit membrane lies between the .........",
+  "o": [
+   "Pedicles",
+   "Fenestrae",
+   "Laminae rarae",
+   "Endothelial cells"
+  ],
+  "a": 0,
+  "e": "It lies between the pedicles of podocytes.",
+  "why": [
+   "Correct: It lies between the pedicles of podocytes.",
+   "Fenestrae are in the capillary.",
+   "The laminae rarae are BM layers.",
+   "Endothelial cells line the lumen."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-50",
+  "t": "histo6",
+  "c": "H1-50",
+  "src": "Histology handout, p. 26",
+  "page": 26,
+  "q": "Podocytes and mesangial cells share in the barrier by their ......... activity.",
+  "o": [
+   "Phagocytic",
+   "Secretory",
+   "Absorptive activity",
+   "Endocrine"
+  ],
+  "a": 0,
+  "e": "Both share by phagocytic activity.",
+  "why": [
+   "Correct: Both share by phagocytic activity.",
+   "No secretory role here.",
+   "Absorption is tubular.",
+   "No endocrine role here."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-51",
+  "t": "histo7",
+  "c": "H1-51",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubules are continuous with the corpuscles at the ......... pole.",
+  "o": [
+   "Vascular",
+   "Urinary",
+   "Cortical",
+   "Medullary"
+  ],
+  "a": 1,
+  "e": "They continue at the urinary pole.",
+  "why": [
+   "The vascular pole carries the arterioles.",
+   "Correct: They continue at the urinary pole.",
+   "No cortical pole exists.",
+   "No medullary pole exists."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-52",
+  "t": "histo7",
+  "c": "H1-52",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The most abundant tubules in the cortical labyrinth are the ......... tubules.",
+  "o": [
+   "Collecting",
+   "Distal",
+   "Proximal",
+   "Thin"
+  ],
+  "a": 2,
+  "e": "Proximal tubules are the most abundant in the labyrinth.",
+  "why": [
+   "Collecting tubules are mainly medullary.",
+   "Distal tubules are fewer.",
+   "Correct: Proximal tubules are the most abundant in the labyrinth.",
+   "Thin segments are medullary."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-53",
+  "t": "histo7",
+  "c": "H1-53",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubule measures ......... um in transverse section.",
+  "o": [
+   "60-100",
+   "20-50",
+   "15-20",
+   "40-50"
+  ],
+  "a": 3,
+  "e": "The proximal tubule is 40-50 um across.",
+  "why": [
+   "60-100 nm is the fenestra width.",
+   "20-50 um is the distal tubule.",
+   "Too small for the proximal tubule.",
+   "Correct: The proximal tubule is 40-50 um across."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-54",
+  "t": "histo7",
+  "c": "H1-54",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubule is lined by simple cuboidal epithelium of ......... cells.",
+  "o": [
+   "5-8",
+   "3-5",
+   "1-2",
+   "10-12"
+  ],
+  "a": 1,
+  "e": "It has 3-5 large cells per section.",
+  "why": [
+   "5-8 is the distal tubule.",
+   "Correct: It has 3-5 large cells per section.",
+   "Too few.",
+   "Too many."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-55",
+  "t": "histo7",
+  "c": "H1-55",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubule cytoplasm is acidophilic and .........",
+  "o": [
+   "Basophilic",
+   "Clear",
+   "Granular",
+   "Vacuolated"
+  ],
+  "a": 2,
+  "e": "It is acidophilic and granular.",
+  "why": [
+   "It is acidophilic, not basophilic.",
+   "Clear cells are collecting tubules.",
+   "Correct: It is acidophilic and granular.",
+   "Vacuoles are not described."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-56",
+  "t": "histo7",
+  "c": "H1-56",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubule nucleus is large, rounded and .........",
+  "o": [
+   "Dark",
+   "Flat",
+   "Elongated portion",
+   "Vesicular"
+  ],
+  "a": 3,
+  "e": "The nucleus is large, rounded, central and vesicular.",
+  "why": [
+   "Dark nuclei are not described here.",
+   "Flat nuclei are squamous.",
+   "Elongated nuclei are not described here.",
+   "Correct: The nucleus is large, rounded, central and vesicular."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-57",
+  "t": "histo7",
+  "c": "H1-57",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The brush border of the proximal tubule is formed of microvilli with .........",
+  "o": [
+   "Cilia",
+   "Glycocalyx",
+   "Stereocilia",
+   "Keratin"
+  ],
+  "a": 1,
+  "e": "The microvilli are covered with glycocalyx.",
+  "why": [
+   "No cilia are described.",
+   "Correct: The microvilli are covered with glycocalyx.",
+   "No stereocilia are described.",
+   "Keratin is not on the border."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-58",
+  "t": "histo7",
+  "c": "H1-58",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The basal striations of the proximal tubule are infoldings with .........",
+  "o": [
+   "Vesicles",
+   "Lysosomes portion",
+   "Mitochondria",
+   "Golgi"
+  ],
+  "a": 2,
+  "e": "The infoldings hold longitudinally oriented mitochondria.",
+  "why": [
+   "Vesicles are apical.",
+   "Lysosomes are apical.",
+   "Correct: The infoldings hold longitudinally oriented mitochondria.",
+   "Golgi is supranuclear."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-59",
+  "t": "histo7",
+  "c": "H1-59",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "Microvilli, infoldings and interdigitations are criteria of ......... cells.",
+  "o": [
+   "Stem",
+   "Secretory",
+   "Phagocytic",
+   "Transport"
+  ],
+  "a": 3,
+  "e": "They are the criteria of ion and water transport cells.",
+  "why": [
+   "No stem cell criteria are given.",
+   "Secretory cells show rER and Golgi.",
+   "Phagocytes show lysosomes.",
+   "Correct: They are the criteria of ion and water transport cells."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-60",
+  "t": "histo7",
+  "c": "H1-60",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The apical cytoplasm of the proximal tubule shows pinocytic vesicles and .........",
+  "o": [
+   "Mitochondria",
+   "Lysosomes",
+   "Golgi",
+   "Keratin"
+  ],
+  "a": 1,
+  "e": "It shows pinocytic vesicles and lysosomes.",
+  "why": [
+   "Mitochondria are basal.",
+   "Correct: It shows pinocytic vesicles and lysosomes.",
+   "Golgi is supranuclear.",
+   "No keratin here."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-61",
+  "t": "histo7",
+  "c": "H1-61",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The supranuclear cytoplasm of the proximal tubule shows well developed .........",
+  "o": [
+   "Tonofibrils",
+   "Myofibrils",
+   "Golgi",
+   "Desmosomes"
+  ],
+  "a": 2,
+  "e": "Well developed Golgi bodies release lysosomes and vesicles.",
+  "why": [
+   "Tonofibrils are not described here.",
+   "Myofibrils are muscle.",
+   "Correct: Well developed Golgi bodies release lysosomes and vesicles.",
+   "Desmosomes are junctions."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-62",
+  "t": "histo7",
+  "c": "H1-62",
+  "src": "Histology handout, p. 27",
+  "page": 27,
+  "q": "The proximal tubules are surrounded by a network of ......... capillaries.",
+  "o": [
+   "Lymphatic",
+   "Glomerular portion",
+   "Sinusoidal",
+   "Peritubular"
+  ],
+  "a": 3,
+  "e": "They are surrounded by peritubular capillaries.",
+  "why": [
+   "No lymphatics described.",
+   "Glomerular capillaries are in the tuft.",
+   "No sinusoids here.",
+   "Correct: They are surrounded by peritubular capillaries."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-63",
+  "t": "histo8",
+  "c": "H1-63",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "Distal tubules are shorter and less convoluted, so fewer ......... appear in the cortex.",
+  "o": [
+   "Cells",
+   "Sections",
+   "Nuclei",
+   "Vesicles portion"
+  ],
+  "a": 1,
+  "e": "Fewer sections of distal tubules appear in the cortex.",
+  "why": [
+   "Cells per section are more, not fewer.",
+   "Correct: Fewer sections of distal tubules appear in the cortex.",
+   "Nuclei are not the count used.",
+   "Vesicles are not counted."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-64",
+  "t": "histo8",
+  "c": "H1-64",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The distal tubule measures ......... um in transverse section.",
+  "o": [
+   "15-20",
+   "40-50",
+   "20-50",
+   "60-100"
+  ],
+  "a": 2,
+  "e": "The distal tubule is 20-50 um across.",
+  "why": [
+   "Too small.",
+   "40-50 um is the proximal tubule.",
+   "Correct: The distal tubule is 20-50 um across.",
+   "60-100 nm is the fenestra width."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-65",
+  "t": "histo8",
+  "c": "H1-65",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The distal tubule has ......... cells per section.",
+  "o": [
+   "10-12",
+   "3-5",
+   "1-2",
+   "5-8"
+  ],
+  "a": 3,
+  "e": "The distal tubule shows 5-8 cells per section.",
+  "why": [
+   "Too many.",
+   "3-5 is the proximal tubule.",
+   "Too few.",
+   "Correct: The distal tubule shows 5-8 cells per section."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-66",
+  "t": "histo8",
+  "c": "H1-66",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The distal tubule cells are ......... acidophilic than proximal cells.",
+  "o": [
+   "More",
+   "Less",
+   "Equally",
+   "Not"
+  ],
+  "a": 1,
+  "e": "Distal cells are less acidophilic.",
+  "why": [
+   "They are less, not more.",
+   "Correct: Distal cells are less acidophilic.",
+   "They differ.",
+   "The comparison is stated."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-67",
+  "t": "histo8",
+  "c": "H1-67",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The distal tubule cells are ion transport cells with ......... criteria.",
+  "o": [
+   "No",
+   "More prominent portion",
+   "Less prominent",
+   "Only basal"
+  ],
+  "a": 2,
+  "e": "They show less prominent criteria than proximal cells.",
+  "why": [
+   "They still show the criteria.",
+   "Less, not more.",
+   "Correct: They show less prominent criteria than proximal cells.",
+   "All criteria are reduced."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-68",
+  "t": "histo8",
+  "c": "H1-68",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The distal tubule has fewer microvilli, fewer mitochondria and fewer .........",
+  "o": [
+   "Junctions",
+   "Nuclei",
+   "Lysosomes portion",
+   "Interdigitations"
+  ],
+  "a": 3,
+  "e": "It has fewer interdigitations as well.",
+  "why": [
+   "Junctions are present.",
+   "Cell number is higher.",
+   "Lysosomes are not the comparison.",
+   "Correct: It has fewer interdigitations as well."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-69",
+  "t": "histo8",
+  "c": "H1-69",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "Adjacent distal tubule cells are joined by ......... junctions.",
+  "o": [
+   "Gap",
+   "Tripartite",
+   "Tight",
+   "Gap and tight"
+  ],
+  "a": 1,
+  "e": "They are joined by tripartite junctions.",
+  "why": [
+   "The handout names tripartite.",
+   "Correct: They are joined by tripartite junctions.",
+   "The handout names tripartite.",
+   "The handout names tripartite."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-70",
+  "t": "histo9",
+  "c": "H1-70",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The JGA forms where the distal tubule touches the ......... pole.",
+  "o": [
+   "Cortical",
+   "Urinary",
+   "Vascular",
+   "Medullary"
+  ],
+  "a": 2,
+  "e": "It forms at the vascular pole of the corpuscle.",
+  "why": [
+   "No cortical pole.",
+   "The urinary pole is the tubular end.",
+   "Correct: It forms at the vascular pole of the corpuscle.",
+   "No medullary pole."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-71",
+  "t": "histo9",
+  "c": "H1-71",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The JGA controls blood pressure mainly through .........",
+  "o": [
+   "Erythropoietin",
+   "Aldosterone",
+   "ADH",
+   "Renin"
+  ],
+  "a": 3,
+  "e": "It acts mainly through renin secretion.",
+  "why": [
+   "Erythropoietin is not described here.",
+   "Aldosterone is not from the JGA.",
+   "ADH acts on collecting tubules.",
+   "Correct: It acts mainly through renin secretion."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-72",
+  "t": "histo9",
+  "c": "H1-72",
+  "src": "Histology handout, p. 28",
+  "page": 28,
+  "q": "The JGA autoregulates GFR because of its site at the .........",
+  "o": [
+   "Urinary pole",
+   "Vascular pole",
+   "Medullary ray portion",
+   "Papilla"
+  ],
+  "a": 1,
+  "e": "Its critical site is the vascular pole.",
+  "why": [
+   "The urinary pole is tubular.",
+   "Correct: Its critical site is the vascular pole.",
+   "The ray is cortical.",
+   "The papilla is medullary."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-73",
+  "t": "histo9",
+  "c": "H1-73",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The JGA has ......... elements.",
+  "o": [
+   "Four portion",
+   "Two",
+   "Three",
+   "Five"
+  ],
+  "a": 2,
+  "e": "It has three elements.",
+  "why": [
+   "Not four.",
+   "Not two.",
+   "Correct: It has three elements.",
+   "Not five."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-74",
+  "t": "histo9",
+  "c": "H1-74",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The JG cells are modified ......... cells.",
+  "o": [
+   "Smooth muscle",
+   "Endothelial cell",
+   "Epithelial",
+   "Fibroblast"
+  ],
+  "a": 0,
+  "e": "They are modified smooth muscle cells of the afferent arteriole.",
+  "why": [
+   "Correct: They are modified smooth muscle cells of the afferent arteriole.",
+   "Not endothelial.",
+   "Not epithelial.",
+   "Fibroblasts describe mesangial cells."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-75",
+  "t": "histo9",
+  "c": "H1-75",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The JG cell granules are ......... and contain renin.",
+  "o": [
+   "Acidophilic",
+   "Basophilic",
+   "Neutral",
+   "Metachromatic"
+  ],
+  "a": 0,
+  "e": "They are acidophilic renin granules.",
+  "why": [
+   "Correct: They are acidophilic renin granules.",
+   "Not basophilic.",
+   "Not neutral.",
+   "Not metachromatic."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-76",
+  "t": "histo9",
+  "c": "H1-76",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The JG cells show the criteria of ......... cells.",
+  "o": [
+   "Protein secreting",
+   "Steroid secreting portion",
+   "Mucus secreting",
+   "Ion transporting"
+  ],
+  "a": 0,
+  "e": "They show protein secreting criteria.",
+  "why": [
+   "Correct: They show protein secreting criteria.",
+   "No steroid criteria.",
+   "No mucus secretion.",
+   "Ion transport is tubular."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-77",
+  "t": "histo9",
+  "c": "H1-77",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The JG cells act as .........",
+  "o": [
+   "Baroreceptors",
+   "Chemoreceptors",
+   "Photoreceptors",
+   "Thermoreceptors"
+  ],
+  "a": 0,
+  "e": "They monitor stretch of the arteriolar wall as baroreceptors.",
+  "why": [
+   "Correct: They monitor stretch of the arteriolar wall as baroreceptors.",
+   "The macula densa is the chemoreceptor.",
+   "No photoreceptor role.",
+   "No thermoreceptor role."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-78",
+  "t": "histo9",
+  "c": "H1-78",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The macula densa cells are cells of the ......... tubule.",
+  "o": [
+   "Distal",
+   "Proximal",
+   "Collecting",
+   "Thin"
+  ],
+  "a": 0,
+  "e": "They are distal tubule cells at the vascular pole.",
+  "why": [
+   "Correct: They are distal tubule cells at the vascular pole.",
+   "The proximal tubule is not there.",
+   "Collecting tubules are medullary.",
+   "Thin segments are medullary."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-79",
+  "t": "histo9",
+  "c": "H1-79",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The macula densa cells are tall columnar and .........",
+  "o": [
+   "Crowded",
+   "Flat",
+   "Clear",
+   "Binucleated"
+  ],
+  "a": 0,
+  "e": "They are narrow, crowded, with apical nuclei.",
+  "why": [
+   "Correct: They are narrow, crowded, with apical nuclei.",
+   "They are tall, not flat.",
+   "Clear cells are collecting tubules.",
+   "Binucleation is urothelial."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-80",
+  "t": "histo9",
+  "c": "H1-80",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The macula densa cells act as ......... sensitive to ion concentration.",
+  "o": [
+   "Chemoreceptors",
+   "Baroreceptors",
+   "Photoreceptors",
+   "Thermoreceptors"
+  ],
+  "a": 0,
+  "e": "They are chemoreceptors sensitive to ions.",
+  "why": [
+   "Correct: They are chemoreceptors sensitive to ions.",
+   "JG cells are the baroreceptors.",
+   "No photoreceptor role.",
+   "No thermoreceptor role."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-81",
+  "t": "histo9",
+  "c": "H1-81",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The lacis cells lie between the two arterioles and the ......... tubule.",
+  "o": [
+   "Distal",
+   "Proximal",
+   "Collecting",
+   "Thin"
+  ],
+  "a": 0,
+  "e": "They occupy the triangle with the distal tubule.",
+  "why": [
+   "Correct: They occupy the triangle with the distal tubule.",
+   "The proximal tubule is not there.",
+   "Collecting tubules are not there.",
+   "Thin segments are medullary."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h1-82",
+  "t": "histo9",
+  "c": "H1-82",
+  "src": "Histology handout, p. 29",
+  "page": 29,
+  "q": "The lacis cells are mainly .........",
+  "o": [
+   "Supportive",
+   "Secretory",
+   "Absorptive activity",
+   "Endocrine"
+  ],
+  "a": 0,
+  "e": "They are mainly supportive, and also phagocytic and contractile.",
+  "why": [
+   "Correct: They are mainly supportive, and also phagocytic and contractile.",
+   "No secretion is described.",
+   "No absorption is described.",
+   "No endocrine role is described."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-01",
+  "t": "histo10",
+  "c": "H2-01",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The loop of Henle is a ......... shaped loop between the proximal and distal tubules.",
+  "o": [
+   "S type",
+   "U",
+   "J",
+   "C"
+  ],
+  "a": 1,
+  "e": "It is the U-shaped portion of the nephron.",
+  "why": [
+   "Not S shaped.",
+   "Correct: It is the U-shaped portion of the nephron.",
+   "Not J shaped.",
+   "Not C shaped."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-02",
+  "t": "histo10",
+  "c": "H2-02",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The loop of Henle has ......... segments.",
+  "o": [
+   "Three",
+   "Two",
+   "Four",
+   "Five"
+  ],
+  "a": 2,
+  "e": "It has thick descending, thin descending, thin ascending and thick ascending segments.",
+  "why": [
+   "Three is too few.",
+   "Two is too few.",
+   "Correct: It has thick descending, thin descending, thin ascending and thick ascending segments.",
+   "Five is too many."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-03",
+  "t": "histo10",
+  "c": "H2-03",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The thick segments of the loop are lined by simple ......... epithelium.",
+  "o": [
+   "Transitional",
+   "Squamous",
+   "Columnar",
+   "Cuboidal"
+  ],
+  "a": 3,
+  "e": "Thick segments are simple cuboidal.",
+  "why": [
+   "Transitional lines the passages.",
+   "Thin segments are squamous.",
+   "Columnar is not described here.",
+   "Correct: Thick segments are simple cuboidal."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-04",
+  "t": "histo10",
+  "c": "H2-04",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The thin segments of the loop measure .........",
+  "o": [
+   "25 nm",
+   "15 um",
+   "40-50 um",
+   "240 nm"
+  ],
+  "a": 1,
+  "e": "Thin segments are 15 um and simple squamous.",
+  "why": [
+   "25 nm is the filtration slit.",
+   "Correct: Thin segments are 15 um and simple squamous.",
+   "40-50 um is the proximal tubule.",
+   "240 nm is the BM lower limit."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-05",
+  "t": "histo10",
+  "c": "H2-05",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Thin segments are told from capillaries by a rounded lumen and .........",
+  "o": [
+   "Fenestrae",
+   "A brush border type",
+   "Bulging nuclei",
+   "Striations"
+  ],
+  "a": 2,
+  "e": "They show a regularly rounded lumen, bulging nuclei and no RBCs.",
+  "why": [
+   "Fenestrae are in glomerular capillaries.",
+   "No brush border in thin segments.",
+   "Correct: They show a regularly rounded lumen, bulging nuclei and no RBCs.",
+   "No striations here."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-06",
+  "t": "histo10",
+  "c": "H2-06",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "The loop of Henle maintains the hyperosmolarity of the medullary .........",
+  "o": [
+   "Pelvis",
+   "Cortex",
+   "Capsule type layer",
+   "Interstitium"
+  ],
+  "a": 3,
+  "e": "It maintains medullary interstitial hyperosmolarity and so urine concentration.",
+  "why": [
+   "The pelvis collects urine.",
+   "The cortex is not hyperosmolar.",
+   "The capsule is outside.",
+   "Correct: It maintains medullary interstitial hyperosmolarity and so urine concentration."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-07",
+  "t": "histo10",
+  "c": "H2-07",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Cortical nephrons are ......... percent of nephrons.",
+  "o": [
+   "15 type",
+   "85",
+   "50",
+   "60"
+  ],
+  "a": 1,
+  "e": "Cortical nephrons are 85 percent.",
+  "why": [
+   "Juxtamedullary are 15 percent.",
+   "Correct: Cortical nephrons are 85 percent.",
+   "Not half.",
+   "Not 60."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-08",
+  "t": "histo10",
+  "c": "H2-08",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Juxtamedullary nephrons lie at the ......... junction.",
+  "o": [
+   "Pelvicalyceal",
+   "Capsulomedullary type",
+   "Corticomedullary",
+   "Corticosinus"
+  ],
+  "a": 2,
+  "e": "They lie at the corticomedullary junction with a long loop.",
+  "why": [
+   "No such junction is described.",
+   "No such junction is described.",
+   "Correct: They lie at the corticomedullary junction with a long loop.",
+   "No such junction is described."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-09",
+  "t": "histo10",
+  "c": "H2-09",
+  "src": "Histology handout, p. 30",
+  "page": 30,
+  "q": "Juxtamedullary nephrons maintain medullary hyperosmolarity by the ......... multiplier.",
+  "o": [
+   "Pressure",
+   "Counter flow type",
+   "Ion exchange",
+   "Counter current"
+  ],
+  "a": 3,
+  "e": "They act through the counter current multiplier.",
+  "why": [
+   "Not pressure.",
+   "Not counter flow.",
+   "Not ion exchange.",
+   "Correct: They act through the counter current multiplier."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-10",
+  "t": "histo11",
+  "c": "H2-10",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Collecting tubules measure ......... um.",
+  "o": [
+   "20-50 type",
+   "40-200",
+   "40-50",
+   "15-25"
+  ],
+  "a": 1,
+  "e": "Collecting tubules are 40-200 um long.",
+  "why": [
+   "20-50 um is the distal tubule.",
+   "Correct: Collecting tubules are 40-200 um long.",
+   "40-50 um is the proximal tubule.",
+   "15 um is the thin segment."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-11",
+  "t": "histo11",
+  "c": "H2-11",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Collecting tubule cells are clear with ......... boundaries.",
+  "o": [
+   "Absent",
+   "Ill distinct type",
+   "Well distinct",
+   "Fused"
+  ],
+  "a": 2,
+  "e": "Their cells are clear with well distinct boundaries.",
+  "why": [
+   "Borders are present.",
+   "Ill distinct borders are the proximal tubule.",
+   "Correct: Their cells are clear with well distinct boundaries.",
+   "Borders are not fused."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-12",
+  "t": "histo11",
+  "c": "H2-12",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Collecting tubules are found mainly in the medulla and the medullary .........",
+  "o": [
+   "Papilla",
+   "Columns",
+   "Sinus",
+   "Rays"
+  ],
+  "a": 3,
+  "e": "They lie in the medulla or the medullary rays.",
+  "why": [
+   "The papilla is the medullary apex.",
+   "Columns are cortical tissue.",
+   "The sinus is the hilum space.",
+   "Correct: They lie in the medulla or the medullary rays."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-13",
+  "t": "histo11",
+  "c": "H2-13",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Collecting tubules share in water reabsorption, concentration and ......... balance.",
+  "o": [
+   "Calcium type",
+   "Acid base",
+   "Iron",
+   "Glucose"
+  ],
+  "a": 1,
+  "e": "They share in acid base homeostasis as well.",
+  "why": [
+   "No calcium balance is described.",
+   "Correct: They share in acid base homeostasis as well.",
+   "No iron balance is described.",
+   "No glucose balance is described."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-14",
+  "t": "histo11",
+  "c": "H2-14",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "Collecting tubules are under the control of .........",
+  "o": [
+   "Aldosterone",
+   "Renin",
+   "ADH",
+   "Insulin"
+  ],
+  "a": 2,
+  "e": "They are under the control of antidiuretic hormone.",
+  "why": [
+   "Aldosterone is not named here.",
+   "Renin comes from JG cells.",
+   "Correct: They are under the control of antidiuretic hormone.",
+   "Insulin is not named here."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-15",
+  "t": "histo11",
+  "c": "H2-15",
+  "src": "Histology handout, p. 31",
+  "page": 31,
+  "q": "The wall of the urinary passages is mucosa, musculosa and .........",
+  "o": [
+   "Perimysium",
+   "Serosa only",
+   "Endothelium",
+   "Adventitia"
+  ],
+  "a": 3,
+  "e": "The layers are mucosa, musculosa and adventitia, called serosa when covered by peritoneum.",
+  "why": [
+   "Perimysium is muscle connective tissue.",
+   "Serosa replaces adventitia only where peritoneum covers it.",
+   "Endothelium is a lining, not a wall layer.",
+   "Correct: The layers are mucosa, musculosa and adventitia, called serosa when covered by peritoneum."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-16",
+  "t": "histo12",
+  "c": "H2-16",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "The ureter has a narrow ......... shaped lumen.",
+  "o": [
+   "Slit",
+   "Star",
+   "Round",
+   "Oval"
+  ],
+  "a": 1,
+  "e": "The ureter lumen is narrow and star shaped.",
+  "why": [
+   "Not slit shaped.",
+   "Correct: The ureter lumen is narrow and star shaped.",
+   "Not round.",
+   "Not oval."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-17",
+  "t": "histo12",
+  "c": "H2-17",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "The ureter mucosa is folded and lined by ......... epithelium.",
+  "o": [
+   "Cuboidal",
+   "Simple squamous",
+   "Transitional",
+   "Columnar"
+  ],
+  "a": 2,
+  "e": "It is lined by transitional epithelium over a lamina propria.",
+  "why": [
+   "Cuboidal is not the ureter lining.",
+   "Squamous is not the ureter lining.",
+   "Correct: It is lined by transitional epithelium over a lamina propria.",
+   "Columnar is not the ureter lining."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-18",
+  "t": "histo12",
+  "c": "H2-18",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "The ureter musculosa has inner and outer longitudinal and a middle ......... layer.",
+  "o": [
+   "Radial",
+   "Oblique type",
+   "Spiral",
+   "Circular"
+  ],
+  "a": 3,
+  "e": "It has outer and inner longitudinal with a middle circular layer.",
+  "why": [
+   "No radial layer is described.",
+   "No oblique layer is described.",
+   "No spiral layer is described.",
+   "Correct: It has outer and inner longitudinal with a middle circular layer."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-19",
+  "t": "histo12",
+  "c": "H2-19",
+  "src": "Histology handout, p. 32",
+  "page": 32,
+  "q": "The ureter is mostly covered with .........",
+  "o": [
+   "Adventitia",
+   "Serosa",
+   "Endothelium",
+   "Peritoneum"
+  ],
+  "a": 1,
+  "e": "The ureter is mostly covered with serosa.",
+  "why": [
+   "Adventitia covers most of the bladder.",
+   "Correct: The ureter is mostly covered with serosa.",
+   "Endothelium lines vessels.",
+   "Peritoneum is the serosa's source."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-20",
+  "t": "histo12",
+  "c": "H2-20",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The bladder has a ......... lumen than the ureter.",
+  "o": [
+   "Star",
+   "Narrower",
+   "Wider",
+   "Folded"
+  ],
+  "a": 2,
+  "e": "The bladder lumen is wider.",
+  "why": [
+   "Star shaped is the ureter.",
+   "It is wider, not narrower.",
+   "Correct: The bladder lumen is wider.",
+   "Folded describes the mucosa."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-21",
+  "t": "histo12",
+  "c": "H2-21",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The bladder mucosa is highly folded with primary and ......... folds.",
+  "o": [
+   "Longitudinal",
+   "Tertiary",
+   "Radial",
+   "Secondary"
+  ],
+  "a": 3,
+  "e": "It shows primary and secondary folds.",
+  "why": [
+   "Not longitudinal folds.",
+   "No tertiary folds are described.",
+   "Not radial folds.",
+   "Correct: It shows primary and secondary folds."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-22",
+  "t": "histo12",
+  "c": "H2-22",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The bladder musculosa is thick with ......... fibres.",
+  "o": [
+   "Parallel",
+   "Interdigitating",
+   "Circular only",
+   "Longitudinal only"
+  ],
+  "a": 1,
+  "e": "It has interdigitating longitudinal and circular fibres.",
+  "why": [
+   "They are not parallel.",
+   "Correct: It has interdigitating longitudinal and circular fibres.",
+   "Not circular only.",
+   "Not longitudinal only."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-23",
+  "t": "histo12",
+  "c": "H2-23",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "Only the bladder ......... is covered with serosa.",
+  "o": [
+   "Apex",
+   "Body type",
+   "Fundus",
+   "Neck"
+  ],
+  "a": 2,
+  "e": "The fundus only is covered with serosa; the rest has adventitia.",
+  "why": [
+   "The apex has adventitia.",
+   "The body has adventitia.",
+   "Correct: The fundus only is covered with serosa; the rest has adventitia.",
+   "The neck has adventitia."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-24",
+  "t": "histo12",
+  "c": "H2-24",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "Transitional epithelium of the urinary passages is called .........",
+  "o": [
+   "Epithelium",
+   "Endothelium",
+   "Mesothelium",
+   "Urothelium"
+  ],
+  "a": 3,
+  "e": "It is the urothelium.",
+  "why": [
+   "Epithelium is the general term.",
+   "Endothelium lines vessels.",
+   "Mesothelium lines serous cavities.",
+   "Correct: It is the urothelium."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-25",
+  "t": "histo12",
+  "c": "H2-25",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "In the empty bladder the urothelium has ......... layers.",
+  "o": [
+   "3-4",
+   "5-6",
+   "1-2",
+   "8-10"
+  ],
+  "a": 1,
+  "e": "The empty bladder has 5-6 layers.",
+  "why": [
+   "3-4 layers is the distended bladder.",
+   "Correct: The empty bladder has 5-6 layers.",
+   "Too few.",
+   "Too many."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-26",
+  "t": "histo12",
+  "c": "H2-26",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The basal layer of the urothelium is a single layer of cuboidal or ......... cells.",
+  "o": [
+   "Low columnar",
+   "Squamous",
+   "Dome",
+   "Sometimes binucleated"
+  ],
+  "a": 0,
+  "e": "The basal layer is cuboidal or low columnar.",
+  "why": [
+   "Correct: The basal layer is cuboidal or low columnar.",
+   "Squamous is the parietal layer.",
+   "Dome cells are superficial.",
+   "Binucleation is superficial."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-27",
+  "t": "histo12",
+  "c": "H2-27",
+  "src": "Histology handout, p. 33",
+  "page": 33,
+  "q": "The intermediate layers of the urothelium are layers of ......... cells.",
+  "o": [
+   "Polyhedral",
+   "Simple squamous",
+   "Cuboidal",
+   "Columnar"
+  ],
+  "a": 0,
+  "e": "They are multiple layers of polyhedral cells.",
+  "why": [
+   "Correct: They are multiple layers of polyhedral cells.",
+   "Not squamous.",
+   "Not cuboidal.",
+   "Not columnar."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-28",
+  "t": "histo12",
+  "c": "H2-28",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "The superficial urothelial cells are ......... shaped.",
+  "o": [
+   "Dome",
+   "Flat",
+   "Columnar",
+   "Cuboidal"
+  ],
+  "a": 0,
+  "e": "They are dome shaped or umbrella cells bulging into the lumen.",
+  "why": [
+   "Correct: They are dome shaped or umbrella cells bulging into the lumen.",
+   "They flatten only on distension.",
+   "Not columnar.",
+   "Not cuboidal."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-29",
+  "t": "histo12",
+  "c": "H2-29",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "Umbrella cells have a large rounded vesicular nucleus and are sometimes .........",
+  "o": [
+   "Binucleated",
+   "Multinucleated",
+   "Anucleate",
+   "Folded"
+  ],
+  "a": 0,
+  "e": "They may be binucleated.",
+  "why": [
+   "Correct: They may be binucleated.",
+   "Not multinucleated.",
+   "They are nucleated.",
+   "Not folded nuclei."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-30",
+  "t": "histo12",
+  "c": "H2-30",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "In the distended bladder the urothelium is reduced to ......... layers.",
+  "o": [
+   "3-4",
+   "5-6",
+   "1-2",
+   "8-10"
+  ],
+  "a": 0,
+  "e": "It is reduced to 3-4 layers by cells sliding over each other.",
+  "why": [
+   "Correct: It is reduced to 3-4 layers by cells sliding over each other.",
+   "5-6 is the empty bladder.",
+   "Too few.",
+   "Too many."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-31",
+  "t": "histo12",
+  "c": "H2-31",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "Superficial cells are covered by plaques of cuticle ......... thick.",
+  "o": [
+   "12 nm",
+   "25 nm",
+   "60 nm",
+   "240 nm"
+  ],
+  "a": 0,
+  "e": "The cuticle plaques are 12 nm thick, with glycocalyx.",
+  "why": [
+   "Correct: The cuticle plaques are 12 nm thick, with glycocalyx.",
+   "25 nm is the filtration slit.",
+   "60 nm is the fenestra lower limit.",
+   "240 nm is the BM lower limit."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-32",
+  "t": "histo12",
+  "c": "H2-32",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "The apical cytoplasm of superficial cells has fusiform vesicles formed in .........",
+  "o": [
+   "Golgi",
+   "rER",
+   "Mitochondria",
+   "Lysosomes"
+  ],
+  "a": 0,
+  "e": "The fusiform vesicles are assembled in Golgi bodies.",
+  "why": [
+   "Correct: The fusiform vesicles are assembled in Golgi bodies.",
+   "Not in rER.",
+   "Not in mitochondria.",
+   "Not in lysosomes."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-33",
+  "t": "histo12",
+  "c": "H2-33",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "The fusiform vesicles act as ......... membrane plaques during stretch.",
+  "o": [
+   "Reserve",
+   "Digestive",
+   "Secretory",
+   "Contractile"
+  ],
+  "a": 0,
+  "e": "They are reserve plaques that join the apical membrane in an accordion manner.",
+  "why": [
+   "Correct: They are reserve plaques that join the apical membrane in an accordion manner.",
+   "No digestive role.",
+   "No secretory role.",
+   "No contractile role."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ },
+ {
+  "id": "histo.s.h2-34",
+  "t": "histo12",
+  "c": "H2-34",
+  "src": "Histology handout, p. 34",
+  "page": 34,
+  "q": "Apical junctions in the urothelium prevent urine ......... into the intercellular space.",
+  "o": [
+   "Leakage",
+   "Filtration",
+   "Reabsorption",
+   "Secretion"
+  ],
+  "a": 0,
+  "e": "The junctions prevent urine leakage; they are supported by keratin filaments.",
+  "why": [
+   "Correct: The junctions prevent urine leakage; they are supported by keratin filaments.",
+   "Filtration is a glomerular term.",
+   "Reabsorption is tubular.",
+   "Secretion is tubular."
+  ],
+  "diff": "easy",
+  "shape": "direct",
+  "cog": "recall",
+  "fam": "same-class siblings",
+  "sweep": true
+ }
 ];
-
-/* both lectures join the histology bank in the shape the app reads */
-const MCQ_HISTO = EN_HISTO.concat(EN_HISTO2).map(function(x){
-  return {
-    t:x.t, d:DIFF_NUM[x.diff] || 1,
-    q:x.q, o:x.o, a:x.a, e:x.e,
-    c:x.c, why:x.why, diff:x.diff, shape:x.shape, cog:x.cog, fam:x.fam,
-    src:x.src, page:x.page, sweep:!!x.sweep
-  };
-});
+const MCQ_HISTO = EN_HISTO.concat(EN_HISTO_SWEEP);
 
 const NOTES_PHYSIO = [];
 
