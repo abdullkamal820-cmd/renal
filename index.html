@@ -3708,6 +3708,40 @@ html#mp[data-theme="glassdark"] body .hero .ring{
     inset 0 6px 18px rgba(7,15,25,.55),
     0 0 26px -6px rgba(168,191,208,.35) !important;
 }
+
+/* ============================================================
+   step 2 — the daily ring as a lit sapphire gauge
+   The arc is a real light: it runs from deep sapphire to ice and
+   glows at the edge, the track sinks into the glass, the figure
+   inside stays the brightest thing. Colour and light only.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .ring{
+  background:conic-gradient(
+      from -90deg,
+      rgba(122,163,196,.95) calc(var(--p) * 1%),
+      rgba(39,75,103,.10) 0) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(168,191,208,.22),
+    0 0 22px -6px rgba(122,163,196,.55) !important;
+  position:relative;
+}
+html#mp[data-theme="glassdark"] body .ring::after{
+  background:
+    radial-gradient(120% 120% at 30% 18%, rgba(46,88,120,.55), rgba(11,26,41,.92) 70%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.18),
+    inset 0 -2px 10px rgba(7,15,25,.65) !important;
+  border:1px solid rgba(168,191,208,.10);
+}
+html#mp[data-theme="glassdark"] body .ring span{
+  color:#EDF2F7 !important;
+  text-shadow:0 0 14px rgba(168,191,208,.55);
+}
+html#mp[data-theme="glassdark"] body .ringwrap{
+  border-top:1px solid rgba(168,191,208,.16) !important;
+  margin-top:18px !important;
+  padding-top:16px !important;
+}
 </style>
 </head>
 <body>
@@ -3749,8 +3783,8 @@ html#mp[data-theme="glassdark"] body .hero .ring{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="ace52ec9";</script>
-<script src="data.js?v=ace52ec9"></script>
+<script>window.__BUILD="02b9000c";</script>
+<script src="data.js?v=02b9000c"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
