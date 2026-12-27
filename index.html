@@ -3459,38 +3459,40 @@ html#mp[data-theme="glassdark"]{
   --gold:#CFE6FF; --amb:#CFE6FF; --clay:#8FB8F0;
 }
 
-/* ---------- snow: two slow layers, fine and light ---------- */
+/* ---------- snow: a few large drawn crystals, fixed in place ----------
+   He asked for bigger snow that does not move, drawn rather than dotted, and
+   a colder winter air around it. Three illustrated flakes stand still at fixed
+   spots behind the panels, and the page keeps a cold blue-white haze. */
 html#mp[data-theme="glassdark"] body .app::after{
-  content:""; position:fixed; inset:-40px 0 0 0; pointer-events:none; z-index:-1;
-  opacity:.78;
-  background-image:
-    radial-gradient(circle at 18% 22%, rgba(255,255,255,.92) 0 1.1px, rgba(255,255,255,0) 1.6px),
-    radial-gradient(circle at 62% 68%, rgba(226,242,255,.85) 0 1.2px, rgba(226,242,255,0) 1.8px),
-    radial-gradient(circle at 84% 14%, rgba(255,255,255,.70) 0 1px, rgba(255,255,255,0) 1.5px);
-  background-size:92px 92px, 138px 138px, 64px 64px;
-  animation:mpSnowA 26s linear infinite;
-  will-change:background-position;
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23E8F4FF%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M50%206%20V94%20M12%2028%20L88%2072%20M88%2028%20L12%2072%22%2F%3E%3Cpath%20d%3D%22M50%2022%20l-9%20-9%20M50%2022%20l9%20-9%20M50%2078%20l-9%209%20M50%2078%20l9%209%22%2F%3E%3Cpath%20d%3D%22M28%2036%20l-12%20-3%20M28%2036%20l-3%20-12%20M72%2064%20l12%203%20M72%2064%20l3%2012%22%2F%3E%3Cpath%20d%3D%22M72%2036%20l12%20-3%20M72%2036%20l3%20-12%20M28%2064%20l-12%203%20M28%2064%20l-3%2012%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%224.2%22%20fill%3D%22%23E8F4FF%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat, no-repeat, no-repeat;
+  background-position:6% 14%, 88% 34%, 26% 84%;
+  background-size:104px 104px, 76px 76px, 62px 62px;
+  animation:none !important;
 }
 html#mp[data-theme="glassdark"] body .app::before{
-  content:""; position:fixed; inset:-60px 0 0 0; pointer-events:none; z-index:-1;
-  opacity:.42;
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  opacity:1;
   background-image:
-    radial-gradient(120% 90% at 50% -20%, rgba(176,216,255,.12), rgba(176,216,255,0) 58%),
-    radial-gradient(110% 80% at 50% 118%, rgba(146,196,255,.10), rgba(146,196,255,0) 62%),
-    radial-gradient(circle at 34% 40%, rgba(255,255,255,.85) 0 2.1px, rgba(255,255,255,0) 2.8px),
-    radial-gradient(circle at 72% 80%, rgba(226,242,255,.75) 0 2.4px, rgba(226,242,255,0) 3.2px);
-  background-size:cover, cover, 260px 260px, 340px 340px;
-  animation:mpSnowB 44s linear infinite;
-  will-change:background-position;
+    radial-gradient(120% 80% at 50% -18%, rgba(150,200,255,.20), rgba(150,200,255,0) 62%),
+    radial-gradient(110% 70% at 50% 116%, rgba(120,176,255,.18), rgba(120,176,255,0) 64%),
+    radial-gradient(60% 40% at 92% 8%, rgba(226,242,255,.10), rgba(226,242,255,0) 70%);
+  background-size:cover, cover, cover;
+  animation:none !important;
 }
-@keyframes mpSnowA{
-  0%{ background-position:0 -92px, 0 -138px, 0 -64px; }
-  100%{ background-position:14px 0, -10px 0, 6px 0; }
+/* the cold air itself: a cooler deep blue under everything */
+html#mp[data-theme="glassdark"] body,
+html#mp.neo-a[data-theme="glassdark"] body,
+html#mp.neo-b[data-theme="glassdark"] body{
+  background-color:#050f22 !important;
+  background-image:
+    radial-gradient(90% 60% at 50% -10%, #0c2142 0%, #07152c 52%, #04101f 100%) !important;
 }
-@keyframes mpSnowB{
-  0%{ background-position:0 0, 0 0, 0 -260px, 0 -340px; }
-  100%{ background-position:0 0, 0 0, -18px 0, 12px 0; }
-}
+/* frozen breath: a still frost film over the page, never over text */
+html#mp[data-theme="glassdark"] body .app::after,
+html#mp[data-theme="glassdark"] body .app::before{ filter:saturate(112%) brightness(1.04); }
 
 @media (prefers-reduced-motion: reduce){
   html#mp[data-theme="glassdark"] body .app::after,
@@ -3631,8 +3633,8 @@ html#mp body .srcline{ text-align:left; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="472d48a7";</script>
-<script src="data.js?v=472d48a7"></script>
+<script>window.__BUILD="d393fbb0";</script>
+<script src="data.js?v=d393fbb0"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
