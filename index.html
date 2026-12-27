@@ -2791,8 +2791,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="9d01e47b";</script>
-<script src="data.js?v=9d01e47b"></script>
+<script>window.__BUILD="3bdf442f";</script>
+<script src="data.js?v=3bdf442f"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -4407,7 +4407,7 @@ function renderReader(){
   h.push('<div class="shelf'+(SHELF_LIST?' list':'')+'">');
   BOOKS.forEach(function(b){
     const last = shelfPos()[b.id] || (S.readPos||{})[b.id];
-    const size = b.kb > 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
+    const size = b.kb >= 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
     const meta = (b.mark ? b.mark + " · " : "") + SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
     h.push('<button class="shelfcard" style="--c:'+(SUB(b.s).color||'var(--teal)')+'" onclick="openBook(\''+b.id+'\')"><div class="sc-s">'+SUB(b.s).en+'</div><div class="sc-t">'+esc(b.t.replace(/^[^·]*·\s*/,''))+'</div><div class="sc-n">'+size+(last?' · p.'+last:'')+'</div></button>');
   });
@@ -4596,12 +4596,13 @@ function renderDash(){
   h.push('<div class="sechead"><h3>كمّل</h3></div>');
   if(lt || S.lastQ){
     const qn = lt ? qsByTopic(lt.id).length : 0;
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(lt ? lt.t : "آخر سؤال ليك")+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+(lt? esc(lt.en||"") : "")+(qn?' · '+qn+' سؤال':'')+'</div></div></div>');
-    h.push('<div class="row mt" style="gap:8px">'+(lt?'<button class="btn primary sm grow" onclick="openTopic(\''+lt.id+'\')">افتح الملف</button>':'')+(S.lastQ?'<button class="btn sm grow" onclick="resumeQuestion()">Last question</button>':'')+'</div></div>');
+    const sub = lt ? (qn ? '<bdi dir="rtl">'+qn+' سؤال</bdi>' : '') : '';
+    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800;font-size:14.5px">'+esc(lt ? lt.t : "آخر سؤال ليك")+'</div><div class="mut2" style="font-size:12px">'+sub+'</div></div></div>');
+    h.push('<div class="row mt" style="gap:8px">'+(lt?'<button class="btn primary sm grow" onclick="openTopic(\''+lt.id+'\')">افتح الملف</button>':'')+(S.lastQ?'<button class="btn sm grow" onclick="resumeQuestion()">آخر سؤال</button>':'')+'</div></div>');
   } else {
     h.push('<div class="empty">Nothing opened yet. Start with any subject and this card fills itself.</div>');
   }
-  h.push('<div class="sechead"><h3>الأسبوع ده</h3><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+weekTotal()+' سؤال</span></div>');
+  h.push('<div class="sechead"><h3>الأسبوع ده</h3><span class="mut2" style="font-size:11.5px"><bdi dir="rtl">'+weekTotal()+' سؤال</bdi></span></div>');
   h.push('<div class="grid2">');
   h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
   h.push('<div class="stat"><div class="n">'+acc+'%</div><div class="l">نسبة الصح</div></div>');
@@ -4615,7 +4616,11 @@ function renderDash(){
   h.push('<div class="sechead"><h3>حسب المادة</h3></div>');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
-    h.push('<div class="card tight" style="margin-bottom:8px"><div class="spread mb"><div style="font-weight:700">'+s.en+'</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'%</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
+    /* a subject that is only a book has nothing to solve: say so instead of 0/0 */
+    const meta = st.total
+      ? ('محلولة ' + st.seen + ' من ' + st.total + ' · دقة ' + st.acc + '%')
+      : 'كتابه في المكتبة';
+    h.push('<div class="card tight" style="margin-bottom:8px"><div class="spread mb"><div style="font-weight:700">'+s.en+'</div><div class="mut2" style="font-size:12px">'+meta+'</div></div><div class="bar"><i style="width:'+(st.total?st.pct:0)+'%;background:'+s.color+'"></i></div></div>');
   });
   $("view-dash").innerHTML = h.join("");
   animateNumbers($("view-dash"));
@@ -4631,7 +4636,9 @@ function renderModules(){
   h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow ltr" dir="ltr">MID</div><div style="font-weight:800;font-size:16px;margin-top:4px">Mid paper</div><div class="mut ltr" dir="ltr" style="font-size:12.5px">Not added yet: same reason. The mock exam below is the closest honest stand-in.</div></div><button class="btn sm" onclick="startExam()">Mock exam</button></div></div>');
   h.push('<div class="sechead"><h3>في هذا الموديول</h3></div>');
   SUBJECTS.forEach(function(s){
-    h.push('<div class="topicitem" onclick="openSubject(\''+s.id+'\')"><div class="num">'+ic(s.icon,'sm')+'</div><div class="grow"><div class="t">'+s.en+'</div><div class="m ltr" dir="ltr">'+NOTES[s.id].length+' ملفات · '+BANK[s.id].length+' سؤال</div></div><div class="mut2">›</div></div>');
+    const qn = (BANK[s.id]||[]).filter(function(q){ return !q.sweep; }).length;
+    const mn = NOTES[s.id].length;
+    h.push('<div class="topicitem" onclick="openSubject(\''+s.id+'\')"><div class="num">'+ic(s.icon,'sm')+'</div><div class="grow"><div class="t">'+s.en+'</div><div class="m">'+(mn? mn+' ملفات':'كتابه في المكتبة')+(qn? ' · '+qn+' سؤال':'')+'</div></div><div class="mut2">›</div></div>');
   });
   $("view-modules").innerHTML = h.join("");
   window.scrollTo(0,0);
