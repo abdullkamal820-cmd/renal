@@ -13037,13 +13037,13 @@ const PRAC_IDS = [
 
 /* Written (enumerate / mention) prompts — short, direct, answerable from the source summaries. */
 const WRITTEN = [
-  {"s":"anat","q":"Enumerate the coverings of the kidney from outside in.","a":"Pararenal fat -> Gerota fascia -> perirenal fat -> renal capsule."},
-  {"s":"anat","q":"Mention the order of structures at the renal hilum from anterior to posterior.","a":"Renal vein -> renal artery -> renal pelvis (V-A-P)."},
-  {"s":"anat","q":"Enumerate the path of urine from a papilla to the ureter.","a":"Papilla -> minor calyx -> major calyx -> renal pelvis -> ureter."},
-  {"s":"anat","q":"Mention the branches of the renal artery in order.","a":"Renal artery -> interlobar -> arcuate -> interlobular -> afferent arteriole."},
-  {"s":"anat","q":"Enumerate the five arterial segments of the kidney.","a":"Apical, upper, middle, lower, posterior."},
-  {"s":"patho","q":"Enumerate the chain that produces oedema in nephrotic syndrome.","a":"Glomerular barrier damage -> albumin loss -> low plasma oncotic pressure -> oedema -> RAAS activation -> salt and water retention."},
-  {"s":"patho","q":"Mention the layers involved in crescent formation and its consequence.","a":"Proliferation of parietal epithelial cells and monocytes in Bowman space -> compression of the glomerulus -> rapid loss of function (RPGN)."}
+  {"s":"anat","q":"Enumerate the coverings of the kidney from outside in.","a":"Pararenal fat -> Gerota fascia -> perirenal fat -> renal capsule.","quote":"Renal capsule: tough fibrous capsule directly covering the kidney.","page":6,"src":"Anatomy, slide 6","slide":6},
+  {"s":"anat","q":"Mention the order of structures at the renal hilum from anterior to posterior.","a":"Renal vein -> renal artery -> renal pelvis (V-A-P).","quote":"The hilum transmits (from the front backward) the renal vein, two branches of the renal artery, the ureter, and the third branch of the renal artery (VAUA).","page":5,"src":"Anatomy, slide 5","slide":5},
+  {"s":"anat","q":"Enumerate the path of urine from a papilla to the ureter.","a":"Papilla -> minor calyx -> major calyx -> renal pelvis -> ureter.","quote":"Several minor calices unite to form a major calyx; major calices drain into the renal pelvis.","page":7,"src":"Anatomy, slide 7","slide":7},
+  {"s":"anat","q":"Mention the branches of the renal artery in order.","a":"Renal artery -> interlobar -> arcuate -> interlobular -> afferent arteriole.","quote":"renal artery → anterior and posterior divisions → segmental arteries → interlobar arteries → arcuate arteries → interlobular arteries → afferent arterioles.","page":12,"src":"Anatomy, slide 12","slide":12},
+  {"s":"anat","q":"Enumerate the five arterial segments of the kidney.","a":"Apical, upper, middle, lower, posterior.","quote":"Each kidney is divided into five vascular segments, each with a separate blood supply: Apical Superior Inferior Middle Inferior","src":"Anatomy, the slide after slide 12"},
+  {"s":"patho","q":"Enumerate the chain that produces oedema in nephrotic syndrome.","a":"Glomerular barrier damage -> albumin loss -> low plasma oncotic pressure -> oedema -> RAAS activation -> salt and water retention.","quote":"The barrier fails first and everything follows from the albumin that escapes.","page":8,"src":"Pathology, p. 8"},
+  {"s":"patho","q":"Mention the layers involved in crescent formation and its consequence.","a":"Proliferation of parietal epithelial cells and monocytes in Bowman space -> compression of the glomerulus -> rapid loss of function (RPGN).","quote":"Parietal cells and macrophages fill Bowman's space, compress the tuft → rapidly progressive GN → end-stage renal failure","page":13,"src":"Pathology, p. 13"}
 ];
 
 /* Pharmacology - diuretics, pp. 128-140. One lecture's worth: 70 questions
