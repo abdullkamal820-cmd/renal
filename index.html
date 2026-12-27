@@ -2796,8 +2796,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="f9cabadb";</script>
-<script src="data.js?v=f9cabadb"></script>
+<script>window.__BUILD="4bf9beca";</script>
+<script src="data.js?v=4bf9beca"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -5669,6 +5669,221 @@ function pracZoomBy(d){
   if(img) img.style.width = (PRAC.zoom * 100) + "%";
 }
 
+/* ================= Backups and data safety =================
+   A backup is a versioned file with the study state only. Model keys, the API model name,
+   the chat log and the signed-in user are never written into it, on disk or in a file.
+   Restoring never overwrites anything before showing what is inside and asking. */
+
+const BK_VER = 1;
+const BK_TAG = "mind-palace-backup";
+const BK_KEY = "mp.autobak.v1";
+const BK_SLOTS = 3;
+const BK_SECRETS = ["aiKey", "aiModel", "chat", "user", "sbSession", "password", "token"];
+
+function bkClean(state){
+  const out = {};
+  Object.keys(state || {}).forEach(function(k){
+    if(BK_SECRETS.indexOf(k) >= 0) return;
+    out[k] = state[k];
+  });
+  return out;
+}
+
+function bkSummary(state){
+  const s = state || {};
+  const n = function(o){ return o && typeof o === "object" ? Object.keys(o).length : 0; };
+  return {
+    seen: n(s.seenQ),
+    wrong: n(s.wrong),
+    cards: n(s.cards),
+    runs: (s.history || []).length,
+    prac: (s.pracRuns || []).length,
+    streak: s.streak || 0
+  };
+}
+
+function bkPayload(){
+  return {
+    app: BK_TAG,
+    ver: BK_VER,
+    build: (window.__BUILD || ""),
+    at: new Date().toISOString(),
+    summary: bkSummary(S),
+    state: bkClean(S)
+  };
+}
+
+function bkStamp(){
+  const d = new Date();
+  const p = function(x){ return String(x).padStart(2, "0"); };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+}
+
+function bkExport(){
+  const payload = bkPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mind-palace-" + bkStamp() + ".json";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  const m = payload.summary;
+  toast("اتنزّلت نسخة: " + m.seen + " سؤال محلول، " + m.wrong + " في الأخطاء");
+}
+
+/* ---------- automatic snapshots, kept on this device only ---------- */
+function bkAutoList(){
+  try{ const raw = localStorage.getItem(BK_KEY); const a = raw ? JSON.parse(raw) : []; return Array.isArray(a) ? a : []; }
+  catch(e){ return []; }
+}
+function bkAutoWrite(list){
+  try{ localStorage.setItem(BK_KEY, JSON.stringify(list.slice(0, BK_SLOTS))); return true; }
+  catch(e){ return false; }
+}
+function bkAuto(){
+  const list = bkAutoList();
+  const last = list[0] ? Date.parse(list[0].at) : 0;
+  const day = 24 * 3600 * 1000;
+  if(last && (Date.now() - last) < day) return;
+  const p = bkPayload();
+  p.summary = bkSummary(S);
+  list.unshift({at:p.at, ver:BK_VER, build:p.build, summary:p.summary, state:p.state});
+  bkAutoWrite(list);
+}
+window.addEventListener("load", function(){ try{ bkAuto(); }catch(e){} });
+
+/* ---------- reading a file ---------- */
+function bkPick(){
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = ".json,application/json";
+  inp.onchange = function(){
+    const f = inp.files && inp.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = function(){
+      let o = null;
+      try{ o = JSON.parse(String(r.result)); }
+      catch(e){ bkBad("الملف مش JSON صالح، مش هيتقرأ."); return; }
+      bkOffer(o, f.name);
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+function bkBad(msg){
+  openModal('<div class="spread mb"><div style="font-weight:800">مش هينفع أسترجع الملف ده</div><button class="iconbtn" onclick="closeModal()">'+ic("close","sm")+'</button></div><div class="mut" style="font-size:13px">'+esc(msg)+'</div><div class="row mt"><button class="btn wide" onclick="closeModal()">تمام</button></div>');
+}
+
+/* every check that must pass before anything is written */
+function bkCheck(o){
+  if(!o || typeof o !== "object" || Array.isArray(o)) return "الملف مش نسخة تقدّم.";
+  const isNew = o.app === BK_TAG;
+  const state = isNew ? o.state : o;
+  if(!state || typeof state !== "object" || Array.isArray(state)) return "مفيش تقدّم جوّه الملف.";
+  if(isNew && o.ver && o.ver > BK_VER) return "النسخة دي من إصدار أحدث من المنصة، مش هتتقرأ صح.";
+  const hasAny = ["seenQ","wrong","cards","stats","history","pracRuns","days"].some(function(k){
+    return state[k] && typeof state[k] === "object";
+  });
+  if(!hasAny) return "الملف مفيهوش أسئلة محلولة ولا أخطاء ولا كاردز.";
+  return {ok:true, state:state, at:(isNew ? o.at : null), build:(isNew ? o.build : null), legacy:!isNew};
+}
+
+function bkWhen(iso){
+  if(!iso) return "تاريخ مش مكتوب";
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return "تاريخ مش مكتوب";
+  const p = function(x){ return String(x).padStart(2, "0"); };
+  return d.getFullYear() + "/" + p(d.getMonth() + 1) + "/" + p(d.getDate()) + " · " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+function bkOffer(o, name){
+  const c = bkCheck(o);
+  if(c !== null && c.ok !== true){ bkBad(c); return; }
+  const st = c.state;
+  const m = bkSummary(st);
+  const mine = bkSummary(S);
+  const rows = [
+    ["الأسئلة المحلولة", m.seen, mine.seen],
+    ["في قائمة الأخطاء", m.wrong, mine.wrong],
+    ["كاردز", m.cards, mine.cards],
+    ["جلسات", m.runs, mine.runs],
+    ["امتحانات عملي", m.prac, mine.prac]
+  ];
+  let h = '<div class="spread mb"><div style="font-weight:800">النسخة اللي في الملف</div><button class="iconbtn" onclick="closeModal()">'+ic("close","sm")+'</button></div>';
+  h += '<div class="mut2" style="font-size:11.5px;margin-bottom:8px">'+esc(name || "ملف")+' · '+(c.at ? bkWhen(c.at) : "ملف قديم من غير تاريخ")+'</div>';
+  h += '<div class="card tight" style="margin-bottom:10px">';
+  rows.forEach(function(r){
+    h += '<div class="row" style="justify-content:space-between;padding:3px 0"><span class="mut" style="font-size:12.5px">'+r[0]+'</span><span class="mut2" style="font-size:12px">'+r[1]+' (عندك '+r[2]+')</span></div>';
+  });
+  h += '</div>';
+  h += '<div class="mut" style="font-size:12.5px;margin-bottom:10px">'+(c.legacy ? "ده ملف تصدير قديم." : "نسخة كاملة.")+' الاختيار الآمن إننا نضيف الجديد على اللي عندك. الاستبدال بيمسح اللي على الجهاز ويحط اللي في الملف.</div>';
+  h += '<div class="row wrap" style="gap:8px"><button class="btn primary grow" onclick="bkApply(\'merge\')">ضيف على اللي عندي</button>'
+     + '<button class="btn danger grow" onclick="bkApply(\'replace\')">استبدل</button></div>';
+  BK_PENDING = st;
+  openModal(h);
+}
+
+let BK_PENDING = null;
+
+function bkApply(mode){
+  const st = BK_PENDING;
+  if(!st){ closeModal(); return; }
+  /* a snapshot of what is on the device right now, so the restore itself can be undone */
+  const list = bkAutoList();
+  const p = bkPayload();
+  list.unshift({at:p.at, ver:BK_VER, build:p.build, summary:p.summary, state:p.state, why:"قبل الاسترجاع"});
+  bkAutoWrite(list);
+  if(mode === "replace"){
+    S = Object.assign({}, DEF, bkClean(st), {user:S.user, theme:S.theme || st.theme, sound:(st.sound !== false)});
+  } else {
+    mergeState(bkClean(st));
+  }
+  BK_PENDING = null;
+  save();
+  closeModal();
+  try{ paintChips(); }catch(e){}
+  const m = bkSummary(S);
+  toast("اترجعت: " + m.seen + " سؤال محلول");
+  go("home");
+}
+
+/* ---------- the panel ---------- */
+function bkPanel(){
+  const list = bkAutoList();
+  let h = '<div class="sechead"><h3>النسخ الاحتياطي</h3><span class="mut2" style="font-size:12px">'+list.length+' نسخة على الجهاز</span></div>';
+  h += '<div class="card tight">';
+  h += '<div class="row" style="justify-content:space-between"><div>نزّل نسخة كاملة</div><button class="btn sm" onclick="bkExport()">تنزيل</button></div>';
+  h += '<div class="hr"></div><div class="row" style="justify-content:space-between"><div>استرجع من ملف</div><button class="btn sm" onclick="bkPick()">اختار ملف</button></div>';
+  h += '<div class="mut2" style="font-size:11.5px;margin-top:8px">النسخة فيها تقدّمك بس: مفيش فيها مفاتيح ولا بيانات دخول. والاسترجاع بيسألك الأول ويعرض اللي في الملف قبل أي كتابة.</div>';
+  h += '</div>';
+  if(list.length){
+    h += '<div class="sechead"><h3>نسخ تلقائية</h3><span class="mut2" style="font-size:12px">آخر '+list.length+'</span></div>';
+    h += '<div class="card tight">';
+    list.forEach(function(b, i){
+      const m = b.summary || bkSummary(b.state);
+      h += '<div class="row" style="justify-content:space-between;align-items:center;padding:6px 0;'+(i ? 'border-top:1px solid var(--line2)' : '')+'">'
+        + '<div><div style="font-weight:700;font-size:12.5px">'+bkWhen(b.at)+'</div><div class="mut2" style="font-size:11.5px">'+m.seen+' سؤال · '+m.wrong+' خطأ · '+m.cards+' كارد'+(b.why ? ' · '+esc(b.why) : '')+'</div></div>'
+        + '<button class="btn sm" onclick="bkOfferSlot('+i+')">استرجع</button></div>';
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="disc mt">لسه مفيش نسخة تلقائية. بتتعمل لوحدها أول ما تفتح المنصة في يوم جديد.</div>';
+  }
+  return h;
+}
+
+function bkOfferSlot(i){
+  const b = bkAutoList()[i];
+  if(!b) return;
+  bkOffer({app:BK_TAG, ver:b.ver, at:b.at, build:b.build, state:b.state}, "نسخة تلقائية " + bkWhen(b.at));
+}
+
+/* the old entry points now go through the checked path */
+function exportData(){ bkExport(); }
+function importData(){ bkPick(); }
+
 /* ===================== AI tutor ===================== */
 const SYS_BASE = "أنت مدرّس فسيولوجيا وباثولوجي كلوية لطالب طب في السنة الثانية (منهج مصري). اشرح بالعربي المصري المبسّط مع المصطلحات الإنجليزية بين قوسين. كن دقيقاً طبياً ومختصراً: نقاط قصيرة، وأرقام واضحة. لو السؤال عن MCQ، اشرح ليه الإجابة الصح صح وليه الباقي غلط. متخترعش مصادر.";
 let AI_BUSY = false;
@@ -5823,17 +6038,16 @@ function renderMore(){
   h.push('<div class="sechead"><h3>الإعدادات</h3></div>');
   h.push('<div class="card tight">');
   h.push('<div class="row" style="justify-content:space-between"><div>الصوت</div><button class="btn sm" onclick="toggleSound()">'+(S.sound?ic('sound','sm')+' مفعّل':ic('mute','sm')+' مقفول')+'</button></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>Sound</div><button class="btn sm" onclick="toggleSound()">'+(S.muted?'Muted':'On')+'</button></div>');
   var _ct=(typeof currentTheme==='function')?currentTheme():(S.theme==="glassdark"?"glassdark":"paper");
   var _tl=(typeof THEME_LABEL!=='undefined'&&THEME_LABEL[_ct])?THEME_LABEL[_ct]:"ورق الغابة";
   var _ti=(_ct==="glassdark")?ic('moon','sm'):(_ct==="fire"?'<span class="ic-svg">\u2737</span>':(_ct==="coffee"?'<span class="ic-svg">\u2615</span>':ic('sun','sm')));
-  h.push('<div class="row mt" style="justify-content:space-between"><div>Theme</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
+  h.push('<div class="row mt" style="justify-content:space-between"><div>الثيم</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>تصدير تقدّمي</div><button class="btn sm" onclick="exportData()">تنزيل</button></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>استرجاع تقدّم من ملف</div><button class="btn sm" onclick="importData()">استرجع</button></div>');
   h.push('<div class="savedline mt"><span class="dot"></span>'+savedAgo()+'</div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>مسح كل التقدّم</div><button class="btn sm danger" onclick="resetAll()">مسح</button></div>');
   h.push('</div>');
+
+  h.push(bkPanel());
 
   h.push('<div class="sechead"><h3>عن المنصة</h3></div>');
   h.push('<div class="card tight"><div style="font-size:13.5px;line-height:1.8">منصة مذاكرة لموديول الرينال: '+TOPICLIST.length+' ملف ملخص، '+ALLQ.length+' سؤال بشرح، '+CARDS.length+' فلاش كارد. شغالة على أي متصفح بدون تسجيل إجباري.</div>');
@@ -5844,11 +6058,6 @@ function renderMore(){
 }
 function toggleSound(){ S.muted = !S.muted; save(); renderMore(); toast(S.muted?"الصوت مقفول":"الصوت مفتوح"); }
 function toggleTheme(){ S.theme = S.theme==="dark"?"light":"dark"; save(); applyTheme(); renderMore(); }
-function exportData(){
-  const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "renal-progress.json"; a.click();
-  toast("اتنزّل ملف تقدّمك");
-}
 function resetAll(){
   openModal('<h3 style="font-size:16px">مسح كل التقدّم؟</h3><p class="mut" style="font-size:13.5px">هيتمسح كل الأسئلة المحلولة والكاردز والإحصاءات على الجهاز ده. لا يمكن التراجع.</p><div class="row mt"><button class="btn grow" onclick="closeModal()">إلغاء</button><button class="btn danger grow" onclick="doReset()">امسح</button></div>');
 }
@@ -6049,22 +6258,6 @@ async function signOut(){
 }
 
 /* ===================== progress: restore + storage state ===================== */
-function importData(){
-  const inp = document.createElement("input");
-  inp.type = "file"; inp.accept = ".json,application/json";
-  inp.onchange = function(){
-    const f = inp.files && inp.files[0]; if(!f) return;
-    const r = new FileReader();
-    r.onload = function(){
-      let o = null;
-      try{ o = JSON.parse(String(r.result)); }catch(e){ toast("الملف مش مقروء"); return; }
-      if(!o || typeof o !== "object" || !o.seenQ){ toast("ده مش ملف تقدّم"); return; }
-      mergeState(o);
-    };
-    r.readAsText(f);
-  };
-  inp.click();
-}
 function mergeState(o){
   const num = function(v){ return (typeof v === "number" && isFinite(v)) ? v : 0; };
   Object.keys(o.seenQ||{}).forEach(function(k){ S.seenQ[k] = o.seenQ[k]; });
