@@ -2796,8 +2796,8 @@ bdi{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="4bf9beca";</script>
-<script src="data.js?v=4bf9beca"></script>
+<script>window.__BUILD="72bc1dc4";</script>
+<script src="data.js?v=72bc1dc4"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -3772,6 +3772,30 @@ function startSweep(sid, part){
   if(part === 2) all = all.slice(82);
   startQuiz(all, "مراجعة شاملة · " + SUB(sid).name + (part ? (" · محاضرة " + part) : ""), "practice", "sweep:" + sid + (part||""));
 }
+/* histology is two lectures and stays two: each has its own bank and its own sweep,
+   and nothing pools them. The page decides which lecture an item belongs to. */
+function lectureIds(lec){
+  return (BANK.histo || []).filter(function(q){
+    if(q.sweep) return false;
+    return lec === 1 ? (q.page <= 29) : (q.page >= 30);
+  }).map(function(q){ return q.id; });
+}
+function sweepIdsLec(lec){
+  return (BANK.histo || []).filter(function(q){
+    if(!q.sweep) return false;
+    return lec === 1 ? (q.page <= 29) : (q.page >= 30);
+  }).map(function(q){ return q.id; });
+}
+function startLecture(lec){
+  const ids = lectureIds(lec);
+  if(!ids.length){ toast("مفيش أسئلة في المحاضرة دي"); return; }
+  startQuiz(pickN(ids, ids.length).map(function(q){ return q.id; }), "Histology · محاضرة " + lec, "practice", "lec:h" + lec);
+}
+function startSweepLec(lec){
+  const ids = sweepIdsLec(lec);
+  if(!ids.length){ toast("مفيش مراجعة شاملة للمحاضرة دي"); return; }
+  startQuiz(ids, "مراجعة شاملة · Histology · محاضرة " + lec, "practice", "sweep:h" + lec);
+}
 function startExam(){
   const m = examMeta();
   startQuiz(pickN(ALLQ, m.n).map(function(q){return q.id;}), "امتحان محاكاة", "exam", null, m.minutes*60000);
@@ -3799,6 +3823,22 @@ function renderQuiz(){
     h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · كل المواد</span><span class="aq-go">›</span></button>');
     h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
+      /* Histology is shown as its two lectures, never as one pooled card */
+      if(s.id === "histo"){
+        [1, 2].forEach(function(lec){
+          const ids = lectureIds(lec);
+          const seen = ids.filter(function(id){ return S.seenQ[id]; }).length;
+          const pct = ids.length ? Math.round(seen / ids.length * 100) : 0;
+          const pages = lec === 1 ? "22-29" : "30-34";
+          h.push('<div class="pickcell'+(ids.length ? '' : ' empty')+'" onclick="startLecture('+lec+')">');
+          h.push('<div class="pc-name">Histology · محاضرة '+lec+'</div>');
+          h.push('<div class="pc-sub" dir="rtl">ص. <bdi dir="ltr">'+pages+'</bdi> · <bdi dir="rtl">'+ids.length+' سؤال</bdi></div>');
+          h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
+          h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+ids.length+'</span></div>');
+          h.push('</div>');
+        });
+        return;
+      }
       const b = (BANK[s.id] || []).filter(function(q){ return !q.sweep; });
       const seen = b.filter(function(q){ return S.seenQ[q.id]; }).length;
       const pct = b.length ? Math.round(seen / b.length * 100) : 0;
@@ -3818,10 +3858,12 @@ function renderQuiz(){
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">الأخطاء</div><div class="mut" style="font-size:12.5px">'+(mrows.length ? mrows.length+' سؤال غلطت فيه · راجعه بصفحته' : 'مفيش أخطاء مسجّلة')+'</div></div>'+(mrows.length ? '<span class="tag amb ltr" dir="ltr">'+mrows.length+'</span>' : '')+'<button class="btn" onclick="openMistakes()">افتح</button></div></div>');
     if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة سنين سابقة</div><div class="mut" style="font-size:12.5px">'+(typeof PAST_SCORED!=="undefined"?PAST_SCORED.length+" سؤال محسوم من كتبك · "+PAST_PARKED.length+" في القسم المقفول":"")+'</div></div><button class="btn primary" onclick="go(\'past\')">افتح</button></div></div>');
-    if(typeof sweepIds==="function" && sweepIds('histo').length){
-      var _sn = sweepIds('histo').length;
-      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة شاملة · Histology</div><div class="mut" style="font-size:12.5px">'+_sn+' سؤال · واحدة لكل نقطة في الهاندأوت · مش جزء من بنك الأسئلة</div></div><button class="btn" onclick="startSweep(\'histo\')">ابدأ</button></div></div>');
-    }
+    [1, 2].forEach(function(lec){
+      const ids = sweepIdsLec(lec);
+      if(!ids.length) return;
+      const pages = lec === 1 ? "22-29" : "30-34";
+      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة شاملة · Histology · محاضرة '+lec+'</div><div class="mut" style="font-size:12.5px" dir="rtl">ص. <bdi dir="ltr">'+pages+'</bdi> · <bdi dir="rtl">'+ids.length+' سؤال</bdi> · واحدة لكل نقطة في الهاندأوت · مش جزء من بنك الأسئلة</div></div><button class="btn" onclick="startSweepLec('+lec+')">ابدأ</button></div></div>');
+    });
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أوضاع وأفلاتر</div><div class="mut" style="font-size:12.5px">تغطية · نقاط الضعف · مراجعة · تحدّي · مختلط · امتحان مخصص</div></div><button class="btn" onclick="openModes()">افتح</button></div></div>');
     h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
     box.innerHTML = h.join("");
