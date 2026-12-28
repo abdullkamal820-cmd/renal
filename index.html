@@ -4189,6 +4189,66 @@ html#mp[data-theme="glassdark"] body .empty{
 html#mp[data-theme="glassdark"] body .disc{
   color:rgba(168,191,208,.85) !important;
 }
+
+/* ============================================================
+   step 13 — the card in the hand
+   The flashcard becomes a single sheet of night glass: the front carries
+   the question, the back carries the answer, both lit from the top with
+   a hairline edge, and the label turns into a small chip. No light panel
+   in a dark theme, so the answer stays on sapphire and stays readable.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .flash .face{
+  border-radius:22px !important;
+  border:1px solid rgba(168,191,208,.20) !important;
+  padding:24px 20px !important;
+  background-image:
+    radial-gradient(110% 70% at 50% -14%, rgba(237,242,247,.16), rgba(237,242,247,0) 62%),
+    linear-gradient(168deg, rgba(39,75,103,.58) 0%, rgba(13,31,48,.88) 100%) !important;
+  background-color:rgba(13,31,48,.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.26),
+    inset 0 -1px 0 rgba(7,15,25,.55),
+    0 20px 44px -22px rgba(4,10,18,.95) !important;
+}
+html#mp[data-theme="glassdark"] body .flash .face.back{
+  background-image:
+    radial-gradient(110% 70% at 50% -14%, rgba(200,222,238,.20), rgba(200,222,238,0) 60%),
+    linear-gradient(168deg, rgba(46,88,120,.52) 0%, rgba(11,26,41,.90) 100%) !important;
+  background-color:#0B1A29 !important;
+}
+html#mp[data-theme="glassdark"] body .flash .face .lb{
+  display:inline-block;
+  width:fit-content;
+  font-size:10px !important;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(237,242,247,.80) !important;
+  background:rgba(168,191,208,.14);
+  border:1px solid rgba(168,191,208,.24);
+  border-radius:8px;
+  padding:3px 9px;
+}
+html#mp[data-theme="glassdark"] body .flash .face .q{
+  color:#EDF2F7 !important;
+  font-size:19px !important;
+  line-height:1.55 !important;
+  text-shadow:0 2px 18px rgba(7,15,25,.55);
+}
+html#mp[data-theme="glassdark"] body .flash .face .a{
+  color:rgba(237,242,247,.94) !important;
+  font-size:15.5px !important;
+  line-height:1.8 !important;
+}
+html#mp[data-theme="glassdark"] body .flash .face .mut2{
+  align-self:center;
+  font-size:11px !important;
+  letter-spacing:.06em;
+  color:rgba(168,191,208,.80) !important;
+  background:rgba(7,15,25,.35);
+  border:1px solid rgba(168,191,208,.16);
+  border-radius:999px;
+  padding:5px 12px;
+}
 </style>
 </head>
 <body>
@@ -4230,8 +4290,8 @@ html#mp[data-theme="glassdark"] body .disc{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="222e516a";</script>
-<script src="data.js?v=222e516a"></script>
+<script>window.__BUILD="e6d76a3a";</script>
+<script src="data.js?v=e6d76a3a"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
