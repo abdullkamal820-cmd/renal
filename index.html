@@ -4249,6 +4249,41 @@ html#mp[data-theme="glassdark"] body .flash .face .mut2{
   border-radius:999px;
   padding:5px 12px;
 }
+
+/* ============================================================
+   step 14 — the achievements, cooled
+   The locked badges were still painted with warm greens from the light
+   theme. They become quiet sapphire plates with an ice trophy, and the
+   unlocked ones light their trophy instead of their background.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .card.tight{
+  color:#EDF2F7 !important;
+  border-radius:16px !important;
+}
+html#mp[data-theme="glassdark"] body .card.tight > .row > div:first-child{
+  border-radius:10px !important;
+  background:
+    radial-gradient(120% 120% at 32% 14%, rgba(237,242,247,.16), rgba(7,15,25,.42) 74%) !important;
+  border:1px solid rgba(168,191,208,.24) !important;
+  box-shadow:inset 0 1px 0 rgba(237,242,247,.22) !important;
+}
+html#mp[data-theme="glassdark"] body .card.tight > .row > div:first-child .ic-svg{
+  stroke:#DCE8F2 !important;
+}
+html#mp[data-theme="glassdark"] body .card.tight .mut2{
+  color:rgba(168,191,208,.88) !important;
+}
+html#mp[data-theme="glassdark"] body .navtile{
+  border-radius:16px !important;
+  border:1px solid rgba(168,191,208,.16) !important;
+}
+html#mp[data-theme="glassdark"] body .navtile .nticon{
+  background:
+    radial-gradient(120% 120% at 32% 14%, rgba(237,242,247,.18), rgba(7,15,25,.42) 74%) !important;
+  border:1px solid rgba(168,191,208,.24) !important;
+  border-radius:12px !important;
+  box-shadow:inset 0 1px 0 rgba(237,242,247,.24), 0 0 16px -6px rgba(168,191,208,.45) !important;
+}
 </style>
 </head>
 <body>
@@ -4290,8 +4325,8 @@ html#mp[data-theme="glassdark"] body .flash .face .mut2{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="e6d76a3a";</script>
-<script src="data.js?v=e6d76a3a"></script>
+<script>window.__BUILD="b2e81723";</script>
+<script src="data.js?v=b2e81723"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
