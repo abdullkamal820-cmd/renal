@@ -1,53 +1,177 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="glassdark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E3A8A">
+<meta name="theme-color" content="#070B14">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Reader · Mind Palace</title>
+<title>القارئ · Mind Palace</title>
 <style>
-:root{--paper:#F6F8FC;--panel:#FFFFFF;--panel2:#EEF3FB;--ink:#0E1A33;--mut:#4A5A78;--mut2:#7C8BA6;
-  --line:#DCE4F2;--line2:#C3D0E6;--teal:#1E3A8A;--clay:#0F766E;
+:root{
+  --bg:#070B14; --bg2:#0B1524; --ink:#EDF2F7; --mut:#A8BFD0; --mut2:#7E97AC;
+  --line:rgba(168,191,208,.20); --line2:rgba(168,191,208,.32);
+  --glass:rgba(20,41,62,.66); --glass2:rgba(237,242,247,.07);
+  --acc:#8FB6DC; --acc2:#CFE4F2; --sheet:#fff;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
-body::after{content:"";display:none;opacity:0;
-  background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:3px 3px}
-.rwrap{max-width:860px;margin:0 auto;padding:0 12px 90px;position:relative;z-index:1}
-.rhead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:11px 0;
-  background:#1E3A8A;border-bottom:0}
-.rhead .back{display:inline-flex;align-items:center;gap:7px;color:#fff;background:rgba(255,255,255,.14);text-decoration:none;
-  font-weight:700;font-size:13px;border:1px solid var(--line2);padding:7px 11px;
-  }
+  --sans:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --nav-h:64px;
+}
+html[data-theme="paper"]{
+  --bg:#E7EEE1; --bg2:#DCE7D6; --ink:#0F1D16; --mut:#3B5145; --mut2:#5C7062;
+  --line:rgba(16,38,26,.16); --line2:rgba(16,38,26,.26);
+  --glass:rgba(255,253,248,.86); --glass2:rgba(16,38,26,.05);
+  --acc:#12563A; --acc2:#0F1D16;
+}
+html[data-theme="fire"]{ --bg:#0A0406; --bg2:#150709; --glass:rgba(40,14,16,.66); --acc:#E9A08C; --acc2:#F7D9CF }
+html[data-theme="coffee"]{ --bg:#100A05; --bg2:#1B120A; --glass:rgba(48,32,18,.66); --acc:#D9B37E; --acc2:#F1DFC6 }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  min-height:100vh; padding-bottom:calc(var(--nav-h) + 18px);
+  background-image:
+    radial-gradient(70% 42% at 8% -8%, rgba(168,191,208,.14), rgba(168,191,208,0) 62%),
+    radial-gradient(60% 40% at 96% 4%, rgba(90,126,156,.20), rgba(90,126,156,0) 64%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px}
+
+/* ---------- the top bar: who and where ---------- */
+.top{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px 9px;
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(120%); backdrop-filter:blur(14px) saturate(120%);
+  border-bottom:1px solid var(--line);
+}
+.rback{
+  width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;
+  border-radius:12px;border:1px solid var(--line);background:var(--glass2);
+  color:var(--ink);text-decoration:none;font-size:17px;line-height:1;
+}
+.rback:active{transform:scale(.96)}
 .rtitle{flex:1;min-width:0}
-.rtitle .t{color:#fff;font-family:var(--serif);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rtitle .s{font-size:11px;color:#BFD0F0;direction:ltr;text-align:right}
-.rbar{display:flex;align-items:center;gap:8px;margin:12px 0}
-.rbar button,.rbar a{background:#fff;border:1px solid var(--line2);color:var(--ink);border-radius:12px;font-weight:700;
-  font-size:12.5px;padding:9px 12px;cursor:pointer;text-decoration:none;
-  }
-.rbar button:hover,.rbar a:hover{border-color:var(--teal);color:var(--teal)}
-.rbar input{width:66px;text-align:center;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);
-  padding:9px 6px;font-variant-numeric:tabular-nums}
-.rbar .sp{flex:1;text-align:center;color:var(--mut2);font-size:12px;direction:ltr}
-#page{background:#fff;border:1px solid var(--line2);border-radius:14px;overflow:hidden;min-height:220px;display:grid;place-items:center}
-#page canvas{display:block;width:100%;height:auto}
-.msg{color:var(--mut);font-size:13px;padding:40px 16px;text-align:center;direction:ltr}
-.frame{width:100%;height:76vh;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel)}
-.frame iframe{width:100%;height:100%;border:0;display:block}
+.rtitle .t{
+  font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rtitle .s{
+  font-family:var(--mono);font-size:10.5px;color:var(--mut);margin-top:2px;
+  direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rcount{
+  flex:0 0 auto;display:flex;align-items:baseline;gap:3px;
+  font-family:var(--mono);font-size:12px;color:var(--mut);
+  border:1px solid var(--line);background:var(--glass2);border-radius:10px;padding:6px 9px;
+}
+.rcount b{color:var(--ink);font-size:13px}
+
+/* ---------- how far in ---------- */
+.rprog{position:sticky;top:56px;z-index:19;height:2px;background:transparent}
+.rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 10px -2px var(--acc)}
+
+/* ---------- the page ---------- */
+.stage{position:relative;margin:14px 0 0}
+.rpage{
+  background:var(--sheet); border-radius:14px; overflow:hidden; min-height:240px;
+  display:grid; place-items:center;
+  box-shadow:0 24px 48px -26px rgba(0,0,0,.85), 0 2px 0 rgba(255,255,255,.06), inset 0 0 0 1px rgba(7,15,25,.10);
+}
+.rpage canvas{display:block;width:100%;height:auto}
+.msg{color:var(--mut);font-size:13px;padding:44px 16px;text-align:center;direction:rtl;line-height:1.9}
+.msg a{color:var(--acc2)}
+.turn{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:38px;height:56px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:14px;
+  background:var(--glass);color:var(--ink);font-size:18px;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 12px 24px -16px rgba(0,0,0,.9);
+}
+.turn:disabled{opacity:.28}
+.turn.l{left:8px}
+.turn.r{right:8px}
+.turn:active{transform:translateY(-50%) scale(.95)}
+
+/* ---------- the dock: page and zoom ---------- */
+.dock{
+  position:sticky; bottom:0; z-index:18; margin-top:12px;
+  border:1px solid var(--line); border-radius:18px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(120%); backdrop-filter:blur(16px) saturate(120%);
+  box-shadow:0 -18px 40px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08);
+  padding:10px 12px 12px;
+}
+.slide{width:100%;appearance:none;height:22px;background:transparent;margin:0 0 6px;direction:ltr}
+.slide::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:.55}
+.slide::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc2);border:2px solid var(--bg);margin-top:-7px;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.slide::-moz-range-track{height:4px;border-radius:99px;background:var(--acc)}
+.slide::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--bg);border-radius:50%;background:var(--acc2)}
+.drow{display:flex;align-items:center;gap:8px}
+.dbtn{
+  border:1px solid var(--line);background:var(--glass2);color:var(--ink);
+  border-radius:12px;padding:9px 12px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;
+}
+.dbtn:active{transform:scale(.97)}
+.dbtn.acc{background:var(--acc2);color:var(--bg);border-color:transparent}
+.field{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line);background:var(--glass2);border-radius:12px;padding:6px 8px;
+  font-family:var(--mono);font-size:12.5px;color:var(--mut);
+}
+.field input{
+  width:54px;text-align:center;border:0;background:transparent;color:var(--ink);
+  font-family:var(--mono);font-size:13.5px;font-weight:700;padding:2px 0;outline:none;
+}
+.zc{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.zc .z{
+  width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
+  border:1px solid var(--line);background:var(--glass2);color:var(--ink);font-size:16px;cursor:pointer;
+}
+#zoomv{font-family:var(--mono);font-size:11.5px;color:var(--mut);min-width:38px;text-align:center}
+
+/* ---------- the panel: marks, notes, about ---------- */
+.panel{margin:14px 0 8px;border:1px solid var(--line);border-radius:18px;background:var(--glass);overflow:hidden}
+.tabs{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
+.tab{
+  flex:1;border:1px solid transparent;background:transparent;color:var(--mut);
+  border-radius:12px;padding:9px 6px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.tab.on{background:var(--glass2);border-color:var(--line);color:var(--ink)}
+.tabpane{padding:12px}
+.tabpane[hidden]{display:none}
+.empty{color:var(--mut2);font-size:12.5px;line-height:1.9}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:1px solid var(--line);background:var(--glass2);color:var(--ink);
+  border-radius:10px;padding:6px 10px;font-family:var(--mono);font-size:12px;cursor:pointer;
+}
+.chip.cur{border-color:var(--acc);color:var(--acc2)}
+.note{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.note:first-child{border-top:0}
+.note .nt{flex:1;font-size:12.5px;line-height:1.8;color:var(--ink);white-space:pre-wrap}
+.note .np{font-family:var(--mono);font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:3px 7px;cursor:pointer;background:transparent}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.kv:first-child{border-top:0}
+.kv b{font-weight:700}
+.kv span{color:var(--mut);font-family:var(--mono);font-size:12px;direction:ltr}
+.rowbtns{display:flex;gap:8px;margin-top:10px}
+.rowbtns .dbtn{flex:1;text-align:center;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="rwrap">
-  <div class="rhead">
-    <a class="back" id="back" href="index.html#reader">← المكتبة</a>
-    <div class="rtitle"><div class="t" id="ttl">Reader</div><div class="s" id="sub"></div></div>
-  </div>
-  <div id="body"><div class="msg">Loading…</div></div>
+<div class="top">
+  <a class="rback" id="back" href="index.html#reader" title="المكتبة">→</a>
+  <div class="rtitle"><div class="t" id="ttl">القارئ</div><div class="s" id="sub"></div></div>
+  <div class="rcount"><b id="cnum">–</b><span id="ctot">/ …</span></div>
 </div>
+<div class="rprog"><i id="prog"></i></div>
+<div class="wrap" id="body"><div class="msg">بيفتح الكتاب…</div></div>
+
 <script>
 var BOOKS = [
   {id:"physio", t:"Physiology · Sattar", s:"Physiology", f:"books/sttar-physiology.pdf", kind:"pdf"},
@@ -58,22 +182,50 @@ var BOOKS = [
   {id:"biochem", t:"Biochemistry · Sattar & Omar", s:"Biochemistry", f:"books/biochemistry-sattar-omar.pdf", kind:"pdf"},
   {id:"pharm", t:"Pharmacology · Ellisy & Abulwafa · pp. 127-151", s:"Pharmacology", f:"books/pharmacology-ellisy-abulwafa.pdf", kind:"pdf"}
 ];
-var POSKEY = "mp.readPos";
+var POSKEY = "mp.readPos", MARKKEY = "mp.docMarks";
+var book = null, doc = null, page = 1, pages = 0, zoom = 1, busy = false;
+
+/* the platform's own theme carries into the reader, so a book never opens in a different world */
+(function(){
+  try{
+    var t = localStorage.getItem("mp.theme");
+    if(t === "paper" || t === "light" || t === "cream") t = "paper";
+    if(["paper","fire","glassdark","coffee"].indexOf(t) < 0) t = "glassdark";
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", t === "paper" ? "#E7EEE1" : (t === "fire" ? "#0A0406" : (t === "coffee" ? "#100A05" : "#070B14")));
+  }catch(e){}
+})();
+
 function pos(){ try{ return JSON.parse(localStorage.getItem(POSKEY)||"{}"); }catch(e){ return {}; } }
 function savePos(id, p){ try{ var m = pos(); m[id] = p; localStorage.setItem(POSKEY, JSON.stringify(m)); }catch(e){} }
-var id = new URLSearchParams(location.search).get("book");
-var book = BOOKS.filter(function(b){ return b.id === id; })[0];
-var doc = null, page = 1, pages = 0, zoom = 1, busy = false;
-document.getElementById("ttl").textContent = book ? book.t : "المكتبة";
-document.getElementById("sub").textContent = book ? book.s : "";
-if(!book){ location.replace("index.html#reader"); }
-else if(book.kind === "html"){ frame(); } else { loadEngine(); }
-
-function frame(){
-  document.getElementById("body").innerHTML =
-    '<div class="frame"><iframe src="'+book.f+'" title=""></iframe></div>' +
-    '<div class="rbar"><a href="'+book.f+'" target="_blank" rel="noopener">Open in a new tab</a></div>';
+function marks(){
+  try{ var m = JSON.parse(localStorage.getItem(MARKKEY)||"{}"); }catch(e){ var m = {}; }
+  if(!m[book.id]) m[book.id] = {bm:[], notes:[]};
+  if(!m[book.id].bm) m[book.id].bm = [];
+  if(!m[book.id].notes) m[book.id].notes = [];
+  return m;
 }
+function saveMarks(m){ try{ localStorage.setItem(MARKKEY, JSON.stringify(m)); }catch(e){} }
+
+var id = new URLSearchParams(location.search).get("book");
+book = BOOKS.filter(function(b){ return b.id === id; })[0];
+if(!book){ location.replace("index.html#reader"); }
+else {
+  document.getElementById("ttl").textContent = book.t;
+  document.getElementById("sub").textContent = book.s;
+  document.title = book.t + " · القارئ";
+  if(book.kind === "html"){ frameView(); } else { loadEngine(); }
+}
+
+function frameView(){
+  document.getElementById("body").innerHTML =
+    '<div class="stage"><div class="rpage" style="display:block;min-height:0">' +
+      '<iframe src="'+book.f+'" title="'+book.t+'" style="width:100%;height:74vh;border:0;display:block"></iframe>' +
+    '</div></div>' +
+    '<div class="dock"><div class="drow"><a class="dbtn acc" style="flex:1;text-align:center;text-decoration:none" href="'+book.f+'" target="_blank" rel="noopener">افتح في تاب جديد</a></div></div>';
+}
+
 function loadEngine(){
   var s = document.createElement("script");
   s.src = "books/pdfjs/pdf.min.js";
@@ -85,22 +237,145 @@ function loadEngine(){
   s.onerror = function(){ fail(); };
   document.head.appendChild(s);
 }
+
 function fail(){
-  document.getElementById("body").innerHTML = '<div class="msg">The book did not open here. <a style="color:#22D3EE" href="'+book.f+'" target="_blank" rel="noopener">Open the file directly</a>.</div>';
-}
-function shell(){
   document.getElementById("body").innerHTML =
-    '<div class="rbar" dir="ltr"><button id="prev">‹ السابق</button>' +
-    '<div class="sp"><input id="jump" inputmode="numeric" value="'+page+'"><span id="tot"> / …</span></div>' +
-    '<button id="next">التالي ›</button></div>' +
-    '<div id="page"><div class="msg" dir="ltr">بيفتح الكتاب…</div></div>' +
-    '<div class="rbar" dir="ltr"><button id="zin">أكبر</button><button id="zout">أصغر</button><a href="'+book.f+'" target="_blank" rel="noopener">تاب جديد</a></div>';
-  document.getElementById("prev").onclick = function(){ step(-1); };
-  document.getElementById("next").onclick = function(){ step(1); };
-  document.getElementById("zin").onclick = function(){ zoom = Math.min(2.4, zoom + 0.2); draw(); };
-  document.getElementById("zout").onclick = function(){ zoom = Math.max(0.8, zoom - 0.2); draw(); };
-  document.getElementById("jump").onchange = function(){ var n = parseInt(this.value,10); if(n >= 1 && n <= pages){ page = n; draw(); } else { this.value = page; } };
+    '<div class="stage"><div class="rpage"><div class="msg">الكتاب مش راضي يفتح هنا. ' +
+    '<a href="'+book.f+'" target="_blank" rel="noopener">افتح الملف مباشرة</a>.</div></div></div>';
 }
+
+/* ---------- the shell: stage, dock, panel ---------- */
+function shell(){
+  var m = marks()[book.id];
+  document.getElementById("body").innerHTML =
+  '<div class="stage">' +
+    '<button class="turn r" id="pNext" aria-label="التالي">‹</button>' +
+    '<div class="rpage" id="page"><div class="msg">بيفتح الكتاب…</div></div>' +
+    '<button class="turn l" id="pPrev" aria-label="السابق">›</button>' +
+  '</div>' +
+
+  '<div class="dock">' +
+    '<input class="slide" id="slide" type="range" min="1" max="1" step="1" value="1" aria-label="الصفحة">' +
+    '<div class="drow">' +
+      '<button class="dbtn" id="prevB">السابق</button>' +
+      '<div class="field"><input id="jump" inputmode="numeric" value="'+page+'"><span id="tot">/ …</span></div>' +
+      '<button class="dbtn" id="nextB">التالي</button>' +
+      '<div class="zc"><button class="z" id="zout">−</button><span id="zoomv">100%</span><button class="z" id="zin">+</button></div>' +
+    '</div>' +
+  '</div>' +
+
+  '<section class="panel">' +
+    '<div class="tabs">' +
+      '<button class="tab on" data-tab="marks">العلامات</button>' +
+      '<button class="tab" data-tab="notes">ملاحظاتي</button>' +
+      '<button class="tab" data-tab="info">عن الكتاب</button>' +
+    '</div>' +
+    '<div class="tabpane" id="tab-marks"></div>' +
+    '<div class="tabpane" id="tab-notes" hidden></div>' +
+    '<div class="tabpane" id="tab-info" hidden></div>' +
+  '</section>';
+
+  document.getElementById("prevB").onclick = function(){ step(-1); };
+  document.getElementById("nextB").onclick = function(){ step(1); };
+  document.getElementById("pPrev").onclick = function(){ step(-1); };
+  document.getElementById("pNext").onclick = function(){ step(1); };
+  document.getElementById("zin").onclick = function(){ setZoom(zoom + 0.2); };
+  document.getElementById("zout").onclick = function(){ setZoom(zoom - 0.2); };
+  document.getElementById("jump").onchange = function(){
+    var n = parseInt(this.value, 10);
+    if(n >= 1 && n <= pages){ page = n; draw(); } else { this.value = page; }
+  };
+  document.getElementById("slide").oninput = function(){
+    var n = parseInt(this.value, 10);
+    if(n >= 1 && n <= pages){ page = n; draw(); }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
+    b.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      ["marks","notes","info"].forEach(function(k){
+        var p = document.getElementById("tab-" + k);
+        if(p) p.hidden = (k !== b.dataset.tab);
+      });
+    };
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.target && /input|textarea/i.test(e.target.tagName)) return;
+    if(e.key === "ArrowLeft" || e.key === "PageDown"){ step(1); }
+    if(e.key === "ArrowRight" || e.key === "PageUp"){ step(-1); }
+  });
+  renderPanels();
+}
+
+function setZoom(z){
+  zoom = Math.max(0.8, Math.min(2.4, Math.round(z * 10) / 10));
+  var v = document.getElementById("zoomv");
+  if(v) v.textContent = Math.round(zoom * 100) + "%";
+  draw();
+}
+
+function pct(){ return pages ? Math.round(page / pages * 100) : 0; }
+
+function renderPanels(){
+  var m = marks()[book.id];
+  var marksBox = document.getElementById("tab-marks");
+  if(marksBox){
+    if(!m.bm.length){
+      marksBox.innerHTML = '<div class="empty">مفيش صفحات متعلّمة لسه. علّم الصفحة اللي إنت واقف عليها وهتلاقيها هنا، وتقدر ترجع لها بتكة.</div>';
+    } else {
+      marksBox.innerHTML = '<div class="empty" style="margin-bottom:8px">'+m.bm.length+' صفحة معلّمة</div><div class="chips">' +
+        m.bm.map(function(p){ return '<button class="chip'+(p===page?' cur':'')+'" data-go="'+p+'">ص '+p+'</button>'; }).join("") +
+        '</div>';
+      Array.prototype.forEach.call(marksBox.querySelectorAll("[data-go]"), function(b){
+        b.onclick = function(){ page = parseInt(b.dataset.go, 10); draw(); };
+      });
+    }
+  }
+  var notesBox = document.getElementById("tab-notes");
+  if(notesBox){
+    var rows = m.notes.slice().sort(function(a,b){ return a.p - b.p; }).map(function(n){
+      return '<div class="note"><div class="nt">'+esc(n.t)+'</div><button class="np" data-go="'+n.p+'">ص '+n.p+'</button></div>';
+    }).join("");
+    notesBox.innerHTML = (rows || '<div class="empty">مفيش ملاحظات لسه. اكتب ملاحظة على الصفحة اللي إنت فيها من الزرار تحت.</div>') +
+      '<div class="rowbtns"><button class="dbtn acc" id="noteAdd">اكتب ملاحظة على صفحة '+page+'</button><button class="dbtn" id="bmAdd">علّم الصفحة</button></div>';
+    Array.prototype.forEach.call(notesBox.querySelectorAll("[data-go]"), function(b){
+      b.onclick = function(){ page = parseInt(b.dataset.go, 10); draw(); };
+    });
+    document.getElementById("noteAdd").onclick = addNote;
+    document.getElementById("bmAdd").onclick = toggleMark;
+  }
+  var infoBox = document.getElementById("tab-info");
+  if(infoBox){
+    infoBox.innerHTML =
+      '<div class="kv"><b>الكتاب</b><span>'+esc(book.t)+'</span></div>' +
+      '<div class="kv"><b>المادة</b><span>'+esc(book.s)+'</span></div>' +
+      '<div class="kv"><b>الصفحات</b><span>'+(pages||"…")+'</span></div>' +
+      '<div class="kv"><b>إنت في</b><span>'+page+' · '+pct()+'%</span></div>' +
+      '<div class="rowbtns"><a class="dbtn" href="'+book.f+'" target="_blank" rel="noopener">افتح في تاب جديد</a></div>';
+  }
+}
+
+function addNote(){
+  var t = window.prompt("ملاحظة على صفحة " + page, "");
+  if(t === null) return;
+  t = (t || "").trim();
+  var all = marks(), m = all[book.id];
+  m.notes = m.notes.filter(function(n){ return n.p !== page; });
+  if(t) m.notes.push({p:page, t:t, at:Date.now()});
+  saveMarks(all);
+  renderPanels();
+}
+function toggleMark(){
+  var all = marks(), m = all[book.id];
+  var i = m.bm.indexOf(page);
+  if(i >= 0){ m.bm.splice(i,1); } else { m.bm.push(page); m.bm.sort(function(a,b){ return a-b; }); }
+  saveMarks(all);
+  renderPanels();
+}
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+/* ---------- opening and drawing ---------- */
 async function open(){
   shell();
   page = pos()[book.id] || 1;
@@ -108,18 +383,23 @@ async function open(){
     doc = await pdfjsLib.getDocument(book.f).promise;
     pages = doc.numPages;
     if(page > pages) page = 1;
-    document.getElementById("tot").textContent = " / " + pages;
-    document.getElementById("sub").textContent = book.s + " · " + pages + " pages";
+    var tot = document.getElementById("tot"); if(tot) tot.textContent = " / " + pages;
+    var ct = document.getElementById("ctot"); if(ct) ct.textContent = " / " + pages;
+    var cn0 = document.getElementById("cnum"); if(cn0) cn0.textContent = page;
+    var sl = document.getElementById("slide"); if(sl){ sl.max = pages; sl.value = page; }
+    document.getElementById("sub").textContent = book.s + " · " + pages + " صفحة";
+    var v = document.getElementById("zoomv"); if(v) v.textContent = Math.round(zoom*100) + "%";
     draw();
   }catch(e){ fail(); }
 }
+
 async function draw(){
   if(!doc || busy) return;
   busy = true;
   var host = document.getElementById("page");
   try{
     var p = await doc.getPage(page);
-    var w = Math.min(host.clientWidth || (window.innerWidth - 26), 820);
+    var w = Math.min(host.clientWidth || (window.innerWidth - 26), 900);
     var base = p.getViewport({scale:1});
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var vp = p.getViewport({scale: (w / base.width) * dpr * zoom});
@@ -127,14 +407,20 @@ async function draw(){
     c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
     host.innerHTML = ""; host.appendChild(c);
     await p.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
-    document.getElementById("jump").value = page;
+    var jump = document.getElementById("jump"); if(jump) jump.value = page;
+    var sl = document.getElementById("slide"); if(sl) sl.value = page;
+    var cn = document.getElementById("cnum"); if(cn) cn.textContent = page;
+    var pr = document.getElementById("prog"); if(pr) pr.style.width = pct() + "%";
+    document.getElementById("pPrev").disabled = (page <= 1);
+    document.getElementById("pNext").disabled = (page >= pages);
     savePos(book.id, page);
-    try{ localStorage.setItem("mp.muted", localStorage.getItem("mp.muted") || "0"); }catch(e){}
+    renderPanels();
   }catch(e){
-    host.innerHTML = '<div class="msg">الصفحة ' + page + ' مش ظاهرة.</div>';
+    host.innerHTML = '<div class="msg">صفحة ' + page + ' مش ظاهرة.</div>';
   }
   busy = false;
 }
+
 var actx = null;
 function cue(){
   try{
