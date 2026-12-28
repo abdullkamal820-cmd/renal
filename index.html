@@ -4003,6 +4003,54 @@ html#mp[data-theme="glassdark"] body .topbar .themebtn{
   box-shadow:inset 0 1px 0 rgba(237,242,247,.24), 0 8px 18px -10px rgba(4,10,18,.9) !important;
   color:rgba(237,242,247,.85) !important;
 }
+
+/* ============================================================
+   step 8 — the rows he taps
+   Every shortcut on the home screen becomes a shelf of small panes: the
+   icon sits in a lit glass chip, the chevron turns into a quiet arrow,
+   and the rows share one calm rhythm instead of five slightly different
+   ones. Structure and light only; the words keep their places.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .qact{
+  border-radius:16px !important;
+  padding:14px 13px !important;
+  gap:13px !important;
+  border:1px solid rgba(168,191,208,.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.18),
+    inset 0 -1px 0 rgba(7,15,25,.45),
+    0 10px 24px -16px rgba(4,10,18,.9) !important;
+  transition:transform .12s ease, border-color .15s ease;
+}
+html#mp[data-theme="glassdark"] body .qact:active{
+  transform:scale(.99);
+  border-color:rgba(168,191,208,.30) !important;
+}
+html#mp[data-theme="glassdark"] body .qact .ic{
+  width:38px !important; height:38px !important;
+  border-radius:12px !important;
+  background:
+    radial-gradient(120% 120% at 32% 14%, rgba(237,242,247,.18), rgba(7,15,25,.42) 72%) !important;
+  border:1px solid rgba(168,191,208,.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.26),
+    0 0 16px -5px rgba(168,191,208,.45) !important;
+}
+html#mp[data-theme="glassdark"] body .qact .ic .ic-svg{
+  stroke:#DCE8F2 !important;
+}
+html#mp[data-theme="glassdark"] body .qact .t1{
+  font-size:14px !important;
+  color:#EDF2F7 !important;
+}
+html#mp[data-theme="glassdark"] body .qact .t2{
+  font-size:11.5px !important;
+  color:rgba(168,191,208,.92) !important;
+}
+html#mp[data-theme="glassdark"] body .qact .mut2{
+  color:rgba(168,191,208,.55) !important;
+  font-size:17px;
+}
 </style>
 </head>
 <body>
@@ -4044,8 +4092,8 @@ html#mp[data-theme="glassdark"] body .topbar .themebtn{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="c1b4cf58";</script>
-<script src="data.js?v=c1b4cf58"></script>
+<script>window.__BUILD="a6a96621";</script>
+<script src="data.js?v=a6a96621"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
