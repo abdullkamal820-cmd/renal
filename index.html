@@ -4476,6 +4476,28 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 html[data-theme] body .qmap .qn.qn.cur,
 html:not([data-theme]) body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px var(--teal) !important; }
 html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px var(--teal) !important; }
+
+/* the bank filter: four flat chips that narrow the questions to a state. No
+   depth on the chips, the same as the map cells - a hairline edge, the count
+   beside the word, and the chosen ones in the theme's own accent. */
+.bankfilter{ margin-top:12px; }
+.bf-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.bf-t{ font-size:12px; font-weight:700; letter-spacing:.02em; color:var(--mut); }
+.bf-clear{ background:none; border:0; font:inherit; font-size:12px; color:var(--teal); padding:4px 2px; cursor:pointer; }
+.bf-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+.bf-chip{
+  display:inline-flex; align-items:center; gap:7px; font:inherit; font-size:12.5px;
+  padding:8px 12px; border-radius:12px; cursor:pointer;
+  border:1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background:transparent; color:var(--ink);
+  transition:border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+.bf-chip b{ font-weight:700; font-size:11px; color:var(--mut); transition:color .18s ease; }
+.bf-chip.on{ border-color:var(--teal); color:var(--teal); background:color-mix(in srgb, var(--teal) 13%, transparent); }
+.bf-chip.on b{ color:var(--teal); }
+.bf-chip:active{ transform:scale(.97); }
+.bf-line{ margin-top:10px; font-size:12.5px; color:var(--mut); }
+@media (prefers-reduced-motion: reduce){ .bf-chip{ transition:none } .bf-chip:active{ transform:none } }
 </style>
 </head>
 <body>
@@ -4517,8 +4539,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="158202b4";</script>
-<script src="data.js?v=158202b4"></script>
+<script>window.__BUILD="f0b9d39b";</script>
+<script src="data.js?v=f0b9d39b"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -4600,7 +4622,7 @@ var QID = (function(){
 var STORE_DEFAULTS = {
   schema: STORE_VER,
   streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, fixed:{},
-  cards:{}, notesRead:{}, fav:{}, runs:{}, written:{}, written2:{},
+  cards:{}, notesRead:{}, fav:{}, flagged:{}, runs:{}, written:{}, written2:{},
   sound:true, theme:"light", goal:20, history:[], pomo:25,
   lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{},
   readPos:{}, pracRuns:[], attempts:[], quiz:null, xp:0, meta:{}
@@ -4700,7 +4722,7 @@ var STORE = (function(){
     st.studyMs = sm;
 
     /* simple maps */
-    ["fav","notesRead","ach","readPos","runs","written","written2","fixed","stats"].forEach(function(k){
+    ["fav","notesRead","flagged","ach","readPos","runs","written","written2","fixed","stats"].forEach(function(k){
       if(!obj(st[k])) st[k] = {};
     });
     ["history","pracRuns","attempts"].forEach(function(k){
@@ -5704,7 +5726,7 @@ function secGroups(sid, list){
   if(rest.length) out.push({n:"ملفات أخرى", en:"", topics:rest});
   return out;
 }
-let PICK = {sid:null, sel:{}};
+let PICK = {sid:null, sel:{}, f:{}};
 function pickStore(){ try{ return JSON.parse(localStorage.getItem('mp.pick')||'{}'); }catch(e){ return {}; } }
 function pickSave(){ try{ const all = pickStore(); all[PICK.sid] = PICK.sel; localStorage.setItem('mp.pick', JSON.stringify(all)); }catch(e){} }
 function interleaveIds(ids){
@@ -5719,7 +5741,57 @@ function interleaveIds(ids){
   while(more){ more = false; keys.forEach(function(k){ if(groups[k].length){ out.push(groups[k].shift()); more = true; } }); }
   return out;
 }
-function pickReset(sid){ if(PICK.sid !== sid){ PICK = {sid:sid, sel:(pickStore()[sid] || {})}; } }
+function pickReset(sid){ if(PICK.sid !== sid){ PICK = {sid:sid, sel:(pickStore()[sid] || {}), f:filterLoad(sid)}; } }
+
+/* ---------- the bank filter ----------
+   Four states of a question, read from the same records the analytics read:
+   unsolved = no attempt at all, solved = at least one attempt, wrong = the
+   latest answer was incorrect, flagged = he marked it to come back to. Chips
+   combine by narrowing - every chosen state has to hold - so "flagged and
+   unsolved" or "solved and wrong" are both possible. Nothing here invents a
+   number: a question's state comes from S.seenQ, exactly what AN.scan reads. */
+const QFILTERS = [
+  {k:'u', t:'لسه ما اتحلّش'},
+  {k:'f', t:'معلّم'},
+  {k:'s', t:'اتحلّ'},
+  {k:'w', t:'غلط'}
+];
+function qState(qid){
+  const r = S.seenQ && S.seenQ[qid];
+  const live = (typeof QZ !== 'undefined' && QZ && QZ.flags) ? QZ.flags[qid] : null;
+  const fl = (S.flagged && S.flagged[qid]) || live;
+  return {u:!r, s:!!r, w:!!r && !r.c, f:!!fl};
+}
+function filterOn(){ return QFILTERS.map(function(f){ return f.k; }).filter(function(k){ return PICK.f && PICK.f[k]; }); }
+function filterSave(){
+  try{ const all = JSON.parse(localStorage.getItem('mp.filt') || '{}'); all[PICK.sid] = PICK.f; localStorage.setItem('mp.filt', JSON.stringify(all)); }catch(e){}
+}
+function filterLoad(sid){
+  try{ const all = JSON.parse(localStorage.getItem('mp.filt') || '{}'); return all[sid] || {}; }catch(e){ return {}; }
+}
+function filterMatch(sid, on){
+  const bank = BANK[sid] || [];
+  if(!on.length) return bank.map(function(q){ return q.id; });
+  return bank.filter(function(q){
+    const st = qState(q.id);
+    return on.every(function(k){ return st[k]; });
+  }).map(function(q){ return q.id; });
+}
+function filterIds(sid){ return filterMatch(sid, filterOn()); }
+function toggleFilter(k){
+  if(!PICK.f) PICK.f = {};
+  if(PICK.f[k]) delete PICK.f[k]; else PICK.f[k] = 1;
+  filterSave(); renderSubject();
+}
+function clearFilter(){ PICK.f = {}; filterSave(); renderSubject(); }
+function startFiltered(sid, fresh){
+  const ids = filterIds(sid);
+  if(!ids.length){ toast("مفيش سؤال بالفلتر ده"); return; }
+  const on = filterOn();
+  const key = "filt:" + sid + ":" + on.slice().sort().join("");
+  if(!fresh && resumeRun(key)) return;
+  startRun(interleaveIds(ids), ids.length + " سؤال", "practice", key);
+}
 function togglePick(tid){ if(PICK.sel[tid]) delete PICK.sel[tid]; else PICK.sel[tid] = 1; pickSave(); renderSubject(); }
 function clearPick(){ PICK.sel = {}; pickSave(); renderSubject(); }
 /* one lecture, as the student sees it: its page range and every question in it */
@@ -5792,6 +5864,31 @@ function renderSubject(){
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div class="grow"><div style="font-weight:800">'+s.name+'</div>'+(s.en && s.en !== s.name ? '<div class="mut2" style="font-size:13px">'+s.en+'</div>' : '')+'</div><button class="btn sm" onclick="cardsSubject(\''+sid+'\')">كروت</button></div>');
   if(window.GAME) h.push(GAME.stripBar());
   h.push('<button class="allq" onclick="quizAll(\''+sid+'\')"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+all.length+' · '+allSeen+' تمت الإجابة</span><span class="aq-go">›</span></button>');
+  /* the bank narrows to a state before he starts: four chips that combine, a
+     live count, and one button that starts exactly the questions that match */
+  const fOn = filterOn();
+  const fN = filterMatch(sid, fOn).length;
+  h.push('<div class="bankfilter">');
+  h.push('<div class="bf-head"><span class="bf-t">فلتر البنك</span>');
+  if(fOn.length) h.push('<button class="bf-clear" onclick="clearFilter()">امسح الفلتر</button>');
+  h.push('</div><div class="bf-chips">');
+  QFILTERS.forEach(function(f){
+    /* each chip counts what it would give with the other chosen chips still on,
+       so the numbers answer "what do I get if I add this one" */
+    const others = fOn.filter(function(k){ return k !== f.k; });
+    const n = filterMatch(sid, others.concat([f.k])).length;
+    h.push('<button class="bf-chip'+(PICK.f[f.k] ? ' on' : '')+'" onclick="toggleFilter(\''+f.k+'\')">'+f.t+'<b class="ltr" dir="ltr">'+n+'</b></button>');
+  });
+  h.push('</div>');
+  if(fOn.length){
+    if(fN){
+      h.push('<div class="bf-line">'+fN+' سؤال مطابق</div>');
+      h.push('<button class="btn primary wide" style="margin-top:8px" onclick="startFiltered(\''+sid+'\')">ابدأ '+fN+' سؤال</button>');
+    } else {
+      h.push('<div class="bf-line">مفيش سؤال بالفلتر ده. شيل علامة من اللي فوق وشوف تاني.</div>');
+    }
+  }
+  h.push('</div>');
   h.push('<div class="pickgrid">');
   /* the subject opens on its lectures, not on topic headings: one card per
      section, carrying the lecture's page range and how many questions it holds */
@@ -6578,7 +6675,11 @@ function toggleFlag(){
   const id = QZ.ids[QZ.i];
   if(!QZ.flags) QZ.flags = {};
   if(QZ.flags[id]) delete QZ.flags[id]; else QZ.flags[id] = 1;
-  saveQZ(); renderQuiz();
+  /* the mark also lives on the question itself, so the bank filter can still
+     find it after this session is over */
+  if(!S.flagged) S.flagged = {};
+  if(QZ.flags[id]) S.flagged[id] = 1; else delete S.flagged[id];
+  saveQZ(); save(); renderQuiz();
   toast(QZ.flags[id] ? "اتعلّم للرجوع له" : "اتشال العلام");
 }
 /* on a desktop keyboard: arrows move, the letter or the number picks, F flags */
