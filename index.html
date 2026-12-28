@@ -4498,6 +4498,22 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 .bf-chip:active{ transform:scale(.97); }
 .bf-line{ margin-top:10px; font-size:12.5px; color:var(--mut); }
 @media (prefers-reduced-motion: reduce){ .bf-chip{ transition:none } .bf-chip:active{ transform:none } }
+
+
+/* a subject whose name is long (Pathology, Parasitology) keeps its whole word
+   in the question header: the chip gets a smaller size and a little more room
+   instead of an ellipsis, and the row still stays on one line at 412px */
+@media (max-width:430px){
+  /* the theme blocks set the chip's size with their own weight (the glassdark
+     one carries an id), so this rule carries the id as well and comes last */
+  html#mp body .qcard .qhead .tag.tag-long{
+    max-width:138px !important; font-size:9px !important; letter-spacing:.02em !important;
+    padding:3px 6px !important; line-height:1.45 !important; height:auto !important;
+  }
+  html#mp body .qcard .qhead .tag.tag-long::before{
+    width:4px !important; height:4px !important; margin-inline-end:4px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -4539,8 +4555,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="67bc73d8";</script>
-<script src="data.js?v=67bc73d8"></script>
+<script>window.__BUILD="c4752519";</script>
+<script src="data.js?v=c4752519"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -5402,7 +5418,7 @@ function mergeTopicGroup(list, id, title, en){
 }
 const MICRO_UTI_TOPIC = mergeTopicGroup(NOTES_MICRO.slice(0,8), "microUTI", "Urinary tract infections · pp. 109–114", "The tract, the numbers, E. coli, the staphylococci, enterococci");
 const MICRO_LATE_TOPIC = mergeTopicGroup(NOTES_MICRO.slice(8), "microLate", "Proteus & Pseudomonas · pp. 114–119", "The organisms that come after the enterococci");
-const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NOTES_PATHO, micro:[MICRO_UTI_TOPIC, MICRO_LATE_TOPIC], pharm:NOTES_PHARM};
+const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NOTES_PATHO.concat([MCQ_PATHO_L3_TOPIC]), parasito:[MCQ_PARASITO_TOPIC], biochem:[MCQ_BIOCHEM_STONES_TOPIC], micro:[MICRO_UTI_TOPIC, MICRO_LATE_TOPIC], pharm:NOTES_PHARM};
 /* the questions that sit after the enterococci: same treatment, and each one
    gets the page of the book its answer comes from */
 const MICRO_LATE_PAGES = [114, 115, 115, 115, 116, 116, 117, 118, 119, 112, 114, 115, 116];
@@ -5413,7 +5429,10 @@ const MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","mic
   if(!q.src) q.src = "Microbiology, p. " + q.page;
   return q;
 });
-const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
+/* pathology carries its own lecture-3 set beside the rest, and parasitology is a
+   subject of its own: two banks imported from his JSON, each keeping its own set
+   so nothing is merged into what was already there */
+const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO.concat(MCQ_PATHO_L3), parasito:MCQ_PARASITO, biochem:MCQ_BIOCHEM_STONES, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
 /* Every question carries an id that follows the question, not its place in the
    array: reordering, adding or rebuilding a bank can never move a saved answer
@@ -5478,7 +5497,7 @@ function contentFixes(){
 }
 try{ if(QID_REPORT.duplicates.length) console.warn("duplicate question ids", QID_REPORT.duplicates); }catch(e){}
 var ALLQ = [];
-function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro','pharm'].forEach(function(sid){
+function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','parasito','biochem','micro','pharm'].forEach(function(sid){
   /* the sweep set is its own thing: it never joins the bank, the random pools or "all questions" */
   ALLQ = ALLQ.concat((BANK[sid]||[]).filter(function(q){ return !q.sweep; })); }); }
 const TOPICS = {}; const TOPICLIST = [];
@@ -5965,7 +5984,9 @@ function renderSubject(){
     h.push('<div class="pc-sub ltr" dir="ltr">'+esc((g.en ? g.en + ' · ' : '') + (qs.length ? qs.length + ' questions' : 'notes only'))+'</div>');
     h.push('<div class="pc-bar"><i style="width:'+pct+'%"></i></div>');
     h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+qs.length+'</span>');
-    if(g.topics.length) h.push('<span class="pc-read" onclick="event.stopPropagation();openTopic(\''+g.topics[0].id+'\')">اقرأ</span>');
+    const firstTopic = g.topics[0];
+    const hasNotes = firstTopic && (TOPICS[firstTopic.id] || {}).blocks && (TOPICS[firstTopic.id] || {}).blocks.length;
+    if(g.topics.length && hasNotes) h.push('<span class="pc-read" onclick="event.stopPropagation();openTopic(\''+firstTopic.id+'\')">اقرأ</span>');
     h.push('</div>');
     if(qs.length) h.push('<button class="btn '+((_ri || gi === firstNewG) ? 'primary ' : 'pc-start-sec ')+'wide pc-start" onclick="event.stopPropagation();quizSection(\''+sid+'\','+gi+')">'+(_ri ? 'كمّل ('+(_ri.i+1)+'/'+_ri.n+')' : 'ابدأ')+'</button>');
     if(_ri) h.push('<button class="btn sm wide" style="margin-top:6px" onclick="event.stopPropagation();quizSection(\''+sid+'\','+gi+',true)">من الأول</button>');
@@ -6440,7 +6461,10 @@ function renderQuiz(){
   QZ.seen[q.id] = 1;
   if(QZ.done[q.id]){ QZ.locked = true; QZ.picked = QZ.done[q.id].p; }
   const h = [];
-  h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+(QZ.i+1)+' / '+QZ.ids.length+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+'">'+SUB(q.s).name+'</span></div>');
+  const _sname = SUB(q.s).name;
+  /* a long subject name gets its own size, so the chip shows the whole word
+     instead of an ellipsis at phone width */
+  h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+(QZ.i+1)+' / '+QZ.ids.length+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+(_sname.length > 8 ? ' tag-long' : '')+'"'+(_sname.length > 8 ? ' style="font-size:9px !important;letter-spacing:.02em !important;padding:3px 6px !important;max-width:138px !important;line-height:1.45 !important"' : '')+'>'+_sname+'</span></div>');
   h.push('<div class="row" style="gap:6px"><button class="iconbtn" onclick="exitQuiz()" title="خروج">'+ic('exit','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="openMap()" title="خريطة الأسئلة">'+ic('grid','sm')+'</button>');
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
