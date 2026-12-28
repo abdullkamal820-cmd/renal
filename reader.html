@@ -86,15 +86,15 @@ body{
 .msg a{color:var(--acc2)}
 .turn{
   position:absolute;top:50%;transform:translateY(-50%);z-index:5;
-  width:38px;height:56px;display:grid;place-items:center;
-  border:1px solid var(--line);border-radius:14px;
-  background:rgba(11,21,36,.82);color:#EDF2F7;font-size:18px;cursor:pointer;
+  width:20px;height:56px;padding:0;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:10px;
+  background:rgba(11,21,36,.82);color:#EDF2F7;font-size:14px;cursor:pointer;
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   box-shadow:0 12px 24px -16px rgba(0,0,0,.9);
 }
 .turn:disabled{opacity:.28}
-.turn.l{left:8px}
-.turn.r{right:8px}
+.turn.l{left:-6px}
+.turn.r{right:-6px}
 .turn:active{transform:translateY(-50%) scale(.95)}
 
 /* ---------- the dock: page and zoom ---------- */
