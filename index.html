@@ -4343,6 +4343,43 @@ html#mp[data-theme="glassdark"] body .subj .ic{
   border-radius:12px !important;
   box-shadow:inset 0 1px 0 rgba(237,242,247,.22), 0 0 18px -8px rgba(168,191,208,.5) !important;
 }
+
+/* ============================================================
+   step 19 — the shelf takes a search field
+   Variable-driven only, so it reads right in every theme: a field
+   above the shelf and a row of subject chips under it.
+   ============================================================ */
+.rfind{margin:12px 0 0}
+.rqin{
+  width:100%;padding:11px 13px;border-radius:14px;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--ink);
+  font-family:inherit;font-size:13.5px;outline:none;
+}
+.rqin::placeholder{color:var(--mut2)}
+.rqin:focus{border-color:var(--teal)}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
+.shelfbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}
+.rchip{
+  flex:0 0 auto;border:1px solid var(--line2);background:transparent;color:var(--mut);
+  border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.rchip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+html#mp[data-theme="glassdark"] body .rqin{
+  background:linear-gradient(180deg, rgba(237,242,247,.07), rgba(20,41,62,.5)) !important;
+  border-color:rgba(168,191,208,.24) !important;
+  border-radius:14px !important;
+  box-shadow:inset 0 1px 0 rgba(237,242,247,.14) !important;
+}
+html#mp[data-theme="glassdark"] body .rchip{
+  border-color:rgba(168,191,208,.24) !important;
+  color:rgba(184,203,218,.92) !important;
+}
+html#mp[data-theme="glassdark"] body .rchip.on{
+  background:linear-gradient(180deg,#D9E9F6,#A9C6DE) !important;
+  border-color:transparent !important;
+  color:#0B1524 !important;
+  box-shadow:0 0 18px -6px rgba(168,191,208,.6) !important;
+}
 </style>
 </head>
 <body>
@@ -4384,8 +4421,8 @@ html#mp[data-theme="glassdark"] body .subj .ic{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="5aab1271";</script>
-<script src="data.js?v=5aab1271"></script>
+<script>window.__BUILD="a17525aa";</script>
+<script src="data.js?v=a17525aa"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -6105,18 +6142,44 @@ function renderReader(){
   const h = [];
   h.push('<div class="sechead"><h3>المكتبة</h3><span class="mut2 ltr" dir="ltr" style="font-size:12px">'+BOOKS.length+' كتب</span></div>');
   h.push('<p class="mut" dir="ltr" style="font-size:13px;text-align:right">المراجع اللي ورا كل مادة، تتقرأ هنا من غير ما تسيب المنصة. الصفحات بتحمّل مع كل تقليبة.</p>');
-  h.push('<div class="shelfbar"><button class="btn sm" onclick="toggleShelf()">'+(SHELF_LIST?'كانفاس':'قائمة')+'</button></div>');
+  const _subs = [];
+  BOOKS.forEach(function(b){ if(_subs.indexOf(b.s) < 0) _subs.push(b.s); });
+  h.push('<div class="rfind"><input id="rq" class="rqin" type="search" placeholder="دوّر على كتاب أو مادة" oninput="rFilter()" dir="auto">');
+  h.push('<div class="rchips"><button class="rchip on" data-s="all" onclick="rFilt(this.dataset.s)">الكل</button>');
+  _subs.forEach(function(sid){ h.push('<button class="rchip" data-s="'+sid+'" onclick="rFilt(this.dataset.s)">'+esc(SUB(sid).en)+'</button>'); });
+  h.push('</div></div>');
+  h.push('<div class="shelfbar"><span class="mut2 ltr" dir="ltr" id="rfound" style="font-size:11.5px">'+BOOKS.length+' كتب</span><button class="btn sm" onclick="toggleShelf()">'+(SHELF_LIST?'كانفاس':'قائمة')+'</button></div>');
   h.push('<div class="shelf'+(SHELF_LIST?' list':'')+'">');
   BOOKS.forEach(function(b){
     const last = shelfPos()[b.id] || (S.readPos||{})[b.id];
     const size = b.kb >= 1024 ? (b.kb/1024).toFixed(1)+" MB" : b.kb+" KB";
     const meta = (b.mark ? b.mark + " · " : "") + SUB(b.s).en + " · " + size + (last ? " · page " + last : "");
-    h.push('<button class="shelfcard" style="--c:'+(SUB(b.s).color||'var(--teal)')+'" onclick="openBook(\''+b.id+'\')"><div class="sc-s">'+SUB(b.s).en+'</div><div class="sc-t">'+esc(b.t.replace(/^[^·]*·\s*/,''))+'</div><div class="sc-n">'+size+(last?' · p.'+last:'')+'</div></button>');
+    h.push('<button class="shelfcard" data-k="'+esc((b.t+' '+SUB(b.s).en).toLowerCase())+'" data-s="'+b.s+'" style="--c:'+(SUB(b.s).color||'var(--teal)')+'" onclick="openBook(\''+b.id+'\')"><div class="sc-s">'+SUB(b.s).en+'</div><div class="sc-t">'+esc(b.t.replace(/^[^·]*·\s*/,''))+'</div><div class="sc-n">'+size+(last?' · p.'+last:'')+'</div></button>');
   });
   h.push('</div>');
   h.push('<div class="disc mt">دي ملفات الكورس الأصلية زي ما هي. القارئ بيعرضها بس.</div>');
   $("view-reader").innerHTML = h.join("");
   window.scrollTo(0,0);
+}
+
+let RFILT = "all";
+/* the shelf narrows as he types or picks a subject; nothing re-renders, so the field keeps focus */
+function rFilter(){
+  const q = (($("rq")||{}).value || "").trim().toLowerCase();
+  let n = 0;
+  document.querySelectorAll("#view-reader .shelfcard").forEach(function(c){
+    const okQ = !q || (c.dataset.k || "").indexOf(q) >= 0;
+    const okS = (RFILT === "all") || (c.dataset.s === RFILT);
+    const show = okQ && okS;
+    c.style.display = show ? "" : "none";
+    if(show) n++;
+  });
+  const f = $("rfound"); if(f) f.textContent = n + " كتب";
+}
+function rFilt(sid){
+  RFILT = sid || "all";
+  document.querySelectorAll("#view-reader .rchip").forEach(function(b){ b.classList.toggle("on", (b.dataset.s||"all") === RFILT); });
+  rFilter();
 }
 
 function openBook(id){
