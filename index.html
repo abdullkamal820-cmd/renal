@@ -4421,9 +4421,589 @@ html#mp[data-theme="glassdark"] body .rchip.on{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="a17525aa";</script>
-<script src="data.js?v=a17525aa"></script>
-<script>/* ===================== منصة الرينال — core ===================== */
+<script>window.__BUILD="89a3e4dd";</script>
+<script src="data.js?v=89a3e4dd"></script>
+<script>/* ===================== the data layer =====================
+   One place decides what a saved answer means, what a flashcard is,
+   and how every number is counted. Screens ask this module; they do
+   not keep counters of their own.
+
+   Everything here is a plain function over the state it is handed,
+   so the same code that runs in the app can be tested on its own.
+
+   The rules it enforces:
+   - reading a record never writes one
+   - one attempt is one attempt, however many times an answer changes
+   - coverage counts different questions, accuracy counts attempts,
+     the latest answer is its own number, mastery needs real data
+   - an id follows the question, never its position
+   ========================================================== */
+var STORE_VER = 2;
+
+/* ---------- ids ---------- */
+var QID = (function(){
+  /* FNV-1a over the normalised stem: the same question always gets the
+     same id, on every device and every start */
+  function hash(str){
+    var s = String(str == null ? "" : str), h = 2166136261;
+    for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h>>>0).toString(36);
+  }
+  function norm(s){
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\u2018\u2019\u02bc]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
+      .replace(/\s+/g, " ").trim();
+  }
+  /* histology and microbiology already carry content ids from earlier builds;
+     their schemes are kept so no saved answer moves */
+  function scheme(sid){ return sid === "histo" ? "histo" : sid === "micro" ? "micro" : sid; }
+  function stableId(q, sid){
+    var base = scheme(sid);
+    /* the stem as written, not a normalised copy: histology and microbiology ids
+       were built this way in earlier builds, and an id that changes would move
+       his saved answers off their questions */
+    if(sid === "histo") return base + "-" + (q.sweep ? "s-" : "b-") + hash(q.q);
+    return base + "-" + hash(q.q);
+  }
+  /* ids that followed the position in the array - the ones that slide when
+     a question is added or the bank is rebuilt */
+  function isPositional(id){ return /^(anat|patho|physio|pharm)-\d+$/.test(String(id || "")); }
+  /* assign ids to every bank in place, and say what was found */
+  function assignAll(bank){
+    var report = {subjects:{}, duplicates:[], missing:0};
+    Object.keys(bank || {}).forEach(function(sid){
+      var list = bank[sid] || [], used = {}, dup = 0, fixed = 0;
+      list.forEach(function(q){
+        /* histology and microbiology answers are already saved under the hash of
+           the stem, so those two keep that scheme exactly; every other subject
+           keeps an id the data itself provides, and otherwise gets the hash */
+        var id = (sid === "histo" || sid === "micro") ? stableId(q, sid)
+               : (q.id && !isPositional(q.id) ? q.id : stableId(q, sid));
+        if(used[id]){
+          /* the same stem twice in one subject: the later one gets a suffix so
+             the two never share progress */
+          dup++; var k = 2, cand = id + "-" + k;
+          while(used[cand]){ k++; cand = id + "-" + k; }
+          id = cand;
+          report.duplicates.push({subject:sid, id:id, stem:String(q.q||"").slice(0,60)});
+        }
+        used[id] = 1;
+        if(q.id !== id) fixed++;
+        q.id = id;
+      });
+      if(!list.length) report.missing++;
+      report.subjects[sid] = {count:list.length, reassigned:fixed, duplicates:dup};
+    });
+    return report;
+  }
+  return {hash:hash, norm:norm, stableId:stableId, isPositional:isPositional, assignAll:assignAll};
+})();
+
+/* ---------- the shape of a saved state ---------- */
+var STORE_DEFAULTS = {
+  schema: STORE_VER,
+  streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, fixed:{},
+  cards:{}, notesRead:{}, fav:{}, runs:{}, written:{}, written2:{},
+  sound:true, theme:"light", goal:20, history:[], pomo:25,
+  lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{},
+  readPos:{}, pracRuns:[], attempts:[], quiz:null, xp:0, meta:{}
+};
+
+var STORE = (function(){
+  function num(v, d){ return (typeof v === "number" && isFinite(v)) ? v : (d || 0); }
+  function obj(v){ return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
+  function arr(v){ return Array.isArray(v) ? v : null; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function defaults(){
+    var d = clone(STORE_DEFAULTS);
+    d.meta = {createdAt: Date.now(), updatedAt: Date.now()};
+    return d;
+  }
+
+  /* ---------- validation ----------
+     Every stored record is checked before it is used. A record that cannot be
+     read is kept aside (counted, never silently treated as zero) and the rest
+     of the state is left alone. */
+  function sanitize(raw){
+    var rep = {repaired:0, dropped:0, buckets:{}};
+    var st = Object.assign(defaults(), obj(raw) || {});
+    /* the schema belongs to the save, not to the build: a save written by an
+       older version must keep its own number or the migration never runs */
+    st.schema = Math.max(1, Math.floor(num((obj(raw) || {}).schema, 1)));
+    var bump = function(k, n){ rep.buckets[k] = (rep.buckets[k] || 0) + (n || 1); };
+
+    /* answers: {n, ok, c, lt} - n attempts, ok correct attempts, c the latest */
+    var sq = {};
+    Object.keys(obj(st.seenQ) || {}).forEach(function(id){
+      var r = st.seenQ[id];
+      if(r === true){ sq[id] = {n:1, ok:0, c:0, lt:0, u:1}; rep.repaired++; return; }
+      if(typeof r === "number"){ sq[id] = {n:Math.max(1, r|0), ok:0, c:0, lt:0, u:Math.max(1, r|0)}; rep.repaired++; return; }
+      r = obj(r);
+      if(!r){ rep.dropped++; bump("seenQ"); return; }
+      var n = Math.max(0, Math.floor(num(r.n, 0)));
+      if(!n && r.c !== undefined) n = 1;
+      if(!n){ rep.dropped++; bump("seenQ"); return; }
+      /* an old record stored the attempt count and the latest answer, but not
+         how many of those attempts were right. Those attempts stay unknown, so
+         accuracy is computed only over the attempts that were actually recorded
+         rather than inventing a number for them. */
+      var ok, unknown;
+      if(r.ok === undefined || r.ok === null){
+        ok = r.c ? 1 : 0;
+        unknown = Math.max(num(r.u, 0), n - 1);
+        rep.repaired++;
+      } else {
+        ok = Math.max(0, Math.min(n, Math.floor(num(r.ok, 0))));
+        unknown = Math.max(0, Math.min(n, Math.floor(num(r.u, 0))));
+      }
+      sq[id] = {n:n, ok:ok, c:(r.c ? 1 : 0), lt:num(r.lt, 0), u:unknown};
+    });
+    st.seenQ = sq;
+
+    /* mistakes */
+    var sw = {};
+    Object.keys(obj(st.wrong) || {}).forEach(function(id){
+      var w = obj(st.wrong[id]);
+      if(!w){ rep.dropped++; bump("wrong"); return; }
+      sw[id] = {
+        t:num(w.t, 0), s:w.s || "", sec:w.sec || "", pick:(w.pick === null || w.pick === undefined) ? null : (w.pick|0),
+        page:w.page || "", n:Math.max(1, Math.floor(num(w.n, 1))), first:num(w.first, num(w.t, 0)),
+        lastOk:num(w.lastOk, 0), resolved:!!w.resolved
+      };
+    });
+    st.wrong = sw;
+
+    /* cards */
+    var sc = {};
+    Object.keys(obj(st.cards) || {}).forEach(function(id){
+      var c = obj(st.cards[id]);
+      if(!c){ rep.dropped++; bump("cards"); return; }
+      var rec = {box:Math.max(0, Math.min(5, Math.floor(num(c.box, 0)))), due:num(c.due, 0),
+                 n:Math.max(0, Math.floor(num(c.n, 0))), lapses:Math.max(0, Math.floor(num(c.lapses, 0))),
+                 last:num(c.last, 0), hist:arr(c.hist) ? c.hist.slice(-40) : []};
+      /* a card record with no review in it is not a reviewed card */
+      if(!rec.n){ rep.dropped++; bump("cardsEmpty"); return; }
+      sc[id] = rec;
+    });
+    st.cards = sc;
+
+    /* per-day activity and study time */
+    var sd = {};
+    Object.keys(obj(st.days) || {}).forEach(function(k){
+      var v = num(st.days[k], 0);
+      if(v > 0) sd[k] = v;
+    });
+    st.days = sd;
+    var sm = {};
+    Object.keys(obj(st.studyMs) || {}).forEach(function(k){
+      var v = num(st.studyMs[k], 0);
+      if(v > 0) sm[k] = v;
+    });
+    st.studyMs = sm;
+
+    /* simple maps */
+    ["fav","notesRead","ach","readPos","runs","written","written2","fixed","stats"].forEach(function(k){
+      if(!obj(st[k])) st[k] = {};
+    });
+    ["history","pracRuns","attempts"].forEach(function(k){
+      if(!arr(st[k])) st[k] = [];
+    });
+
+    /* attempt log: keep the shape, drop what cannot be read, keep it small */
+    st.attempts = st.attempts.filter(function(a){
+      return a && typeof a === "object" && a.q && typeof a.ok !== "undefined";
+    }).slice(-1500);
+
+    /* numbers that must never be negative or NaN */
+    ["streak","best","goal","pomo","xp"].forEach(function(k){ st[k] = Math.max(0, num(st[k], STORE_DEFAULTS[k] || 0)); });
+    st.goal = st.goal || 20;
+    if(!obj(st.meta)) st.meta = {createdAt:Date.now(), updatedAt:Date.now()};
+    if(!st.lastDay) st.lastDay = null;
+    return {state:st, report:rep};
+  }
+
+  /* ---------- migrations ----------
+     Each step runs once, in order, and says what it changed. Nothing is
+     deleted: an id that no longer exists goes to the quarantine map, so a
+     later question set can bring it back. */
+  var MIGRATIONS = {
+    /* v1 -> v2: ids that followed the array position become ids that follow
+       the question, and the old answer records get an explicit shape */
+    "1-2": function(st, ctx){
+      var bank = (ctx && ctx.bank) || {};
+      var moved = 0, kept = 0;
+      var remap = {};
+      Object.keys(bank).forEach(function(sid){
+        (bank[sid] || []).forEach(function(q, i){
+          var old = sid + "-" + i;
+          if(q.id && q.id !== old) remap[old] = q.id;
+        });
+      });
+      var rekey = function(map){
+        var out = {};
+        Object.keys(map || {}).forEach(function(id){
+          var to = remap[id] || id;
+          if(to !== id) moved++;
+          if(out[to] === undefined) out[to] = map[id];
+          else kept++;
+        });
+        return out;
+      };
+      st.seenQ = rekey(st.seenQ);
+      st.wrong = rekey(st.wrong);
+      st.fav = rekey(st.fav);
+      st.fixed = rekey(st.fixed);
+      st.attempts = (st.attempts || []).map(function(a){
+        if(a && remap[a.q]) a.q = remap[a.q];
+        return a;
+      });
+      st._mig = {from:"1-2", moved:moved, at:Date.now()};
+      return {moved:moved};
+    }
+  };
+
+  function migrate(st, ctx){
+    var from = Math.max(1, Math.floor(num(st.schema, 1)));
+    var log = [];
+    for(var v = from; v < STORE_VER; v++){
+      var key = v + "-" + (v + 1), fn = MIGRATIONS[key];
+      /* the id migration needs the questions in hand; until they are loaded it
+         waits, and the schema stays where it was so nothing is half-done */
+      if(key === "1-2" && !(ctx && ctx.bank)) return log;
+      if(fn){ try{ log.push({step:key, result:fn(st, ctx || {})}); }catch(e){ log.push({step:key, error:String(e && e.message || e)}); } }
+      st.schema = v + 1;
+    }
+    st.schema = STORE_VER;
+    if(log.length) st._migLog = (st._migLog || []).concat(log).slice(-10);
+    return log;
+  }
+
+  /* ---------- reading and writing ---------- */
+  function parse(raw){
+    if(!raw) return {state:null, error:null};
+    try{ return {state:JSON.parse(raw), error:null}; }
+    catch(e){ return {state:null, error:"unreadable"}; }
+  }
+
+  /* load: never throw away what could not be read - it is copied to its own
+     key first, so a corrupted save can still be recovered by hand */
+  function load(key, ctx){
+    var get = (ctx && ctx.get) || function(k){ return localStorage.getItem(k); };
+    var set = (ctx && ctx.set) || function(k, v){ localStorage.setItem(k, v); };
+    var raw = null;
+    try{ raw = get(key); }catch(e){ raw = null; }
+    var p = parse(raw);
+    if(raw && p.error){
+      try{ set(key + ".corrupt." + Date.now(), raw); }catch(e){}
+    }
+    var st = p.state ? p.state : defaults();
+    var s = sanitize(st);
+    migrate(s.state, ctx || {});
+    s.state.meta = s.state.meta || {};
+    s.state.meta.loadedAt = Date.now();
+    return {state:s.state, report:s.report, recovered:!!p.error};
+  }
+
+  function save(key, st, ctx){
+    var set = (ctx && ctx.set) || function(k, v){ localStorage.setItem(k, v); };
+    st.meta = st.meta || {};
+    st.meta.updatedAt = Date.now();
+    st.savedAt = Date.now();
+    try{ set(key, JSON.stringify(st)); return true; }
+    catch(e){ return false; }
+  }
+
+  /* ---------- answers ----------
+     One attempt: the question, what he picked, whether it was right, when,
+     and which session. The latest answer is a separate fact from the count. */
+  function recordAttempt(st, q, pick, ok, ctx){
+    if(!q || !q.id) return null;
+    ctx = ctx || {};
+    var now = ctx.now || Date.now();
+    var r = st.seenQ[q.id] || {n:0, ok:0, c:0, lt:0, u:0};
+    r.n += 1;
+    if(ok) r.ok += 1;
+    r.c = ok ? 1 : 0;
+    r.lt = now;
+    st.seenQ[q.id] = r;
+    st.attempts = st.attempts || [];
+    st.attempts.push({q:q.id, p:(pick === null || pick === undefined) ? null : pick, ok:ok?1:0, t:now, sid:ctx.sid || "", m:ctx.mode || "practice"});
+    if(st.attempts.length > 1500) st.attempts = st.attempts.slice(-1500);
+    var day = ctx.day || dayKey(now);
+    st.days[day] = (st.days[day] || 0) + 1;
+    if(ok){
+      var w = st.wrong && st.wrong[q.id];
+      if(w){ w.resolved = true; w.lastOk = now; }
+      st.fixed = st.fixed || {};
+      st.fixed[q.id] = {t:now, n:(w && w.n) || 1};
+    } else {
+      var pw = (st.wrong && st.wrong[q.id]) || {};
+      st.wrong = st.wrong || {};
+      st.wrong[q.id] = {
+        t:now, s:q.s || pw.s || "", sec:(pw.sec || ctx.sec || ""), pick:(pick === null || pick === undefined) ? null : pick,
+        page:pw.page || ctx.page || "", n:(pw.n || 0) + 1, first:pw.first || now,
+        lastOk:pw.lastOk || 0, resolved:false
+      };
+    }
+    return st.seenQ[q.id];
+  }
+
+  /* the answer changed before the set was submitted: the attempt already
+     happened, so its count does not move - only what he ended up choosing */
+  function reviseAttempt(st, q, pick, ok, ctx){
+    if(!q || !q.id) return null;
+    ctx = ctx || {};
+    var r = st.seenQ[q.id];
+    if(!r){ return recordAttempt(st, q, pick, ok, ctx); }
+    var wasOk = !!r.c;
+    if(wasOk && !ok){ r.ok = Math.max(0, r.ok - 1); }
+    if(!wasOk && ok){ r.ok = Math.min(r.n, r.ok + 1); }
+    r.c = ok ? 1 : 0;
+    r.lt = ctx.now || Date.now();
+    if(ok){
+      var w = st.wrong && st.wrong[q.id];
+      if(w){ w.resolved = true; w.lastOk = r.lt; }
+      st.fixed = st.fixed || {};
+      st.fixed[q.id] = {t:r.lt, n:(w && w.n) || 1};
+    } else {
+      var pw = (st.wrong && st.wrong[q.id]) || {};
+      st.wrong = st.wrong || {};
+      /* changing his mind inside an exam is not a second miss: it is the same
+         question, and the record keeps the count it already had */
+      st.wrong[q.id] = {t:r.lt, s:q.s || pw.s || "", sec:pw.sec || "", pick:(pick === null || pick === undefined) ? null : pick,
+                        page:pw.page || "", n:pw.n || 1, first:pw.first || r.lt, lastOk:pw.lastOk || 0, resolved:false};
+    }
+    return r;
+  }
+
+  /* ---------- derived counters ----------
+     The per-subject counters are rebuilt from the answers that still exist,
+     so a stored count can never disagree with the bank. */
+  function recomputeStats(st, bank){
+    var fresh = {};
+    Object.keys(bank || {}).forEach(function(sid){
+      var seen = 0, latest = 0;
+      (bank[sid] || []).forEach(function(q){
+        var r = st.seenQ[q.id];
+        if(!r) return;
+        seen++;
+        if(r.c) latest++;
+      });
+      fresh[sid] = {seen:seen, correct:latest};
+    });
+    st.stats = fresh;
+    return fresh;
+  }
+
+  /* ---------- flashcards ----------
+     Reading a card's state is a question, not a change: peek never writes.
+     A record exists only after a real review. */
+  var CARD0 = {box:0, due:0, n:0, lapses:0, last:0, hist:[]};
+  function peekCard(st, id){
+    var c = st.cards && st.cards[id];
+    if(!c) return Object.assign({}, CARD0);
+    return c;
+  }
+  /* a card is reviewed when a review is recorded on it, not when it is looked at */
+  function reviewedCards(st){
+    var n = 0;
+    Object.keys(st.cards || {}).forEach(function(k){ if((st.cards[k] || {}).n > 0) n++; });
+    return n;
+  }
+  function ensureCard(st, id){
+    if(!st.cards) st.cards = {};
+    if(!st.cards[id]) st.cards[id] = {box:0, due:0, n:0, lapses:0, last:0, hist:[]};
+    return st.cards[id];
+  }
+
+  /* ---------- merging two saved states (backup restore, two devices) ---------- */
+  function mergeInto(target, incoming){
+    var out = Object.assign(defaults(), target || {});
+    var src = obj(incoming) || {};
+    /* answers: the record with more attempts wins, and it never loses its ok count */
+    Object.keys(obj(src.seenQ) || {}).forEach(function(id){
+      var a = out.seenQ[id], b = src.seenQ[id];
+      if(!a){ out.seenQ[id] = b; return; }
+      var pick = (b.n || 0) > (a.n || 0) ? b : a;
+      out.seenQ[id] = {n:Math.max(a.n||0, b.n||0), ok:Math.max(a.ok||0, b.ok||0),
+                       c:pick.c, lt:Math.max(a.lt||0, b.lt||0), u:Math.max(a.u||0, b.u||0)};
+    });
+    /* mistakes: keep the higher count and the later attempt */
+    Object.keys(obj(src.wrong) || {}).forEach(function(id){
+      var a = out.wrong[id], b = src.wrong[id];
+      if(!a){ out.wrong[id] = b; return; }
+      out.wrong[id] = {t:Math.max(a.t||0,b.t||0), s:b.s||a.s, sec:b.sec||a.sec,
+                       pick:(b.t||0) >= (a.t||0) ? b.pick : a.pick, page:b.page||a.page,
+                       n:Math.max(a.n||1,b.n||1), first:Math.min(a.first||a.t||0, b.first||b.t||0),
+                       lastOk:Math.max(a.lastOk||0,b.lastOk||0),
+                       resolved:!!(a.resolved && b.resolved)};
+    });
+    Object.keys(obj(src.cards) || {}).forEach(function(id){
+      var a = out.cards[id], b = src.cards[id];
+      if(!a){ out.cards[id] = b; return; }
+      out.cards[id] = (b.n||0) > (a.n||0) ? b : a;
+    });
+    ["fav","notesRead","ach","readPos","fixed","written","written2"].forEach(function(k){
+      out[k] = Object.assign({}, obj(out[k]) || {}, obj(src[k]) || {});
+    });
+    Object.keys(obj(src.days) || {}).forEach(function(k){ out.days[k] = Math.max(num(out.days[k],0), num(src.days[k],0)); });
+    Object.keys(obj(src.studyMs) || {}).forEach(function(k){ out.studyMs[k] = Math.max(num(out.studyMs[k],0), num(src.studyMs[k],0)); });
+    /* the attempt log is a log: same question, same moment, same answer = one row */
+    var seen = {}, merged = [];
+    (arr(out.attempts) || []).concat(arr(src.attempts) || []).forEach(function(a){
+      if(!a || !a.q) return;
+      var k = a.q + "|" + a.t + "|" + a.p;
+      if(seen[k]) return;
+      seen[k] = 1; merged.push(a);
+    });
+    merged.sort(function(x,y){ return (x.t||0)-(y.t||0); });
+    out.attempts = merged.slice(-1500);
+    var hist = (arr(out.history)||[]).concat(arr(src.history)||[]);
+    var hk = {}, hout = [];
+    hist.forEach(function(h){ if(!h || !h.t) return; var k = h.t + "|" + (h.title||""); if(hk[k]) return; hk[k]=1; hout.push(h); });
+    hout.sort(function(x,y){ return (y.t||0)-(x.t||0); });
+    out.history = hout.slice(0, 60);
+    out.streak = Math.max(num(out.streak,0), num(src.streak,0));
+    out.best = Math.max(num(out.best,0), num(src.best,0));
+    out.xp = Math.max(num(out.xp,0), num(src.xp,0));
+    if(!out.quiz && src.quiz) out.quiz = src.quiz;
+    if(!out.lastQ && src.lastQ) out.lastQ = src.lastQ;
+    if(!out.lastTopic && src.lastTopic) out.lastTopic = src.lastTopic;
+    return out;
+  }
+
+  function dayKey(now){
+    var d = new Date(now || Date.now());
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+  }
+
+  return {
+    VER: STORE_VER, DEFAULTS: STORE_DEFAULTS,
+    defaults:defaults, sanitize:sanitize, migrate:migrate, load:load, save:save,
+    recordAttempt:recordAttempt, reviseAttempt:reviseAttempt, recomputeStats:recomputeStats,
+    peekCard:peekCard, ensureCard:ensureCard, reviewedCards:reviewedCards, mergeInto:mergeInto, dayKey:dayKey,
+    clone:clone, num:num
+  };
+})();
+
+/* ---------- the numbers ----------
+   Five independent measures, computed in one place:
+     coverage      different questions attempted / questions available
+     attempts      correct attempts / attempts
+     latest        questions whose last answer was right / questions attempted
+     mastery       a topic state that needs enough attempts and enough coverage
+   No screen is allowed to invent its own version of these. */
+var AN = (function(){
+  function live(list){ return (list || []).filter(function(q){ return q && !q.sweep; }); }
+  function rec(st, id){ return (st.seenQ && st.seenQ[id]) || null; }
+  function knownAttempts(r){ return Math.max(0, (r.n || 0) - (r.u || 0)); }
+
+  function scan(st, questions){
+    var out = {total:0, uniq:0, attempts:0, known:0, correct:0, latestOk:0, missed:0};
+    live(questions).forEach(function(q){
+      out.total++;
+      var r = rec(st, q.id);
+      if(!r) return;
+      out.uniq++;
+      out.attempts += r.n || 0;
+      out.known += knownAttempts(r);
+      out.correct += r.ok || 0;
+      if(r.c) out.latestOk++; else out.missed++;
+    });
+    out.coverage = out.total ? Math.round(out.uniq / out.total * 100) : 0;
+    out.attemptAcc = out.known ? Math.round(out.correct / out.known * 100) : 0;
+    out.latestAcc = out.uniq ? Math.round(out.latestOk / out.uniq * 100) : 0;
+    return out;
+  }
+
+  /* a topic needs data before it is called anything */
+  function stateOf(x){
+    if(!x.uniq) return "new";
+    if(x.uniq < 3 || x.known < 3) return "starting";
+    if(x.latestAcc < 55 && x.missed >= 2) return "revision";
+    if(x.attemptAcc < 60) return "weak";
+    if(x.coverage >= 90 && x.attemptAcc >= 85 && x.uniq >= 5) return "mastered";
+    if(x.attemptAcc >= 80 && x.coverage >= 60) return "strong";
+    return "progress";
+  }
+
+  function subjects(st, list){
+    return (list || []).map(function(s){
+      var x = scan(st, s.bank);
+      x.id = s.id; x.name = s.name; x.en = s.en || s.name;
+      x.state = stateOf(x);
+      return x;
+    }).filter(function(x){ return x.total > 0; });
+  }
+
+  function topics(st, questions, topicsMap){
+    var by = {};
+    live(questions).forEach(function(q){
+      var k = q.t || "other";
+      if(!by[k]) by[k] = {id:k, name:((topicsMap || {})[k] || {}).t || k, subject:q.s || "", total:0, uniq:0, attempts:0, known:0, correct:0, latestOk:0, missed:0};
+      by[k].total++;
+      var r = rec(st, q.id);
+      if(!r) return;
+      by[k].uniq++;
+      by[k].attempts += r.n || 0;
+      by[k].known += knownAttempts(r);
+      by[k].correct += r.ok || 0;
+      if(r.c) by[k].latestOk++; else by[k].missed++;
+    });
+    return Object.keys(by).map(function(k){
+      var x = by[k];
+      x.coverage = x.total ? Math.round(x.uniq / x.total * 100) : 0;
+      x.attemptAcc = x.known ? Math.round(x.correct / x.known * 100) : 0;
+      x.latestAcc = x.uniq ? Math.round(x.latestOk / x.uniq * 100) : 0;
+      x.state = stateOf(x);
+      return x;
+    });
+  }
+
+  function overall(st, questions){
+    var x = scan(st, questions);
+    x.state = stateOf(x);
+    return x;
+  }
+
+  /* a week of activity, oldest first */
+  function week(st, n){
+    var out = [], len = n || 7, now = new Date();
+    for(var i = len - 1; i >= 0; i--){
+      var d = new Date(now.getTime()); d.setDate(d.getDate() - i);
+      var k = d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+      out.push({k:k, label:["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"][d.getDay()], n:(st.days && st.days[k]) || 0});
+    }
+    return out;
+  }
+
+  /* mistakes: open, resolved, and how often each caught him */
+  function mistakes(st, lookup){
+    var rows = [];
+    Object.keys(st.wrong || {}).forEach(function(id){
+      var w = st.wrong[id], q = (lookup || {})[id];
+      if(!q) return;
+      rows.push({id:id, q:q, m:w, open:!w.resolved, times:(w.n || 1), last:w.t || 0, lastOk:w.lastOk || 0});
+    });
+    rows.sort(function(a,b){ return (b.times - a.times) || (b.last - a.last); });
+    return rows;
+  }
+
+  /* a stored answer whose question no longer exists is not counted, but it is
+     not thrown away either: the caller keeps it in the quarantine map */
+  function orphans(st, lookup){
+    var out = [];
+    Object.keys(st.seenQ || {}).forEach(function(id){ if(!(lookup || {})[id]) out.push(id); });
+    return out;
+  }
+
+  return {scan:scan, stateOf:stateOf, subjects:subjects, topics:topics, overall:overall, week:week,
+          mistakes:mistakes, orphans:orphans, knownAttempts:knownAttempts};
+})();
+
+/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
   supabaseUrl: "https://rdmzjpnemahwkupvzfco.supabase.co",   /* مشروع Abdullah */
@@ -4511,7 +5091,7 @@ function sbAnswered(x){ return x ? Object.keys(x.seenQ||{}).length : -1; }
 function mergeStates(remote, local){
   if(!remote) return local || {};
   if(!local) return remote;
-  const out = Object.assign({}, DEF, remote);
+  const out = Object.assign(STORE.defaults(), remote);
   const uni = function(field){
     const a = remote[field] || {}, b = local[field] || {};
     const o = Object.assign({}, a);
@@ -4601,7 +5181,8 @@ const FEATURES = {ai:false, calc:false};
 try{ document.documentElement.classList.add(FEATURES.ai ? "hasai" : "noai");
      document.documentElement.classList.add(FEATURES.calc ? "hascalc" : "nocalc"); }catch(e){}
 
-const DEF = {streak:0, lastDay:null, days:{}, stats:{}, seenQ:{}, wrong:{}, cards:{}, notesRead:{}, fav:{}, runs:{}, aiKey:"", aiModel:"", chat:[], sound:true, theme:"light", user:null, goal:20, history:[], pomo:25, lastQ:null, lastTopic:null, best:0, studyMs:{}, muted:false, ach:{}, readPos:{}, pracRuns:[], theme:"light"};
+const DEF = STORE.DEFAULTS;
+function blankState(){ return STORE.defaults(); }
 function storedUser(){ return DATASTORE.getUser(); }
 function uid(){ const u = storedUser(); return (u && u.sub) ? u.sub : "guest"; }
 function stateKey(){ return LSKEY + "." + uid(); }
@@ -4626,11 +5207,19 @@ S.user = storedUser();
   try{ DATASTORE.setState(stateKey(), JSON.stringify(S)); }catch(e){}
 })();
 function loadState(){
-  try{ const raw = DATASTORE.getState(stateKey()); return raw ? Object.assign({}, DEF, JSON.parse(raw)) : Object.assign({}, DEF); }
-  catch(e){ return Object.assign({}, DEF); }
+  /* the data layer validates every record and runs the versioned migrations,
+     so a half-written save can never reach a screen as a real number */
+  const r = STORE.load(stateKey(), {
+    get:function(k){ return DATASTORE.getState(k); },
+    set:function(k,v){ DATASTORE.setState(k,v); }
+  });
+  window.__loadReport = r.report;
+  window.__loadRecovered = r.recovered;
+  return r.state;
 }
 function save(){
   S.savedAt = Date.now();
+  if(S.meta) S.meta.updatedAt = S.savedAt;
   const ok = DATASTORE.setState(stateKey(), JSON.stringify(S));
   if(ok && window.__booted && !window.__savedOnce){
     window.__savedOnce = true;
@@ -4646,7 +5235,21 @@ function savedAgo(){
   hh = hh % 12; if(hh === 0) hh = 12;
   return "آخر حفظ: " + hh + ":" + mm + " " + ap;
 }
-function reloadState(){ S = loadState(); S.user = storedUser(); }
+function reloadState(){
+  S = loadState();
+  S.user = storedUser();
+  bootMigrate();
+}
+/* a save can arrive from an older build at any moment - on boot, after a
+   reload, after a restore. The id migration needs the questions, so it lives
+   here and every path that replaces the state calls it. */
+function bootMigrate(){
+  try{
+    if(!S || S.schema >= STORE_VER) return;
+    const log = STORE.migrate(S, {bank:BANK});
+    if(log.length){ STORE.recomputeStats(S, BANK); save(); }
+  }catch(e){ try{ console.warn("migration", e); }catch(_){} }
+}
 
 /* ---------- data ---------- */
 /* microbiology is one lecture card: the notes of micro1-8 are merged into it,
@@ -4671,16 +5274,16 @@ const MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","mic
 });
 const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
-Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q,i){ q.s = s; q.id = s+"-"+i; }); });
-/* histology ids follow the question, not its position, so a rebuilt bank cannot
-   carry an old answer onto a new question */
-BANK.histo.forEach(function(q){ q.id = "histo-" + (q.sweep ? "s-" : "b-") + qhash(q.q); });
-/* bank and sweep must never share an id, even when the same fact is asked in both */
-/* the microbiology bank gets cut and extended as he asks for it, so its ids follow
-   the question text instead of its position: a saved answer can never slide onto a
-   different question when the set changes size */
-function qhash(str){ let h = 2166136261; for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h>>>0).toString(36); }
-BANK.micro.forEach(function(q){ q.id = "micro-" + qhash(q.q); });
+/* Every question carries an id that follows the question, not its place in the
+   array: reordering, adding or rebuilding a bank can never move a saved answer
+   onto a different question. One function decides it for every subject. */
+function qhash(str){ return QID.hash(str); }
+Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q){ q.s = s; }); });
+var QID_REPORT = QID.assignAll(BANK);
+/* a save written by an older build still carries ids that followed the array
+   position; the migration needs the questions, so it runs here, once */
+bootMigrate();
+try{ if(QID_REPORT.duplicates.length) console.warn("duplicate question ids", QID_REPORT.duplicates); }catch(e){}
 var ALLQ = [];
 function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro','pharm'].forEach(function(sid){
   /* the sweep set is its own thing: it never joins the bank, the random pools or "all questions" */
@@ -4693,15 +5296,15 @@ const SUBCOL = {}; SUBJECTS.forEach(function(s){ SUBCOL[s.id] = s.color; });
 function qsByTopic(tid){ return ALLQ.filter(function(q){ return q.t === tid; }); }
 function cardsByTopic(tid){ return CARDS.filter(function(c){ return c.t === tid; }); }
 function subjStats(sid){
-  const st = S.stats[sid] || {seen:0, correct:0};
-  /* the sweep set is its own thing: it never inflates a subject's total */
-  const total = (BANK[sid]||[]).filter(function(q){ return !q.sweep; }).length;
-  return {seen:st.seen, correct:st.correct, total:total, pct: total? Math.round(st.seen/total*100):0, acc: st.seen? Math.round(st.correct/st.seen*100):0};
+  /* counted from the answers that exist, never from a stored counter: seen is
+     different questions, acc is attempts, latest is the last answer */
+  const x = AN.scan(S, (BANK[sid]||[]).filter(function(q){ return !q.sweep; }));
+  return {seen:x.uniq, correct:x.latestOk, total:x.total, pct:x.coverage, acc:x.attemptAcc,
+          latest:x.latestAcc, attempts:x.attempts, state:x.state};
 }
 function mastery(){
-  let seen=0, total=ALLQ.length;
-  ALLQ.forEach(function(q){ if(S.seenQ[q.id]) seen++; });
-  return {seen:seen, total:total, pct: total? Math.round(seen/total*100):0};
+  const x = AN.overall(S, ALLQ);
+  return {seen:x.uniq, total:x.total, pct:x.coverage, acc:x.attemptAcc, latest:x.latestAcc, attempts:x.attempts};
 }
 function todayKey(){ const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function bumpStreak(){
@@ -4722,12 +5325,12 @@ function todayStudyMin(){ return Math.round((S.studyMs[todayKey()] || 0) / 60000
 const ACH = [
   {id:"first", name:"أول خطوة", desc:"جاوب أول سؤال", test:function(){ return Object.keys(S.seenQ).length >= 1; }},
   {id:"hundred", name:"المئة", desc:"جاوب 100 سؤال", test:function(){ return Object.keys(S.seenQ).length >= 100; }},
-  {id:"clean", name:"صفحة بيضاء", desc:"صفّر قائمة الأخطاء بعد 50 سؤال", test:function(){ return Object.keys(S.seenQ).length >= 50 && Object.keys(S.wrong).length === 0; }},
+  {id:"clean", name:"صفحة بيضاء", desc:"صفّر قائمة الأخطاء بعد 50 سؤال", test:function(){ return Object.keys(S.seenQ).length >= 50 && AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length === 0; }},
   {id:"streak3", name:"ثلاثة على التوالي", desc:"ذاكر 3 أيام ورا بعض", test:function(){ return S.streak >= 3; }},
   {id:"streak7", name:"أسبوع كامل", desc:"ذاكر 7 أيام ورا بعض", test:function(){ return S.streak >= 7; }},
   {id:"subject", name:"مادة كاملة", desc:"شوف كل أسئلة مادة واحدة", test:function(){ return SUBJECTS.some(function(x){ return subjStats(x.id).seen >= subjStats(x.id).total; }); }},
   {id:"mock", name:"نجحت في المحاكاة", desc:"جيب 60% أو أكتر في امتحان محاكاة", test:function(){ return (S.history||[]).some(function(h){ return h.mode === "exam" && h.total && (h.ok/h.total) >= 0.6; }); }},
-  {id:"cards", name:"تمرين الاسترجاع", desc:"راجع 50 كارت", test:function(){ return Object.keys(S.cards||{}).length >= 50; }},
+  {id:"cards", name:"تمرين الاسترجاع", desc:"راجع 50 كارت", test:function(){ return STORE.reviewedCards(S) >= 50; }},
   {id:"written", name:"على الورق", desc:"علّم 10 إجابات مكتوبة إنك عرفتها", test:function(){ return Object.keys(S.written||{}).filter(function(k){ return S.written[k] === 2; }).length >= 10; }},
   {id:"deep", name:"جلسة عميقة", desc:"خلّص جلسة 20 سؤال بدون غلطة", test:function(){ return (S.history||[]).some(function(h){ return h.total >= 20 && h.ok === h.total; }); }}
 ];
@@ -4890,7 +5493,8 @@ function renderHome(){
   if(lastTopic) h.push(qact("clock","كمّل من حيث وقفت","آخر حاجة فتحتها: "+esc(lastTopic.t), "openTopic('"+lastTopic.id+"')"));
   if(S.lastQ) h.push(qact("bolt","رجوع لآخر سؤال","سؤال في "+esc((TOPICS[(BYID[S.lastQ]||{}).t]||{}).t||"")+" · كمّل من مكانك", "resumeQuestion()"));
   if(weak) h.push(qact("target","أضعف نقطة عندك", esc(weak.t)+" · "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
-  if(Object.keys(S.wrong).length) h.push(qact("repeat","راجع أخطاءك", Object.keys(S.wrong).length+" سؤال محتاج مراجعة", "openMistakes()"));
+  const _openWrong = AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length;
+  if(_openWrong) h.push(qact("repeat","راجع أخطاءك", _openWrong+" سؤال محتاج مراجعة", "openMistakes()"));
   h.push(qact("book","المكتبة","كتبه الأصلية مقروءة جوه المنصة", "go('reader')"));
   h.push(qact("exam","امتحان تجريبي","٢٥ سؤال · ٢٠ دقيقة · النتيجة في الآخر", "startExam()"));
 
@@ -4902,24 +5506,17 @@ function renderHome(){
   h.push('<div class="sig">Mind Palace · Abqareeno</div>');
   $("view-home").innerHTML = h.join("");
 }
-function accAll(){
-  let s=0,c=0; Object.keys(S.stats).forEach(function(k){ s += S.stats[k].seen; c += S.stats[k].correct; });
-  return s? Math.round(c/s*100) : 0;
-}
+function accAll(){ return AN.overall(S, ALLQ).attemptAcc; }
 function qact(icn,t1,t2,fn){
   const eng = !/[\u0600-\u06FF]/.test(t2);
   const t2h = eng ? '<span class="ltr" dir="ltr">'+t2+'</span>' : t2;
   return '<div class="qact" onclick="'+fn+'"><div class="ic">'+ic(icn)+'</div><div class="tx"><div class="t1">'+t1+'</div><div class="t2">'+t2h+'</div></div><div class="mut2">›</div></div>';
 }
 function weakestTopic(){
-  let best = null;
-  TOPICLIST.forEach(function(t){
-    const qs = qsByTopic(t.id); if(qs.length < 3) return;
-    let seen=0, cor=0;
-    qs.forEach(function(q){ const r = S.seenQ[q.id]; if(r){ seen++; if(r.c) cor++; } });
-    if(seen >= 2){ const acc = Math.round(cor/seen*100); if(!best || acc < best.acc) best = {id:t.id, t:t.t, acc:acc}; }
-  });
-  return best;
+  const rows = AN.topics(S, ALLQ, TOPICS).filter(function(t){ return t.uniq >= 2 && t.state !== "mastered"; });
+  if(!rows.length) return null;
+  const w = rows.slice().sort(function(a,b){ return (a.attemptAcc - b.attemptAcc) || (a.coverage - b.coverage); })[0];
+  return {id:w.id, t:w.name, acc:w.attemptAcc, state:w.state};
 }
 
 /* ---------- subjects & notes ---------- */
@@ -5304,7 +5901,7 @@ function saveQZ(){
   if(!QZ){ return; }
   S.quiz = {ids:QZ.ids.slice(), i:QZ.i, ok:QZ.ok, mode:QZ.mode, title:QZ.title,
             done:QZ.done, picked:(QZ.picked===undefined?null:QZ.picked), locked:!!QZ.locked,
-            t0:QZ.t0, limit:QZ.limit||0, backTo:QZ.backTo||null};
+            t0:QZ.t0, limit:QZ.limit||0, backTo:QZ.backTo||null, sid:QZ.sid||""};
   /* every set he opens keeps its own place: opening a subject again lands on the
      question he stopped at, not on the first one */
   if(QZ.key && QZ.mode !== "exam"){
@@ -5320,7 +5917,7 @@ function restoreQZ(){
   if(z.i >= z.ids.length){ S.quiz = null; return false; }
   QZ = {ids:z.ids.slice(), i:z.i||0, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
         picked:(z.picked===undefined?null:z.picked), locked:!!z.locked, t0:z.t0||Date.now(),
-        limit:z.limit||0, done:z.done||{}, seen:{}, backTo:z.backTo||null};
+        limit:z.limit||0, done:z.done||{}, seen:{}, backTo:z.backTo||null, sid:z.sid||""};
   return true;
 }
 function resumeQZ(){
@@ -5344,7 +5941,7 @@ function resumeRun(key){
   const i = Math.max(0, Math.min(z.i||0, ids.length-1));
   QZ = {ids:ids, i:i, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
         picked:null, locked:false, t0:z.t0||Date.now(), limit:z.limit||0,
-        done:z.done||{}, seen:{}, backTo:z.backTo||null, key:key};
+        done:z.done||{}, seen:{}, backTo:z.backTo||null, key:key, sid:z.sid||("s"+Date.now().toString(36))};
   saveQZ(); go("quiz"); return true;
 }
 function clearRun(key){ if(key && S.runs && S.runs[key]){ delete S.runs[key]; save(); } }
@@ -5398,9 +5995,14 @@ function pageLine(q){
   return "";
 }
 function mistakesList(){
-  return Object.keys(S.wrong||{}).filter(function(id){ return BYID[id]; }).map(function(id){
-    return {id:id, q:BYID[id], m:S.wrong[id]||{}};
-  }).sort(function(a,b){ return (b.m.n||1)-(a.m.n||1) || (b.m.t||0)-(a.m.t||0); });
+  /* open mistakes only: one he answered right later is resolved, and it stays in
+     the record with the date it was fixed instead of vanishing */
+  return AN.mistakes(S, BYID).filter(function(r){ return r.open; }).map(function(r){
+    return {id:r.id, q:r.q, m:r.m};
+  });
+}
+function mistakesResolved(){
+  return AN.mistakes(S, BYID).filter(function(r){ return !r.open; });
 }
 function openMistakes(){ go("mistakes"); }
 function startMistakes(){
@@ -5481,7 +6083,8 @@ function startQuiz(ids, title, mode, key, limitMs){
   /* a question can reach a session twice (mistakes, favourites, a mixed pick).
      One row per question, or the score and the counts both double. */
   ids = ids.filter(function(v, i, a){ return a.indexOf(v) === i; });
-  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null};
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null,
+        sid: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6)};
   saveQZ();
   go("quiz");
 }
@@ -5654,21 +6257,13 @@ function recordAnswer(q, good, idx, noXp){
   }
   try{ if(window.GAME) GAME.afterAnswer(good, QZ.streak||0); }catch(e){}
   try{ if(window.MOMENT) MOMENT.watch(); }catch(e){}
-  /* past-year items keep their own section, so they do not move the subject counters */
-  if(!q.past){
-    if(!S.stats[q.s]) S.stats[q.s] = {seen:0, correct:0};
-    S.stats[q.s].seen++; if(good) S.stats[q.s].correct++;
-  }
-  const prev = S.seenQ[q.id] || {n:0, c:0};
-  S.seenQ[q.id] = {n:prev.n+1, c:(good?1:0)};
-  if(good){ if(S.wrong && S.wrong[q.id]){ if(!S.fixed) S.fixed = {}; S.fixed[q.id] = {t:Date.now(), n:(S.wrong[q.id].n||1)}; } delete S.wrong[q.id]; }
-  else {
-    /* the mistake keeps its subject, its section, the page it comes from and the
-       option he actually picked, and counts how many times it has caught him */
-    const pw = S.wrong[q.id] || {};
-    S.wrong[q.id] = {t:Date.now(), s:q.s, sec:(TOPICS[q.t]||{}).t||"", pick:idx, page:pageLine(q), n:(pw.n||0)+1};
-  }
-  const tk = todayKey(); S.days[tk] = (S.days[tk]||0) + 1;
+  /* the data layer writes the attempt: one row in the log, the attempt count,
+     the latest answer, the mistake record and the day's activity - together,
+     so no screen can ever disagree with another about what happened */
+  STORE.recordAttempt(S, q, idx, !!good, {
+    sid: QZ.sid || "", mode: QZ.mode || "practice", day: todayKey(),
+    sec: (TOPICS[q.t]||{}).t || "", page: pageLine(q)
+  });
 }
 function recount(){
   /* the running count is the answer he is holding right now on each question,
@@ -5679,15 +6274,10 @@ function recount(){
   }).length;
 }
 function remarkAnswer(q, good, idx){
-  /* he changed his mind before submitting: the mistake follows the answer he
-     ends up with, and the attempt itself is not counted a second time */
-  if(good){ delete S.wrong[q.id]; }
-  else {
-    const pw = S.wrong[q.id] || {};
-    S.wrong[q.id] = {t:Date.now(), s:q.s, sec:(TOPICS[q.t]||{}).t||"", pick:idx, page:pageLine(q), n:(pw.n||0)+1};
-  }
-  const rec = S.seenQ[q.id];
-  if(rec) rec.c = good ? 1 : 0;
+  /* he changed his mind before submitting: the attempt already happened, so its
+     count does not move - only what he ended up choosing, and the statistics
+     that follow the latest answer */
+  STORE.reviseAttempt(S, q, idx, !!good, {now: Date.now()});
 }
 function answer(idx){
   const q = BYID[QZ.ids[QZ.i]];
@@ -5762,7 +6352,10 @@ function finishQuiz(){
   addXp();
   try{ if(window.GAME) GAME.afterSet(pct); }catch(e){}
   try{ if(window.MOMENT) MOMENT.watch(); }catch(e){}
-  S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode});
+  var _blankN = QZ.ids.filter(function(id){ return !QZ.done[id]; }).length;
+  S.history.unshift({t:Date.now(), title:QZ.title, ok:ok, total:total, mode:QZ.mode,
+                     sid:QZ.sid || "", blank:_blankN, pct:pct,
+                     ms:(QZ.t0 ? Math.max(0, Date.now() - QZ.t0) : 0)});
   S.history = S.history.slice(0, 30);
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
   if(pct >= 80) setTimeout(function(){ fx("complete"); }, 260);
@@ -5771,7 +6364,6 @@ function finishQuiz(){
   /* the set is finished, so its place is cleared: next time he opens it he starts at the top */
   if(QZ && QZ.key){ if(!S.runs) S.runs = {}; delete S.runs[QZ.key]; }
   save();
-  const wrongIds = QZ.ids.filter(function(id){ return !S.seenQ[id] || true; });
   const h = [];
   h.push('<div class="hero" style="text-align:center"><div style="width:52px;height:52px;margin:0 auto;color:#34D399">'+ic(pct>=80?"trophy":pct>=50?"flame":"book")+'</div>');
   h.push('<h1 style="font-size:20px;margin-top:6px">'+pct+'%</h1><p class="ltr" dir="ltr">'+ok+' of '+total+' correct</p></div>');
@@ -5823,10 +6415,6 @@ function finishQuiz(){
 
 /* ===================== flashcards ===================== */
 let FC = null;
-function dueCards(){
-  const now = Date.now();
-  return CARDS.filter(function(c){ const st = S.cards[c.id]; return !st || !st.due || st.due <= now; });
-}
 function startCards(list, title){
   if(!list.length){ toast("مفيش كاردز"); return; }
   FC = {ids:list.map(function(c){return c.id;}), i:0, flipped:false, title:title||"كاردز", ok:0};
@@ -5834,39 +6422,6 @@ function startCards(list, title){
 }
 function cardsSubject(sid){ startCards(CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === sid; }), "كاردز "+SUB(sid).name); }
 function cardsTopic(tid){ startCards(cardsByTopic(tid), TOPICS[tid].t); }
-function renderCards(){
-  const box = $("view-cards");
-  if(!FC){
-    const due = dueCards();
-    const h = [];
-    h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+CARDS.length+' كارد</span></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة مستحقة</div><div class="mut" style="font-size:12.5px">'+due.length+' كارد جاهز للمراجعة النهاردة</div></div><button class="btn primary" onclick="startCards(dueCards(),\'مراجعة مستحقة\')">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">كل الكاردز</div><div class="mut" style="font-size:12.5px">'+CARDS.length+' كارد عشوائي</div></div><button class="btn" onclick="startCards(CARDS.slice(),\'كل الكاردز\')">ابدأ</button></div></div>');
-    h.push('<div class="sechead"><h3>بالمادة</h3></div>');
-    SUBJECTS.forEach(function(s){
-      const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
-      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' كارد</div></div><div class="mut2">›</div></div>');
-    });
-    box.innerHTML = h.join("");
-    return;
-  }
-  const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
-  if(!c){ FC = null; renderCards(); return; }
-  const h = [];
-  const tp = TOPICS[c.t] ? TOPICS[c.t].t : FC.title;
-  h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
-  h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="cardTap()" ontouchstart="swStart(event)" ontouchend="swEnd(event)"><div class="inner">');
-  h.push('<div class="face"><div class="lb">سؤال</div><div class="q" dir="ltr">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
-  h.push('<div class="face back"><div class="lb">إجابة</div><div class="a" dir="ltr">'+esc(c.b)+'</div></div>');
-  h.push('</div></div>');
-  if(FC.flipped){
-    h.push('<div class="grid3 mt"><button class="btn" onclick="rate(0)">تاني</button><button class="btn" onclick="rate(1)">تمام</button><button class="btn primary" onclick="rate(2)">سهل</button></div>');
-  } else {
-    h.push('<div class="row mt"><button class="btn wide primary" onclick="cardTap()">اعرض الإجابة</button></div>');
-  }
-  h.push('<div class="fchint">اضغط على الكارت يقلب · اسحب شمال لللي بعده · اسحب يمين تعيده</div>');
-  box.innerHTML = h.join("");
-}
 function flipCard(){ FC.flipped = !FC.flipped; renderCards(); }
 let _swX = null, _swMoved = false;
 function cardTap(){ if(_swMoved){ _swMoved = false; return; } flipCard(); }
@@ -5880,16 +6435,6 @@ function swEnd(e){
   _swMoved = true;
   if(!FC.flipped){ flipCard(); return; }
   if(dx < 0) rate(1); else rate(0);
-}
-function rate(k){
-  const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
-  const day = 86400000;
-  const ivl = k===0 ? 0.02 : k===1 ? 1 : 3;
-  S.cards[c.id] = {due: Date.now() + ivl*day, ease: k};
-  addXp(k===0?1:3); save(); beep(k===0?"bad":"ok");
-  FC.i++; FC.flipped = false;
-  if(FC.i >= FC.ids.length){ toast("خلصت الكاردز"); FC = null; renderCards(); return; }
-  renderCards();
 }
 
 
@@ -6402,7 +6947,8 @@ function renderModules(){
   h.push('<div class="sechead"><h3>في هذا الموديول</h3></div>');
   SUBJECTS.forEach(function(s){
     const qn = (BANK[s.id]||[]).filter(function(q){ return !q.sweep; }).length;
-    const mn = NOTES[s.id].length;
+    /* a subject that is only a book has no notes: say so instead of failing */
+    const mn = (NOTES[s.id] || []).length;
     h.push('<div class="topicitem" onclick="openSubject(\''+s.id+'\')"><div class="num">'+ic(s.icon,'sm')+'</div><div class="grow"><div class="t">'+s.en+'</div><div class="m">'+(mn? mn+' ملفات':'كتابه في المكتبة')+(qn? ' · '+qn+' سؤال':'')+'</div></div><div class="mut2">›</div></div>');
   });
   $("view-modules").innerHTML = h.join("");
@@ -6875,86 +7421,98 @@ function openModes(){ window.MODE_PANEL = true; go("quiz"); }
 function closeModes(){ window.MODE_PANEL = false; go("quiz"); }
 
 /* ===================== analytics =====================
-   Coverage counts unique questions only, accuracy counts attempts,
-   and mastery is never inferred from accuracy. Drawn with the bars,
-   cards and stats the app already uses.
+   Every number on this screen comes from AN, the one place that
+   decides what counts. Five measures, kept apart on purpose:
+
+     coverage   different questions attempted / questions available
+     attempts   correct attempts / attempts
+     latest     questions whose last answer was right / questions attempted
+     mastery    a topic state that needs attempts, coverage and consistency
+
+   Accuracy is never used as if it were progress, and a single right
+   answer never makes a topic mastered.
    ====================================================== */
 function anSubjects(){
-  const out = [];
-  SUBJECTS.forEach(function(s){
-    const bank = (BANK[s.id]||[]).filter(function(q){ return !q.sweep; });
-    if(!bank.length) return;
-    let uniq = 0, ok = 0, tries = 0;
-    bank.forEach(function(q){
-      const r = S.seenQ[q.id];
-      if(r){ uniq++; tries += (r.n||1); if(r.c) ok++; }
-    });
-    out.push({id:s.id, name:s.name, total:bank.length, uniq:uniq, tries:tries,
-              cov: Math.round(uniq/bank.length*100), acc: uniq ? Math.round(ok/uniq*100) : 0});
+  const list = SUBJECTS.map(function(s){
+    return {id:s.id, name:s.name, en:s.en, bank:(BANK[s.id]||[]).filter(function(q){ return !q.sweep; })};
   });
-  return out;
+  return AN.subjects(S, list).map(function(x){
+    return {id:x.id, name:x.name, total:x.total, uniq:x.uniq, tries:x.attempts,
+            cov:x.coverage, acc:x.attemptAcc, latest:x.latestAcc, missed:x.missed, state:x.state};
+  });
 }
 function anTopics(){
-  const by = {};
-  ALLQ.forEach(function(q){
-    if(q.sweep) return;
-    if(!by[q.t]) by[q.t] = {t:q.t, name:(TOPICS[q.t]||{}).t || q.t, total:0, uniq:0, ok:0};
-    by[q.t].total++;
-    const r = S.seenQ[q.id];
-    if(r){ by[q.t].uniq++; if(r.c) by[q.t].ok++; }
-  });
-  return Object.keys(by).map(function(k){
-    const x = by[k];
-    x.cov = x.total ? Math.round(x.uniq/x.total*100) : 0;
-    x.acc = x.uniq ? Math.round(x.ok/x.uniq*100) : 0;
-    return x;
+  return AN.topics(S, ALLQ, TOPICS).map(function(x){
+    return {t:x.id, name:x.name, total:x.total, uniq:x.uniq, tries:x.attempts,
+            cov:x.coverage, acc:x.attemptAcc, latest:x.latestAcc, missed:x.missed, state:x.state};
   });
 }
 function anOverall(){
-  const bank = ALLQ.filter(function(q){ return !q.sweep; });
-  let uniq = 0, ok = 0, tries = 0;
-  bank.forEach(function(q){
-    const r = S.seenQ[q.id];
-    if(r){ uniq++; tries += (r.n||1); if(r.c) ok++; }
-  });
-  return {total:bank.length, uniq:uniq, tries:tries,
-          cov: bank.length ? Math.round(uniq/bank.length*100) : 0,
-          acc: uniq ? Math.round(ok/uniq*100) : 0};
+  const x = AN.overall(S, ALLQ);
+  return {total:x.total, uniq:x.uniq, tries:x.attempts, cov:x.coverage,
+          acc:x.attemptAcc, latest:x.latestAcc, missed:x.missed, state:x.state};
 }
-function anWeek(){
-  const out = [];
-  for(let i=6;i>=0;i--){
-    const d = new Date(); d.setDate(d.getDate()-i);
-    const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-    out.push({k:k, label:["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"][d.getDay()], n:(S.days&&S.days[k])||0});
-  }
-  return out;
-}
+function anWeek(){ return AN.week(S, 7); }
+function anCards(){ return {reviewed: STORE.reviewedCards(S), total: CARDS.length, today: cardsToday()}; }
+
+/* the six states a topic can be in, in his words */
+const AN_STATE = {
+  new:      {t:"لسه ما بدأتش", cls:""},
+  starting: {t:"بدأت", cls:""},
+  progress: {t:"شغال", cls:""},
+  revision: {t:"محتاج مراجعة", cls:"amb"},
+  weak:     {t:"ضعيف", cls:"rose"},
+  strong:   {t:"قوي", cls:"em"},
+  mastered: {t:"متقن", cls:"em"}
+};
+function anStateTag(st){ const x = AN_STATE[st] || AN_STATE.progress; return '<span class="tag ' + x.cls + '">' + x.t + '</span>'; }
+
 function renderAnalytics(){
   const box = $("view-more"); if(!box) return;
   const o = anOverall(), subs = anSubjects();
   const tops = anTopics().filter(function(t){ return t.uniq >= 2; });
-  const weak = tops.slice().sort(function(a,b){ return a.acc-b.acc; }).slice(0,3);
-  const strong = tops.slice().sort(function(a,b){ return b.acc-a.acc; }).slice(0,3);
+  const weak = tops.slice().sort(function(a,b){ return (a.acc-b.acc) || (b.missed-a.missed); }).slice(0,3);
+  const strong = tops.slice().sort(function(a,b){ return (b.acc-a.acc) || (a.missed-b.missed); }).slice(0,3);
+  const revision = tops.filter(function(t){ return t.state === "revision" || t.state === "weak"; })
+                       .sort(function(a,b){ return b.missed - a.missed; }).slice(0,5);
   const wk = anWeek();
   const mx = Math.max.apply(null, wk.map(function(d){ return d.n; }).concat([1]));
-  const cards = Object.keys(S.cards||{}).length;
+  const c = anCards();
   const exams = (S.history||[]).filter(function(r){ return r.mode === "exam"; }).length;
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">تحليلات</div></div>');
+
   h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">التغطية</div><div class="mut2" style="font-size:12px">'+o.uniq+' من '+o.total+' سؤال اتلمس</div></div><div class="ring" style="--p:'+o.cov+'"><span>'+o.cov+'%</span></div></div>');
-  h.push('<div class="hr"></div><div class="grid2"><div class="stat"><div class="n">'+o.uniq+'</div><div class="l">أسئلة مختلفة</div></div><div class="stat"><div class="n">'+o.tries+'</div><div class="l">محاولات</div></div><div class="stat"><div class="n">'+o.acc+'%</div><div class="l">دقة المحاولات</div></div><div class="stat"><div class="n">'+cards+'</div><div class="l">كروت راجعتها</div></div></div>');
-  h.push('<div class="mut2" style="font-size:11.5px;margin-top:8px;line-height:1.6">التغطية بتتحسب من الأسئلة المختلفة بس، والدقة من المحاولات. الدقة العالية مش معناها إنك خلصت الموضوع.</div></div>');
+  h.push('<div class="hr"></div><div class="grid2">');
+  h.push('<div class="stat"><div class="n">'+o.uniq+'</div><div class="l">أسئلة مختلفة</div></div>');
+  h.push('<div class="stat"><div class="n">'+o.tries+'</div><div class="l">محاولات</div></div>');
+  h.push('<div class="stat"><div class="n">'+o.acc+'%</div><div class="l">دقة المحاولات</div></div>');
+  h.push('<div class="stat"><div class="n">'+o.latest+'%</div><div class="l">آخر إجابة صح</div></div>');
+  h.push('<div class="stat"><div class="n">'+c.reviewed+'</div><div class="l">كروت راجعتها</div></div>');
+  h.push('<div class="stat"><div class="n">'+exams+'</div><div class="l">امتحانات</div></div>');
+  h.push('</div>');
+  h.push('<div class="mut2" style="font-size:11.5px;margin-top:8px;line-height:1.7">التغطية بتتحسب من الأسئلة المختلفة بس. دقة المحاولات من كل محاولة. آخر إجابة صح حاجة تالتة خالص: بتقول آخر مرة وقفت على السؤال ده كنت صح ولا غلط. التلاتة مع بعض بيقولوا الصورة، وواحد لوحده مايقولهاش.</div></div>');
+
   h.push('<div class="sechead"><h3>آخر ٧ أيام</h3></div><div class="card"><div class="row" style="align-items:flex-end;gap:6px;height:78px">');
   wk.forEach(function(d){
     const hh = Math.max(3, Math.round(d.n/mx*60));
     h.push('<div style="flex:1;text-align:center"><div style="height:'+hh+'px;background:var(--teal);opacity:'+(d.n?0.85:0.18)+';border-radius:3px"></div><div class="mut2" style="font-size:9.5px;margin-top:4px">'+d.label+'</div><div class="mut2 ltr" dir="ltr" style="font-size:9px">'+d.n+'</div></div>');
   });
   h.push('</div></div>');
+
   h.push('<div class="sechead"><h3>بالمادة</h3></div>');
   subs.forEach(function(s){
-    h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700;font-size:13px">'+esc(s.name)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+s.uniq+'/'+s.total+' · '+s.acc+'%</div></div><div class="bar"><i style="width:'+s.cov+'%"></i></div></div>');
+    h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700;font-size:13px">'+esc(s.name)+'</div><div class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+s.uniq+'/'+s.total+' · '+s.acc+'%</div></div><div class="bar"><i style="width:'+s.cov+'%"></i></div>');
+    h.push('<div class="row" style="justify-content:space-between;margin-top:6px"><span class="mut2" style="font-size:11px">تغطية '+s.cov+'% · آخر إجابة '+s.latest+'%</span>'+anStateTag(s.state)+'</div></div>');
   });
+
+  if(revision.length){
+    h.push('<div class="sechead"><h3>مواضيع محتاجة مراجعة</h3></div><div class="card tight">');
+    revision.forEach(function(t){
+      h.push('<div class="row" style="justify-content:space-between;align-items:center;padding:4px 0"><span class="mut" style="font-size:12.5px">'+esc(t.name)+'</span><span class="mut2 ltr" dir="ltr" style="font-size:11.5px">'+t.acc+'% · غلط في '+t.missed+'</span></div>');
+    });
+    h.push('</div>');
+  }
   if(weak.length){
     h.push('<div class="sechead"><h3>أضعف المواضيع</h3></div><div class="card tight">');
     weak.forEach(function(t){
@@ -6982,9 +7540,11 @@ function renderAnalytics(){
    ============================================================== */
 function fixedMap(){ if(!S.fixed) S.fixed = {}; return S.fixed; }
 function markFixed(id){
+  /* resolved by hand keeps the record: the question, how often it caught him and
+     the day he closed it. Nothing is deleted, so the history stays honest. */
   const w = (S.wrong||{})[id];
+  if(w) w.resolved = true;
   fixedMap()[id] = {t: Date.now(), n: (w && w.n) || 1};
-  if(S.wrong) delete S.wrong[id];
   save(); renderMistakes();
   toast("اتشال من الأخطاء");
 }
@@ -7010,7 +7570,7 @@ function topMissedTopics(n){
 function renderMistakes(){
   const box = $("view-mistakes"); if(!box) return;
   const rows = mistakesList();
-  const fixed = Object.keys(fixedMap()).length;
+  const fixed = mistakesResolved().length;
   const by = mistakesBySubject();
   const h = [];
   h.push('<div class="sechead"><h3>الأخطاء</h3><span class="mut2" style="font-size:12px">'+rows.length+' مفتوح</span></div>');
@@ -7056,15 +7616,12 @@ function renderMistakes(){
    counted from the record, never guessed.
    ====================================================== */
 const BOX_DAYS = [0, 1, 3, 7, 16, 35];
-function cardState(id){
-  if(!S.cards) S.cards = {};
-  let st = S.cards[id];
-  if(!st){ st = S.cards[id] = {box:0, due:0, n:0, lapses:0, last:0, hist:[]}; }
-  if(st.box === undefined) st.box = 0;
-  if(st.lapses === undefined) st.lapses = 0;
-  if(!st.hist) st.hist = [];
-  return st;
-}
+/* reading a card is a question, not a change: peek returns a default for a card
+   that was never reviewed, and writes nothing. A record exists only after a real
+   review, which is why "reviewed" can never count a card he merely looked at. */
+function cardState(id){ return STORE.peekCard(S, id); }
+function cardTouch(id){ return STORE.ensureCard(S, id); }
+function cardsReviewed(){ return STORE.reviewedCards(S); }
 function cardIsMastered(st){ return st.box >= 4; }
 function cardIsDifficult(st){ return st.n > 0 && (st.lapses >= 2 || (st.box <= 1 && st.lapses >= 1)); }
 function cardDue(st){ return st.due && st.due <= Date.now(); }
@@ -7081,14 +7638,13 @@ function cardBuckets(){
 }
 function cardsDailyTarget(){ return (S.goal || 20); }
 function cardsToday(){
-  const k = todayKey();
-  return CARDS.filter(function(c){ const st = cardState(c.id); return st.last && new Date(st.last).toDateString() === new Date().toDateString(); }).length;
+  return CARDS.filter(function(c){ const st = cardState(c.id); return st.n > 0 && st.last && new Date(st.last).toDateString() === new Date().toDateString(); }).length;
 }
 function rate(k){
   /* 0 again · 1 hard · 2 good · 3 easy */
   const c = CARDS.find(function(x){ return x.id === FC.ids[FC.i]; });
   if(!c) return;
-  const st = cardState(c.id);
+  const st = cardTouch(c.id);
   const day = 86400000;
   st.n = (st.n||0) + 1;
   st.last = Date.now();
@@ -7175,7 +7731,7 @@ function renderCards(){
 function planSteps(){
   const b = (typeof cardBuckets === "function") ? cardBuckets() : {due:0};
   const unseen = ALLQ.filter(function(q){ return !q.sweep && !S.seenQ[q.id]; }).length;
-  const wrong = Object.keys(S.wrong || {}).length;
+  const wrong = AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length;
   const acc = (typeof anTopics === "function") ? anTopics().filter(function(t){ return t.uniq >= 2; }) : [];
   const weak = acc.length ? acc.slice().sort(function(x,y){ return x.acc - y.acc; })[0] : null;
   const steps = [
@@ -7465,7 +8021,7 @@ function pracZoomBy(d){
    the chat log and the signed-in user are never written into it, on disk or in a file.
    Restoring never overwrites anything before showing what is inside and asking. */
 
-const BK_VER = 1;
+const BK_VER = 2;
 const BK_TAG = "mind-palace-backup";
 const BK_KEY = "mp.autobak.v1";
 const BK_SLOTS = 3;
@@ -7483,10 +8039,12 @@ function bkClean(state){
 function bkSummary(state){
   const s = state || {};
   const n = function(o){ return o && typeof o === "object" ? Object.keys(o).length : 0; };
+  const open = Object.keys(s.wrong || {}).filter(function(k){ return !(s.wrong[k] || {}).resolved; }).length;
+  const reviewed = Object.keys(s.cards || {}).filter(function(k){ return ((s.cards[k] || {}).n || 0) > 0; }).length;
   return {
     seen: n(s.seenQ),
-    wrong: n(s.wrong),
-    cards: n(s.cards),
+    wrong: open,
+    cards: reviewed,
     runs: (s.history || []).length,
     prac: (s.pracRuns || []).length,
     streak: s.streak || 0
@@ -7497,6 +8055,7 @@ function bkPayload(){
   return {
     app: BK_TAG,
     ver: BK_VER,
+    schema: STORE_VER,
     build: (window.__BUILD || ""),
     at: new Date().toISOString(),
     summary: bkSummary(S),
@@ -7578,7 +8137,15 @@ function bkCheck(o){
     return state[k] && typeof state[k] === "object";
   });
   if(!hasAny) return "الملف مفيهوش أسئلة محلولة ولا أخطاء ولا كاردز.";
-  return {ok:true, state:state, at:(isNew ? o.at : null), build:(isNew ? o.build : null), legacy:!isNew};
+  /* read it exactly the way the app reads its own save: what cannot be read is
+     reported instead of being written in */
+  const clean = STORE.sanitize(state);
+  const bad = clean.report.dropped;
+  if(clean.report.buckets.seenQ && bad >= Object.keys(state.seenQ || {}).length && bad > 0){
+    return "سجلات التقدّم في الملف مش مقروءة، مش هتتحوّل.";
+  }
+  return {ok:true, state:clean.state, at:(isNew ? o.at : null), build:(isNew ? o.build : null),
+          legacy:!isNew, repaired:clean.report.repaired, dropped:bad};
 }
 
 function bkWhen(iso){
@@ -7627,7 +8194,12 @@ function bkApply(mode){
   list.unshift({at:p.at, ver:BK_VER, build:p.build, summary:p.summary, state:p.state, why:"قبل الاسترجاع"});
   bkAutoWrite(list);
   if(mode === "replace"){
-    S = Object.assign({}, DEF, bkClean(st), {user:S.user, theme:S.theme || st.theme, sound:(st.sound !== false)});
+    const fresh = Object.assign(STORE.defaults(), bkClean(st), {user:S.user, theme:S.theme || st.theme, sound:(st.sound !== false)});
+    const s2 = STORE.sanitize(fresh);
+    S = s2.state;
+    STORE.migrate(S, {bank:BANK});
+    STORE.recomputeStats(S, BANK);
+    try{ reconcileState(); }catch(e){}
   } else {
     mergeState(bkClean(st));
   }
@@ -8050,38 +8622,15 @@ async function signOut(){
 
 /* ===================== progress: restore + storage state ===================== */
 function mergeState(o){
-  const num = function(v){ return (typeof v === "number" && isFinite(v)) ? v : 0; };
-  Object.keys(o.seenQ||{}).forEach(function(k){ S.seenQ[k] = o.seenQ[k]; });
-  Object.keys(o.wrong||{}).forEach(function(k){
-    const a = S.wrong[k], b = o.wrong[k];
-    if(!a){ S.wrong[k] = b; return; }
-    /* same question missed on two devices: keep the page and the pick, and the
-       higher count, so the mistakes bank never loses how often it caught him */
-    S.wrong[k] = {t:Math.max(a.t||0, b.t||0), s:b.s||a.s, sec:b.sec||a.sec,
-                  pick:(b.pick != null ? b.pick : a.pick), page:b.page||a.page,
-                  n:Math.max(a.n||1, b.n||1)};
-  });
-  Object.keys(o.cards||{}).forEach(function(k){ if(!S.cards[k]) S.cards[k] = o.cards[k]; });
-  Object.keys(o.notesRead||{}).forEach(function(k){ if(!S.notesRead[k]) S.notesRead[k] = o.notesRead[k]; });
-  Object.keys(o.fav||{}).forEach(function(k){ if(!S.fav[k]) S.fav[k] = o.fav[k]; });
-  Object.keys(o.days||{}).forEach(function(k){ S.days[k] = Math.max(num(S.days[k]), num(o.days[k])); });
-  Object.keys(o.studyMs||{}).forEach(function(k){ S.studyMs[k] = Math.max(num(S.studyMs[k]), num(o.studyMs[k])); });
-  Object.keys(o.readPos||{}).forEach(function(k){ S.readPos[k] = Math.max(num(S.readPos[k]), num(o.readPos[k])); });
-  Object.keys(o.stats||{}).forEach(function(k){
-    const a = S.stats[k]||{seen:0,correct:0}, b = o.stats[k]||{seen:0,correct:0};
-    S.stats[k] = {seen:Math.max(num(a.seen), num(b.seen)), correct:Math.max(num(a.correct), num(b.correct))};
-  });
-  if(Array.isArray(o.history)){
-    const have = {};
-    S.history.forEach(function(x){ have[x.t] = 1; });
-    o.history.forEach(function(x){ if(x && x.t && !have[x.t]) S.history.push(x); });
-    S.history.sort(function(a,b){ return (b.t||0)-(a.t||0); });
-    S.history = S.history.slice(0, 40);
-  }
-  S.streak = Math.max(num(S.streak), num(o.streak));
-  S.best = Math.max(num(S.best), num(o.best));
-  if(!S.quiz && o.quiz) S.quiz = o.quiz;
-  if(!S.lastQ && o.lastQ) S.lastQ = o.lastQ;
+  /* one merge routine for the whole app: answers keep the higher attempt count,
+     mistakes keep the higher miss count and the later pick, the attempt log is
+     de-duplicated by (question, moment, answer), and nothing is written twice */
+  const merged = STORE.mergeInto(S, o);
+  merged.user = S.user;
+  merged.theme = S.theme;
+  merged.sound = (S.sound !== false);
+  S = merged;
+  STORE.recomputeStats(S, BANK);
   save(); paintChips();
   try{ if(typeof renderHome === "function") renderHome(); }catch(e){}
   try{ renderMore(); }catch(e){}
@@ -8101,20 +8650,25 @@ function reconcileState(){
   const known = {};
   ALLQ.forEach(function(q){ known[q.id] = 1; });
   let dropped = 0;
+  /* an answer whose question is not in this build is moved aside, not deleted:
+     if the question comes back, its history is still there. Analytics counts
+     only questions that exist, so a parked answer changes no number. */
+  if(!S.parked) S.parked = {};
   ["seenQ","wrong","fav"].forEach(function(k){
     if(!S[k]) return;
-    Object.keys(S[k]).forEach(function(id){ if(!known[id]){ delete S[k][id]; dropped++; } });
+    Object.keys(S[k]).forEach(function(id){
+      if(!known[id]){ S.parked[id] = S[k][id]; delete S[k][id]; dropped++; }
+    });
+  });
+  /* and a parked answer whose question is back is put back where it belongs */
+  Object.keys(S.parked || {}).forEach(function(id){
+    if(!known[id]) return;
+    if(S.seenQ[id] === undefined) S.seenQ[id] = S.parked[id];
+    delete S.parked[id];
   });
   /* the per-subject counters are rebuilt from the answers that still exist,
      so a saved count can never disagree with the bank again */
-  const fresh = {};
-  ALLQ.forEach(function(q){
-    if(!S.seenQ[q.id]) return;
-    const st = fresh[q.s] || (fresh[q.s] = {seen:0, correct:0});
-    st.seen++;
-    if(S.seenQ[q.id] && S.seenQ[q.id].c) st.correct++;
-  });
-  S.stats = fresh;
+  STORE.recomputeStats(S, BANK);
   if(S.quiz){
     const ids = S.quiz.ids || [];
     const alive = ids.filter(function(id){ return known[id]; });
