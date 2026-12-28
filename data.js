@@ -7877,10 +7877,10 @@ const SEC = {
     {n:"Tubular Transport · pp. 49⁠–⁠57", en:"65 items · 45/45 concepts", ids:["physioTT"]}
   ],
   patho: [
-    {n:"Renal pathology · Foundations (pp. 2⁠–⁠4)", en:"Filtration barrier and deposit sites, the three microscopes, the five responses, focal versus diffuse, nephrotic versus nephritic", ids:["pathoF1"]},
-    {n:"Renal pathology · Nephritic diseases (pp. 5⁠–⁠7)", en:"ADPGN (PSGN), IgA nephropathy, rapidly progressive GN and its three types", ids:["pathoN"]},
-    {n:"Renal pathology · Mixed and nephrotic (pp. 8⁠–⁠9)", en:"MPGN types I and II, minimal change disease, FSGS, membranous glomerulopathy", ids:["pathoM"]},
-    {n:"Renal pathology · Compare and systemic (pp. 10⁠–⁠11)", en:"MCD versus FSGS, diabetic nephropathy, lupus nephritis WHO classes", ids:["pathoS"]},
+    {n:"Renal pathology · Foundations (pp. 2⁠–⁠4)", en:"Filtration barrier and deposit sites, the three microscopes, the five responses, focal versus diffuse, nephrotic versus nephritic", ids:["patho1","patho2","patho3","patho4","patho5"], q:["pathoF1"]},
+    {n:"Renal pathology · Nephritic diseases (pp. 5⁠–⁠7)", en:"ADPGN (PSGN), IgA nephropathy, rapidly progressive GN and its three types", ids:["patho8","patho9","patho11","patho12","pathoL2"], q:["pathoN"]},
+    {n:"Renal pathology · Mixed and nephrotic (pp. 8⁠–⁠9)", en:"MPGN types I and II, minimal change disease, FSGS, membranous glomerulopathy", ids:["patho6","patho7"], q:["pathoM"]},
+    {n:"Renal pathology · Compare and systemic (pp. 10⁠–⁠11)", en:"MCD versus FSGS, diabetic nephropathy, lupus nephritis WHO classes", ids:["patho10"], q:["pathoS"]}
   ],
   micro: [
     {n:"Urinary tract infections · pp. 109–114", en:"The tract, the numbers, E. coli, the staphylococci, enterococci", ids:["microUTI"]},
