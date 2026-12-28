@@ -3911,6 +3911,75 @@ html#mp[data-theme="glassdark"] body .qstem{
   margin-bottom:16px !important;
   line-height:1.5 !important;
 }
+
+/* ============================================================
+   step 6 — the explanation sheet
+   After every answer he reads this panel, so it becomes a cold sheet
+   of its own: a lit top edge, a hairline border, the source line as a
+   small chip, and the reasons divided by hairlines instead of dashes.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .expl,
+html#mp[data-theme="glassdark"] body .expl.bad{
+  position:relative;
+  border-radius:18px !important;
+  border:1px solid rgba(168,191,208,.18) !important;
+  padding:16px 15px 14px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.22),
+    inset 0 -1px 0 rgba(7,15,25,.45),
+    0 14px 34px -18px rgba(4,10,18,.85) !important;
+}
+html#mp[data-theme="glassdark"] body .expl::before{
+  content:"";
+  position:absolute; left:14px; right:14px; top:0; height:1px;
+  background:linear-gradient(90deg, rgba(237,242,247,0), rgba(237,242,247,.55) 30%, rgba(237,242,247,.55) 70%, rgba(237,242,247,0));
+}
+html#mp[data-theme="glassdark"] body .expl .h{
+  font-size:14px !important;
+  letter-spacing:0;
+  margin-bottom:6px !important;
+}
+html#mp[data-theme="glassdark"] body .expl-page{
+  display:inline-block;
+  text-align:left !important;
+  font-family:var(--mono) !important;
+  font-size:10.5px !important;
+  letter-spacing:.04em;
+  color:rgba(237,242,247,.78) !important;
+  background:rgba(168,191,208,.12);
+  border:1px solid rgba(168,191,208,.20);
+  border-radius:7px;
+  padding:5px 10px !important;
+  margin:0 0 10px !important;
+}
+html#mp[data-theme="glassdark"] body .expl .srcline{
+  border-inline-start:2px solid rgba(168,191,208,.75) !important;
+  background:rgba(7,15,25,.34);
+  border-radius:0 10px 10px 0;
+  padding:9px 11px !important;
+  margin:0 0 12px !important;
+  color:rgba(237,242,247,.92) !important;
+  box-shadow:inset 0 0 22px rgba(7,15,25,.35);
+}
+html#mp[data-theme="glassdark"] body .expl .why{
+  border-top:1px solid rgba(168,191,208,.18) !important;
+  padding-top:11px !important;
+  margin-top:11px !important;
+}
+html#mp[data-theme="glassdark"] body .expl .why li{
+  color:rgba(200,216,229,.92) !important;
+  padding-bottom:7px;
+  margin-bottom:7px !important;
+  border-bottom:1px solid rgba(168,191,208,.10);
+}
+html#mp[data-theme="glassdark"] body .expl .why li:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+  margin-bottom:0 !important;
+}
+html#mp[data-theme="glassdark"] body .expl .why li b{
+  color:#EDF2F7 !important;
+}
 </style>
 </head>
 <body>
@@ -3952,8 +4021,8 @@ html#mp[data-theme="glassdark"] body .qstem{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="8167610e";</script>
-<script src="data.js?v=8167610e"></script>
+<script>window.__BUILD="6d8e97a3";</script>
+<script src="data.js?v=6d8e97a3"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
