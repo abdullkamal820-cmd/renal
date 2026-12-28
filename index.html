@@ -3980,6 +3980,29 @@ html#mp[data-theme="glassdark"] body .expl .why li:last-child{
 html#mp[data-theme="glassdark"] body .expl .why li b{
   color:#EDF2F7 !important;
 }
+
+/* ============================================================
+   step 7 — the header keeps its ground
+   The brand strip becomes a soft scrim of the same night: it holds the
+   sky at the top of the screen, so a card scrolling underneath never
+   runs into the words, and the theme button sits in its own glass chip.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .topbar{
+  background:linear-gradient(180deg, rgba(8,18,30,.90) 0%, rgba(9,20,32,.72) 52%, rgba(9,20,32,.30) 82%, rgba(9,20,32,0) 100%) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(120%);
+  backdrop-filter:blur(14px) saturate(120%);
+  border-bottom:0 !important;
+  padding-bottom:16px !important;
+}
+html#mp[data-theme="glassdark"] body .topbar::after{ display:none !important; }
+html#mp[data-theme="glassdark"] body .topbar .themebtn{
+  background:
+    radial-gradient(120% 120% at 30% 12%, rgba(237,242,247,.16), rgba(7,15,25,.40) 72%) !important;
+  border:1px solid rgba(168,191,208,.26) !important;
+  border-radius:11px !important;
+  box-shadow:inset 0 1px 0 rgba(237,242,247,.24), 0 8px 18px -10px rgba(4,10,18,.9) !important;
+  color:rgba(237,242,247,.85) !important;
+}
 </style>
 </head>
 <body>
@@ -4021,8 +4044,8 @@ html#mp[data-theme="glassdark"] body .expl .why li b{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="6d8e97a3";</script>
-<script src="data.js?v=6d8e97a3"></script>
+<script>window.__BUILD="c1b4cf58";</script>
+<script src="data.js?v=c1b4cf58"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
