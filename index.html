@@ -4539,8 +4539,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="30928aa0";</script>
-<script src="data.js?v=30928aa0"></script>
+<script>window.__BUILD="67bc73d8";</script>
+<script src="data.js?v=67bc73d8"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -5424,6 +5424,58 @@ var QID_REPORT = QID.assignAll(BANK);
 /* a save written by an older build still carries ids that followed the array
    position; the migration needs the questions, so it runs here, once */
 bootMigrate();
+
+/* ---------- content repairs ----------
+   Two stems were repaired after he had already answered them. A histology
+   question's id is the hash of its stem, so the answer is moved from the old
+   wording to the new one rather than left behind as an orphan. And one question
+   had a distractor replaced under a stored answer: that single record is
+   cleared, because he never saw the option that stands there now. Both run once,
+   and nothing else in his data is touched. */
+var CONTENT_FIX_1 = {
+  renamed: [
+    {sid:"histo", was:"Compared with the laminae rarae, the lamina densa i is:",
+                   now:"Compared with the laminae rarae, the lamina densa is:"}
+  ],
+  cleared: [
+    {sid:"histo", was:"Compared with the distal tubule, the proximal tubule i is:",
+                   now:"Compared with the distal tubule, the proximal tubule is:"}
+  ]
+};
+function contentFixes(){
+  if(typeof S === "undefined" || !S || !S.meta || S.meta.contentFix1) return;
+  function findQ(sid, stem){
+    var list = (typeof BANK !== "undefined" && BANK[sid]) || [];
+    for(var i=0;i<list.length;i++){ if(list[i].q === stem) return list[i]; }
+    return null;
+  }
+  function dropRecord(id){
+    if(!id) return;
+    delete S.seenQ[id]; delete S.wrong[id]; delete S.fixed[id]; delete S.cards[id];
+    if(Array.isArray(S.attempts)) S.attempts = S.attempts.filter(function(a){ return !a || a.q !== id; });
+  }
+  var moved = 0, cleared = 0;
+  (CONTENT_FIX_1.renamed || []).forEach(function(fix){
+    var q = findQ(fix.sid, fix.now || fix.was); if(!q) return;
+    var oldId = QID.stableId({q:fix.was}, fix.sid), newId = q.id;
+    if(oldId === newId) return;
+    ["seenQ","wrong","fixed","cards","fav","notesRead","readPos"].forEach(function(k){
+      var m = S[k];
+      if(m && typeof m === "object" && m[oldId] !== undefined){ m[newId] = m[oldId]; delete m[oldId]; }
+    });
+    if(Array.isArray(S.attempts)) S.attempts.forEach(function(a){ if(a && a.q === oldId) a.q = newId; });
+    moved++;
+  });
+  (CONTENT_FIX_1.cleared || []).forEach(function(fix){
+    dropRecord(QID.stableId({q:fix.was}, fix.sid));
+    var q = findQ(fix.sid, fix.now || fix.was);
+    if(q) dropRecord(q.id);
+    cleared++;
+  });
+  S.meta.contentFix1 = 1;
+  save();
+  if(moved || cleared) console.log("content fixes: moved " + moved + ", cleared " + cleared);
+}
 try{ if(QID_REPORT.duplicates.length) console.warn("duplicate question ids", QID_REPORT.duplicates); }catch(e){}
 var ALLQ = [];
 function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','micro','pharm'].forEach(function(sid){
@@ -8964,6 +9016,9 @@ function checkBuild(){
 /* ===================== init ===================== */
 function boot(){
   reconcileState();
+  /* a repaired stem or a replaced option under a stored answer is handled
+     before any number is drawn */
+  try{ contentFixes(); }catch(e){ console.warn('content fix', e); }
   try{
     const q = new URLSearchParams(location.search);
     const t = q.get("theme");
