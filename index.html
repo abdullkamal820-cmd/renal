@@ -4421,8 +4421,8 @@ html#mp[data-theme="glassdark"] body .rchip.on{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="89a3e4dd";</script>
-<script src="data.js?v=89a3e4dd"></script>
+<script>window.__BUILD="be662a07";</script>
+<script src="data.js?v=be662a07"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -4659,6 +4659,29 @@ var STORE = (function(){
         if(a && remap[a.q]) a.q = remap[a.q];
         return a;
       });
+      /* a session he is in the middle of, and the place he stopped at in each
+         set, are answers too: their ids move with the questions */
+      if(st.quiz && Array.isArray(st.quiz.ids)){
+        st.quiz.ids = st.quiz.ids.map(function(id){ return remap[id] || id; });
+        var done = {};
+        Object.keys(st.quiz.done || {}).forEach(function(id){ done[remap[id] || id] = st.quiz.done[id]; });
+        st.quiz.done = done;
+      }
+      Object.keys(st.runs || {}).forEach(function(k){
+        var r = st.runs[k];
+        if(r && Array.isArray(r.ids)) r.ids = r.ids.map(function(id){ return remap[id] || id; });
+        if(r && r.done){
+          var d2 = {};
+          Object.keys(r.done).forEach(function(id){ d2[remap[id] || id] = r.done[id]; });
+          r.done = d2;
+        }
+      });
+      if(st.lastQ && remap[st.lastQ]) st.lastQ = remap[st.lastQ];
+      if(st.parked){
+        var pk = {};
+        Object.keys(st.parked).forEach(function(id){ pk[remap[id] || id] = st.parked[id]; });
+        st.parked = pk;
+      }
       st._mig = {from:"1-2", moved:moved, at:Date.now()};
       return {moved:moved};
     }
