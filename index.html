@@ -4421,8 +4421,8 @@ html#mp[data-theme="glassdark"] body .rchip.on{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="be662a07";</script>
-<script src="data.js?v=be662a07"></script>
+<script>window.__BUILD="52b5a3af";</script>
+<script src="data.js?v=52b5a3af"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6348,15 +6348,20 @@ function submitExam(){
 function tickTimer(){
   clearInterval(window._qt);
   if(!QZ || QZ.mode !== "exam") return;
-  window._qt = setInterval(function(){
+  /* the clock is read from the time the exam started, so closing the app does
+     not stop it; the first check runs immediately, so an exam that ran out
+     while it was closed submits the moment it reopens */
+  const step = function(){
     if(!QZ || QZ.mode !== "exam"){ clearInterval(window._qt); return; }
     const left = QZ.limit - (Date.now() - QZ.t0);
-    const el = $("qTimer"); if(!el) return;
     if(left <= 0){ clearInterval(window._qt); finishQuiz(); return; }
+    const el = $("qTimer"); if(!el) return;
     const m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
     el.textContent = m+":"+(s<10?"0":"")+s;
     el.classList.toggle("warn", left < 120000);
-  }, 500);
+  };
+  step();
+  window._qt = setInterval(step, 500);
 }
 function finishQuiz(){
   clearInterval(window._qt); clearInterval(window._qe);
@@ -8730,6 +8735,14 @@ function boot(){
   document.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target && e.target.id === "aiIn" && !e.shiftKey){ e.preventDefault(); sendAI(); } });
   const hv = (location.hash || "").replace("#","");
   if(hv && VIEWS.indexOf(hv) >= 0){ go(hv, null, false); }
+  /* a set or an exam he was in the middle of opens where he stopped: closing the
+     app is not the same as giving up on it. An exam whose clock ran out while it
+     was closed is submitted the moment it reopens. */
+  try{
+    if(!(hv && VIEWS.indexOf(hv) >= 0) && S.quiz && S.quiz.ids && S.quiz.ids.length && restoreQZ()){
+      go("quiz", null, false);
+    }
+  }catch(e){}
   window.__booted = true;
   try{
     localStorage.setItem("__mp_probe","1"); localStorage.removeItem("__mp_probe");
