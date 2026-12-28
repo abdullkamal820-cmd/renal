@@ -4418,6 +4418,64 @@ html#mp[data-theme="glassdark"] body .rchip.on{
   .qcard .qhead .tag{ max-width:96px !important; padding:3px 7px !important; margin-inline-start:0 !important; letter-spacing:0 !important; }
   .qcard .qhead .tag::before{ display:none !important; }
 }
+
+/* the question map reads as flat cells: the neumorphic bloom that sat behind
+   every number is gone. A cell is a flat face with its number, a hairline edge
+   and, when it has a state, a ring in that state's own colour. The theme blocks
+   set the cell's shadow with high-specificity !important rules, so every state
+   is restated at the same weight: the cell class is doubled and the theme
+   attribute carried on <html> so these rules win the tie against the theme's
+   own selectors, including the per-theme ones that add a coloured glow. */
+html body .qmap .qn.qn,
+html[data-theme] body .qmap .qn.qn,
+html:not([data-theme]) body .qmap .qn.qn{
+  --n-light:transparent; --n-dark-soft:transparent;
+  --n-hi-soft:transparent; --n-warm:transparent;
+  --n-spec:transparent; --n-cool:transparent; --n-gloss:transparent;
+  background-image:none !important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent) !important;
+  filter:none !important;
+}
+html[data-theme] body .qmap .qn.qn.cur,
+html:not([data-theme]) body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px var(--teal) !important; }
+html[data-theme] body .qmap .qn.qn.ok,
+html:not([data-theme]) body .qmap .qn.qn.ok{ box-shadow:inset 0 0 0 2px currentColor !important; }
+html[data-theme] body .qmap .qn.qn.bad,
+html:not([data-theme]) body .qmap .qn.qn.bad{ box-shadow:inset 0 0 0 2px currentColor !important; }
+html[data-theme] body .qmap .qn.qn.skip,
+html:not([data-theme]) body .qmap .qn.qn.skip{
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent) !important;
+}
+/* the paper theme's cells sit on a white sheet with nothing but the bloom to
+   separate them, so on the flat face they get a firmer hairline and a light
+   inner lip; every other theme's fill already reads against its own sheet */
+html:not([data-theme]) body .qmap .qn.qn,
+html[data-theme="light"] body .qmap .qn.qn{
+  box-shadow:inset 0 0 0 1px rgba(30,52,36,.26), inset 0 0 0 2px rgba(255,255,255,.65) !important;
+}
+html:not([data-theme]) body .qmap .qn.qn.cur,
+html[data-theme="light"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px var(--teal) !important; }
+html:not([data-theme]) body .qmap .qn.qn.ok,
+html[data-theme="light"] body .qmap .qn.qn.ok{ box-shadow:inset 0 0 0 2px currentColor !important; }
+html:not([data-theme]) body .qmap .qn.qn.bad,
+html[data-theme="light"] body .qmap .qn.qn.bad{ box-shadow:inset 0 0 0 2px currentColor !important; }
+html:not([data-theme]) body .qmap .qn.qn.skip,
+html[data-theme="light"] body .qmap .qn.qn.skip{
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent) !important;
+}
+/* the fire theme's correct and wrong cells carry a literal coloured glow in
+   their own rules, which the variable sweep cannot reach; they keep their gold
+   and rose rings with no light around them */
+html.neo-b[data-theme="fire"] body .qmap .qn.qn.ok{ box-shadow:inset 0 0 0 2px #F2B63E !important; }
+html.neo-b[data-theme="fire"] body .qmap .qn.qn.bad{ box-shadow:inset 0 0 0 2px #FF3D5A !important; }
+html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px var(--teal) !important; }
+
+/* the current question keeps its teal ring even when the same cell also reads
+   as skipped or answered: the current marker is the one that has to survive, so
+   it is restated last in the sheet */
+html[data-theme] body .qmap .qn.qn.cur,
+html:not([data-theme]) body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px var(--teal) !important; }
+html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px var(--teal) !important; }
 </style>
 </head>
 <body>
@@ -4459,8 +4517,8 @@ html#mp[data-theme="glassdark"] body .rchip.on{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="65205308";</script>
-<script src="data.js?v=65205308"></script>
+<script>window.__BUILD="158202b4";</script>
+<script src="data.js?v=158202b4"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
