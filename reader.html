@@ -380,7 +380,7 @@ async function open(){
   shell();
   page = pos()[book.id] || 1;
   try{
-    doc = await pdfjsLib.getDocument(book.f).promise;
+    doc = await pdfjsLib.getDocument({url: book.f, disableFontFace: true}).promise;
     pages = doc.numPages;
     if(page > pages) page = 1;
     var tot = document.getElementById("tot"); if(tot) tot.textContent = " / " + pages;
