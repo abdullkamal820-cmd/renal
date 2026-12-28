@@ -4109,6 +4109,48 @@ html#mp[data-theme="glassdark"] body .bar.mb > i{
   background:linear-gradient(90deg, rgba(90,126,156,.85), rgba(200,222,238,.95)) !important;
   box-shadow:0 0 12px rgba(168,191,208,.55) !important;
 }
+
+/* ============================================================
+   step 10 — the shelf
+   Each book is a small volume in the night: a spine of its own subject
+   colour down the inner edge, a hairline cover, a deeper shadow so it
+   sits on a shelf, and the title carrying the light.
+   ============================================================ */
+html#mp[data-theme="glassdark"] body .shelfcard{
+  border-radius:12px !important;
+  border:1px solid rgba(168,191,208,.16) !important;
+  background-color:rgba(20,41,62,.62) !important;
+  background-image:
+    radial-gradient(90% 60% at 100% 0%, rgba(237,242,247,.10), rgba(237,242,247,0) 60%),
+    linear-gradient(168deg, rgba(39,75,103,.42) 0%, rgba(13,31,48,.72) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(237,242,247,.22),
+    0 16px 30px -18px rgba(4,10,18,.95) !important;
+  overflow:hidden;
+}
+html#mp[data-theme="glassdark"] body .shelfcard::before{
+  height:2px !important;
+  background:linear-gradient(90deg, rgba(237,242,247,0), var(--c, #A8BFD0) 45%, rgba(237,242,247,0)) !important;
+  opacity:.9;
+}
+html#mp[data-theme="glassdark"] body .shelfcard::after{
+  content:"";
+  position:absolute; top:0; bottom:0; inset-inline-start:0;
+  width:5px;
+  background:linear-gradient(180deg, var(--c, #A8BFD0) 0%, rgba(39,75,103,.55) 62%, rgba(7,15,25,.85) 100%);
+  box-shadow:0 0 18px -4px var(--c, #A8BFD0);
+  opacity:.85;
+}
+html#mp[data-theme="glassdark"] body .shelfcard .sc-s{
+  color:rgba(168,191,208,.90) !important;
+}
+html#mp[data-theme="glassdark"] body .shelfcard .sc-t{
+  color:#EDF2F7 !important;
+  text-shadow:0 1px 14px rgba(7,15,25,.65);
+}
+html#mp[data-theme="glassdark"] body .shelfcard .sc-n{
+  color:rgba(168,191,208,.85) !important;
+}
 </style>
 </head>
 <body>
@@ -4150,8 +4192,8 @@ html#mp[data-theme="glassdark"] body .bar.mb > i{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="eec843f0";</script>
-<script src="data.js?v=eec843f0"></script>
+<script>window.__BUILD="972958d0";</script>
+<script src="data.js?v=972958d0"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
