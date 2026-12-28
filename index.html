@@ -4192,8 +4192,8 @@ html#mp[data-theme="glassdark"] body .shelfcard .sc-n{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="972958d0";</script>
-<script src="data.js?v=972958d0"></script>
+<script>window.__BUILD="f3e48415";</script>
+<script src="data.js?v=f3e48415"></script>
 <script>/* ===================== منصة الرينال — core ===================== */
 const CFG = {
   googleClientId: "",            /* اختياري: Client ID من Google Cloud لو حبيت تضيف الدخول بجوجل */
@@ -4752,7 +4752,7 @@ function secGroups(sid, list){
   const used = {};
   const out = secs.map(function(s){
     const topics = s.ids.map(function(id){ const t = list.filter(function(x){ return x.id === id; })[0]; if(t) used[id] = 1; return t; }).filter(Boolean);
-    return {n:s.n, en:s.en, topics:topics};
+    return {n:s.n, en:s.en, topics:topics, q:s.q || null};
   }).filter(function(g){ return g.topics.length; });
   const rest = list.filter(function(t){ return !used[t.id]; });
   if(rest.length) out.push({n:"ملفات أخرى", en:"", topics:rest});
@@ -4784,7 +4784,9 @@ function secOf(sid, i){
 function secIds(sid, i){
   const g = secOf(sid, i); if(!g) return [];
   const ids = [];
-  (g.ids || []).forEach(function(tid){ qsByTopic(tid).forEach(function(q){ ids.push(q.id); }); });
+  /* a section may group notes by one set of ids and its questions by another:
+     g.q names the question topics, g.ids the note files shown inside it */
+  (g.q || g.ids || []).forEach(function(tid){ qsByTopic(tid).forEach(function(q){ ids.push(q.id); }); });
   return ids;
 }
 function quizSection(sid, i, fresh){
@@ -4796,7 +4798,7 @@ function quizSection(sid, i, fresh){
 }
 function togglePickSec(sid, i){
   const g = secOf(sid, i); if(!g) return;
-  const ids = g.ids || [];
+  const ids = g.q || g.ids || [];
   const allOn = ids.length && ids.every(function(t){ return PICK.sel[t]; });
   ids.forEach(function(t){ if(allOn) delete PICK.sel[t]; else PICK.sel[t] = 1; });
   pickSave(); renderSubject();
@@ -4851,13 +4853,13 @@ function renderSubject(){
   let firstNewG = null;
   groups.forEach(function(g, gi){
     const qs = [];
-    g.topics.forEach(function(t){ qsByTopic(t.id).forEach(function(q){ qs.push(q); }); });
+    (g.q || g.topics.map(function(t){ return t.id; })).forEach(function(tid){ qsByTopic(tid).forEach(function(q){ qs.push(q); }); });
     if(firstNewG === null && qs.length && qs.filter(function(q){ return S.seenQ[q.id]; }).length < qs.length) firstNewG = gi;
   });
   if(firstNewG === null && groups.length) firstNewG = 0;
   groups.forEach(function(g, gi){
     const qs = [];
-    g.topics.forEach(function(t){ qsByTopic(t.id).forEach(function(q){ qs.push(q); }); });
+    (g.q || g.topics.map(function(t){ return t.id; })).forEach(function(tid){ qsByTopic(tid).forEach(function(q){ qs.push(q); }); });
     const seen = qs.filter(function(q){ return S.seenQ[q.id]; }).length;
     const pct = qs.length ? Math.round(seen / qs.length * 100) : 0;
     const allOn = g.topics.length && g.topics.every(function(t){ return PICK.sel[t.id]; });
