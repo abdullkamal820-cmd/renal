@@ -6105,10 +6105,7 @@ function save(){
   S.savedAt = Date.now();
   if(S.meta) S.meta.updatedAt = S.savedAt;
   const ok = DATASTORE.setState(stateKey(), JSON.stringify(S));
-  if(ok && window.__booted && !window.__savedOnce){
-    window.__savedOnce = true;
-    setTimeout(function(){ try{ toast("تم حفظ تقدمك"); }catch(e){} }, 350);
-  }
+  if(ok && window.__booted) window.__savedOnce = true;
   sbPush();
 }
 function savedAgo(){
@@ -6368,7 +6365,8 @@ function frac(a,b){ return pairL(aD(a), aD(b)); }
    order, so no bidi rule can put the numerator on the right. */
 function pairL(a,b){ return '<span class="pcell"><span>'+a+'</span><span class="ps">/</span><span>'+b+'</span></span>'; }
 function aD(n){ return String(n==null?"":n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
-function aP(n){ return aD(Math.round(n))+"%"; }
+function aP(n){ var v = Math.round(n); return v ? aD(v)+"%" : "\u2014%"; }
+function aZ(n){ var v = Math.round(n||0); return v ? aD(v) : "\u2014"; }
 function aPl(n, one, two, few, many){
   if(n === 1) return one;
   if(n === 2) return two;
@@ -6384,7 +6382,7 @@ function aCount(n, one, two, few, many){
 }
 function toast(msg){
   const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 1400);
 }
 function openModal(html){ $("modalCard").innerHTML = html; $("modal").hidden = false; }
 function closeModal(){ $("modal").hidden = true; }
@@ -8190,11 +8188,11 @@ function renderDash(){
 
   /* the numbers: one ruled strip, no ring, no six equal tiles */
   h.push('<div class="dnum">');
-  h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(aD(an.uniq),aD(an.total))+'</b>'
+  h.push('<div class="dn dn-lead"><span class="dn-i">'+ic("chart","sm")+'</span><b class="ltr" dir="ltr">'+pairL(aZ(an.uniq),aD(an.total))+'</b>'
     + '<span class="l">غطيت <bdi dir="ltr">'+aP(cov)+'</bdi></span></div>');
-  h.push('<div class="dn"><b><bdi dir="ltr">'+aP(attAcc)+'</bdi></b><span>دقة المحاولات</span></div>');
-  h.push('<div class="dn"><b><bdi dir="ltr">'+aP(latAcc)+'</bdi></b><span>آخر إجابة</span></div>');
-  h.push('<div class="dn"><b>'+aD(weekTotal())+'</b><span>سؤال الأسبوع</span></div>');
+  h.push('<div class="dn"><span class="dn-i">'+ic("target","sm")+'</span><b><bdi dir="ltr">'+aP(attAcc)+'</bdi></b><span>دقة المحاولات</span></div>');
+  h.push('<div class="dn"><span class="dn-i">'+ic("check","sm")+'</span><b><bdi dir="ltr">'+aP(latAcc)+'</bdi></b><span>آخر إجابة</span></div>');
+  h.push('<div class="dn"><span class="dn-i">'+ic("cards","sm")+'</span><b>'+aZ(weekTotal())+'</b><span>سؤال الأسبوع</span></div>');
   h.push('</div>');
 
   /* the one place it says where he is weak */
@@ -8210,7 +8208,7 @@ function renderDash(){
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     const right = st.total ? aP(st.pct) : '—';
-    const sub = st.total ? (aD(st.seen)+' من '+aD(st.total)+' سؤال محلول') : 'كتابه في المكتبة';
+    const sub = st.total ? (aZ(st.seen)+' من '+aD(st.total)+' سؤال محلول') : 'كتابه في المكتبة';
     h.push('<button class="row drow" onclick="openSubject(\''+s.id+'\')">'
       + '<span class="line"><span class="n">'+esc(s.en)+'</span><span class="p"><bdi dir="ltr">'+right+'</bdi></span></span>'
       + (st.total ? '<span class="pbar" style="--f:'+Math.round(st.pct)+'%"></span>' : '')
@@ -9072,7 +9070,7 @@ function renderCards(){
 
     /* the figures, one ruled strip */
     h.push('<div class="dnum">');
-    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(aD(today),aD(tgt))+'</b><span class="l">هدف النهاردة</span></div>');
+    h.push('<div class="dn dn-lead"><span class="dn-i">'+ic("chart","sm")+'</span><b class="ltr" dir="ltr">'+pairL(aD(today),aD(tgt))+'</b><span class="l">هدف النهاردة</span></div>');
     h.push('<div class="dn"><b>'+aD(b.fresh)+'</b><span>جديد</span></div>');
     h.push('<div class="dn"><b>'+aD(b.due)+'</b><span>مستحق</span></div>');
     h.push('<div class="dn"><b>'+aD(b.done)+'</b><span>اتقنته</span></div>');
@@ -10408,22 +10406,36 @@ var SHELL = (function(){
     /* ---- the greeting: the hero carries the theme, and the day's ring ----
        sits on it, so the first thing he sees is how much of today is done. ---- */
     var dayPct = Math.min(100, Math.round(today / Math.max(1, goal) * 100));
-    h.push('<div class="dhead"><div class="dh-txt"><h1 class="dh-t">'+greet()+(name ? " يا "+esc(name) : "")+'</h1>');
+    h.push('<div class="dhead"><div class="dh-top"><div class="dh-txt"><h1 class="dh-t">'+greet()+(name ? " يا "+esc(name) : "")+'</h1>');
     h.push('<p class="dh-s">كل صفحة بتقراها بتقربك.</p></div>');
     h.push('<div class="dh-ring" role="img" aria-label="'+ar(today)+' من '+ar(goal)+' سؤال النهاردة">'
       + '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rg" cx="24" cy="24" r="20"></circle>'
       + '<circle class="rf" cx="24" cy="24" r="20" style="stroke-dasharray:'+(dayPct*1.2566).toFixed(1)+' 125.66"></circle></svg>'
       + '<span class="dh-rn">'+ar(today)+'<i>/'+ar(goal)+'</i></span>'
-      + '<span class="dh-rl">النهاردة</span></div></div>');
+      + '<span class="dh-rl">النهاردة</span></div></div>'
+      + '<div class="dh-glass">'
+      + '<div class="g"><b>'+pairL(aZ(today),ar(goal))+'</b><span>هدف النهاردة</span></div>'
+      + '<div class="g"><b>'+(buckets.due?ar(buckets.due):"—")+'</b><span>كروت مستحقة</span></div>'
+      + '<div class="g"><b>'+(open?ar(open):"—")+'</b><span>أخطاء مفتوحة</span></div>'
+      + '</div></div>');
+
+    /* ---- the way in to everything else: one row, no boxes ---- */
+    h.push('<div class="sec dq"><div class="grid">');
+    h.push('<button onclick="go(\'subjects\')"><span class="i">'+ic("book","sm")+'</span><span class="l">ذاكر</span></button>');
+    h.push('<button onclick="go(\'quiz\')"><span class="i">'+ic("target","sm")+'</span><span class="l">حلّ</span></button>');
+    h.push('<button onclick="go(\'cards\')"><span class="i">'+ic("cards","sm")+'</span><span class="l">كروت</span></button>');
+    h.push('<button onclick="openMistakes()"><span class="i">'+ic("flag","sm")+'</span><span class="l">أخطائي</span></button>');
+    h.push('<button onclick="go(\'more\')"><span class="i">'+ic("more","sm")+'</span><span class="l">\u0627\u0644\u0645\u0632\u064a\u062f</span></button>');
+    h.push('</div></div>');
 
     /* ---- his numbers, one ruled strip ---- */
     h.push('<div class="dnum">');
-    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(an.uniq ? ar(an.uniq) : "—",ar(an.total))+'</b>'
+    h.push('<div class="dn dn-lead"><span class="dn-i">'+ic("chart","sm")+'</span><b class="ltr" dir="ltr">'+pairL(an.uniq ? ar(an.uniq) : "—",ar(an.total))+'</b>'
       + '<span class="l">غطيت <bdi dir="ltr">'+(an.coverage ? pct(an.coverage) : "—%")+'</bdi></span>'
       + '</div>');
-    h.push('<div class="dn"><b>'+(S.streak ? ar(S.streak) : "—")+'</b><span>يوم متواصل</span></div>');
-    h.push('<div class="dn"><b>'+(S.xp ? ar(S.xp) : "—")+'</b><span>XP</span></div>');
-    h.push('<div class="dn"><b><bdi dir="ltr">'+(an.attemptAcc ? pct(an.attemptAcc) : "—%")+'</bdi></b><span>الدقة</span></div>');
+    h.push('<div class="dn"><span class="dn-i">'+ic("today","sm")+'</span><b>'+(S.streak ? ar(S.streak) : "—")+'</b><span>يوم متواصل</span></div>');
+    h.push('<div class="dn"><span class="dn-i">'+ic("bolt","sm")+'</span><b>'+(S.xp ? ar(S.xp) : "—")+'</b><span>XP</span></div>');
+    h.push('<div class="dn"><span class="dn-i">'+ic("target","sm")+'</span><b><bdi dir="ltr">'+(an.attemptAcc ? pct(an.attemptAcc) : "—%")+'</bdi></b><span>الدقة</span></div>');
     h.push('</div>');
 
     /* ---- today's plan: the one bold thing on the screen is today's figure ---- */
@@ -10485,15 +10497,6 @@ var SHELL = (function(){
         + '<div class="s">أول ما تحل أسئلة كفاية، الموضوعات اللي بتغلط فيها هتظهر هنا.</div>'
         + '<button onclick="startDaily()">ابدأ جلسة</button></div></div>');
     }
-
-    /* ---- the way in to everything else: one row, no boxes ---- */
-    h.push('<div class="sec dq"><div class="grid">');
-    h.push('<button onclick="go(\'subjects\')"><span class="i">'+ic("book","sm")+'</span><span class="l">ذاكر</span></button>');
-    h.push('<button onclick="go(\'quiz\')"><span class="i">'+ic("target","sm")+'</span><span class="l">حلّ</span></button>');
-    h.push('<button onclick="go(\'cards\')"><span class="i">'+ic("cards","sm")+'</span><span class="l">كروت</span></button>');
-    h.push('<button onclick="openMistakes()"><span class="i">'+ic("flag","sm")+'</span><span class="l">أخطائي</span></button>');
-    h.push('<button onclick="go(\'more\')"><span class="i">'+ic("more","sm")+'</span><span class="l">\u0627\u0644\u0645\u0632\u064a\u062f</span></button>');
-    h.push('</div></div>');
 
     /* ---- what he did last ---- */
     var rec = recentActivity(3);
