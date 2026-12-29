@@ -1104,3 +1104,55 @@ html#mp[data-theme="paper"] body .dh-ring { background: rgba(10, 28, 20, .42) !i
 html#mp:not([data-theme]) body,
 html#mp[data-theme="paper"] body { --mut: #4A5C4E; }
 html#mp[data-theme="glassdark"] body { --mut: #93A9C4; }
+
+/* ==========================================================================
+   v12 — legibility, second pass
+   Three things were still under the line after v11, all of them in states the
+   first sweep never opened: the dialog heading, the footer signature and the
+   chart's y-axis figures. The fourth is a token the coffee theme never had:
+   an error red that is readable on its own card.
+
+   Why each one happened:
+   - .modal-card h1/h2/h3 inherit the marketing sheet's `h1,h2,h3{color:#fff}`.
+     On paper that is white on a near-white card: 1.08:1.
+   - the footer signature took --mut2, which on paper sits on a sage wash.
+   - the y-axis figures took --mut2 as well; the v11 rule that was meant to
+     cover them named `.dperf .axis text`, a selector that does not exist.
+   - --rose is a fill colour. As *text* on the espresso card it measured
+     2.9:1. It keeps its job as a fill; text gets --rose-ink.
+   ========================================================================== */
+html#mp body { --rose-ink: #A0402F; }
+html#mp[data-theme="glassdark"] body { --rose-ink: #FF9A93; }
+html#mp[data-theme="fire"] body { --rose-ink: #FF8F7A; }
+html#mp[data-theme="coffee"] body { --rose-ink: #FFC0A8; }
+
+html#mp body .modal-card h1,
+html#mp body .modal-card h2,
+html#mp body .modal-card h3 { color: var(--ink) !important; }
+
+html#mp body .sig,
+html#mp body .sig b,
+html#mp body .sig span { color: var(--sub-ink) !important; }
+
+html#mp body .dperf .yax { color: var(--sub-ink) !important; }
+
+html#mp body .btn.danger,
+html#mp body .expl.bad .h,
+html#mp body .expl.bad .h .lbl,
+html#mp body .drec .row .m.bad,
+html#mp body .mist-why,
+html#mp body .rq-st.bad,
+html#mp body .rq-opt.mine .rq-m { color: var(--rose-ink) !important; }
+
+/* the inline sheet in index.html comes later in the document, so an equal
+   selector there wins even against !important. These carry a second id. */
+html#mp#mp body .btn.danger,
+html#mp#mp body .expl.bad .h,
+html#mp#mp body .expl.bad .h .lbl,
+html#mp#mp body .drec .row .m.bad,
+html#mp#mp body .mist-why,
+html#mp#mp body .rq-st.bad,
+html#mp#mp body .rq-opt.mine .rq-m { color: var(--rose-ink) !important; }
+
+/* the wrong-answer letter chip: a light rose fill needs dark type on fire */
+html#mp#mp[data-theme="fire"] body .opt.wrong .k { color: #2A0A02 !important; }
