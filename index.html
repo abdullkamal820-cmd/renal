@@ -4549,6 +4549,11 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 .rq-why{ font-size:11.8px; color:var(--mut); line-height:1.65; padding:1px 9px 5px 27px; text-align:left; }
 .rq-e{ font-size:12.6px; color:var(--mut); line-height:1.7; margin-top:9px; text-align:left; }
 .rq-t2{ font-size:10.5px; color:var(--mut2); margin-top:6px; }
+
+/* the mistake row keeps the reason he needs: why his own pick is wrong, and the
+   explanation under the key - flat text, no new furniture */
+.mist-why{ font-size:11.8px; color:var(--rose); opacity:.9; line-height:1.6; margin:-2px 0 6px; padding-inline-start:22px; text-align:left; }
+.mist-exp{ font-size:12.4px; color:var(--mut); line-height:1.7; margin-top:7px; text-align:left; }
 </style>
 </head>
 <body>
@@ -4590,8 +4595,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="1de9c590";</script>
-<script src="data.js?v=1de9c590"></script>
+<script>window.__BUILD="1219862a";</script>
+<script src="data.js?v=1219862a"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -8034,8 +8039,14 @@ function renderMistakes(){
       h.push('<div class="card tight mistrow">');
       h.push('<div class="mist-top"><span class="tag '+tagColor(q.s)+'">'+esc(SUB(q.s).name)+'</span>'+(times>1?'<span class="tag amb ltr" dir="ltr">×'+times+'</span>':'')+'</div>');
       h.push('<div class="mist-q">'+esc(q.q)+'</div>');
-      if(picked) h.push('<div class="mist-pick"><span class="mi">'+ic("close","sm")+'</span><span>'+esc(picked)+'</span></div>');
-      h.push('<div class="mist-key"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
+      if(picked){
+        h.push('<div class="mist-pick" dir="ltr"><span class="mi">'+ic("close","sm")+'</span><span>'+esc(picked)+'</span></div>');
+        /* why the one he picked is wrong - the line he actually needs here */
+        const whyPick = (q.why && m.pick != null && q.why[m.pick]) ? q.why[m.pick] : "";
+        if(whyPick) h.push('<div class="mist-why" dir="ltr">'+esc(whyPick)+'</div>');
+      }
+      h.push('<div class="mist-key" dir="ltr"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
+      if(q.e) h.push('<div class="mist-exp" dir="ltr">'+esc(q.e)+'</div>');
       if(sec) h.push('<div class="mist-sec">'+esc(sec)+'</div>');
       if(page) h.push('<div class="mist-page ltr" dir="ltr">'+esc(page)+'</div>');
       if(q.quote) h.push(quoteHtml(q));
