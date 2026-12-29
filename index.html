@@ -5203,8 +5203,8 @@ html#mp body .pcell .ps{ opacity:.55; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="ff6a3b7a";</script>
-<script src="data.js?v=ff6a3b7a"></script>
+<script>window.__BUILD="98f099e1";</script>
+<script src="data.js?v=98f099e1"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -9039,7 +9039,7 @@ function renderCards(){
   const st = cardState(c.id);
   const h = [];
   const tp = TOPICS[c.t] ? TOPICS[c.t].t : FC.title;
-  h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+aD(FC.i+1)+' / '+aD(FC.ids.length)+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
+  h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+pairL(aD(FC.i+1),aD(FC.ids.length))+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
   h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="cardTap()" ontouchstart="swStart(event)" ontouchend="swEnd(event)"><div class="inner">');
   h.push('<div class="face"><div class="lb">سؤال</div><div class="q" dir="ltr">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
   h.push('<div class="face back"><div class="lb">إجابة</div><div class="a" dir="ltr">'+esc(c.b)+'</div></div>');
