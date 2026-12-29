@@ -5203,8 +5203,8 @@ html#mp body .pcell .ps{ opacity:.55; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="795183e5";</script>
-<script src="data.js?v=795183e5"></script>
+<script>window.__BUILD="ff6a3b7a";</script>
+<script src="data.js?v=ff6a3b7a"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7188,7 +7188,7 @@ function renderQuiz(){
   const _sname = SUB(q.s).name;
   /* a long subject name gets its own size, so the chip shows the whole word
      instead of an ellipsis at phone width */
-  h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+aD(QZ.i+1)+' / '+aD(QZ.ids.length)+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+(_sname.length > 8 ? ' tag-long' : '')+'"'+(_sname.length > 8 ? ' style="font-size:9px !important;letter-spacing:.02em !important;padding:3px 6px !important;max-width:138px !important;line-height:1.45 !important"' : '')+'>'+_sname+'</span></div>');
+  h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+pairL(aD(QZ.i+1),aD(QZ.ids.length))+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+(_sname.length > 8 ? ' tag-long' : '')+'"'+(_sname.length > 8 ? ' style="font-size:9px !important;letter-spacing:.02em !important;padding:3px 6px !important;max-width:138px !important;line-height:1.45 !important"' : '')+'>'+_sname+'</span></div>');
   h.push('<div class="row" style="gap:6px"><button class="iconbtn" onclick="exitQuiz()" title="خروج">'+ic('exit','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="openMap()" title="خريطة الأسئلة">'+ic('grid','sm')+'</button>');
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
