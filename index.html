@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r12-20261229-r5">
+<link rel="stylesheet" href="mind-palace.css?v=r13-20261229-r13">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5292,9 +5292,10 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r12";</script>
-<script src="data.js?v=forest-20261229-r12"></script>
-<script src="exams.js?v=forest-20261229-r12"></script>
+<script>window.__BUILD="forest-20261229-r13";</script>
+<script src="data.js?v=forest-20261229-r13"></script>
+<script src="exams.js?v=forest-20261229-r13"></script>
+<script src="mid-q.js?v=forest-20261229-r13"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6984,6 +6985,7 @@ try{ Object.keys(BANK).forEach(function(sid){ (BANK[sid]||[]).forEach(function(q
 /* the mid-exam models are bank-shaped questions too, so a sitting scores, saves
    its mistakes and reviews with the same page line as any other session */
 try{ (typeof MID_EXAMS !== "undefined" ? MID_EXAMS : []).forEach(function(m){ (m.items||[]).forEach(function(q){ BYID[q.id] = q; }); }); }catch(e){}
+try{ Object.keys(typeof MID_Q !== "undefined" ? MID_Q : {}).forEach(function(id){ BYID[id] = MID_Q[id]; }); }catch(e){}
 let QZ = null;
 
 /* ---- the running session is part of the saved progress, not just memory ---- */
@@ -6992,7 +6994,7 @@ function saveQZ(){
   S.quiz = {ids:QZ.ids.slice(), i:QZ.i, ok:QZ.ok, mode:QZ.mode, title:QZ.title,
             done:QZ.done, picked:(QZ.picked===undefined?null:QZ.picked), locked:!!QZ.locked,
             t0:QZ.t0, limit:QZ.limit||0, backTo:QZ.backTo||null, sid:QZ.sid||"",
-            flags:QZ.flags||{}};
+            flags:QZ.flags||{}, key:QZ.key||null};
   /* every set he opens keeps its own place: opening a subject again lands on the
      question he stopped at, not on the first one */
   if(QZ.key && QZ.mode !== "exam"){
@@ -7009,7 +7011,7 @@ function restoreQZ(){
   QZ = {ids:z.ids.slice(), i:z.i||0, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
         picked:(z.picked===undefined?null:z.picked), locked:!!z.locked, t0:z.t0||Date.now(),
         limit:z.limit||0, done:z.done||{}, seen:{}, backTo:z.backTo||null, sid:z.sid||"",
-        flags:z.flags||{}};
+        flags:z.flags||{}, key:z.key||null, keyed:midKeyed(z.key)};
   return true;
 }
 function resumeQZ(){
@@ -7176,7 +7178,7 @@ function startQuiz(ids, title, mode, key, limitMs){
   /* a question can reach a session twice (mistakes, favourites, a mixed pick).
      One row per question, or the score and the counts both double. */
   ids = ids.filter(function(v, i, a){ return a.indexOf(v) === i; });
-  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null,
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null, keyed:midKeyed(key),
         sid: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), flags:{}};
   saveQZ();
   go("quiz");
@@ -7310,10 +7312,12 @@ function renderQuiz(){
     try{ if(window.MOMENT){ setTimeout(function(){ MOMENT.xpTo(S.xp||0); }, 30); } }catch(e){} }
   if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
   h.push('<div class="qstem">'+esc(q.q)+'</div>');
-  if(S.seenQ && S.seenQ[q.id]) h.push('<div class="qprior">'+priorPill(q)+'</div>');
+  if(!QZ.keyed && S.seenQ && S.seenQ[q.id]) h.push('<div class="qprior">'+priorPill(q)+'</div>');
   q.o.forEach(function(opt, idx){
     let cls = "opt";
-    if(QZ.locked){
+    if(QZ.locked && QZ.keyed){
+      if(idx === QZ.picked) cls += " pick";
+    } else if(QZ.locked){
       if(idx === q.a) cls += " correct";
       else if(idx === QZ.picked) cls += " wrong";
       else cls += " dim";
@@ -7415,6 +7419,12 @@ function answer(idx){
   const q = BYID[QZ.ids[QZ.i]];
   if(!q) return;
   /* an exam is his to change until he submits: picking again moves the answer */
+  if(QZ.mode === "exam" && QZ.keyed){
+    QZ.picked = idx; QZ.locked = false;
+    QZ.done[q.id] = {p:idx};
+    recount(); saveQZ(); beep("ok"); renderQuiz();
+    return;
+  }
   if(QZ.mode === "exam"){
     const first = !QZ.done[q.id];
     const good = idx === q.a;
@@ -7557,6 +7567,9 @@ function openLastReview(){
   $("view-quiz").innerHTML = h.join("");
 }
 function finishQuiz(){
+  /* a keyed model has no answer on the page until he submits: the key is fetched
+     and merged here, then this same call runs again to score and to review */
+  if(QZ && QZ.keyed && !window.MID_KEYS_READY){ loadMidKeys(finishQuiz); return; }
   clearInterval(window._qt); clearInterval(window._qe);
   if(QZ && QZ.t0) addStudyTime(Date.now() - QZ.t0);
   /* the score is read from the answer he ends up with on each question, so
@@ -7643,10 +7656,58 @@ function finishQuiz(){
    the random mock: answer, move between questions, submit, score, and a review of
    every question with its explanation and the page it came from. The questions are
    bank-shaped, so the answers land in the same progress and mistakes records. */
+function midIds(m){ return (m.ids && m.ids.length) ? m.ids : ((m.items||[]).map(function(q){ return q.id; })); }
+function midKeyed(key){
+  /* only the models he wrote himself hide their key; model 1 keeps its answers
+     inline and shows the explanation the moment he answers, as it always has */
+  var hit = String(key || "").match(/^mid:(\d+)$/);
+  if(!hit) return false;
+  var m = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(x){ return x.n === +hit[1]; })[0] : null;
+  return !!(m && m.keyed);
+}
+/* the five models he wrote himself carry no answer in the page. The key is one
+   encoded file that is requested for the first time here, when he submits, and
+   decoded into the same bank items the engine already scores and reviews. */
+function loadMidKeys(cb){
+  if(window.MID_KEYS_READY){ cb(); return; }
+  if(window._midKeyLoad){ window._midKeyLoad.push(cb); return; }
+  window._midKeyLoad = [cb];
+  var sc = document.createElement("script");
+  sc.src = "mid-key.js?v=" + (window.__BUILD || "");
+  sc.onload = function(){
+    try{
+      var bin = atob(window.MID_KEY_B64 || "");
+      var bytes = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var key = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      Object.keys(key).forEach(function(id){
+        var q = BYID[id]; if(!q) return;
+        q.a = key[id].a; q.e = key[id].e;
+      });
+      window.MID_KEYS_READY = true;
+      /* the attempts are written now, with the key in hand, so his progress, his
+         mistakes and the subject counts move exactly as in any other exam */
+      if(QZ && QZ.keyed){
+        QZ.ids.forEach(function(id){
+          var d = QZ.done[id], q = BYID[id];
+          if(!d || !q || typeof q.a !== "number") return;
+          recordAnswer(q, d.p === q.a, d.p, true);
+        });
+      }
+    }catch(e){ toast("الإجابات مش راضية تفتح، جرّب تسلّم تاني"); }
+    var waiting = window._midKeyLoad || []; window._midKeyLoad = null;
+    waiting.forEach(function(f){ try{ f(); }catch(e){} });
+  };
+  sc.onerror = function(){
+    window._midKeyLoad = null;
+    toast("مش قادر أجيب الإجابات، اتأكد من النت وجرّب تاني");
+  };
+  document.head.appendChild(sc);
+}
 function midBestOf(n){ return ((S.midBest||{})["mid:"+n]) || null; }
 function midRow(m){
   const best = midBestOf(m.n);
-  const n = (m.items||[]).length;
+  const n = midIds(m).length;
   const sub = m.ready
     ? (aD(n) + ' سؤال · ' + aD(m.minutes) + ' دقيقة' + (best !== null ? ' · أحسن نتيجة ' + aP(best) : ''))
     : 'لسه بيتكتب';
@@ -7660,9 +7721,9 @@ function renderMid(){
   const done = ready.filter(function(m){ return midBestOf(m.n) !== null; }).length;
   const first = ready.length ? ready[0].n : 1;
   const h = [];
-  h.push('<div class="dhead"><h1 class="dh-t">امتحانات الميد</h1><p class="dh-s">خمس نماذج على مقرر الميد، أربعين سؤال لكل نموذج، والتصحيح والمراجعة في الآخر.</p></div>');
+  h.push('<div class="dhead"><h1 class="dh-t">امتحانات الميد</h1><p class="dh-s">'+aCount(ready.length,"نموذج","نموذجين","نماذج","نموذج")+' على مقرر الميد، أربعين سؤال لكل نموذج، والتصحيح والمراجعة في الآخر.</p></div>');
   h.push('<div class="dcont"><div class="k">' + (done ? 'كمّلت ' + aD(done) + ' من ' + aD(ready.length) : 'ابدأ من هنا') + '</div>'
-    + '<div class="t">' + aD(40) + ' سؤال · ' + aD(40) + ' دقيقة · الأسئلة من كتبك وبس</div>'
+    + '<div class="t">' + aD(40) + ' سؤال · ' + aD(40) + ' دقيقة · التصحيح والمراجعة في الآخر</div>'
     + '<button class="go" onclick="startMid(' + first + ')"><span class="go-i">' + ic("continue","sm") + '</span>ابدأ نموذج ' + aD(first) + '</button></div>');
   h.push('<div class="sec"><div class="sec-h"><h2>النماذج</h2><span class="meta">' + aD(40) + ' سؤال لكل نموذج</span></div>');
   MID_EXAMS.forEach(function(m){ h.push(midRow(m)); });
@@ -7681,14 +7742,15 @@ function renderMid(){
       + '<span class="sub">' + r[1] + ' من المقرر</span></div>');
   });
   h.push('</div>');
-  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">الأسئلة مكتوبة من كتبك وشرائح المحاضرات، وكل سؤال معاه الصفحة اللي جاي منها. '
-    + 'وأسئلة الباثولوجي من شرح د. محمود صفوت بالتركيز على كلامه هو.</div></div>');
+  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">نموذج ١ مكتوب من كتبك وشرائح المحاضرات، وأسئلة الباثولوجي من شرح د. محمود صفوت بالتركيز على كلامه هو. '
+    + 'والنماذج ٢ لـ ٦ هي الخمسة اللي كتبتها بنفسك، جاية زي ما هي بألفاظك وترتيبك، وكل سؤال معاه الصفحة اللي الإجابة جاية منها. '
+    + 'مفيش إجابة ظاهرة قبل التسليم: التصحيح والشرح بيوصلوا أول ما تسلّم النموذج.</div></div>');
   box.innerHTML = h.join("");
 }
 function startMid(n){
   var m = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(x){ return x.n === n; })[0] : null;
-  if(!m || !m.ready || !(m.items||[]).length){ toast("النموذج ده لسه بيتكتب"); return; }
-  startQuiz(m.items.map(function(q){ return q.id; }), "امتحان الميد " + aD(m.n), "exam", "mid:" + m.n, m.minutes * 60000);
+  if(!m || !m.ready || !midIds(m).length){ toast("النموذج ده لسه بيتكتب"); return; }
+  startQuiz(midIds(m), "امتحان الميد " + aD(m.n), "exam", "mid:" + m.n, m.minutes * 60000);
 }
 
 /* ===================== flashcards ===================== */
@@ -7876,14 +7938,15 @@ function openMap(){
   QZ.ids.forEach(function(id, i){
     const d = QZ.done[id];
     let cls = 'qn';
-    if(d) cls += d.ok ? ' ok' : ' bad';
+    if(d) cls += QZ.keyed ? ' skip' : (d.ok ? ' ok' : ' bad');
     else if(QZ.seen[id]) cls += ' skip';
     if(QZ.flags && QZ.flags[id]){ cls += ' flg'; flagged++; }
     if(i === QZ.i) cls += ' cur';
     h.push('<button class="'+cls+'" onclick="jumpQ('+i+')">'+(i+1)+'</button>');
   });
   h.push('</div>');
-  h.push('<div class="mapkey"><span class="k ok"></span>صح <span class="k bad"></span>غلط <span class="k skip"></span>اتشاف <span class="k flg"></span>معلّم <span class="k"></span>لسه</div>');
+  if(QZ.keyed) h.push('<div class="mapkey"><span class="k skip"></span>متجاوب <span class="k flg"></span>معلّم <span class="k"></span>لسه</div>');
+  else h.push('<div class="mapkey"><span class="k ok"></span>صح <span class="k bad"></span>غلط <span class="k skip"></span>اتشاف <span class="k flg"></span>معلّم <span class="k"></span>لسه</div>');
   if(flagged){
     const open = QZ.ids.filter(function(id){ return QZ.flags[id] && !QZ.done[id]; }).length;
     h.push('<div class="mut2" style="font-size:11.5px;margin-top:8px">'+flagged+' سؤال معلّم'+(open? ' · '+open+' منهم لسه من غير إجابة':'')+'</div>');
@@ -10634,6 +10697,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r12" defer></script>
+<script src="mind-palace.js?v=r13" defer></script>
 </body>
 </html>
