@@ -5186,7 +5186,8 @@ html#mp body .sec{ margin-top:26px; }
 
 /* the app's own head, back above the day: the arch and the wordmark, no box */
 .brandhead{ display:flex; align-items:center; gap:10px; padding:2px 0 12px; color:var(--teal); }
-.brandhead .logomark{ width:auto; height:34px; display:block; flex:0 0 auto; border-radius:9px; box-shadow:0 0 0 1px rgba(0,0,0,.10), 0 1px 3px rgba(0,0,0,.22); }
+/* the theme's own mark: a fixed 3:2 plate so the horse is never squashed */
+html#mp body .brandhead img.logomark{ width:51px; height:34px; object-fit:cover; display:block; flex:0 0 auto; border-radius:9px; box-shadow:0 0 0 1px rgba(0,0,0,.10), 0 1px 3px rgba(0,0,0,.22); }
 .brandhead .bh{ line-height:1.15; }
 .brandhead .bh-n{ font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
 .brandhead .bh-s{ font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mut); }
@@ -5280,8 +5281,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="bb74b861";</script>
-<script src="data.js?v=bb74b861"></script>
+<script>window.__BUILD="eaabff0f";</script>
+<script src="data.js?v=eaabff0f"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
