@@ -5280,8 +5280,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="09f1d7af";</script>
-<script src="data.js?v=09f1d7af"></script>
+<script>window.__BUILD="452c3e58";</script>
+<script src="data.js?v=452c3e58"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6921,7 +6921,7 @@ const GAME = (function(){
     const L = level();
     return '<span class="tag amb xpchip2" style="white-space:nowrap">'
       + '<span class="x1">المستوى ' + aD(L.n) + '</span>'
-      + '<span class="x2">' + aD(xp()) + ' نقطة</span></span>';
+      + (xp() ? '<span class="x2">' + aD(xp()) + ' نقطة</span>' : '') + '</span>';
   }
   function dots(){
     return strip(7).map(function(d){
@@ -8457,7 +8457,7 @@ const MOMENT = (function(){
       const set = function(val){
         const n = lvn();
         const D = (typeof aD === "function") ? aD : function(x){ return String(x); };
-        chip.innerHTML = '<span class="x1">المستوى '+D(n)+'</span><span class="x2">'+D(val)+' نقطة</span>';
+        chip.innerHTML = '<span class="x1">المستوى '+D(n)+'</span>'+((val)?'<span class="x2">'+D(val)+' نقطة</span>':'');
       };
       if(reduce() || from === v){ set(v); }
       else {
