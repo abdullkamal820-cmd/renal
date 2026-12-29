@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r15-20261229-r15">
+<link rel="stylesheet" href="mind-palace.css?v=r16-20261229-r16">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5340,10 +5340,10 @@ html#mp[data-theme="coffee"] body{ --c-src:#CBA98D; --mut2:#C2A489; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r15";</script>
-<script src="data.js?v=forest-20261229-r15"></script>
-<script src="exams.js?v=forest-20261229-r15"></script>
-<script src="mid-q.js?v=forest-20261229-r15"></script>
+<script>window.__BUILD="forest-20261229-r16";</script>
+<script src="data.js?v=forest-20261229-r16"></script>
+<script src="exams.js?v=forest-20261229-r16"></script>
+<script src="mid-q.js?v=forest-20261229-r16"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7038,8 +7038,54 @@ try{ Object.keys(typeof MID_Q !== "undefined" ? MID_Q : {}).forEach(function(id)
 let QZ = null;
 
 /* ---- the running session is part of the saved progress, not just memory ---- */
+/* An exam is a sitting, not a session: it keeps its own record so leaving the page,
+   closing the tab or opening another set cannot take it away. The clock is paused
+   at the moment he leaves and handed back at the same value when he returns. */
+function examLeft(){ return QZ ? Math.max(0, (QZ.limit||0) - (Date.now() - QZ.t0)) : 0; }
+function examState(key){ return (S.exams && key) ? (S.exams[key] || null) : null; }
+function dropExam(key, quiet){
+  if(!S.exams || !key || !S.exams[key]) return;
+  delete S.exams[key];
+  if(!quiet) save();
+}
+function saveExam(){
+  if(!QZ || QZ.mode !== "exam" || !QZ.key) return;
+  const answered = Object.keys(QZ.done || {}).length;
+  /* an exam he never touched is not a sitting he can lose */
+  if(!answered){ dropExam(QZ.key, true); return; }
+  if(!S.exams) S.exams = {};
+  S.exams[QZ.key] = {ids:QZ.ids.slice(), i:QZ.i, done:QZ.done, flags:QZ.flags||{},
+                     picked:(QZ.picked===undefined?null:QZ.picked), limit:QZ.limit||0,
+                     left:examLeft(), title:QZ.title, sid:QZ.sid||"", at:Date.now()};
+}
+function mmss(ms){
+  const t = Math.max(0, Math.floor((ms||0)/1000));
+  const m = Math.floor(t/60), s2 = t % 60;
+  return m + ":" + (s2 < 10 ? "0" : "") + s2;
+}
+function resumeExam(key){
+  const e = examState(key); if(!e) return false;
+  const ids = (e.ids||[]).filter(function(id){ return !!BYID[id]; });
+  if(!ids.length){ dropExam(key); return false; }
+  QZ = {ids:ids, i:Math.max(0, Math.min(e.i||0, ids.length-1)), ok:0, mode:"exam", title:e.title||"امتحان",
+        picked:(e.picked===undefined?null:e.picked), locked:false, t0:Date.now(),
+        limit:Math.max(60000, e.left||0), done:e.done||{}, seen:{}, backTo:null,
+        key:key, keyed:midKeyed(key), sid:e.sid||("s"+Date.now().toString(36)), flags:e.flags||{}};
+  recount(); saveQZ(); go("quiz"); return true;
+}
+function askResume(key, label, st){
+  const answered = Object.keys(st.done||{}).length;
+  const at = Math.min((st.i||0)+1, st.ids.length);
+  openModal('<h3 style="font-size:16px">'+esc(label)+' لسه مفتوح</h3>'
+    + '<p class="mut" style="font-size:13.5px">وقفت عند سؤال '+aD(at)+' من '+aD(st.ids.length)
+    + ' · '+aD(answered)+' محلول · فاضل <bdi dir="ltr">'+mmss(st.left)+'</bdi></p>'
+    + '<div class="row wrap mt"><button class="btn grow" onclick="closeModal()">رجوع</button>'
+    + '<button class="btn grow" onclick="closeModal();startFresh(\''+key+'\')">من الأول</button>'
+    + '<button class="btn primary grow" onclick="closeModal();resumeExam(\''+key+'\')">كمّل</button></div>');
+}
 function saveQZ(){
   if(!QZ){ return; }
+  saveExam();
   S.quiz = {ids:QZ.ids.slice(), i:QZ.i, ok:QZ.ok, mode:QZ.mode, title:QZ.title,
             done:QZ.done, picked:(QZ.picked===undefined?null:QZ.picked), locked:!!QZ.locked,
             t0:QZ.t0, limit:QZ.limit||0, backTo:QZ.backTo||null, sid:QZ.sid||"",
@@ -7671,6 +7717,7 @@ function finishQuiz(){
   if(QZ.mode === "random" && pct > (S.best||0)) S.best = pct;
   if(QZ.key && QZ.key.indexOf("mid:") === 0){ S.midBest = S.midBest || {}; if(!S.midBest[QZ.key] || pct > S.midBest[QZ.key]) S.midBest[QZ.key] = pct; }
   S.quiz = null;
+  if(QZ && QZ.key) dropExam(QZ.key, true);
   /* the set is finished, so its place is cleared: next time he opens it he starts at the top */
   if(QZ && QZ.key){ if(!S.runs) S.runs = {}; delete S.runs[QZ.key]; }
   save();
@@ -7854,11 +7901,16 @@ function midBestOf(n){ return ((S.midBest||{})["mid:"+n]) || null; }
 function midRow(m){
   const best = midBestOf(m.n);
   const n = midIds(m).length;
-  const sub = m.ready
-    ? (aD(n) + ' سؤال · ' + aD(m.minutes) + ' دقيقة' + (best !== null ? ' · أحسن نتيجة ' + aP(best) : ''))
-    : 'لسه بيتكتب';
+  const open = examState("mid:" + m.n);
+  const sub = !m.ready ? 'لسه بيتكتب'
+    : (open
+        ? ('لسه مفتوح · سؤال ' + aD(Math.min((open.i||0)+1, open.ids.length)) + ' من ' + aD(open.ids.length)
+           + ' · ' + aD(Object.keys(open.done||{}).length) + ' محلول')
+        : (aD(n) + ' سؤال · ' + aD(m.minutes) + ' دقيقة' + (best !== null ? ' · أحسن نتيجة ' + aP(best) : '')));
+  const p = !m.ready ? '—' : (open ? mmss(open.left) : aD(n));
   return '<button class="drow' + (m.ready ? '' : ' drow-empty') + '"' + (m.ready ? ' onclick="startMid(' + m.n + ')"' : ' disabled') + '>'
-    + '<span class="line"><span class="n">نموذج ' + aD(m.n) + '</span><span class="p"><bdi dir="ltr">' + (m.ready ? aD(n) : '—') + '</bdi></span></span>'
+    + '<span class="line"><span class="n">نموذج ' + aD(m.n) + (open ? ' <span class="tag amb">ناقص</span>' : '') + '</span>'
+    + '<span class="p"><bdi dir="ltr">' + p + '</bdi></span></span>'
     + '<span class="sub">' + sub + '</span></button>';
 }
 function renderMid(){
@@ -7868,9 +7920,13 @@ function renderMid(){
   const first = ready.length ? ready[0].n : 1;
   const h = [];
   h.push('<div class="dhead"><h1 class="dh-t">امتحانات الميد</h1><p class="dh-s">'+aCount(ready.length,"نموذج","نموذجين","نماذج","نموذج")+' على مقرر الميد، أربعين سؤال لكل نموذج، والتصحيح والمراجعة في الآخر.</p></div>');
-  h.push('<div class="dcont"><div class="k">' + (done ? 'كمّلت ' + aD(done) + ' من ' + aD(ready.length) : 'ابدأ من هنا') + '</div>'
-    + '<div class="t">' + aD(40) + ' سؤال · ' + aD(40) + ' دقيقة · التصحيح والمراجعة في الآخر</div>'
-    + '<button class="go" onclick="startMid(' + first + ')"><span class="go-i">' + ic("continue","sm") + '</span>ابدأ نموذج ' + aD(first) + '</button></div>');
+  const openM = ready.filter(function(m){ return !!examState("mid:" + m.n); })[0];
+  h.push('<div class="dcont"><div class="k">' + (openM ? 'نموذج ' + aD(openM.n) + ' لسه مفتوح' : (done ? 'كمّلت ' + aD(done) + ' من ' + aD(ready.length) : 'ابدأ من هنا')) + '</div>'
+    + '<div class="t">' + (openM
+        ? ('فاضل ' + mmss(examState("mid:" + openM.n).left) + ' · سؤال ' + aD(Math.min(examState("mid:" + openM.n).i + 1, 40)) + ' من ' + aD(40))
+        : (aD(40) + ' سؤال · ' + aD(40) + ' دقيقة · التصحيح والمراجعة في الآخر')) + '</div>'
+    + '<button class="go" onclick="startMid(' + (openM ? openM.n : first) + ')"><span class="go-i">' + ic("continue","sm") + '</span>'
+    + (openM ? 'كمّل نموذج ' + aD(openM.n) : 'ابدأ نموذج ' + aD(first)) + '</button></div>');
   h.push('<div class="sec"><div class="sec-h"><h2>النماذج</h2><span class="meta">' + aD(40) + ' سؤال لكل نموذج</span></div>');
   MID_EXAMS.forEach(function(m){ h.push(midRow(m)); });
   /* the same five sittings as a file he can keep: served from the site itself, with
@@ -7904,7 +7960,19 @@ function renderMid(){
 function startMid(n){
   var m = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(x){ return x.n === n; })[0] : null;
   if(!m || !m.ready || !midIds(m).length){ toast("النموذج ده لسه بيتكتب"); return; }
+  var st = examState("mid:" + n);
+  if(st) { askResume("mid:" + n, "نموذج " + aD(n), st); return; }
+  beginMid(n);
+}
+function beginMid(n){
+  var m = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(x){ return x.n === n; })[0] : null;
+  if(!m) return;
   startQuiz(midIds(m), "امتحان الميد " + aD(m.n), "exam", "mid:" + m.n, m.minutes * 60000);
+}
+function startFresh(key){
+  dropExam(key);
+  var hit = String(key||"").match(/^mid:(\d+)$/);
+  if(hit) beginMid(+hit[1]);
 }
 
 /* ===================== flashcards ===================== */
@@ -8070,6 +8138,7 @@ function gradeWritten(i, g){
 /* ---------- session controls: exit, back a step, question map ---------- */
 function exitQuiz(){
   clearInterval(window._qt); clearInterval(window._qe);
+  saveExam();
   const back = QZ ? QZ.backTo : null;
   QZ = null;
   if(back && typeof openSubject === "function"){ openSubject(back); }
@@ -10443,6 +10512,12 @@ function checkBuild(){
   }catch(e){}
 }
 
+/* a phone closes the tab without warning: the sitting is written down the moment
+   the page is hidden or put away, so the time left is the time he actually had */
+document.addEventListener("visibilitychange", function(){ if(document.hidden) saveExam(); });
+window.addEventListener("pagehide", function(){ saveExam(); });
+window.addEventListener("beforeunload", function(){ saveExam(); });
+
 /* ===================== init ===================== */
 function boot(){
   reconcileState();
@@ -10871,6 +10946,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r15" defer></script>
+<script src="mind-palace.js?v=r16" defer></script>
 </body>
 </html>
