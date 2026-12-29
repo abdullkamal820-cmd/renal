@@ -57,3 +57,13 @@
   else init();
   window.addEventListener("load", init, { once: true });
 })();
+
+/* fast repeat visits: the build's own files stay on the device. Pages are
+   network-first in sw.js, so a new build is never hidden by the cache. */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }, { once: true });
+})();

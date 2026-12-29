@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=forest-20261229-r2">
+<link rel="stylesheet" href="mind-palace.css?v=forest-20261229-r3">
 </head>
 <body>
 <div class="app">
@@ -5282,8 +5282,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r2";</script>
-<script src="data.js?v=forest-20261229-r2"></script>
+<script>window.__BUILD="forest-20261229-r3";</script>
+<script src="data.js?v=forest-20261229-r3"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -8348,8 +8348,12 @@ function applyTheme(t){
       fire:      {med:'mark_ember.webp',    f32:'sq_ember_32.png',    f64:'sq_ember_64.png',    f192:'icon_ember_192.png',    f512:'icon_ember_512.png'}
     };
     var a = ASSET[t] || ASSET.paper;
-    var mk = document.querySelector('img.logomark');
-    if(mk && mk.getAttribute('src') !== a.med) mk.setAttribute('src', a.med);
+    /* every place the mark is shown follows the theme: the header, the rail's
+       brand plate and the More screen. The rail used to keep the forest emblem
+       in every theme, which is the bleed he photographed. */
+    document.querySelectorAll('img.logomark, .tnav-brand img, .more-logo').forEach(function(im){
+      if(im.getAttribute('src') !== a.med) im.setAttribute('src', a.med);
+    });
     var l32 = document.querySelector('link[rel="icon"][sizes="32x32"]');
     var l64 = document.querySelector('link[rel="icon"][sizes="64x64"]');
     var l512 = document.querySelector('link[rel="icon"][sizes="512x512"]');
@@ -10164,22 +10168,40 @@ function boot(){
 boot();
 
 
-/* ================= Practical: slides + identify drills ================= */
+/* ================= Practical: slides + identify drills =================
+   The plates and pin drills live in slides.js (1.2 MB) so the first screen does
+   not download them. Everything below asks for them first and carries on. */
+var __slidesLoading = false, __slidesWaiters = [];
+function slidesReady(){ return typeof SLIDES !== "undefined"; }
+function loadSlides(cb){
+  if(slidesReady()){ if(cb) cb(); return; }
+  if(cb) __slidesWaiters.push(cb);
+  if(__slidesLoading) return;
+  __slidesLoading = true;
+  var s = document.createElement("script");
+  s.src = "slides.js?v=" + (window.__BUILD || "1");
+  s.onload = function(){ __slidesLoading = false; var w = __slidesWaiters.splice(0); w.forEach(function(f){ try{ f(); }catch(e){} }); };
+  s.onerror = function(){ __slidesLoading = false; };
+  document.head.appendChild(s);
+}
+
 function slideCard(sl){
   return '<div class="card tight" style="margin-bottom:10px"><img src="'+sl.img+'" alt="slide" style="width:100%;height:auto;display:block;border:1px solid var(--line2);border-radius:2px" onclick="openSlide(\''+sl.s+'-'+sl.p+'\')">'
     + '<div class="mut2 ltr" dir="ltr" style="font-size:11.5px;margin-top:6px;text-align:left">'+esc(sl.t)+'</div></div>';
 }
-function renderPractical(){ pracHome(); }
+function renderPractical(){ if(!slidesReady()){ loadSlides(renderPractical); return; } pracHome(); }
 function findSlide(key){
   const parts = String(key).split("-"), sub = parts[0], num = parseInt(parts[1],10);
   const arr = sub === "anat" ? SLIDES_ANAT : SLIDES;
   return arr.filter(function(x){ return x.p === num; })[0];
 }
 function openSlide(key){
+  if(!slidesReady()){ loadSlides(function(){ openSlide(key); }); return; }
   const sl = findSlide(key); if(!sl) return;
   openModal('<div class="spread mb"><div style="font-weight:700">'+esc(sl.t)+'</div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div><img src="'+sl.img+'" style="width:100%;height:auto;border:1px solid var(--line2)">');
 }
 function openDrill(id){
+  if(!slidesReady()){ loadSlides(function(){ openDrill(id); }); return; }
   const d = DRILLS.filter(function(x){ return x.id === id; })[0]; if(!d) return;
   openModal('<div class="spread mb"><div style="font-weight:700">'+esc(d.t)+' · '+d.pins+' دبوس</div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>'
     + '<div class="mut2" style="font-size:12px;margin-bottom:8px">سمّي كل دبوس بصوت عالي، وبعدين اكشف.</div>'
@@ -10187,6 +10209,7 @@ function openDrill(id){
     + '<button class="btn primary wide mt" id="drillBtn" onclick="revealDrill(\''+d.id+'\')">اكشف الإجابات</button>');
 }
 function revealDrill(id){
+  if(!slidesReady()){ loadSlides(function(){ revealDrill(id); }); return; }
   const d = DRILLS.filter(function(x){ return x.id === id; })[0]; if(!d) return;
   $("drillImg").src = d.a;
   const b = $("drillBtn"); if(b){ b.textContent = "رجوع للدبابيس"; b.onclick = function(){ openDrill(id); }; }
@@ -10382,9 +10405,16 @@ var SHELL = (function(){
     h.push('<div class="brandhead"><img class="logo logomark" src="mark_forest.webp" alt="" width="166" height="110" decoding="async">'
       + '<div class="bh"><div class="bh-n">Mind Palace</div><div class="bh-s">Renal Module</div></div></div>');
 
-    /* ---- the greeting: type carries it, no box around it ---- */
-    h.push('<div class="dhead"><h1 class="dh-t">'+greet()+(name ? " يا "+esc(name) : "")+'</h1>');
+    /* ---- the greeting: the hero carries the theme, and the day's ring ----
+       sits on it, so the first thing he sees is how much of today is done. ---- */
+    var dayPct = Math.min(100, Math.round(today / Math.max(1, goal) * 100));
+    h.push('<div class="dhead"><div class="dh-txt"><h1 class="dh-t">'+greet()+(name ? " يا "+esc(name) : "")+'</h1>');
     h.push('<p class="dh-s">كل صفحة بتقراها بتقربك.</p></div>');
+    h.push('<div class="dh-ring" role="img" aria-label="'+ar(today)+' من '+ar(goal)+' سؤال النهاردة">'
+      + '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rg" cx="24" cy="24" r="20"></circle>'
+      + '<circle class="rf" cx="24" cy="24" r="20" style="stroke-dasharray:'+(dayPct*1.2566).toFixed(1)+' 125.66"></circle></svg>'
+      + '<span class="dh-rn">'+ar(today)+'<i>/'+ar(goal)+'</i></span>'
+      + '<span class="dh-rl">النهاردة</span></div></div>');
 
     /* ---- his numbers, one ruled strip ---- */
     h.push('<div class="dnum">');
@@ -10508,12 +10538,15 @@ var SHELL = (function(){
     window.go = function(v, d, p){ _go(v, d, p); sync(v); };
     window.syncBar = function(){ var bar = document.getElementById("actbar"); if(bar) bar.innerHTML = actionHtml(CURRENT || "home"); };
     sync(CURRENT || "home");
+    /* the day screen is the app: paint it now, not the old hero the boot render
+       left in place, which is what a first visit used to land on */
+    if((CURRENT || "home") === "home"){ try{ home(); }catch(e){} }
   }
   return {install:install, sync:sync, goArea:goArea, home:home, areaOf:areaOf, search:search};
 })();
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=forest-20261229-r2" defer></script>
+<script src="mind-palace.js?v=forest-20261229-r3" defer></script>
 </body>
 </html>
