@@ -4578,6 +4578,388 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 .dashline .dl{ font-size:11.5px; color:var(--mut); }
 .dashline .dl bdi{ font-weight:800; color:var(--ink); }
 @media (max-width:360px){ .dash3{ grid-template-columns:1fr 1fr; } }
+
+/* ============================================================
+   the shell: navigation on top, one action in the thumb zone,
+   and a day screen built from three doors of different shapes
+   ============================================================ */
+#nav{ display:none !important; }
+
+.tnav{
+  position:sticky; top:0; z-index:45;
+  display:flex; align-items:center; gap:10px;
+  padding:9px 12px 9px 12px;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.tnav-brand{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+.tb-dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); }
+.tb-n{ font-size:11px; font-weight:800; letter-spacing:.02em; color:var(--mut); }
+.tnav-in{ display:flex; gap:3px; flex:1 1 auto; justify-content:center; }
+.tnav-b{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:6px 9px; border-radius:11px; border:1px solid transparent;
+  background:transparent; color:var(--mut); font:inherit; font-size:10.5px; font-weight:700; cursor:pointer;
+  transition:color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.tnav-b .tnav-i{ display:block; line-height:0; opacity:.85; }
+.tnav-b.on{ color:var(--teal); border-color:color-mix(in srgb, var(--teal) 34%, transparent); background:color-mix(in srgb, var(--teal) 10%, transparent); }
+.tnav-b.on .tnav-i{ opacity:1; }
+.tnav-menu{
+  flex:0 0 auto; width:32px; height:32px; display:grid; place-items:center;
+  border-radius:10px; border:1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background:transparent; color:var(--mut); cursor:pointer;
+}
+.actbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:41;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(to top, var(--paper) 62%, color-mix(in srgb, var(--paper) 0%, transparent));
+  display:flex; justify-content:center;
+}
+.actbar-b{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; max-width:420px; padding:13px 18px; border-radius:16px;
+  border:0; background:var(--teal); color:var(--paper);
+  font:inherit; font-size:14px; font-weight:800; cursor:pointer;
+}
+.actbar-b .ab-i{ display:block; line-height:0; opacity:.95; }
+.app{ padding-bottom:86px; }
+
+/* the day */
+.day-hero{
+  padding:14px; border-radius:18px;
+  border:1px solid color-mix(in srgb, currentColor 12%, transparent);
+  background:color-mix(in srgb, currentColor 3%, transparent);
+}
+.dh-top{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.dh-k{ font-size:12px; font-weight:800; color:var(--mut); }
+.dh-d{ font-size:11px; color:var(--mut2); }
+.dh-main{
+  display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"i t go" "i s go";
+  align-items:center; gap:2px 10px; width:100%; margin-top:11px;
+  padding:13px 14px; border-radius:14px; border:0; cursor:pointer;
+  background:var(--teal); color:var(--paper); text-align:right; font:inherit;
+}
+.dhm-i{ grid-area:i; line-height:0; opacity:.95; }
+.dhm-t{ grid-area:t; font-size:15.5px; font-weight:800; }
+.dhm-s{ grid-area:s; font-size:11.5px; opacity:.82; }
+.dhm-go{ grid-area:go; font-size:19px; opacity:.85; }
+.dh-row{ display:flex; align-items:center; gap:12px; margin-top:12px; }
+.dh-ring .ring{ width:56px; height:56px; }
+.dh-meta{ flex:1; }
+.dh-line{ font-size:12px; line-height:1.7; }
+.dh-line.mut{ color:var(--mut); }
+
+.doors{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:11px; }
+.door{
+  position:relative; text-align:right; font:inherit; cursor:pointer;
+  border:1px solid color-mix(in srgb, currentColor 13%, transparent);
+  background:color-mix(in srgb, currentColor 3%, transparent);
+  color:var(--ink); padding:13px;
+}
+.door .d-k{ display:block; font-size:14px; font-weight:800; }
+.door .d-s{ display:block; font-size:11px; color:var(--mut); margin-top:2px; line-height:1.5; }
+.door .d-go{ position:absolute; inset-inline-end:11px; bottom:10px; color:var(--mut2); font-size:16px; }
+.door-shelf{ grid-column:1 / -1; border-radius:14px; }
+.door-shelf .d-v{ position:absolute; inset-inline-start:13px; top:12px; font-size:11px; font-weight:800; color:var(--teal); }
+.door-target{
+  grid-column:1 / -1; border-radius:26px 26px 26px 6px;
+  display:flex; align-items:center; gap:12px; padding:15px 16px;
+}
+.door-target .dt-n{ font-size:34px; font-weight:800; line-height:1; color:var(--teal); letter-spacing:-.02em; }
+.door-target .d-k{ font-size:14px; }
+.door-target .d-s{ margin-top:0; }
+.door-strip{ grid-column:1 / -1; border-radius:999px; display:flex; align-items:center; gap:9px; padding:11px 16px; }
+.door-strip .d-k{ font-size:13px; }
+.door-strip .d-s{ margin-top:0; flex:1; }
+.attn{ margin-top:11px; display:flex; flex-direction:column; gap:7px; }
+.attn-row{
+  display:flex; align-items:center; gap:9px; width:100%;
+  padding:11px 13px; border-radius:12px; font:inherit; font-size:12.5px; text-align:right; cursor:pointer;
+  border:1px solid color-mix(in srgb, currentColor 12%, transparent);
+  background:transparent; color:var(--ink);
+}
+.attn-row .at-i{ line-height:0; color:var(--mut); }
+.attn-row .at-t{ flex:1; }
+.attn-row .at-go{ color:var(--mut2); }
+@media (prefers-reduced-motion: reduce){ .tnav-b{ transition:none } }
+
+
+/* the new rail replaces the old top bar: one piece of chrome, not two */
+.app > .topbar{ display:none !important; }
+.tnav{ margin-bottom:2px; }
+/* the three doors are three shapes, not three rectangles: a shelf, a disc, a strip */
+.door-target{
+  grid-column:1 / -1; border-radius:26px; padding:14px 16px;
+  display:grid; grid-template-columns:auto 1fr; grid-template-areas:"n k" "n s"; align-items:center; gap:0 14px;
+}
+.door-target .dt-n{ grid-area:n; font-size:30px; }
+.door-target .d-k{ grid-area:k; }
+.door-target .d-s{ grid-area:s; }
+.door-shelf{ border-radius:14px 14px 14px 4px; }
+
+/* the rail sits flush at the top: no band above it, no duplicate chrome */
+.app{ padding-top:0 !important; }
+.app > .tnav{ margin:0 -14px 10px; padding:10px 14px; }
+@media (min-width:480px){ .app > .tnav{ margin:0 0 10px; border-radius:0 0 12px 12px; } }
+
+/* three doors, three weights: an outlined shelf, a filled disc, a bare strip */
+.door-shelf{
+  border-radius:14px 14px 14px 4px;
+  border-right:3px solid var(--teal);
+  border-left-width:1px;
+}
+.door-shelf .d-v{ position:static; display:block; font-size:11px; font-weight:800; color:var(--teal); margin-bottom:1px; }
+.door-target{
+  border:0;
+  background:color-mix(in srgb, var(--teal) 14%, transparent);
+}
+.door-target .dt-n{ color:var(--teal); }
+.door-strip{
+  background:transparent;
+  border-radius:999px;
+}
+
+/* the bar disappears when it has nothing to say */
+.actbar:empty{ display:none; }
+
+/* ---------- the day, v2 ----------
+   Read against the design skills, not against taste: one bold element (today's
+   figure inside the plan), everything else quiet. Ruled lists on the page instead
+   of a stack of identical rounded cards, exactly one card (the one action), one
+   full-bleed tinted band (what is weak). Type scale 28/22/18/16/14/13, three
+   weights, spacing on a 4/8 rhythm, one accent, one signature (the tick on every
+   section rule). Every colour is a theme token; no new surfaces were invented. */
+.dtop{ display:flex; align-items:center; gap:8px; margin-bottom:16px; }
+.dsearch{
+  flex:1; min-width:0; display:flex; align-items:center; gap:8px; padding:8px 12px;
+  border-radius:12px; cursor:pointer; font:inherit; font-size:14px; color:var(--mut);
+  border:1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background:var(--panel); text-align:start;
+  transition:background-color 120ms ease;
+}
+.dsearch .ds-i{ line-height:0; opacity:.75; }
+.dsearch .ds-t{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dbell{
+  flex:0 0 auto; height:40px; min-width:40px; padding:0 10px; display:flex; align-items:center; gap:6px;
+  border-radius:12px; border:1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background:var(--panel); color:var(--mut); cursor:pointer;
+  transition:background-color 120ms ease;
+}
+.db-n{
+  min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--rose); color:var(--paper);
+  font-size:13px; font-weight:800; display:grid; place-items:center;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.dava{
+  width:40px; height:40px; flex:0 0 auto; border-radius:50%; cursor:pointer;
+  border:1px solid color-mix(in srgb, var(--teal) 45%, transparent);
+  background:color-mix(in srgb, var(--teal) 12%, var(--panel)); color:var(--teal);
+  font:inherit; font-size:16px; font-weight:800;
+}
+
+/* the greeting: type carries it, no box around it */
+.dhead{ margin:0 0 16px; }
+.dh-t{ margin:0; font-size:22px; line-height:1.25; font-weight:800; }
+.dh-s{ margin:4px 0 0; font-size:14px; line-height:1.45; color:var(--mut); }
+
+/* his numbers: a ruled strip, not a fourth card */
+.dnum{
+  display:grid; grid-template-columns:1.9fr .9fr .9fr .9fr; gap:8px;
+  padding:12px 0; border-block:1px solid var(--line);
+}
+.dn{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+.dn + .dn{ border-inline-start:1px solid var(--line); }
+.dn b{ font-size:16px; font-weight:800; font-variant-numeric:tabular-nums lining-nums; }
+.dn span{ font-size:13px; color:var(--mut); }
+.dn-lead{ display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:2px; padding-inline-start:2px; }
+.dn-lead b{ white-space:nowrap; }
+.dn-lead .l{ white-space:nowrap; }
+.dnum .pbar{ margin-top:6px; height:4px; }
+.dn-lead .ring{ width:32px; height:32px; flex:0 0 auto; }
+.dn-lead .ring span{ font-size:13px; font-weight:800; font-variant-numeric:tabular-nums; }
+.dn-lead b{ display:block; font-size:16px; font-weight:800; font-variant-numeric:tabular-nums lining-nums; }
+.dn-lead .l{ font-size:13px; color:var(--mut); }
+
+/* one rule per section, one tick at its start: the signature detail */
+.sec{ margin-top:24px; }
+.sec-h{
+  position:relative; display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  padding-bottom:8px; border-bottom:1px solid var(--line);
+}
+.sec-h h2{ margin:0; font-size:18px; line-height:1.3; font-weight:800; }
+.sec-h .meta{ font-size:14px; color:var(--mut); font-variant-numeric:tabular-nums; }
+.sec-h::after{
+  content:""; position:absolute; inset-block-end:-2px; inset-inline-start:0;
+  width:20px; height:3px; background:var(--teal);
+}
+
+/* the plan: the hero. today's figure is the one loud thing on the screen */
+.dplan .row{
+  display:flex; align-items:center; gap:12px; width:100%; padding:12px 0;
+  background:none; border:0; font:inherit; color:var(--ink); text-align:start; cursor:pointer;
+  transition:background-color 120ms ease;
+}
+.dplan .row + .row{ border-top:1px solid color-mix(in srgb, currentColor 10%, transparent); }
+.dplan .dot{
+  width:10px; height:10px; border-radius:50%; flex:0 0 auto;
+  border:1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.dplan .row.done .dot{ background:var(--teal); border-color:var(--teal); opacity:.55; }
+.dplan .row.now .dot{
+  background:var(--teal); border-color:var(--teal);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--teal) 18%, transparent);
+}
+.dplan .txt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.dplan .t{ font-size:16px; font-weight:700; }
+.dplan .s{ font-size:14px; line-height:1.4; color:var(--mut); }
+.dplan .row.done .t{ color:var(--mut); }
+.dplan .row .pbar{ margin-top:8px; height:6px; }
+
+/* the one card, because it holds the one action */
+.dcont{
+  margin-top:24px; padding:16px; border-radius:14px;
+  background:var(--panel); border:1px solid var(--line);
+}
+.dcont .k{ font-size:13px; color:var(--mut); }
+.dcont .t{ margin-top:4px; font-size:18px; line-height:1.3; font-weight:800; }
+.dcont .s{ margin-top:2px; font-size:14px; color:var(--mut); direction:ltr; text-align:start; }
+.dcont .go{
+  margin-top:12px; width:100%; height:44px; border-radius:12px; border:0; cursor:pointer;
+  background:var(--teal); color:var(--paper); font:inherit; font-size:16px; font-weight:800;
+  transition:opacity 120ms ease;
+}
+.dcont .go:active{ opacity:.85; }
+.pbar{
+  display:block; margin-top:12px; height:6px; border-radius:3px;
+  background:linear-gradient(to left, var(--teal) var(--f), color-mix(in srgb, currentColor 18%, transparent) var(--f));
+}
+
+/* the week: a chart with a stated range, not a decorative area */
+.dperf .plot{ position:relative; height:96px; margin-top:12px; }
+.dperf .plot svg{ width:100%; height:100%; display:block; }
+.dperf .maxv{
+  position:absolute; inset-inline-start:0; top:-4px; font-size:13px; color:var(--mut2);
+  font-variant-numeric:tabular-nums; background:var(--paper2); padding-inline:4px;
+}
+.dperf .days{ display:grid; grid-template-columns:repeat(7,1fr); margin-top:8px; }
+.dperf .days span{ font-size:13px; color:var(--mut2); text-align:center; }
+.dperf .days span.on{ color:var(--teal); font-weight:800; }
+.dperf .head{ position:absolute; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%;
+  background:var(--teal); box-shadow:0 0 0 3px color-mix(in srgb, var(--teal) 20%, transparent); }
+
+/* what is weak: the one full-bleed band, so it does not read as another card */
+.dweak{
+  margin:24px -16px 0; padding:16px;
+  background:color-mix(in srgb, var(--rose) 8%, var(--panel));
+  border-block:1px solid color-mix(in srgb, var(--rose) 26%, transparent);
+}
+.dweak .sec-h{ border-bottom-color:color-mix(in srgb, var(--rose) 26%, transparent); }
+.dweak .sec-h::after{ background:var(--rose); }
+.dweak .row{
+  display:block; width:100%; padding:10px 0; background:none; border:0; font:inherit;
+  color:var(--ink); text-align:start; cursor:pointer;
+}
+.dweak .row + .row{ border-top:1px solid color-mix(in srgb, var(--rose) 18%, transparent); }
+.dweak .line{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.dweak .n{ font-size:16px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dweak .p{ flex:0 0 auto; font-size:14px; font-weight:800; color:var(--rose); font-variant-numeric:tabular-nums; }
+.dweak .pbar{
+  margin-top:8px; height:6px; border-radius:3px;
+  background:linear-gradient(to left, var(--rose) var(--f), color-mix(in srgb, currentColor 18%, transparent) var(--f));
+}
+
+/* the way in to everything else: one row, no boxes */
+.dq{ margin-top:24px; }
+.dq .grid{ display:grid; grid-template-columns:repeat(4,1fr); }
+.dq button{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  min-height:72px; padding:12px 4px; background:none; border:0; font:inherit;
+  color:var(--ink); cursor:pointer; transition:background-color 120ms ease;
+}
+.dq button + button{ border-inline-start:1px solid var(--line); }
+.dq .i{ color:var(--teal); line-height:0; }
+.dq .l{ font-size:14px; font-weight:700; }
+
+/* what he did last */
+.drec .row{ display:flex; align-items:flex-start; gap:10px; padding:10px 0; }
+.drec .row + .row{ border-top:1px solid color-mix(in srgb, currentColor 10%, transparent); }
+.drec .m{ flex:0 0 auto; line-height:0; margin-top:3px; }
+.drec .m.ok{ color:var(--teal); }
+.drec .m.bad{ color:var(--rose); }
+.drec .q{
+  flex:1; min-width:0; font-size:14px; line-height:1.45; color:var(--ink);
+  direction:ltr; text-align:start;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.drec .w{ flex:0 0 auto; font-size:13px; color:var(--mut2); font-variant-numeric:tabular-nums; }
+
+/* empty states say what will appear and what to do */
+.empty{ padding:16px 0; }
+.empty .t{ font-size:16px; font-weight:700; }
+.empty .s{ margin-top:4px; font-size:14px; line-height:1.45; color:var(--mut); }
+.empty button{
+  margin-top:8px; padding:10px 16px; min-height:40px; border-radius:12px; cursor:pointer;
+  border:1px solid color-mix(in srgb, var(--teal) 45%, transparent);
+  background:transparent; color:var(--teal); font:inherit; font-size:14px; font-weight:800;
+}
+
+.sig{ margin-top:24px; font-size:13px; color:var(--mut2); text-align:center; }
+
+/* states: hover, press, focus, and no motion when motion is unwanted */
+@media (hover:hover){
+  .dplan .row:hover, .dq button:hover, .dweak .row:hover{ background:color-mix(in srgb, currentColor 5%, transparent); }
+  .dsearch:hover, .dbell:hover, .dava:hover{ background:color-mix(in srgb, currentColor 7%, var(--panel)); }
+  .dcont .go:hover{ opacity:.92; }
+}
+.dplan .row:active, .dq button:active{ transform:scale(.995); }
+.dplan .row:focus-visible, .dq button:focus-visible, .dcont .go:focus-visible,
+.dsearch:focus-visible, .dbell:focus-visible, .dava:focus-visible,
+.dweak .row:focus-visible, .empty button:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){
+  .dsearch, .dbell, .dplan .row, .dq button, .dcont .go{ transition:none; }
+}
+
+/* the chart's axis and its plot box */
+.dperf .plot{ display:flex; gap:8px; }
+.dperf .yax{
+  width:24px; flex:0 0 auto; display:flex; flex-direction:column; justify-content:space-between;
+  font-size:13px; color:var(--mut2); text-align:end; font-variant-numeric:tabular-nums;
+}
+.dperf .area{ flex:1; min-width:0; position:relative; }
+.dperf .days{ padding-inline-end:32px; }
+
+/* the strip's ring is a small arc, not a lit orb: no glow, flat inner face */
+html#mp body .dn-lead .ring{ width:32px; height:32px; box-shadow:none !important; }
+html#mp body .dn-lead .ring::after{
+  inset:4px !important; background:var(--panel) !important; box-shadow:none !important; border:0 !important;
+}
+html#mp body .dn-lead .ring::before{ inset:4px !important; background:var(--panel) !important; }
+
+/* headings take the page's ink in every theme, never a theme layer's white */
+html#mp body .dh-t, html#mp body .dh-s, html#mp body .sec-h h2, html#mp body .dcont .t,
+html#mp body .dplan .t, html#mp body .dweak .n, html#mp body .dq .l, html#mp body .drec .q{
+  color:var(--ink) !important;
+}
+html#mp body .dh-s, html#mp body .sec-h .meta, html#mp body .dplan .s, html#mp body .dcont .k,
+html#mp body .dn span, html#mp body .dn-lead .l, html#mp body .dperf .days span, html#mp body .drec .w{
+  color:var(--mut) !important;
+}
+
+/* a percentage reads digits-then-sign, in every theme and every row */
+html#mp body .dweak .p, html#mp body .dn b{ display:inline-flex; direction:ltr; unicode-bidi:isolate; }
+
+/* the sky keeps its moon, its halo and its haze; the four pinprick stars are gone.
+   one of them sat at 12% 9% and read as a stray dot under the greeting. */
+html#mp[data-theme="glassdark"] body .app::before{
+  background-image:
+    radial-gradient(40% 26% at 50% 86%, rgba(237,242,247,.22), rgba(237,242,247,.06) 42%, rgba(237,242,247,0) 74%),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%0A%3Cdefs%3E%0A%3CradialGradient%20id%3D%22m%22%20cx%3D%2234%25%22%20cy%3D%2228%25%22%20r%3D%2282%25%22%3E%0A%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%0A%3Cstop%20offset%3D%2246%25%22%20stop-color%3D%22%23EEF4F8%22%2F%3E%0A%3Cstop%20offset%3D%2278%25%22%20stop-color%3D%22%23CFE0EC%22%2F%3E%0A%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ADC5D8%22%2F%3E%0A%3C%2FradialGradient%3E%0A%3Cmask%20id%3D%22c%22%3E%0A%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23000%22%2F%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2264%22%20fill%3D%22%23fff%22%2F%3E%0A%3Ccircle%20cx%3D%22126%22%20cy%3D%2276%22%20r%3D%2258%22%20fill%3D%22%23000%22%2F%3E%0A%3C%2Fmask%3E%0A%3C%2Fdefs%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2264%22%20fill%3D%22url%28%23m%29%22%20mask%3D%22url%28%23c%29%22%2F%3E%0A%3C%2Fsvg%3E") !important;
+  background-repeat:no-repeat, no-repeat !important;
+  background-position:50% 86%, 50% 86% !important;
+  background-size:100% 100%, 168px 168px !important;
+}
 </style>
 </head>
 <body>
@@ -4619,8 +5001,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="5b0e1f55";</script>
-<script src="data.js?v=5b0e1f55"></script>
+<script>window.__BUILD="8e0292bc";</script>
+<script src="data.js?v=8e0292bc"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -5635,6 +6017,9 @@ const ICONS = {
  cards:'<rect x="3" y="6" width="12" height="15" rx="2.5"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3H19a2 2 0 0 1 2 2v12"/>',
  bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 16.5h5"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+ bell:'<path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/>',
+ user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>',
  repeat:'<path d="M4 10a4 4 0 0 1 4-4h10"/><path d="M15 3l3 3-3 3"/><path d="M20 14a4 4 0 0 1-4 4H6"/><path d="M9 21l-3-3 3-3"/>',
  exam:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><rect x="9" y="2" width="6" height="4" rx="1.2"/><path d="M9 11h6M9 15h4"/>',
@@ -9326,6 +9711,319 @@ function revealDrill(id){
   $("drillImg").src = d.a;
   const b = $("drillBtn"); if(b){ b.textContent = "رجوع للدبابيس"; b.onclick = function(){ openDrill(id); }; }
 }
+
+/* ===================== the shell: navigation and the day =====================
+   The complaint was that the platform feels scattered: four tabs, twelve screens
+   and half of them buried under "المزيد". So the shell is built around the four
+   things he actually does, and the navigation moves off the bottom of the screen
+   to the top, which frees the thumb zone for one action per area.
+
+   Nothing here touches a palette: every colour is a theme token, so it reads in
+   paper, fire, coffee and glassdark without a single hard-coded value.
+   ========================================================================== */
+var SHELL = (function(){
+  var AREAS = [
+    {id:"home",     t:"اليوم",   ic:"sun"},
+    {id:"subjects", t:"ذاكر",    ic:"book"},
+    {id:"quiz",     t:"حلّ",     ic:"target"},
+    {id:"dash",     t:"تقدّم",   ic:"chart"}
+  ];
+  /* which tab owns a screen: everything hangs off one of the four */
+  var OWNER = {
+    home:"home", dash:"dash", mistakes:"dash", past:"dash",
+    subjects:"subjects", modules:"subjects", reader:"subjects", cards:"subjects", practical:"subjects",
+    quiz:"quiz", ai:"quiz", more:"home"
+  };
+  function areaOf(view){ return OWNER[view] || "home"; }
+
+  function navHtml(view){
+    var on = areaOf(view);
+    var h = ['<div class="tnav-in">'];
+    AREAS.forEach(function(a){
+      h.push('<button class="tnav-b'+(a.id === on ? " on" : "")+'" data-area="'+a.id+'" onclick="SHELL.goArea(\''+a.id+'\')">'
+        + '<span class="tnav-i">'+ic(a.ic,"sm")+'</span><span class="tnav-t">'+a.t+'</span></button>');
+    });
+    h.push('</div>');
+    return h.join("");
+  }
+
+  /* one action per area, in the thumb zone: what he would want to do next there */
+  function actionHtml(view){
+    /* the day screen carries its own single action in the card, so the bar has
+       nothing to add there and stays out of the way */
+    if(areaOf(view) === "home") return "";
+    var a = areaOf(view), t = "", fn = "", icn = "bolt";
+    if(a === "subjects"){
+      if(S.cardRun && S.cardRun.ids && S.cardRun.i < S.cardRun.ids.length){ t = "كمّل الكروت"; fn = "resumeCards()"; icn = "cards"; }
+      else if(S.lastTopic && TOPICS[S.lastTopic]){ t = "افتح آخر ملف"; fn = "openTopic('"+S.lastTopic+"')"; icn = "book"; }
+      else { t = "اختار مادة"; fn = "go('subjects')"; icn = "book"; }
+    } else if(a === "quiz"){
+      var unseen = ALLQ.filter(function(q){ return !q.sweep && !S.seenQ[q.id]; }).length;
+      if(unseen){ t = "ابدأ "+Math.min(20, unseen)+" سؤال جديد"; fn = "startDaily()"; }
+      else { t = "امتحان تجريبي"; fn = "startExam()"; icn = "exam"; }
+    } else {
+      var open = AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length;
+      if(open){ t = "راجع "+open+" خطأ"; fn = "openMistakes()"; icn = "repeat"; }
+      else { t = "افتح لوحة التقدّم"; fn = "go('dash')"; icn = "chart"; }
+    }
+    return '<button class="actbar-b" onclick="'+fn+'"><span class="ab-i">'+ic(icn,"sm")+'</span><span>'+t+'</span></button>';
+  }
+
+  function sync(view){
+    var nav = document.getElementById("topnav");
+    if(nav) nav.innerHTML = navHtml(view);
+    var bar = document.getElementById("actbar");
+    if(bar) bar.innerHTML = actionHtml(view);
+  }
+
+  function goArea(id){
+    if(id === "subjects" && CURRENT === "subjects"){ STACK.length = 0; }
+    go(id);
+  }
+
+  /* ---------- the day ----------
+     Built on the dashboard he liked: his numbers on arrival, then the plan for
+     today, then what he was in the middle of, then what is weak, then the way
+     in to everything else. Phone first: every block stacks, and the four
+     numbers share one row because they are the reason he opens the app. */
+  function greet(){
+    var hh = new Date().getHours();
+    if(hh < 12) return "صباح الخير";
+    if(hh < 17) return "طاب يومك";
+    return "مساء الخير";
+  }
+  function weekSeries(){
+    var out = [], now = new Date();
+    for(var i = 6; i >= 0; i--){
+      var d = new Date(now.getTime() - i*86400000);
+      var k = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+      out.push({k:k, n:(S.days && S.days[k]) || 0, l:["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"][d.getDay()]});
+    }
+    return out;
+  }
+  /* ---------- numbers and plurals ----------
+     Arabic-Indic figures inside Arabic sentences, and the plural the number
+     actually takes: 3-10 takes the plural, 11 and up the singular. */
+  function ar(n){ return String(n==null?"":n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function pct(n){ return ar(Math.round(n))+"%"; }
+  function pl(n, one, two, few, many){
+    n = Math.abs(Math.round(n));
+    if(n === 1) return one;
+    if(n === 2) return two;
+    if(n >= 3 && n <= 10) return ar(n)+" "+few;
+    return ar(n)+" "+many;
+  }
+  /* ---------- the week ----------
+     A line with a labelled range (zero to the busiest day), the days under it in
+     the order they are read here, and one head on today. The plot is mirrored
+     because the day labels run right to left. */
+  function weekChart(series){
+    var max = Math.max.apply(null, series.map(function(x){ return x.n; }).concat([1]));
+    function yy(n){ return 98 - (n / max) * 96; }
+    function xx(i){ return 100 - ((i + 0.5) / series.length) * 100; }
+    var pts = series.map(function(s, i){ return xx(i).toFixed(2)+","+yy(s.n).toFixed(2); });
+    var firstX = pts[0].split(",")[0], lastX = pts[pts.length-1].split(",")[0];
+    var area = "M"+firstX+",100 L"+pts.join(" L")+" L"+lastX+",100 Z";
+    var last = series.length - 1;
+    return '<div class="plot">'
+      + '<div class="yax" aria-hidden="true"><span>'+ar(max)+'</span><span>٠</span></div>'
+      + '<div class="area">'
+      +   '<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="أسئلة كل يوم في آخر ٧ أيام، أعلى يوم '+ar(max)+'">'
+      +     '<line x1="0" y1="2" x2="100" y2="2" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".16"/>'
+      +     '<line x1="0" y1="99.5" x2="100" y2="99.5" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".3"/>'
+      +     '<polyline points="'+pts.join(" ")+'" fill="none" stroke="var(--teal)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>'
+      +   '</svg>'
+      +   '<span class="head" style="left:'+xx(last).toFixed(2)+'%;top:'+yy(series[last].n).toFixed(2)+'%"></span>'
+      + '</div></div>';
+  }
+  function stemShort(q, n){
+    q = String(q||"").replace(/\s+/g," ").trim();
+    if(q.length <= n) return q;
+    var cut = q.slice(0, n), sp = cut.lastIndexOf(" ");
+    return (sp > n*0.6 ? cut.slice(0, sp) : cut).replace(/[\s:;,.-]+$/,"") + "…";
+  }
+  function weakList(n){
+    var rows = AN.topics(S, ALLQ, TOPICS).filter(function(t){ return t.uniq >= 2; });
+    rows.sort(function(a,b){ return (a.latestAcc - b.latestAcc) || (b.uniq - a.uniq); });
+    return rows.slice(0, n || 3).map(function(t){
+      var nm = topicLabel(t.id, t.name);
+      if(nm.indexOf(" · ") > 0){ nm = nm.replace(" · ", " (") + ")"; }
+      return {id:t.id, name:nm, acc:t.latestAcc, seen:t.uniq};
+    });
+  }
+  function recentActivity(n){
+    var a = (S.attempts || []).slice(-40).reverse();
+    var out = [], seen = {};
+    a.forEach(function(x){
+      if(out.length >= n) return;
+      if(!x || !x.q || seen[x.q]) return;
+      seen[x.q] = 1;
+      var q = BYID[x.q]; if(!q) return;
+      out.push({q:q, ok:!!x.ok, t:x.t || 0});
+    });
+    return out;
+  }
+  function ago(t){
+    if(!t) return "";
+    var m = Math.round((Date.now() - t) / 60000);
+    if(m < 1) return "الآن";
+    if(m < 60) return m + " د";
+    var h = Math.round(m / 60);
+    if(h < 24) return h + " س";
+    return Math.round(h / 24) + " ي";
+  }
+  function home(){
+    var today = (S.days && S.days[todayKey()]) || 0;
+    var goal = S.goal || 20;
+    var m = mastery();
+    var an = AN.overall(S, ALLQ);
+    var unseen = ALLQ.filter(function(q){ return !q.sweep && !S.seenQ[q.id]; }).length;
+    var open = AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length;
+    var buckets = cardBuckets();
+    var weak = weakList(3);
+    var name = (S.user && S.user.name) ? String(S.user.name).split(" ")[0] : "";
+    var lastTopic = S.lastTopic && TOPICS[S.lastTopic] ? TOPICS[S.lastTopic] : null;
+    var series = weekSeries();
+    var weekN = series.reduce(function(a,b){ return a + b.n; }, 0);
+    var h = [];
+
+    /* ---- the top strip: who he is, what needs him, and the way to search ---- */
+    h.push('<div class="dtop">');
+    h.push('<button class="dava" onclick="go(\'dash\')" aria-label="حسابك">'+esc((name||"ع").slice(0,1))+'</button>');
+    h.push('<button class="dbell" onclick="openMistakes()" aria-label="الأخطاء المفتوحة: '+ar(open)+'"><span class="db-i">'+ic("bell","sm")+'</span>'+(open ? '<span class="db-n ltr" dir="ltr">'+ar(open)+'</span>' : '')+'</button>');
+    h.push('<button class="dsearch" onclick="SHELL.search()"><span class="ds-i">'+ic("search","sm")+'</span><span class="ds-t">ابحث في الأسئلة والملفات</span></button>');
+    h.push('</div>');
+
+    /* ---- the greeting: type carries it, no box around it ---- */
+    h.push('<div class="dhead"><h1 class="dh-t">'+greet()+(name ? " يا "+esc(name) : "")+'</h1>');
+    h.push('<p class="dh-s">كل صفحة بتقراها بتقربك.</p></div>');
+
+    /* ---- his numbers, one ruled strip ---- */
+    h.push('<div class="dnum">');
+    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+ar(an.uniq)+' / '+ar(an.total)+'</b>'
+      + '<span class="l">غطيت <bdi dir="ltr">'+pct(an.coverage)+'</bdi></span>'
+      + '</div>');
+    h.push('<div class="dn"><b>'+ar(S.streak)+'</b><span>يوم متواصل</span></div>');
+    h.push('<div class="dn"><b>'+ar(S.xp||0)+'</b><span>XP</span></div>');
+    h.push('<div class="dn"><b><bdi dir="ltr">'+pct(an.attemptAcc)+'</bdi></b><span>الدقة</span></div>');
+    h.push('</div>');
+
+    /* ---- today's plan: the one bold thing on the screen is today's figure ---- */
+    var plan = [
+      {t:"كروت مستحقة", s:(buckets.due ? pl(buckets.due,"كارت واحد","كارتين","كروت","كارت")+" مستحق النهاردة" : "مفيش كروت مستحقة النهاردة"), done:!buckets.due, fn:"go('cards')"},
+      {t:"هدف المذاكرة", s:ar(today)+" من "+ar(goal)+" سؤال النهاردة", done:today >= goal, now:today < goal, bar:Math.min(100, Math.round(today/goal*100)), fn:"startDaily()"},
+      {t:"نقاط ضعفك", s:(weak.length ? pl(weak.length,"موضوع واحد","موضوعين","مواضيع","موضوع")+" محتاجة مراجعة" : "مفيش نقطة ضعف واضحة"), done:!weak.length, fn:(weak.length ? "drillWeak('"+weak[0].id+"')" : "go('dash')")},
+      {t:"أخطاء مفتوحة", s:(open ? pl(open,"سؤال واحد","سؤالين","أسئلة","سؤال") : "مفيش أخطاء مفتوحة"), done:!open, fn:"openMistakes()"}
+    ];
+    var current = -1;
+    plan.forEach(function(p, i){ if(p.now && current < 0) current = i; });
+    if(current < 0) plan.forEach(function(p, i){ if(!p.done && current < 0) current = i; });
+    h.push('<div class="sec dplan"><div class="sec-h"><h2>خطة النهاردة</h2></div>');
+    plan.forEach(function(p, i){
+      var state = p.done ? "done" : (i === current ? "now" : "next");
+      h.push('<button class="row '+state+'" onclick="'+p.fn+'">'
+        + '<span class="dot" aria-hidden="true"></span>'
+        + '<span class="txt"><span class="t">'+p.t+'</span><span class="s">'+p.s+'</span>'+(p.bar ? '<span class="pbar" style="--f:'+p.bar+'%" role="img" aria-label="'+pct(p.bar)+' من هدف النهاردة"></span>' : '')+'</span>'
+        + '</button>');
+    });
+    h.push('</div>');
+
+    /* ---- what he was in the middle of: the one card, holding the one action ---- */
+    var rt = "", rs = "", rf = "", rp = 0;
+    if(S.lastQ && BYID[S.lastQ]){
+      rt = "آخر سؤال وقفت عنده"; rs = (TOPICS[(BYID[S.lastQ]||{}).t]||{}).t || ""; rf = "resumeQuestion()";
+      rp = Math.min(100, Math.round(today/goal*100));
+    } else if(lastTopic){
+      rt = esc(lastTopic.t); rs = "آخر ملف فتحته"; rf = "openTopic('"+lastTopic.id+"')";
+      rp = Math.min(100, Math.round(today/goal*100));
+    } else if(S.cardRun && S.cardRun.ids && S.cardRun.i < S.cardRun.ids.length){
+      rt = "كروت وقفت في نصها"; rs = (S.cardRun.title||"") + " — كارد " + ar(S.cardRun.i+1) + " من " + ar(S.cardRun.ids.length); rf = "resumeCards()";
+      rp = Math.round(S.cardRun.i / S.cardRun.ids.length * 100);
+    }
+    if(rf){
+      h.push('<div class="dcont"><div class="k">كمّل من حيث وقفت</div>');
+      h.push('<div class="t ltr" dir="ltr" style="text-align:start">'+rs+'</div>');
+      h.push('<div class="pbar" style="--f:'+rp+'%" role="img" aria-label="'+pct(rp)+' من هدف النهاردة"></div>');
+      h.push('<button class="go" onclick="'+rf+'">كمّل السؤال</button></div>');
+    }
+
+    /* ---- the week: a line with a stated range and a head on today ---- */
+    h.push('<div class="sec dperf"><div class="sec-h"><h2>أداءك</h2><span class="meta">'+pl(weekN,"سؤال","سؤالين","أسئلة","سؤال")+' في ٧ أيام</span></div>');
+    h.push(weekChart(series));
+    h.push('<div class="days">'+series.map(function(x){ return '<span class="'+(x.n?"on":"")+'">'+x.l+'</span>'; }).join("")+'</div></div>');
+
+    /* ---- what is weak: the one full-bleed band ---- */
+    if(weak.length){
+      h.push('<div class="dweak"><div class="sec-h"><h2>نقاط ضعفك</h2><span class="meta">من إجاباتك</span></div>');
+      weak.forEach(function(w){
+        h.push('<button class="row" onclick="drillWeak(\''+w.id+'\')">'
+          + '<span class="line"><span class="n">'+esc(w.name)+'</span><span class="p"><bdi dir="ltr">'+pct(w.acc)+'</bdi></span></span>'
+          + '<span class="pbar" style="--f:'+w.acc+'%"></span></button>');
+      });
+      h.push('</div>');
+    } else {
+      h.push('<div class="sec dweak"><div class="sec-h"><h2>نقاط ضعفك</h2></div>'
+        + '<div class="empty"><div class="t">لسه مفيش نقطة ضعف واضحة</div>'
+        + '<div class="s">أول ما تحل أسئلة كفاية، الموضوعات اللي بتغلط فيها هتظهر هنا.</div>'
+        + '<button onclick="startDaily()">ابدأ جلسة</button></div></div>');
+    }
+
+    /* ---- the way in to everything else: one row, no boxes ---- */
+    h.push('<div class="sec dq"><div class="grid">');
+    h.push('<button onclick="go(\'subjects\')"><span class="i">'+ic("book","sm")+'</span><span class="l">ذاكر</span></button>');
+    h.push('<button onclick="go(\'quiz\')"><span class="i">'+ic("target","sm")+'</span><span class="l">حلّ</span></button>');
+    h.push('<button onclick="go(\'cards\')"><span class="i">'+ic("cards","sm")+'</span><span class="l">كروت</span></button>');
+    h.push('<button onclick="openMistakes()"><span class="i">'+ic("flag","sm")+'</span><span class="l">أخطائي</span></button>');
+    h.push('</div></div>');
+
+    /* ---- what he did last ---- */
+    var rec = recentActivity(3);
+    h.push('<div class="sec drec"><div class="sec-h"><h2>آخر نشاط</h2></div>');
+    if(rec.length){
+      rec.forEach(function(r){
+        h.push('<div class="row"><span class="m '+(r.ok?"ok":"bad")+'">'+ic(r.ok?"check":"close","sm")+'</span>'
+          + '<span class="q">'+esc(stemShort(r.q.q, 96))+'</span><span class="w">'+ago(r.t)+'</span></div>');
+      });
+    } else {
+      h.push('<div class="empty"><div class="t">لسه مفيش نشاط</div><div class="s">أول سؤال تحلّه هيظهر هنا بإجابته.</div>'
+        + '<button onclick="startDaily()">ابدأ جلسة</button></div>');
+    }
+    h.push('</div>');
+
+    h.push('<div class="sig">Mind Palace</div>');
+    var box = $("view-home"); if(box) box.innerHTML = h.join("");
+  }
+
+  /* search from the top strip: the bank search, in a sheet */
+  function search(){
+    openModal('<div class="spread mb"><div style="font-weight:700">ابحث</div><button class="iconbtn" onclick="closeModal()">'+ic("close","sm")+'</button></div>'
+      + '<input class="inp" id="shellSearch" placeholder="اكتب كلمة من السؤال أو الشرح" oninput="searchBank(this.value)" autofocus>'
+      + '<div id="searchOut" class="mt"></div>');
+    setTimeout(function(){ var el = document.getElementById("shellSearch"); if(el) el.focus(); }, 60);
+  }
+
+  function install(){
+    /* the old bottom bar is replaced by the top rail + the action bar */
+    var app = document.querySelector(".app") || document.body;
+    var top = document.createElement("div"); top.id = "topnav"; top.className = "tnav";
+    var brand = document.createElement("div"); brand.className = "tnav-brand"; brand.innerHTML = '<span class="tb-dot"></span><span class="tb-n">Mind Palace</span>';
+    var menu = document.createElement("button"); menu.className = "tnav-menu"; menu.innerHTML = ic("more","sm"); menu.setAttribute("aria-label","المزيد"); menu.onclick = function(){ go("more"); };
+    var navin = document.createElement("div"); navin.className = "tnav-in";
+    top.appendChild(brand); top.appendChild(navin); top.appendChild(menu);
+    app.insertBefore(top, app.firstChild);
+    var bar = document.createElement("div"); bar.id = "actbar"; bar.className = "actbar";
+    app.appendChild(bar);
+    var old = document.getElementById("nav"); if(old) old.style.display = "none";
+    var _renderHome = window.renderHome;
+    window.renderHome = function(){ home(); };
+    var _go = window.go;
+    window.go = function(v, d, p){ _go(v, d, p); sync(v); };
+    sync(CURRENT || "home");
+  }
+  return {install:install, sync:sync, goArea:goArea, home:home, areaOf:areaOf, search:search};
+})();
+if(document.readyState !== "loading") SHELL.install();
+else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
 </body>
 </html>
