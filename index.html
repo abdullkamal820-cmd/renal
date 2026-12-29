@@ -5280,8 +5280,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="3939eff9";</script>
-<script src="data.js?v=3939eff9"></script>
+<script>window.__BUILD="1cf3694b";</script>
+<script src="data.js?v=1cf3694b"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7143,7 +7143,7 @@ function sweepIdsLec(lec){
 function startLecture(lec){
   const ids = lectureIds(lec);
   if(!ids.length){ toast("مفيش أسئلة في المحاضرة دي"); return; }
-  startQuiz(pickN(ids, ids.length).map(function(q){ return q.id; }), "Histology · محاضرة " + lec, "practice", "lec:h" + lec);
+  startQuiz(pickN(ids, ids.length), "Histology · محاضرة " + lec, "practice", "lec:h" + lec);
 }
 function startSweepLec(lec){
   const ids = sweepIdsLec(lec);
@@ -7587,7 +7587,17 @@ function finishQuiz(){
   h.push('<div class="card mt"><div class="row" style="justify-content:space-between;align-items:baseline"><div style="font-weight:800">مراجعة كل الأسئلة</div><span class="mut2" style="font-size:11.5px">وشرح كل اختيار</span></div>');
   h.push(reviewBlock(QZ.ids, (function(){ var p={}; QZ.ids.forEach(function(id){ var d=QZ.done[id]; p[id]= d?d.p:null; }); return p; })(), QZ.qIn));
   h.push('</div>');
-  h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">راجع أخطاءك</button><button class="btn grow" onclick="QZ=null;go(\'quiz\')">جلسة تانية</button></div>');
+  /* the set is over: "another session" starts a fresh set from the same source,
+     never just back to the list, so a session always leads to questions */
+  var _again = "startDaily()";
+  var _k = (QZ.key || "");
+  if(QZ.mode === "exam") _again = "startExam()";
+  else if(_k === "lec:h1" || _k === "lec:h2") _again = "startLecture(" + _k.slice(5) + ")";
+  else if(_k === "sweep:h1" || _k === "sweep:h2") _again = "startSweepLec(" + _k.slice(7) + ")";
+  else if(_k.indexOf("subj:") === 0) _again = "quizSubject('" + _k.slice(5) + "')";
+  else if(_k.indexOf("sweep:") === 0) _again = "startSweep('" + _k.slice(6) + "')";
+  else if(_k.indexOf("topic:") === 0) _again = "quizTopic('" + _k.slice(6) + "',true)";
+  h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">راجع أخطاءك</button><button class="btn grow" onclick="'+_again+'">جلسة تانية</button></div>');
   h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">الرئيسية</button></div>');
   $("view-quiz").innerHTML = h.join("");
   QZ = null;
@@ -10375,12 +10385,12 @@ var SHELL = (function(){
 
     /* ---- his numbers, one ruled strip ---- */
     h.push('<div class="dnum">');
-    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(ar(an.uniq),ar(an.total))+'</b>'
-      + '<span class="l">غطيت <bdi dir="ltr">'+pct(an.coverage)+'</bdi></span>'
+    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(an.uniq ? ar(an.uniq) : "—",ar(an.total))+'</b>'
+      + '<span class="l">غطيت <bdi dir="ltr">'+(an.coverage ? pct(an.coverage) : "—%")+'</bdi></span>'
       + '</div>');
-    h.push('<div class="dn"><b>'+ar(S.streak)+'</b><span>يوم متواصل</span></div>');
-    h.push('<div class="dn"><b>'+ar(S.xp||0)+'</b><span>XP</span></div>');
-    h.push('<div class="dn"><b><bdi dir="ltr">'+pct(an.attemptAcc)+'</bdi></b><span>الدقة</span></div>');
+    h.push('<div class="dn"><b>'+(S.streak ? ar(S.streak) : "—")+'</b><span>يوم متواصل</span></div>');
+    h.push('<div class="dn"><b>'+(S.xp ? ar(S.xp) : "—")+'</b><span>XP</span></div>');
+    h.push('<div class="dn"><b><bdi dir="ltr">'+(an.attemptAcc ? pct(an.attemptAcc) : "—%")+'</bdi></b><span>الدقة</span></div>');
     h.push('</div>');
 
     /* ---- today's plan: the one bold thing on the screen is today's figure ---- */
