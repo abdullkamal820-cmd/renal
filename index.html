@@ -5062,8 +5062,8 @@ html#mp body .qfin::placeholder{ color:var(--mut); opacity:1; }
 
 /* the level chip: two isolated runs, so no bidi pass can swap the level and the points */
 html#mp body .xpchip2{ display:inline-flex; align-items:baseline; gap:9px; }
-/* a point up, so a zero in the points reads as a digit and not as a separator */
-html#mp body .xpchip2{ font-size:12.5px; }
+/* a point above the app's 13px reading floor, so a zero in the points reads as a digit */
+html#mp body .xpchip2{ font-size:14px; }
 html#mp body .xpchip2 > span{ unicode-bidi:isolate; }
 
 /* the mistakes list: one ruled block per subject, not a card per question */
@@ -5280,8 +5280,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="452c3e58";</script>
-<script src="data.js?v=452c3e58"></script>
+<script>window.__BUILD="10252707";</script>
+<script src="data.js?v=10252707"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
