@@ -506,18 +506,18 @@ const EN_ANAT = [
   "slide": "03",
   "q": "Which order gives the urine pathway from the kidney outwards?",
   "o": [
-   "Urethra",
-   "Ureter",
-   "Renal pelvis",
-   "Minor calyx"
+   "Ureter → bladder → urethra",
+   "Ureter → urethra → bladder",
+   "Bladder → ureter → urethra",
+   "Renal pelvis → bladder → urethra"
   ],
-  "a": 1,
+  "a": 0,
   "e": "The pathway is kidney, then ureter, then bladder, then urethra.",
   "why": [
-   "The urethra carries urine out of the bladder, not into it.",
-   "Correct: the ureter carries urine to the bladder.",
-   "The renal pelvis is the funnel inside the kidney, before the ureter.",
-   "A calyx collects urine from a papilla inside the kidney."
+   "Correct: kidney, then ureter, then bladder, then urethra.",
+   "The urethra comes after the bladder, not before it.",
+   "Urine reaches the bladder from the ureter, so the bladder cannot come first.",
+   "The renal pelvis is inside the kidney; urine leaves the kidney through the ureter."
   ],
   "diff": "easy",
   "shape": "direct recall",
@@ -2333,18 +2333,18 @@ const EN_ANAT = [
   "slide": "12",
   "q": "After the segmental arteries, the next artery in the sequence is the ...",
   "o": [
-   "Segmental, interlobar, arcuate, interlobular",
-   "Segmental, arcuate, interlobar, interlobular",
-   "Interlobar, segmental, arcuate, interlobular",
-   "Arcuate, interlobar, segmental, interlobular"
+   "Interlobar",
+   "Arcuate",
+   "Interlobular",
+   "Afferent arterioles"
   ],
   "a": 0,
   "e": "The sequence runs from the renal artery through divisions, segmental, interlobar, arcuate and interlobular arteries to the afferent arterioles.",
   "why": [
-   "Correct: segmental, then interlobar, then arcuate, then interlobular.",
-   "The arcuate artery comes after the interlobar, not before.",
-   "Segmental comes before interlobar.",
-   "The order starts at the arcuate, which is far downstream."
+   "Correct: the interlobar arteries follow the segmental ones.",
+   "The arcuate arteries come after the interlobar, not straight after the segmental.",
+   "The interlobular arteries are further downstream, after the arcuate.",
+   "The afferent arterioles come last, after the interlobular arteries."
   ],
   "diff": "easy",
   "shape": "direct recall",
