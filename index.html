@@ -5062,6 +5062,8 @@ html#mp body .qfin::placeholder{ color:var(--mut); opacity:1; }
 
 /* the level chip: two isolated runs, so no bidi pass can swap the level and the points */
 html#mp body .xpchip2{ display:inline-flex; align-items:baseline; gap:9px; }
+/* a point up, so a zero in the points reads as a digit and not as a separator */
+html#mp body .xpchip2{ font-size:12.5px; }
 html#mp body .xpchip2 > span{ unicode-bidi:isolate; }
 
 /* the mistakes list: one ruled block per subject, not a card per question */
@@ -5278,8 +5280,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="5e158a14";</script>
-<script src="data.js?v=5e158a14"></script>
+<script>window.__BUILD="09f1d7af";</script>
+<script src="data.js?v=09f1d7af"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7276,7 +7278,7 @@ function renderQuiz(){
   h.push('<button class="iconbtn flagbtn'+((QZ.flags&&QZ.flags[q.id])?' on':'')+'" onclick="toggleFlag()" title="علّم السؤال للرجوع له">'+ic('flag','sm')+'</button></div></div>');
   h.push('<div class="pbar qprog" style="--f:'+Math.round((QZ.i)/QZ.ids.length*100)+'%" role="img" aria-label="السؤال '+aD(QZ.i+1)+' من '+aD(QZ.ids.length)+'"></div>');
   if(window.GAME){ var _L=GAME.level();
-    h.push('<div class="xprow"><span class="xpchip xpchip2" id="xpChip"><span class="x1">المستوى '+aD(_L.n)+'</span><span class="x2">'+aD(S.xp||0)+' نقطة</span></span>'
+    h.push('<div class="xprow"><span class="xpchip xpchip2" id="xpChip"><span class="x1">المستوى '+aD(_L.n)+'</span>'+(S.xp ? '<span class="x2">'+aD(S.xp)+' نقطة</span>' : '')+'</span>'
       +'<div class="grow"><div class="bar xpbar"><i id="xpFill" style="width:'+Math.round(_L.into/_L.need*100)+'%"></i></div></div></div>');
     try{ if(window.MOMENT){ setTimeout(function(){ MOMENT.xpTo(S.xp||0); }, 30); } }catch(e){} }
   if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
@@ -7323,7 +7325,7 @@ function xpPop(gain){
     document.body.appendChild(el);
     setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 950);
     const chip = document.querySelector('.xpchip');
-    if(chip){ chip.innerHTML = '<span class="x1">المستوى '+aD(_L.n)+'</span><span class="x2">'+aD(S.xp||0)+' نقطة</span>'; chip.classList.add('bump'); setTimeout(function(){ chip.classList.remove('bump'); }, 420); }
+    if(chip){ chip.innerHTML = '<span class="x1">المستوى '+aD(_L.n)+'</span>'+(S.xp ? '<span class="x2">'+aD(S.xp)+' نقطة</span>' : '')+''; chip.classList.add('bump'); setTimeout(function(){ chip.classList.remove('bump'); }, 420); }
   }catch(e){}
   fx('xp');
 }
