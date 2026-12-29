@@ -5280,8 +5280,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="10252707";</script>
-<script src="data.js?v=10252707"></script>
+<script>window.__BUILD="3939eff9";</script>
+<script src="data.js?v=3939eff9"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -10368,13 +10368,6 @@ var SHELL = (function(){
     /* ---- the app's own head: the arch and the wordmark, above the day ---- */
     h.push('<div class="brandhead"><svg class="logo logomark" viewBox="572 240 456 420" width="30" height="27" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mind Palace"><path d="M584 648V468A216 216 0 0 1 1016 468V648H896V468A96 96 0 0 0 704 468V648Z"/></svg>'
       + '<div class="bh"><div class="bh-n">Mind Palace</div><div class="bh-s">Renal Module</div></div></div>');
-
-    /* ---- the top strip: who he is, what needs him, and the way to search ---- */
-    h.push('<div class="dtop">');
-    h.push('<button class="dava" onclick="go(\'dash\')" aria-label="حسابك">'+esc((name||"ع").slice(0,1))+'</button>');
-    h.push('<button class="dbell" onclick="openMistakes()" aria-label="الأخطاء المفتوحة: '+ar(open)+'"><span class="db-i">'+ic("bell","sm")+'</span>'+(open ? '<span class="db-n ltr" dir="ltr">'+ar(open)+'</span>' : '')+'</button>');
-    h.push('<button class="dsearch" onclick="SHELL.search()"><span class="ds-i">'+ic("search","sm")+'</span><span class="ds-t">ابحث في الأسئلة والملفات</span></button>');
-    h.push('</div>');
 
     /* ---- the greeting: type carries it, no box around it ---- */
     h.push('<div class="dhead"><h1 class="dh-t">'+greet()+(name ? " يا "+esc(name) : "")+'</h1>');
