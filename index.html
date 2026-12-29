@@ -5101,6 +5101,27 @@ html#mp body .mist-key{ color:var(--ink); font-weight:600; }
 html#mp body .mist-pick .mi, html#mp body .mist-key .mi{ flex:0 0 auto; margin-top:2px; }
 html#mp body .mist-why, html#mp body .mist-exp{ font-size:14px; line-height:1.5; color:var(--mut); margin-top:6px; }
 html#mp body .mist-ref{ font-size:13px; color:var(--mut2); margin-top:8px; }
+
+/* ---- the sky stays in the empty parts, never behind words ----
+   glassdark draws a moon and a haze fixed to the viewport. Translucent panels
+   let it read through a quote or an explanation, which is a legibility fault
+   rather than a look: every surface that carries running text gets the page's
+   own night under it, so the sky keeps to the margins and the footer. */
+html#mp[data-theme="glassdark"] body .srcline,
+html#mp[data-theme="glassdark"] body .expl,
+html#mp[data-theme="glassdark"] body .mistrow,
+html#mp[data-theme="glassdark"] body .drow,
+html#mp[data-theme="glassdark"] body .opt,
+html#mp[data-theme="glassdark"] body .qstem{
+  background-color:var(--paper) !important;
+}
+html#mp[data-theme="glassdark"] body .mistrow{ padding-inline:12px !important; margin-inline:-12px; }
+html#mp[data-theme="glassdark"] body .qstem{ padding-inline:12px; margin-inline:-12px; }
+
+/* a row that only reports, and does not open anything */
+html#mp body .drow-static{ cursor:default; }
+html#mp body .drow-static:hover{ background:transparent; }
+html#mp body .drow-static .n{ color:var(--ink); }
 </style>
 </head>
 <body>
@@ -5142,8 +5163,8 @@ html#mp body .mist-ref{ font-size:13px; color:var(--mut2); margin-top:8px; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="7d0753b3";</script>
-<script src="data.js?v=7d0753b3"></script>
+<script>window.__BUILD="64257c2d";</script>
+<script src="data.js?v=64257c2d"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7453,7 +7474,7 @@ function startCards(list, title){
   save();
   go("cards");
 }
-function cardsSubject(sid){ startCards(CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === sid; }), "كاردز "+SUB(sid).name); }
+function cardsSubject(sid){ startCards(CARDS.filter(function(c){ return cardSubj(c) === sid; }), "كاردز "+SUB(sid).name); }
 function cardsTopic(tid){ startCards(cardsByTopic(tid), TOPICS[tid].t); }
 function flipCard(){ FC.flipped = !FC.flipped; renderCards(); }
 let _swX = null, _swMoved = false;
@@ -8785,6 +8806,18 @@ function cardsReviewed(){ return STORE.reviewedCards(S); }
 function cardIsMastered(st){ return st.box >= 4; }
 function cardIsDifficult(st){ return st.n > 0 && (st.lapses >= 2 || (st.box <= 1 && st.lapses >= 1)); }
 function cardDue(st){ return st.due && st.due <= Date.now(); }
+/* a card belongs to a subject even when its topic id has no entry in TOPICS
+   (the physiology and microbiology lecture decks were generated with lecture
+   ids the notes never published). The subject is read from the topic id's own
+   prefix, so every card lands in a row and the rows add up to the deck. */
+function cardSubj(c){
+  const t = TOPICS[c.t];
+  if(t && t.s) return t.s;
+  const id = String(c.t || "");
+  let best = "";
+  if(typeof SUBJECTS !== "undefined") SUBJECTS.forEach(function(s){ if(s.id && id.indexOf(s.id) === 0 && s.id.length > best.length) best = s.id; });
+  return best;
+}
 function cardBuckets(){
   let fresh = 0, due = 0, hard = 0, done = 0;
   CARDS.forEach(function(c){
@@ -8851,6 +8884,16 @@ function resumeCards(){
   FC = {ids:r.ids.slice(), i:r.i, flipped:false, title:r.title || "كاردز", ok:r.ok || 0};
   go("cards");
 }
+function agoAr(t){
+  if(!t) return "";
+  const m = Math.round((Date.now() - t) / 60000);
+  if(m < 1) return "دلوقتي";
+  if(m < 60) return "من " + aD(m) + " دقيقة";
+  const hr = Math.round(m / 60);
+  if(hr < 24) return "من " + aD(hr) + " ساعة";
+  const d = Math.round(hr / 24);
+  return d === 1 ? "امبارح" : "من " + aD(d) + " يوم";
+}
 function renderCards(){
   const box = $("view-cards"); if(!box) return;
   if(!FC){
@@ -8903,7 +8946,7 @@ function renderCards(){
     h.push('<div class="sec"><div class="sec-h"><h2>بالمادة</h2><span class="meta">'+aCount(b.total,"كارت","كارتين","كروت","كارت")+'</span></div>');
     let anySub = false;
     SUBJECTS.forEach(function(s){
-      const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
+      const n = CARDS.filter(function(c){ return cardSubj(c) === s.id; }).length;
       if(!n) return;
       anySub = true;
       const share = b.total ? Math.round(n / b.total * 100) : 0;
@@ -8912,8 +8955,27 @@ function renderCards(){
         + '<span class="pbar" style="--f:'+share+'%"></span>'
         + '<span class="sub">'+aP(share)+' من الديك</span></button>');
     });
+    const loose = CARDS.filter(function(c){ return !cardSubj(c); }).length;
+    if(loose){
+      anySub = true;
+      h.push('<button class="drow" onclick="startCards(CARDS.filter(function(c){ return !cardSubj(c); }),\'كروت من غير مادة\')">'
+        + '<span class="line"><span class="n">من غير مادة</span><span class="p">'+aD(loose)+'</span></span>'
+        + '<span class="sub">كروت لسه مربوطة بمحاضرة مش موجودة</span></button>');
+    }
     if(!anySub) h.push('<div class="empty"><div class="t">مفيش كروت بعد</div><div class="s">الكروت بتتولد من المواضيع اللي بتذاكرها.</div></div>');
     h.push('</div>');
+
+    const last = CARDS.map(function(c){ return {c:c, st:cardState(c.id)}; })
+      .filter(function(x){ return x.st.n > 0 && x.st.last; })
+      .sort(function(a,b){ return b.st.last - a.st.last; }).slice(0,4);
+    if(last.length){
+      h.push('<div class="sec"><div class="sec-h"><h2>آخر اللي راجعته</h2><span class="meta">بالبوكس</span></div>');
+      last.forEach(function(x){
+        h.push('<div class="drow drow-static"><span class="line"><span class="n ltr" dir="ltr">'+esc(String(x.c.f||"").slice(0,64))+'</span><span class="p">'+aD((x.st.box||0)+1)+' / ٦</span></span>'
+          + '<span class="sub">'+esc(cardSubj(x.c) ? SUB(cardSubj(x.c)).name : "من غير مادة")+' · '+agoAr(x.st.last)+'</span></div>');
+      });
+      h.push('</div>');
+    }
     h.push('<div class="sig"><span class="sig-m">'+icArch()+'</span><span>Mind Palace</span></div>');
     box.innerHTML = h.join("");
     return;
