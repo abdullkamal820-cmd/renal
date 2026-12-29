@@ -4514,6 +4514,41 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
     width:4px !important; height:4px !important; margin-inline-end:4px !important;
   }
 }
+
+/* ---------- the review after a session ----------
+   Every question of the set with the reason for each option. Flat rows with a
+   hairline, no depth, the answer marked in the theme's own accent - the same
+   treatment as the map cells, so it reads the same in all four themes. */
+.revlist{ margin-top:10px; }
+.revq{
+  padding:13px 14px; margin-bottom:10px; border-radius:14px;
+  border:1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background:color-mix(in srgb, currentColor 3%, transparent);
+}
+.rq-top{ display:flex; align-items:center; gap:8px; margin-bottom:7px; }
+.rq-n{ font-size:11px; font-weight:700; color:var(--mut); }
+.rq-st{ font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:7px; border:1px solid currentColor; }
+.rq-st.ok{ color:var(--teal); }
+.rq-st.bad{ color:var(--rose); }
+.rq-st.skip{ color:var(--mut); }
+.rq-q{ font-size:14px; font-weight:700; line-height:1.6; margin-bottom:9px; text-align:left; }
+.rq-opts{ display:flex; flex-direction:column; gap:4px; }
+.rq-opt{
+  display:flex; align-items:baseline; gap:8px; padding:6px 9px; border-radius:9px;
+  border:1px solid color-mix(in srgb, currentColor 10%, transparent);
+  font-size:13px; line-height:1.55;
+}
+.rq-l{ font-size:10.5px; font-weight:700; color:var(--mut); min-width:10px; }
+.rq-t{ flex:1; text-align:left; }
+.rq-m{ font-weight:700; }
+.rq-opt.key{ border-color:var(--teal); background:color-mix(in srgb, var(--teal) 10%, transparent); }
+.rq-opt.key .rq-m{ color:var(--teal); }
+.rq-opt.key .rq-l{ color:var(--teal); }
+.rq-opt.mine{ border-color:var(--rose); background:color-mix(in srgb, var(--rose) 8%, transparent); }
+.rq-opt.mine .rq-m{ color:var(--rose); }
+.rq-why{ font-size:11.8px; color:var(--mut); line-height:1.65; padding:1px 9px 5px 27px; text-align:left; }
+.rq-e{ font-size:12.6px; color:var(--mut); line-height:1.7; margin-top:9px; text-align:left; }
+.rq-t2{ font-size:10.5px; color:var(--mut2); margin-top:6px; }
 </style>
 </head>
 <body>
@@ -4555,8 +4590,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="c4752519";</script>
-<script src="data.js?v=c4752519"></script>
+<script>window.__BUILD="b5bb2b16";</script>
+<script src="data.js?v=b5bb2b16"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6393,6 +6428,12 @@ function renderQuiz(){
       h.push('<div class="card tight resumeq"><div class="spread"><div><div style="font-weight:800;font-size:15px">كمّل جلستك</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(z.title||"جلسة")+' · سؤال <bdi class="ltr">'+((z.i||0)+1)+'</bdi> من <bdi class="ltr">'+z.ids.length+'</bdi></div></div><button class="btn primary sm" onclick="resumeQuestion()">كمّل</button></div></div>');
     }
     h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · كل المواد</span><span class="aq-go">›</span></button>');
+    /* the last session can be read again, with the reason for every option */
+    if(S.lastReview && S.lastReview.ids && S.lastReview.ids.length){
+      const lr = S.lastReview;
+      const lrOk = lr.ids.filter(function(id){ const q = BYID[id]; return q && lr.picks && lr.picks[id] === q.a; }).length;
+      h.push('<div class="card tight mt"><div class="spread"><div><div style="font-weight:800;font-size:14.5px">مراجعة آخر جلسة</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(lr.title||"جلسة")+' · <bdi class="ltr" dir="ltr">'+lrOk+'/'+lr.ids.length+'</bdi></div></div><button class="btn sm" onclick="openLastReview()">افتح</button></div></div>');
+    }
     h.push('<div class="pickgrid">');
     SUBJECTS.forEach(function(s){
       /* Histology is one card that opens into its two lectures: the lectures keep
@@ -6640,6 +6681,64 @@ function tickTimer(){
   step();
   window._qt = setInterval(step, 500);
 }
+/* ===================== the review, after the session =====================
+   Every question of the set, and under it every option with the reason it is
+   right or wrong - the per-distractor reasoning he studies from, not only the
+   one-line explanation. The session is kept, so the review can be opened again
+   later without redoing the questions. */
+function reviewItem(q, pick, n, secs){
+  if(!q) return "";
+  const right = pick != null && pick === q.a;
+  const h = [];
+  h.push('<div class="revq">');
+  h.push('<div class="rq-top"><span class="rq-n ltr" dir="ltr">'+n+'</span><span class="rq-st '+(pick == null ? "skip" : right ? "ok" : "bad")+'">'+(pick == null ? "من غير إجابة" : right ? "صح" : "غلط")+'</span></div>');
+  /* the question and its options are English, the frame around them is Arabic:
+     each English block carries its own direction, so a full stop never jumps to
+     the front of the line */
+  h.push('<div class="rq-q" dir="ltr">'+esc(q.q)+'</div>');
+  h.push('<div class="rq-opts">');
+  q.o.forEach(function(opt, i){
+    const isKey = i === q.a, isMine = pick === i;
+    const cls = "rq-opt" + (isKey ? " key" : "") + (isMine && !isKey ? " mine" : "");
+    const mark = isKey ? "✓" : (isMine ? "✗" : "");
+    h.push('<div class="'+cls+'" dir="ltr"><span class="rq-l">'+["A","B","C","D","E"][i]+'</span><span class="rq-t">'+esc(opt)+'</span>'+(mark?'<span class="rq-m">'+mark+'</span>':'')+'</div>');
+    /* the reason, for every option that is not the answer */
+    if(!isKey && q.why && q.why[i]) h.push('<div class="rq-why" dir="ltr">'+esc(q.why[i])+'</div>');
+  });
+  h.push('</div>');
+  h.push('<div class="rq-e" dir="ltr">'+esc(q.e||"")+'</div>');
+  h.push(quoteHtml(q));
+  if(secs) h.push('<div class="rq-t2 ltr" dir="ltr">'+secs+'s</div>');
+  h.push('</div>');
+  return h.join("");
+}
+function reviewBlock(ids, picks, qin){
+  const h = ['<div class="revlist">'];
+  (ids||[]).forEach(function(id, i){
+    const q = BYID[id]; if(!q) return;
+    const pick = picks && picks[id] != null ? picks[id] : null;
+    const secs = qin && qin[id] ? Math.round(qin[id]/1000) : 0;
+    h.push(reviewItem(q, pick, i+1, secs));
+  });
+  h.push('</div>');
+  return h.join("");
+}
+function saveReview(ids, done, qin, title){
+  const picks = {};
+  (ids||[]).forEach(function(id){ const d = done && done[id]; picks[id] = d ? d.p : null; });
+  S.lastReview = {ids:(ids||[]).slice(), picks:picks, qin:qin || {}, title:title || "", t:Date.now()};
+  save();
+}
+function openLastReview(){
+  const r = S.lastReview;
+  if(!r || !r.ids || !r.ids.length){ toast("لسه مفيش جلسة تتراجع"); return; }
+  go("quiz");
+  const h = [];
+  h.push('<div class="backrow"><button class="iconbtn" onclick="QZ=null;go(\'quiz\')">→</button><div class="grow"><div style="font-weight:800">مراجعة الجلسة</div><div class="mut2" style="font-size:12.5px">'+esc(r.title||"")+' · '+r.ids.length+' سؤال</div></div></div>');
+  h.push(reviewBlock(r.ids, r.picks, r.qin));
+  h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">الرئيسية</button></div>');
+  $("view-quiz").innerHTML = h.join("");
+}
 function finishQuiz(){
   clearInterval(window._qt); clearInterval(window._qe);
   if(QZ && QZ.t0) addStudyTime(Date.now() - QZ.t0);
@@ -6695,23 +6794,12 @@ function finishQuiz(){
     });
     h.push('</div>');
   }
-  if(QZ.mode === "exam"){
-    h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">مراجعة كل الأسئلة</div>');
-    QZ.ids.forEach(function(id, i3){
-      var q3 = BYID[id]; if(!q3) return;
-      var d3 = QZ.done[id];
-      var mine = d3 ? q3.o[d3.p] : null;
-      var right = !!(d3 && d3.p === q3.a);
-      var secs = Math.round(((QZ.qIn && QZ.qIn[id]) || 0)/1000);
-      h.push('<div class="wrongitem"><div class="q">'+(i3+1)+'. '+esc(q3.q)+'</div>'
-        + (mine ? '<div class="a" style="color:'+(right?'var(--teal)':'var(--rose)')+'">'+(right?'✔ ':'✘ ')+esc(mine)+'</div>' : '<div class="a" style="color:var(--mut2)">— من غير إجابة</div>')
-        + (right ? '' : '<div class="a">✔ '+esc(q3.o[q3.a])+'</div>')
-        + quoteHtml(q3)
-        + (secs ? '<div class="e ltr" dir="ltr" style="font-size:11px;opacity:.75">'+secs+'s</div>' : '')
-        + '<div class="e">'+esc(q3.e||"")+'</div></div>');
-    });
-    h.push('</div>');
-  } else if(total-ok > 0) h.push('<div class="card mt"><div style="font-weight:800;margin-bottom:6px">الأسئلة اللي غلطت فيها</div>'+QZ.ids.filter(function(id){return S.wrong[id];}).slice(0,12).map(function(id){ const q=BYID[id]; return '<div class="wrongitem"><div class="q">'+esc(q.q)+'</div><div class="a">✔ '+esc(q.o[q.a])+'</div><div class="e">'+esc(q.e||"")+'</div></div>'; }).join("")+'</div>');
+  /* the review of the whole set, with the reason for every option, in both
+     modes: an exam and a practice set are studied the same way afterwards */
+  saveReview(QZ.ids, QZ.done, QZ.qIn, QZ.title);
+  h.push('<div class="card mt"><div class="row" style="justify-content:space-between;align-items:baseline"><div style="font-weight:800">مراجعة كل الأسئلة</div><span class="mut2" style="font-size:11.5px">وشرح كل اختيار</span></div>');
+  h.push(reviewBlock(QZ.ids, (function(){ var p={}; QZ.ids.forEach(function(id){ var d=QZ.done[id]; p[id]= d?d.p:null; }); return p; })(), QZ.qIn));
+  h.push('</div>');
   h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">راجع أخطاءك</button><button class="btn grow" onclick="QZ=null;go(\'quiz\')">جلسة تانية</button></div>');
   h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">الرئيسية</button></div>');
   $("view-quiz").innerHTML = h.join("");
