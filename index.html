@@ -4960,13 +4960,30 @@ html#mp[data-theme="glassdark"] body .app::before{
   background-position:50% 86%, 50% 86% !important;
   background-size:100% 100%, 168px 168px !important;
 }
+
+/* ---- the brand marks: the arch, and the icons that come from the same sheet ---- */
+html#mp body .logomark{ color:var(--teal) !important; display:block; }
+html#mp body .sig{ display:flex; align-items:center; justify-content:center; gap:7px; }
+html#mp body .sig .sig-m{ line-height:0; color:var(--teal); }
+html#mp body .sig .sig-m svg{ height:17px; width:auto; display:block; }
+html#mp body .dq .i, html#mp body .dq button{ color:var(--teal); }
+html#mp body .dq .i svg{ width:22px; height:22px; }
+html#mp body .dcont .go{ display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+html#mp body .dcont .go .go-i{ line-height:0; display:inline-flex; }
+html#mp body .dcont .go .go-i svg{ width:18px; height:18px; }
+
+/* the quick-access marks carry the theme accent, never a hard-coded teal */
+html#mp body .dq button .i, html#mp body .dq button .i svg, html#mp body .dq .ic-svg{
+  color:var(--teal) !important; stroke:var(--teal) !important;
+}
+html#mp body .dcont .go .go-i, html#mp body .dcont .go .go-i svg{ stroke:currentColor; }
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <img class="logo logomark" src="icon_forest_192.png" alt="Mind Palace" width="34" height="34">
+      <svg class="logo logomark" viewBox="572 240 456 420" width="34" height="31" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mind Palace"><path d="M584 648V468A216 216 0 0 1 1016 468V648H896V468A96 96 0 0 0 704 468V648Z"/></svg>
       <div class="brandtxt">
         <div class="bt1">Mind Palace</div>
         <div class="bt2">Renal Module</div>
@@ -5001,8 +5018,8 @@ html#mp[data-theme="glassdark"] body .app::before{
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="8e0292bc";</script>
-<script src="data.js?v=8e0292bc"></script>
+<script>window.__BUILD="3947b59b";</script>
+<script src="data.js?v=3947b59b"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6051,9 +6068,29 @@ ICONS.starOff = '<path d="M12 3.6l2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-
 ICONS.grid = '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>';
 ICONS.back = '<path d="M15 5l-7 7 7 7"/>';
 ICONS.exit = '<path d="M10 5H5v14h5"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/>';
+/* ---- the brand set: one 24 grid, stroke 2, rounded caps, from the Lovart sheet ---- */
+ICONS.today      = '<rect x="2" y="4" width="20" height="18" rx="3"/><path d="M7 2V6M17 2V6"/><circle cx="12" cy="13" r="2.5" fill="currentColor" stroke="none"/>';
+ICONS.study      = '<path d="M12 7C9 3 5 2 2 4V20C5 19 9 19 12 22C15 19 19 19 22 20V4C19 2 15 3 12 7Z"/><path d="M12 7V22"/>';
+ICONS.solve      = '<circle cx="12" cy="12" r="10"/><path d="M8 12L11 15L16 10"/>';
+ICONS.progress   = '<path d="M5 20V14M12 20V9M19 20V3"/>';
+ICONS.flashcards = '<path d="M9 6V4A2 2 0 0 1 11 2H20A2 2 0 0 1 22 4V16A2 2 0 0 1 20 18H18"/><rect x="2" y="6" width="16" height="16" rx="2.5"/>';
+ICONS.mistakes   = '<path d="M22 13A10 10 0 1 1 19.1 4.9L21.5 7.3"/><path d="M21.5 3V7.5H17"/>';
+/* the sheet's continue arrow points right; the page reads right to left, so it is mirrored */
+ICONS.continue   = '<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M17 12H7M11 8L7 12L11 16"/>';
+ICONS.home = ICONS.today;
+ICONS.book = ICONS.study;
+ICONS.target = ICONS.solve;
+ICONS.chart = ICONS.progress;
+ICONS.cards = ICONS.flashcards;
+ICONS.flag = ICONS.mistakes;
+/* the arch: the logo mark, kept on its own grid because it is not a 24 square */
+function icArch(cls){
+  return '<svg class="ic-arch '+(cls||'')+'" viewBox="572 240 456 420" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M584 648V468A216 216 0 0 1 1016 468V648H896V468A96 96 0 0 0 704 468V648Z"/></svg>';
+}
+
 function ic(name, cls){
   const p = ICONS[name] || ICONS.more;
-  return '<svg class="ic-svg '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+  return '<svg class="ic-svg '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 }
 
 /* ---------- helpers ---------- */
@@ -9723,7 +9760,7 @@ function revealDrill(id){
    ========================================================================== */
 var SHELL = (function(){
   var AREAS = [
-    {id:"home",     t:"اليوم",   ic:"sun"},
+    {id:"home",     t:"اليوم",   ic:"today"},
     {id:"subjects", t:"ذاكر",    ic:"book"},
     {id:"quiz",     t:"حلّ",     ic:"target"},
     {id:"dash",     t:"تقدّم",   ic:"chart"}
@@ -9944,7 +9981,7 @@ var SHELL = (function(){
       h.push('<div class="dcont"><div class="k">كمّل من حيث وقفت</div>');
       h.push('<div class="t ltr" dir="ltr" style="text-align:start">'+rs+'</div>');
       h.push('<div class="pbar" style="--f:'+rp+'%" role="img" aria-label="'+pct(rp)+' من هدف النهاردة"></div>');
-      h.push('<button class="go" onclick="'+rf+'">كمّل السؤال</button></div>');
+      h.push('<button class="go" onclick="'+rf+'"><span class="go-i">'+ic("continue","sm")+'</span>كمّل السؤال</button></div>');
     }
 
     /* ---- the week: a line with a stated range and a head on today ---- */
@@ -9990,7 +10027,7 @@ var SHELL = (function(){
     }
     h.push('</div>');
 
-    h.push('<div class="sig">Mind Palace</div>');
+    h.push('<div class="sig"><span class="sig-m">'+icArch()+'</span><span>Mind Palace</span></div>');
     var box = $("view-home"); if(box) box.innerHTML = h.join("");
   }
 
