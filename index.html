@@ -4590,8 +4590,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="b5bb2b16";</script>
-<script src="data.js?v=b5bb2b16"></script>
+<script>window.__BUILD="1de9c590";</script>
+<script src="data.js?v=1de9c590"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6811,6 +6811,10 @@ let FC = null;
 function startCards(list, title){
   if(!list.length){ toast("مفيش كاردز"); return; }
   FC = {ids:list.map(function(c){return c.id;}), i:0, flipped:false, title:title||"كاردز", ok:0};
+  /* the deck is remembered, so closing the app in the middle of it does not
+     lose the place: reopening the cards puts him back on the same card */
+  S.cardRun = {ids:FC.ids.slice(), i:0, title:FC.title, ok:0};
+  save();
   go("cards");
 }
 function cardsSubject(sid){ startCards(CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === sid; }), "كاردز "+SUB(sid).name); }
@@ -8098,7 +8102,11 @@ function rate(k){
   save();
   FC.flipped = false;
   FC.i++;
-  if(FC.i >= FC.ids.length){ FC = null; toast("خلصت الجلسة"); renderCards(); return; }
+  if(FC.i >= FC.ids.length){
+    FC = null; S.cardRun = null; save();
+    toast("خلصت الجلسة"); renderCards(); return;
+  }
+  if(S.cardRun){ S.cardRun.i = FC.i; S.cardRun.ok = FC.ok; save(); }
   renderCards();
 }
 function startBucket(which){
@@ -8113,6 +8121,12 @@ function startBucket(which){
   if(!list.length){ toast("مفيش كروت في القسم ده"); return; }
   startCards(list, which === "due" ? "مستحقة" : which === "new" ? "كروت جديدة" : which === "hard" ? "كروت صعبة" : which === "done" ? "اتقنت" : "كل الكروت");
 }
+function resumeCards(){
+  const r = S.cardRun;
+  if(!r || !r.ids || !r.ids.length || r.i >= r.ids.length){ S.cardRun = null; save(); toast("مفيش جلسة كروت ناقصة"); return; }
+  FC = {ids:r.ids.slice(), i:r.i, flipped:false, title:r.title || "كاردز", ok:r.ok || 0};
+  go("cards");
+}
 function renderCards(){
   const box = $("view-cards"); if(!box) return;
   if(!FC){
@@ -8121,6 +8135,16 @@ function renderCards(){
     const pct = Math.min(100, Math.round(today / Math.max(1,tgt) * 100));
     const h = [];
     h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+b.total+' كارد</span></div>');
+    /* a remembered deck whose cards are no longer in the app is dropped, not
+       offered: an empty card is worse than starting again */
+    if(S.cardRun && S.cardRun.ids){
+      const alive = S.cardRun.ids.filter(function(id){ return CARDS.some(function(c){ return c.id === id; }); });
+      if(alive.length !== S.cardRun.ids.length){ S.cardRun = null; save(); }
+    }
+    if(S.cardRun && S.cardRun.ids && S.cardRun.ids.length && S.cardRun.i < S.cardRun.ids.length){
+      const r = S.cardRun;
+      h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:14.5px">كمّل جلستك</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(r.title||"كاردز")+' · كارد <bdi class="ltr" dir="ltr">'+(r.i+1)+'</bdi> من <bdi class="ltr" dir="ltr">'+r.ids.length+'</bdi></div></div><button class="btn primary sm" onclick="resumeCards()">كمّل</button></div></div>');
+    }
     h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">هدف النهاردة</div><div class="mut2" style="font-size:12px">'+today+' من '+tgt+' كارد</div></div><span class="tag amb ltr" dir="ltr">'+pct+'%</span></div><div class="bar mt"><i style="width:'+pct+'%"></i></div></div>');
     h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+b.fresh+'</div><div class="l">جديد</div></div><div class="stat"><div class="n">'+b.due+'</div><div class="l">مستحق</div></div><div class="stat"><div class="n">'+b.hard+'</div><div class="l">صعب</div></div><div class="stat"><div class="n">'+b.done+'</div><div class="l">اتقنته</div></div></div></div>');
     [["due","مراجعة المستحق","اللي ميعاده جه"],["new","كروت جديدة","ما شفتهاش قبل كده"],["hard","الكروت الصعبة","اللي بتفلت منك"],["all","كل الكروت","عشوائي من كل حاجة"]].forEach(function(x){
