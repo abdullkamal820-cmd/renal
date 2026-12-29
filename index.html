@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r7-20261229-r5">
+<link rel="stylesheet" href="mind-palace.css?v=r9-20261229-r5">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5292,9 +5292,9 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r7";</script>
-<script src="data.js?v=forest-20261229-r7"></script>
-<script src="exams.js?v=forest-20261229-r7"></script>
+<script>window.__BUILD="forest-20261229-r9";</script>
+<script src="data.js?v=forest-20261229-r9"></script>
+<script src="exams.js?v=forest-20261229-r9"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7673,7 +7673,8 @@ function renderMid(){
     ['Histology', 'ص. ٢١-٢٦', MID_MIX.histo],
     ['Physiology', 'ص. ٣٥-٤٩', MID_MIX.physio],
     ['Microbiology', 'ص. ١٠٨-١١٤', MID_MIX.micro],
-    ['Pharmacology', 'ص. ١٢٧-١٤٠', MID_MIX.pharm]
+    ['Pharmacology', 'ص. ١٢٧-١٤٠', MID_MIX.pharm],
+    ['Pathology', 'ص. ٧٦-٧٩', MID_MIX.patho]
   ];
   scope.forEach(function(r){
     h.push('<div class="drow drow-static"><span class="line"><span class="n">' + r[0] + '</span><span class="p"><bdi dir="ltr">' + aD(r[2]) + '</bdi></span></span>'
@@ -7681,7 +7682,7 @@ function renderMid(){
   });
   h.push('</div>');
   h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">الأسئلة مكتوبة من كتبك وشرائح المحاضرات، وكل سؤال معاه الصفحة اللي جاي منها. '
-    + 'الباثولوجي مش داخل النموذج ده لأن مفيش كتاب باثولوجي في المكتبة لحد الآن.</div></div>');
+    + 'وأسئلة الباثولوجي من شرح د. محمود صفوت بالتركيز على كلامه هو.</div></div>');
   box.innerHTML = h.join("");
 }
 function startMid(n){
@@ -10633,6 +10634,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r7" defer></script>
+<script src="mind-palace.js?v=r9" defer></script>
 </body>
 </html>
