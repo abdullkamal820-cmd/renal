@@ -480,6 +480,12 @@ html#mp body .dhead::before {
   background-repeat: repeat-x; background-position: center bottom; background-size: auto 100%;
   opacity: var(--hero-art); pointer-events: none;
 }
+/* the trees belong to the forest theme: in the other three the hero carries its
+   own glow instead, so nothing foreign appears in a blue or ember page. */
+html#mp[data-theme="glassdark"] body .dhead::before,
+html#mp[data-theme="fire"] body .dhead::before,
+html#mp[data-theme="coffee"] body .dhead::before { display: none !important; }
+}
 html#mp body .dhead::after {
   content: ""; position: absolute; top: -60%; inset-inline-start: -10%; width: 70%; height: 180%;
   background: radial-gradient(closest-side, rgba(var(--glow), .55), transparent 72%);
