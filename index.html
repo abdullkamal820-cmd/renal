@@ -4554,6 +4554,30 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
    explanation under the key - flat text, no new furniture */
 .mist-why{ font-size:11.8px; color:var(--rose); opacity:.9; line-height:1.6; margin:-2px 0 6px; padding-inline-start:22px; text-align:left; }
 .mist-exp{ font-size:12.4px; color:var(--mut); line-height:1.7; margin-top:7px; text-align:left; }
+
+/* ---------- the dashboard, composed ----------
+   Coverage leads as one number with its ring, the three accuracies sit under it
+   at equal weight, and the day-to-day figures fall to a single line. Flat
+   surfaces, hairline edges, the theme's own accent - no new palette. */
+.dashcov{ padding:16px 16px 13px; }
+.dc-n{ font-size:30px; font-weight:800; line-height:1.1; letter-spacing:-.01em; }
+.dc-n span{ font-size:15px; font-weight:700; color:var(--mut); margin-inline-start:3px; }
+.dc-l{ font-size:12.5px; color:var(--mut); margin-top:3px; }
+.dc-sub{ font-size:11.8px; color:var(--mut2); margin-top:10px; line-height:1.6; }
+.dash3{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+.d3{
+  padding:11px 10px; border-radius:13px; text-align:center;
+  border:1px solid color-mix(in srgb, currentColor 13%, transparent);
+  background:color-mix(in srgb, currentColor 3%, transparent);
+}
+.d3-n{ font-size:17px; font-weight:800; color:var(--teal); }
+.d3-l{ font-size:11.5px; font-weight:700; margin-top:2px; }
+.d3-h{ font-size:10px; color:var(--mut2); margin-top:3px; line-height:1.4; }
+.dashweak{ margin-top:10px; }
+.dashline{ gap:10px 14px; margin-top:12px; }
+.dashline .dl{ font-size:11.5px; color:var(--mut); }
+.dashline .dl bdi{ font-weight:800; color:var(--ink); }
+@media (max-width:360px){ .dash3{ grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -4595,8 +4619,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="1219862a";</script>
-<script src="data.js?v=1219862a"></script>
+<script>window.__BUILD="27fe4fde";</script>
+<script src="data.js?v=27fe4fde"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7337,6 +7361,39 @@ function weekTotal(){
   }
   return n;
 }
+/* a topic id is not a name: a question topic can be one that only exists as a
+   section's question list, so the label comes from the topic, then from the
+   section that holds it, then from the subject */
+function topicLabel(tid, fallback){
+  const t = TOPICS[tid];
+  if(t && t.t && t.t !== tid) return t.t;
+  let found = "";
+  Object.keys(SEC || {}).forEach(function(sid){
+    (SEC[sid] || []).forEach(function(g){
+      const list = (g.q || []).concat(g.ids || []);
+      if(list.indexOf(tid) >= 0 && !found) found = String(g.n || "").split("·").pop().trim();
+    });
+  });
+  if(found) return found;
+  const q = (typeof BYID !== "undefined" && BYID) ? null : null;
+  return fallback && fallback !== tid ? fallback : tid;
+}
+
+/* the weakest topic, from answers he actually gave: latest-answer accuracy over
+   topics with at least three seen questions, worst first */
+function weakestTopic(){
+  const rows = AN.topics(S, ALLQ, TOPICS).filter(function(t){ return t.uniq >= 3; });
+  if(!rows.length) return null;
+  rows.sort(function(a,b){ return (a.latestAcc - b.latestAcc) || (b.uniq - a.uniq); });
+  const w = rows[0];
+  if(!w || w.latestAcc >= 70) return null;
+  return {id:w.id, name:topicLabel(w.id, w.name), acc:w.latestAcc, seen:w.uniq};
+}
+function drillWeak(tid){
+  const ids = qsByTopic(tid).filter(function(q){ return !q.sweep; }).map(function(q){ return q.id; });
+  if(!ids.length){ toast("مفيش أسئلة في الموضوع ده"); return; }
+  startRun(interleaveIds(ids).slice(0, 20), "تدريب · " + ((TOPICS[tid]||{}).t || tid), "practice", "weak:" + tid);
+}
 function renderDash(){
   const m = mastery();
   const acc = accAll();
@@ -7353,15 +7410,24 @@ function renderDash(){
   } else {
     h.push('<div class="empty">لسه ما فتحتش حاجة. ابدأ بأي مادة والكارت ده هيتعبّى لوحده.</div>');
   }
+  /* the numbers are not six equal tiles: coverage leads, because it is the one
+     that says how much of the bank he has actually met, then the three
+     accuracies that Phase 1 defined, then the day and the streak in one line */
+  const an = AN.overall(S, ALLQ);
+  const cov = an.coverage, attAcc = an.attemptAcc, latAcc = an.latestAcc;
   h.push('<div class="sechead"><h3>الأسبوع ده</h3><span class="mut2" style="font-size:11.5px"><bdi dir="rtl">'+weekTotal()+' سؤال</bdi></span></div>');
-  h.push('<div class="grid2">');
-  h.push('<div class="stat"><div class="n">'+S.streak+'</div><div class="l">أيام متواصلة</div></div>');
-  h.push('<div class="stat"><div class="n">'+acc+'%</div><div class="l">نسبة الصح</div></div>');
-  h.push('<div class="stat"><div class="n">'+m.seen+'<span>/'+m.total+'</span></div><div class="l">محلولة</div></div>');
-  h.push('<div class="stat"><div class="n">'+favs+'</div><div class="l">محفوظة</div></div>');
-  h.push('<div class="stat"><div class="n">'+((S.days&&S.days[todayKey()])||0)+'<span>/'+(S.goal||20)+'</span></div><div class="l">هدف النهاردة</div></div>');
-  h.push('<div class="stat"><div class="n">'+(S.best||0)+'%</div><div class="l">أفضل اختبار</div></div>');
+  h.push('<div class="card dashcov"><div class="spread"><div><div class="dc-n"><bdi class="ltr" dir="ltr">'+an.uniq+'</bdi><span>/'+an.total+'</span></div><div class="dc-l">سؤال جربته من البنك</div></div><div class="ring" style="--p:'+cov+'"><span>'+cov+'%</span></div></div>');
+  h.push('<div class="dc-sub">'+an.total+' سؤال متاح · '+an.attempts+' محاولة · '+(an.total-an.uniq)+' لسه ما جربتهوش</div></div>');
+  h.push('<div class="dash3">');
+  h.push('<div class="d3"><div class="d3-n ltr" dir="ltr">'+cov+'%</div><div class="d3-l">تغطية</div><div class="d3-h">قد إيه من البنك شفته</div></div>');
+  h.push('<div class="d3"><div class="d3-n ltr" dir="ltr">'+attAcc+'%</div><div class="d3-l">دقة المحاولات</div><div class="d3-h">من كل إجابة سجلتها</div></div>');
+  h.push('<div class="d3"><div class="d3-n ltr" dir="ltr">'+latAcc+'%</div><div class="d3-l">آخر إجابة</div><div class="d3-h">آخر إجابة لكل سؤال</div></div>');
   h.push('</div>');
+  /* the one place the dashboard says where he is weak, from the answers he has
+     actually given - never from a guess */
+  const wt = weakestTopic();
+  if(wt) h.push('<div class="card tight dashweak"><div class="spread"><div><div style="font-weight:800;font-size:14px">'+esc(wt.name)+'</div><div class="mut2" style="font-size:12px">أضعف موضوع عندك · '+wt.seen+' سؤال · '+wt.acc+'% آخر إجابة</div></div><button class="btn sm" onclick="drillWeak(\''+wt.id+'\')">درّبني</button></div></div>');
+  h.push('<div class="row wrap dashline"><span class="dl"><bdi class="ltr" dir="ltr">'+S.streak+'</bdi> يوم متواصل</span><span class="dl"><bdi class="ltr" dir="ltr">'+((S.days&&S.days[todayKey()])||0)+'/'+(S.goal||20)+'</bdi> النهاردة</span><span class="dl"><bdi class="ltr" dir="ltr">'+(S.best||0)+'%</bdi> أفضل اختبار</span><span class="dl"><bdi class="ltr" dir="ltr">'+favs+'</bdi> محفوظة</span></div>');
   h.push('<div class="sechead"><h3>الملاحظات</h3></div>');
   h.push('<div class="disc">أسئلة الأناتومي والهيستولوجي بالإنجليزي مع سبب تحت كل اختيار غلط، والباقي بيتبعه.</div>');
   h.push('<div class="sechead"><h3>حسب المادة</h3></div>');
