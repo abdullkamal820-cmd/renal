@@ -4544,7 +4544,7 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 .rq-opt.key{ border-color:var(--teal); background:color-mix(in srgb, var(--teal) 10%, transparent); }
 .rq-opt.key .rq-m{ color:var(--teal); }
 .rq-opt.key .rq-l{ color:var(--teal); }
-.rq-opt.mine{ border-color:var(--rose); background:color-mix(in srgb, var(--rose) 8%, transparent); }
+.rq-opt.mine{ border-color:var(--rose, var(--sand, #b5532e)); background:color-mix(in srgb, var(--rose) 8%, transparent); }
 .rq-opt.mine .rq-m{ color:var(--rose); }
 .rq-why{ font-size:11.8px; color:var(--mut); line-height:1.65; padding:1px 9px 5px 27px; text-align:left; }
 .rq-e{ font-size:12.6px; color:var(--mut); line-height:1.7; margin-top:9px; text-align:left; }
@@ -5060,6 +5060,47 @@ html#mp body .qfin::placeholder{ color:var(--mut); opacity:1; }
 /* the level chip: two isolated runs, so no bidi pass can swap the level and the points */
 html#mp body .xpchip2{ display:inline-flex; align-items:baseline; gap:9px; }
 html#mp body .xpchip2 > span{ unicode-bidi:isolate; }
+
+/* the mistakes list: one ruled block per subject, not a card per question */
+html#mp body .mistrow{ padding:14px 0; border-top:1px solid color-mix(in srgb, currentColor 10%, transparent); }
+html#mp body .mistrow:first-of-type{ border-top:0; }
+html#mp body .dweak .row .line{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+html#mp body .dweak .row .n{ font-size:15px; font-weight:700; color:var(--ink); }
+html#mp body .dweak .row .p{ font-size:14px; color:var(--mut); font-variant-numeric:tabular-nums; }
+
+/* ---- the question screen: the same states as everything else ---- */
+html#mp body .qstem{ font-size:17px; line-height:1.55; font-weight:600; color:var(--ink); }
+html#mp body .qprog{ margin:6px 0 14px; height:4px; }
+html#mp body .opt{
+  border:1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius:14px;
+  background:color-mix(in srgb, var(--panel) 82%, transparent); color:var(--ink);
+  padding:13px 14px; min-height:48px;
+  transition:background-color .15s ease, border-color .15s ease, transform .08s ease;
+}
+html#mp body .opt:hover{ background:color-mix(in srgb, var(--teal) 9%, transparent); border-color:color-mix(in srgb, var(--teal) 40%, transparent); }
+html#mp body .opt:active{ transform:scale(.995); }
+html#mp body .opt:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+html#mp body .opt.correct{ border-color:var(--teal); background:color-mix(in srgb, var(--teal) 16%, transparent); }
+html#mp body .opt.wrong{ border-color:var(--rose, var(--sand, #b5532e)); background:color-mix(in srgb, var(--rose, var(--sand, #b5532e)) 14%, transparent); }
+html#mp body .opt.dim{ opacity:.55; }
+html#mp body .opt:disabled{ cursor:default; }
+html#mp body .expl{ border-radius:14px; border:1px solid color-mix(in srgb, currentColor 12%, transparent); background:color-mix(in srgb, var(--panel) 72%, transparent); padding:14px; }
+html#mp body .expl.bad{ border-color:color-mix(in srgb, var(--rose, var(--sand, #b5532e)) 45%, transparent); }
+@media (prefers-reduced-motion: reduce){ html#mp body .opt{ transition:none } }
+
+/* mistakes: ruled rows, no card chrome, no strike-through on the wrong pick */
+html#mp body .mistrow{ padding:16px 0; }
+html#mp body .mistrow + .mistrow{ border-top:1px solid var(--line); }
+html#mp body .mist-pick span:last-child,
+html#mp body .mist-key span:last-child{ text-decoration:none; }
+html#mp body .mist-top{ display:flex; gap:6px; justify-content:flex-end; margin-bottom:6px; }
+html#mp body .mist-q{ font-size:15.5px; line-height:1.5; font-weight:600; margin-bottom:8px; }
+html#mp body .mist-pick, html#mp body .mist-key{ display:flex; gap:7px; align-items:flex-start; font-size:14.5px; line-height:1.45; }
+html#mp body .mist-pick{ color:var(--rose, var(--sand, #b5532e)); }
+html#mp body .mist-key{ color:var(--ink); font-weight:600; }
+html#mp body .mist-pick .mi, html#mp body .mist-key .mi{ flex:0 0 auto; margin-top:2px; }
+html#mp body .mist-why, html#mp body .mist-exp{ font-size:14px; line-height:1.5; color:var(--mut); margin-top:6px; }
+html#mp body .mist-ref{ font-size:13px; color:var(--mut2); margin-top:8px; }
 </style>
 </head>
 <body>
@@ -5101,8 +5142,8 @@ html#mp body .xpchip2 > span{ unicode-bidi:isolate; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="10b63c95";</script>
-<script src="data.js?v=10b63c95"></script>
+<script>window.__BUILD="b7ebfba6";</script>
+<script src="data.js?v=b7ebfba6"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7086,7 +7127,7 @@ function renderQuiz(){
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button>');
   h.push('<button class="iconbtn flagbtn'+((QZ.flags&&QZ.flags[q.id])?' on':'')+'" onclick="toggleFlag()" title="علّم السؤال للرجوع له">'+ic('flag','sm')+'</button></div></div>');
-  h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
+  h.push('<div class="pbar qprog" style="--f:'+Math.round((QZ.i)/QZ.ids.length*100)+'%" role="img" aria-label="السؤال '+aD(QZ.i+1)+' من '+aD(QZ.ids.length)+'"></div>');
   if(window.GAME){ var _L=GAME.level();
     h.push('<div class="xprow"><span class="xpchip xpchip2" id="xpChip"><span class="x1">المستوى '+aD(_L.n)+'</span><span class="x2">'+aD(S.xp||0)+' نقطة</span></span>'
       +'<div class="grow"><div class="bar xpbar"><i id="xpFill" style="width:'+Math.round(_L.into/_L.need*100)+'%"></i></div></div></div>');
@@ -7133,7 +7174,7 @@ function xpPop(gain){
     document.body.appendChild(el);
     setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 950);
     const chip = document.querySelector('.xpchip');
-    if(chip){ chip.textContent = (S.xp||0) + ' XP'; chip.classList.add('bump'); setTimeout(function(){ chip.classList.remove('bump'); }, 420); }
+    if(chip){ chip.innerHTML = '<span class="x1">المستوى '+aD(_L.n)+'</span><span class="x2">'+aD(S.xp||0)+' نقطة</span>'; chip.classList.add('bump'); setTimeout(function(){ chip.classList.remove('bump'); }, 420); }
   }catch(e){}
   fx('xp');
 }
@@ -8258,9 +8299,11 @@ const MOMENT = (function(){
     const from = (shownXp === null) ? v : shownXp;
     shownXp = v;
     if(chip){
+      chip.classList.add("xpchip2");
       const set = function(val){
         const n = lvn();
-        chip.textContent = "Lv " + n + " · " + val + " XP";
+        const D = (typeof aD === "function") ? aD : function(x){ return String(x); };
+        chip.innerHTML = '<span class="x1">المستوى '+D(n)+'</span><span class="x2">'+D(val)+' نقطة</span>';
       };
       if(reduce() || from === v){ set(v); }
       else {
@@ -8649,55 +8692,79 @@ function renderMistakes(){
   const rows = mistakesList();
   const fixed = mistakesResolved().length;
   const by = mistakesBySubject();
-  const h = [];
-  h.push('<div class="sechead"><h3>الأخطاء</h3><span class="mut2" style="font-size:12px">'+aCount(rows.length,"سؤال","سؤالين","أسئلة","سؤال")+' مفتوح</span></div>');
-  h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+aD(rows.length)+'</div><div class="l">مفتوح</div></div><div class="stat"><div class="n">'+aD(fixed)+'</div><div class="l">اتصلح</div></div></div>');
   const rep = rows.filter(function(r){ return (r.m.n||1) >= 2; }).length;
   const tops = topMissedTopics(3);
-  if(rows.length){
-    h.push('<div class="mut2" style="font-size:12px;margin-top:8px;line-height:1.7">'+aCount(rep,"سؤال","سؤالين","أسئلة","سؤال")+' غلطت فيه أكتر من مرة · أكتر مواضيع بتفلت منك: '+tops.map(function(x){ return esc(x.t)+' ('+aD(x.n)+')'; }).join(' · ')+'</div>');
-  }
-  h.push('</div>');
+  const h = [];
+  h.push('<div class="dhead"><h1 class="dh-t">الأخطاء</h1><p class="dh-s">كل سؤال غلطت فيه، ومعاه اللي اخترته والصفحة.</p></div>');
+
   if(!rows.length){
-    h.push('<div class="card center"><div style="font-weight:800;font-size:15px">مفيش أخطاء مفتوحة</div><div class="mut" style="font-size:13px;margin-top:6px;line-height:1.7">كل سؤال تغلط فيه بيتسجّل هنا لوحده، ومعاه صفحته والاختيار اللي اخترته. أول ما تغلط في سؤال هتلاقيه مستنيك.</div><button class="btn mt" onclick="go(\'quiz\')">ارجع لبنك الأسئلة</button></div>');
+    h.push('<div class="sec"><div class="empty"><div class="t">مفيش أخطاء مفتوحة</div>'
+      + '<div class="s">كل سؤال تغلط فيه بيتسجّل هنا لوحده، ومعاه صفحته والاختيار اللي اخترته.</div>'
+      + '<button onclick="go(\'quiz\')">ارجع لبنك الأسئلة</button></div></div>');
+    h.push('<div class="sig"><span class="sig-m">'+icArch()+'</span><span>Mind Palace</span></div>');
     box.innerHTML = h.join(""); return;
   }
-  h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:15px">مراجعة الأخطاء</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+aCount(rows.length,"سؤال","سؤالين","أسئلة","سؤال")+' · اللي غلطت فيه أكتر بييجي الأول</div></div><button class="btn primary sm" onclick="startMistakes()">ابدأ</button></div></div>');
-  /* the list is drawn a page at a time, like the review: a bank-wide mistakes
-     list would otherwise put every row on the screen at once */
+
+  /* one bold block: the review */
+  h.push('<div class="dcont"><div class="k">مراجعة الأخطاء</div>'
+    + '<div class="t">'+aCount(rows.length,"سؤال واحد","سؤالين","أسئلة","سؤال")+' · اللي غلطت فيه أكتر بييجي الأول</div>'
+    + '<button class="go" onclick="startMistakes()"><span class="go-i">'+ic("continue","sm")+'</span>ابدأ المراجعة</button></div>');
+
+  /* the figures, one strip */
+  h.push('<div class="dnum">');
+  h.push('<div class="dn dn-lead"><b>'+aD(rows.length)+'</b><span class="l">مفتوح</span></div>');
+  h.push('<div class="dn"><b>'+aD(fixed)+'</b><span>اتصلح</span></div>');
+  h.push('<div class="dn"><b>'+aD(rep)+'</b><span>متكرر</span></div>');
+  h.push('<div class="dn"><b>'+aD(Object.keys(by).length)+'</b><span>مواد</span></div>');
+  h.push('</div>');
+
+  /* where they come from: the band */
+  if(tops.length){
+    const maxTop = tops[0].n || 1;
+    h.push('<div class="dweak"><div class="sec-h"><h2>أكتر حاجة بتفلت منك</h2><span class="meta">بعدد الغلطات</span></div>');
+    tops.forEach(function(x){
+      h.push('<div class="row"><span class="line"><span class="n">'+esc(x.t)+'</span><span class="p">'+aD(x.n)+'</span></span>'
+        + '<span class="pbar" style="--f:'+Math.round(x.n/maxTop*100)+'%"></span></div>');
+    });
+    h.push('</div>');
+  }
+
+  /* the list, one ruled block per subject */
   let drawn = 0;
   Object.keys(by).forEach(function(sid){
     const list = by[sid];
-    h.push('<div class="sechead"><h3>'+esc(SUB(sid).name)+'</h3><span class="mut2" style="font-size:12px">'+list.length+'</span></div>');
+    h.push('<div class="sec"><div class="sec-h"><h2>'+esc(SUB(sid).name)+'</h2><span class="meta">'+aCount(list.length,"سؤال واحد","سؤالين","أسئلة","سؤال")+'</span></div>');
     list.forEach(function(r){
       if(drawn >= MIST_SHOW) return;
       drawn++;
       const q = r.q, m = r.m;
       const sec = m.sec || (TOPICS[q.t]||{}).t || "";
       const page = m.page || pageLine(q);
-      const picked = (m.pick != null && q.o[m.pick]) ? q.o[m.pick] : "";
+      const picked = (m.pick != null && q.o[m.pick] && m.pick !== q.a) ? q.o[m.pick] : "";
       const times = m.n || 1;
-      h.push('<div class="card tight mistrow">');
-      h.push('<div class="mist-top"><span class="tag '+tagColor(q.s)+'">'+esc(SUB(q.s).name)+'</span>'+(times>1?'<span class="tag amb ltr" dir="ltr">×'+times+'</span>':'')+'</div>');
+      h.push('<div class="mistrow">');
+      if(times>1 || q.s !== sid) h.push('<div class="mist-top">'+(q.s !== sid?'<span class="tag '+tagColor(q.s)+'">'+esc(SUB(q.s).name)+'</span>':'')+(times>1?'<span class="tag amb">×'+aD(times)+'</span>':'')+'</div>');
       h.push('<div class="mist-q">'+esc(q.q)+'</div>');
       if(picked){
         h.push('<div class="mist-pick" dir="ltr"><span class="mi">'+ic("close","sm")+'</span><span>'+esc(picked)+'</span></div>');
-        /* why the one he picked is wrong - the line he actually needs here */
         const whyPick = (q.why && m.pick != null && q.why[m.pick]) ? q.why[m.pick] : "";
         if(whyPick) h.push('<div class="mist-why" dir="ltr">'+esc(whyPick)+'</div>');
       }
       h.push('<div class="mist-key" dir="ltr"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
       if(q.e) h.push('<div class="mist-exp" dir="ltr">'+esc(q.e)+'</div>');
-      if(sec) h.push('<div class="mist-sec">'+esc(sec)+'</div>');
-      if(page) h.push('<div class="mist-page ltr" dir="ltr">'+esc(page)+'</div>');
+      const ref = q.src ? (q.src + (q.page ? ' · p. ' + q.page : '')) : [sec, page].filter(Boolean).join(' · ');
+      if(ref) h.push('<div class="mist-ref" dir="ltr">'+esc(ref)+'</div>');
       if(q.quote) h.push(quoteHtml(q));
       h.push('<div class="row mt"><button class="btn sm" onclick="markFixed(\''+r.id+'\')">عرفتها · شيلها</button></div>');
       h.push('</div>');
     });
+    h.push('</div>');
   });
   if(rows.length > drawn){
-    h.push('<button class="btn wide mt" onclick="moreMistakes()">اعرض '+Math.min(15, rows.length-drawn)+' كمان · فاضل '+(rows.length-drawn)+'</button>');
+    h.push('<div class="sec"><button class="drow" onclick="moreMistakes()"><span class="line"><span class="n">اعرض '+aD(Math.min(15, rows.length-drawn))+' كمان</span><span class="p">'+aD(rows.length-drawn)+'</span></span>'
+      + '<span class="sub">فاضل من القائمة</span></button></div>');
   }
+  h.push('<div class="sig"><span class="sig-m">'+icArch()+'</span><span>Mind Palace</span></div>');
   box.innerHTML = h.join("");
 }
 let MIST_SHOW = 15;
@@ -8791,28 +8858,63 @@ function renderCards(){
     const tgt = cardsDailyTarget(), today = cardsToday();
     const pct = Math.min(100, Math.round(today / Math.max(1,tgt) * 100));
     const h = [];
-    h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+aCount(b.total,"كارت","كارتين","كروت","كارت")+'</span></div>');
-    /* a remembered deck whose cards are no longer in the app is dropped, not
-       offered: an empty card is worse than starting again */
+    h.push('<div class="dhead"><h1 class="dh-t">الكروت</h1><p class="dh-s">'+aCount(b.total,"كارت","كارتين","كروت","كارت")+' في الديك · '+aCount(b.due,"واحد مستحق","اتنين مستحقين","مستحقين","مستحق")+' النهاردة</p></div>');
+
+    /* a remembered deck whose cards are no longer in the app is dropped, not offered */
     if(S.cardRun && S.cardRun.ids){
       const alive = S.cardRun.ids.filter(function(id){ return CARDS.some(function(c){ return c.id === id; }); });
       if(alive.length !== S.cardRun.ids.length){ S.cardRun = null; save(); }
     }
+
+    /* one bold block: what is due */
+    h.push('<div class="dcont"><div class="k">مراجعة المستحق</div>'
+      + '<div class="t">'+(b.due ? aCount(b.due,"كارت واحد","كارتين","كروت","كارت")+' مستحق دلوقتي' : 'مفيش كروت مستحقة النهاردة')+'</div>'
+      + '<div class="pbar" style="--f:'+pct+'%" role="img" aria-label="'+aP(pct)+' من هدف النهاردة"></div>'
+      + '<button class="go" onclick="startBucket(\''+(b.due ? 'due' : 'new')+'\')"><span class="go-i">'+ic("continue","sm")+'</span>'+(b.due ? 'ابدأ المراجعة' : 'ابدأ كروت جديدة')+'</button></div>');
+
+    /* the figures, one ruled strip */
+    h.push('<div class="dnum">');
+    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+aD(today)+' / '+aD(tgt)+'</b><span class="l">هدف النهاردة</span></div>');
+    h.push('<div class="dn"><b>'+aD(b.fresh)+'</b><span>جديد</span></div>');
+    h.push('<div class="dn"><b>'+aD(b.due)+'</b><span>مستحق</span></div>');
+    h.push('<div class="dn"><b>'+aD(b.done)+'</b><span>اتقنته</span></div>');
+    h.push('</div>');
+
     if(S.cardRun && S.cardRun.ids && S.cardRun.ids.length && S.cardRun.i < S.cardRun.ids.length){
       const r = S.cardRun;
-      h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:14.5px">كمّل جلستك</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(r.title||"كاردز")+' · كارد <bdi class="ltr" dir="ltr">'+(r.i+1)+'</bdi> من <bdi class="ltr" dir="ltr">'+r.ids.length+'</bdi></div></div><button class="btn primary sm" onclick="resumeCards()">كمّل</button></div></div>');
+      h.push('<div class="sec"><div class="sec-h"><h2>جلسة ناقصة</h2></div>');
+      h.push('<button class="drow" onclick="resumeCards()"><span class="line"><span class="n">'+esc(r.title||"كاردز")+'</span><span class="p"><bdi dir="ltr">'+aD(r.i+1)+' / '+aD(r.ids.length)+'</bdi></span></span>'
+        + '<span class="sub">كمّل من الكارت اللي وقفت عنده</span></button></div>');
     }
-    h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">هدف النهاردة</div><div class="mut2" style="font-size:12px">'+aD(today)+' من '+aD(tgt)+' كارت</div></div><span class="tag amb ltr" dir="ltr">'+pct+'%</span></div><div class="bar mt"><i style="width:'+pct+'%"></i></div></div>');
-    h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+b.fresh+'</div><div class="l">جديد</div></div><div class="stat"><div class="n">'+b.due+'</div><div class="l">مستحق</div></div><div class="stat"><div class="n">'+b.hard+'</div><div class="l">صعب</div></div><div class="stat"><div class="n">'+b.done+'</div><div class="l">اتقنته</div></div></div></div>');
-    [["due","مراجعة المستحق","اللي ميعاده جه"],["new","كروت جديدة","ما شفتهاش قبل كده"],["hard","الكروت الصعبة","اللي بتفلت منك"],["all","كل الكروت","عشوائي من كل حاجة"]].forEach(function(x){
-      h.push('<div class="card tight"><div class="row"><div class="grow"><div style="font-weight:800">'+x[1]+'</div><div class="mut" style="font-size:12.5px">'+x[2]+'</div></div><button class="btn primary sm" onclick="startBucket(\''+x[0]+'\')">ابدأ</button></div></div>');
+
+    /* the decks, ruled */
+    h.push('<div class="sec"><div class="sec-h"><h2>ابدأ منين</h2></div>');
+    [["due","مراجعة المستحق",b.due,"اللي ميعاده جه"],
+     ["new","كروت جديدة",b.fresh,"ما شفتهاش قبل كده"],
+     ["hard","الكروت الصعبة",b.hard,"اللي بتفلت منك"],
+     ["all","كل الكروت",b.total,"عشوائي من كل حاجة"]].forEach(function(x){
+      h.push('<button class="drow'+(x[2] ? '' : ' drow-empty')+'" onclick="startBucket(\''+x[0]+'\')">'
+        + '<span class="line"><span class="n">'+x[1]+'</span><span class="p">'+aD(x[2])+'</span></span>'
+        + '<span class="sub">'+x[3]+'</span></button>');
     });
-    h.push('<div class="sechead"><h3>بالمادة</h3></div>');
+    h.push('</div>');
+
+    /* by subject, ruled, with the share of the deck */
+    h.push('<div class="sec"><div class="sec-h"><h2>بالمادة</h2><span class="meta">'+aCount(b.total,"كارت","كارتين","كروت","كارت")+'</span></div>');
+    let anySub = false;
     SUBJECTS.forEach(function(s){
       const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
       if(!n) return;
-      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+aCount(n,"كارت","كارتين","كروت","كارت")+'</div></div><div class="mut2">›</div></div>');
+      anySub = true;
+      const share = b.total ? Math.round(n / b.total * 100) : 0;
+      h.push('<button class="drow" onclick="cardsSubject(\''+s.id+'\')">'
+        + '<span class="line"><span class="n">'+esc(s.name)+'</span><span class="p">'+aD(n)+'</span></span>'
+        + '<span class="pbar" style="--f:'+share+'%"></span>'
+        + '<span class="sub">'+aP(share)+' من الديك</span></button>');
     });
+    if(!anySub) h.push('<div class="empty"><div class="t">مفيش كروت بعد</div><div class="s">الكروت بتتولد من المواضيع اللي بتذاكرها.</div></div>');
+    h.push('</div>');
+    h.push('<div class="sig"><span class="sig-m">'+icArch()+'</span><span>Mind Palace</span></div>');
     box.innerHTML = h.join("");
     return;
   }
@@ -8821,7 +8923,7 @@ function renderCards(){
   const st = cardState(c.id);
   const h = [];
   const tp = TOPICS[c.t] ? TOPICS[c.t].t : FC.title;
-  h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+(FC.i+1)+' / '+FC.ids.length+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
+  h.push('<div class="qhead"><div class="grow"><div class="mut2" style="font-size:12.5px">'+aD(FC.i+1)+' / '+aD(FC.ids.length)+' · '+esc(FC.title)+'</div><div class="fcgroup">'+esc(tp)+'</div></div><button class="iconbtn" onclick="FC=null;renderCards()">'+ic('close')+'</button></div>');
   h.push('<div class="flash '+(FC.flipped?"flipped":"")+'" onclick="cardTap()" ontouchstart="swStart(event)" ontouchend="swEnd(event)"><div class="inner">');
   h.push('<div class="face"><div class="lb">سؤال</div><div class="q" dir="ltr">'+esc(c.f)+'</div><div class="mut2" style="font-size:12px;margin-top:auto">اضغط للكشف</div></div>');
   h.push('<div class="face back"><div class="lb">إجابة</div><div class="a" dir="ltr">'+esc(c.b)+'</div></div>');
@@ -9924,7 +10026,7 @@ var SHELL = (function(){
       else { t = "اختار مادة"; fn = "go('subjects')"; icn = "book"; }
     } else if(a === "quiz"){
       var unseen = ALLQ.filter(function(q){ return !q.sweep && !S.seenQ[q.id]; }).length;
-      if(unseen){ t = "ابدأ "+Math.min(20, unseen)+" سؤال جديد"; fn = "startDaily()"; }
+      if(unseen){ t = "ابدأ "+aD(Math.min(20, unseen))+" سؤال جديد"; fn = "startDaily()"; }
       else { t = "امتحان تجريبي"; fn = "startExam()"; icn = "exam"; }
     } else {
       var open = AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length;
