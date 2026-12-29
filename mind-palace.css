@@ -1164,3 +1164,18 @@ html#mp#mp[data-theme="fire"] body .opt.wrong .k { color: #2A0A02 !important; }
    the rest of the secondary text uses, so it reads without competing.
    ========================================================================== */
 html#mp body .rq-src { font-size: 11.5px; line-height: 1.5; color: var(--sub-ink); margin-top: 6px; letter-spacing: .01em; }
+
+/* ==========================================================================
+   v14 — the subject chip keeps its whole word
+   The chip sat in a no-wrap header row with min-width:0, so on a narrow screen
+   it was squeezed and clipped from the leading edge ("...ATOMY"). It is now
+   sized to its text and never shrinks; the row's other items give way instead.
+   ========================================================================== */
+html#mp body .qhead .tag { flex: 0 0 auto !important; max-width: none !important; }
+html#mp body .qhead .qcount,
+html#mp body .qhead .timer { flex: 0 0 auto !important; }
+/* the whole word has to fit beside the clock and the controls, so on a phone
+   the chip drops a size instead of losing letters */
+@media (max-width: 600px){
+  html#mp body .qhead .tag { font-size: 9.5px !important; padding: 2px 6px !important; letter-spacing: 0 !important; }
+}
