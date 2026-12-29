@@ -4619,8 +4619,8 @@ html.neo-b[data-theme="fire"] body .qmap .qn.qn.cur{ box-shadow:inset 0 0 0 2px 
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="8347503b";</script>
-<script src="data.js?v=8347503b"></script>
+<script>window.__BUILD="5b0e1f55";</script>
+<script src="data.js?v=5b0e1f55"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6361,7 +6361,7 @@ function mistakesList(){
 function mistakesResolved(){
   return AN.mistakes(S, BYID).filter(function(r){ return !r.open; });
 }
-function openMistakes(){ go("mistakes"); }
+function openMistakes(){ try{ MIST_SHOW = 15; }catch(e){} go("mistakes"); }
 function startMistakes(){
   const rows = mistakesList();
   if(!rows.length){ toast("مفيش أخطاء مسجّلة"); return; }
@@ -6741,16 +6741,36 @@ function reviewItem(q, pick, n, secs){
   h.push('</div>');
   return h.join("");
 }
-function reviewBlock(ids, picks, qin){
+/* a hundred-question exam would put a thousand elements on the screen at once
+   on a cheap tablet, so the review draws a page at a time and the rest waits
+   behind one button; the page is remembered so "more" keeps what is already read */
+let REV_SHOW = 15;
+function reviewInner(ids, picks, qin){
+  const list = ids || [];
   const h = ['<div class="revlist">'];
-  (ids||[]).forEach(function(id, i){
-    const q = BYID[id]; if(!q) return;
-    const pick = picks && picks[id] != null ? picks[id] : null;
-    const secs = qin && qin[id] ? Math.round(qin[id]/1000) : 0;
+  const upto = Math.min(list.length, REV_SHOW);
+  for(let i=0;i<upto;i++){
+    const q = BYID[list[i]]; if(!q) continue;
+    const pick = picks && picks[list[i]] != null ? picks[list[i]] : null;
+    const secs = qin && qin[list[i]] ? Math.round(qin[list[i]]/1000) : 0;
     h.push(reviewItem(q, pick, i+1, secs));
-  });
+  }
   h.push('</div>');
+  if(list.length > upto){
+    h.push('<button class="btn wide mt" onclick="moreReview()">اعرض '+Math.min(15, list.length-upto)+' كمان · فاضل '+(list.length-upto)+'</button>');
+  }
   return h.join("");
+}
+function reviewBlock(ids, picks, qin){
+  REV_SHOW = 15;
+  return '<div id="revwrap">' + reviewInner(ids, picks, qin) + '</div>';
+}
+function moreReview(){
+  const w = document.getElementById("revwrap");
+  const r = S.lastReview;
+  if(!w || !r) return;
+  REV_SHOW += 15;
+  w.innerHTML = reviewInner(r.ids, r.picks, r.qin);
 }
 function saveReview(ids, done, qin, title){
   const picks = {};
@@ -8093,10 +8113,15 @@ function renderMistakes(){
     box.innerHTML = h.join(""); return;
   }
   h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:15px">مراجعة الأخطاء</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+rows.length+' سؤال · اللي غلطت فيه أكتر بييجي الأول</div></div><button class="btn primary sm" onclick="startMistakes()">ابدأ</button></div></div>');
+  /* the list is drawn a page at a time, like the review: a bank-wide mistakes
+     list would otherwise put every row on the screen at once */
+  let drawn = 0;
   Object.keys(by).forEach(function(sid){
     const list = by[sid];
     h.push('<div class="sechead"><h3>'+esc(SUB(sid).name)+'</h3><span class="mut2" style="font-size:12px">'+list.length+'</span></div>');
     list.forEach(function(r){
+      if(drawn >= MIST_SHOW) return;
+      drawn++;
       const q = r.q, m = r.m;
       const sec = m.sec || (TOPICS[q.t]||{}).t || "";
       const page = m.page || pageLine(q);
@@ -8120,8 +8145,13 @@ function renderMistakes(){
       h.push('</div>');
     });
   });
+  if(rows.length > drawn){
+    h.push('<button class="btn wide mt" onclick="moreMistakes()">اعرض '+Math.min(15, rows.length-drawn)+' كمان · فاضل '+(rows.length-drawn)+'</button>');
+  }
   box.innerHTML = h.join("");
 }
+let MIST_SHOW = 15;
+function moreMistakes(){ MIST_SHOW += 15; renderMistakes(); }
 
 /* ===================== flashcards =====================
    A light Leitner ladder: five boxes, four ratings, and a due date
