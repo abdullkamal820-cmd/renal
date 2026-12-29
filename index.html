@@ -5186,6 +5186,49 @@ html#mp body .sec{ margin-top:26px; }
 .brandhead .bh{ line-height:1.15; }
 .brandhead .bh-n{ font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
 .brandhead .bh-s{ font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mut); }
+
+
+/* ===================== the fix set =====================
+   Ported onto the classes that exist now, not the old #topnav shell. */
+
+/* the toast leaves the action button alone: it goes to the top */
+html#mp body #toast.toast{
+  top:calc(12px + env(safe-area-inset-top,0px)) !important; bottom:auto !important;
+}
+/* while a question is open it sits at the foot instead, where the bar has stepped out */
+html#mp.qopen #toast.toast{
+  top:auto !important; bottom:16px !important;
+}
+
+/* focus mode: while a question card is open, the bar and its action step out */
+html#mp.qopen .tnav{ display:none !important; }
+html#mp.qopen .actbar{ display:none !important; }
+
+/* the theme cell is a control, not a fifth destination */
+html#mp body .tnav-b.tnav-theme{
+  flex:0 0 52px; border-radius:0;
+  border-inline-start:1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+html#mp body .tnav-b.tnav-theme .tnav-t{ display:none; }
+
+/* tab labels readable at arm's length */
+html#mp body .tnav-b .tnav-t{ font-size:12px; }
+
+/* the progress figures breathe: two by two, centred */
+html#mp body #view-dash .dnum{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:14px 18px !important;
+}
+html#mp body #view-dash .dnum .dn,
+html#mp body #view-dash .dnum .dn-lead{ border:0 !important; align-items:center; text-align:center; }
+
+/* keyboard focus, in the theme's own accent */
+html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; border-radius:6px; }
+
+/* desktop: use the width, keep the bar compact */
+@media (min-width:900px){
+  html#mp body .app{ max-width:920px; margin-inline:auto; }
+  html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
+}
 </style>
 </head>
 <body>
@@ -5227,8 +5270,8 @@ html#mp body .sec{ margin-top:26px; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="4e960f79";</script>
-<script src="data.js?v=4e960f79"></script>
+<script>window.__BUILD="33d4f996";</script>
+<script src="data.js?v=33d4f996"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6365,6 +6408,8 @@ function go(view, data, push){
   if(push !== false && CURRENT !== view) STACK.push({v:CURRENT});
   CURRENT = view;
   VIEWS.forEach(function(v){ const el = $("view-"+v); if(el) el.hidden = (v !== view); });
+  /* focus mode ends the moment he leaves the quiz */
+  if(view !== "quiz"){ try{ document.documentElement.classList.remove("qopen"); }catch(e){} }
   document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
   document.querySelectorAll("#tabrow button, #nav .navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
   if(view === "mistakes"){ const mb = document.querySelector('#nav .navbtn[data-go="quiz"]'); if(mb) mb.classList.add("on"); }
@@ -6381,6 +6426,8 @@ function go(view, data, push){
   else if(view === "more") renderMore();
   else if(view === "mistakes") renderMistakes();
   else if(view === "past") renderPast();
+  /* focus mode follows the screen, whichever order the render happened in */
+  try{ document.documentElement.classList.toggle("qopen", view === "quiz" && !!document.querySelector("#view-quiz .qcard")); }catch(e){}
   if(push !== false && history.replaceState){ try{ history.replaceState(null, "", "#"+view); }catch(e){} }
   window.scrollTo({top:0, behavior:"instant"});
   save();
@@ -7200,6 +7247,7 @@ function renderQuiz(){
     h.push('</div>');
     h.push('<div class="sig"><span class="sig-m">'+icArch()+'</span><span>Mind Palace</span></div>');
     box.innerHTML = h.join("");
+    try{ document.documentElement.classList.remove("qopen"); }catch(e){}
     return;
   }
   const q = BYID[QZ.ids[QZ.i]];
@@ -7255,6 +7303,8 @@ function renderQuiz(){
     h.push('<div class="row mt"><button class="btn wide" onclick="submitExam()">تسليم الامتحان · ' + frac(QZ.ids.length - _left, QZ.ids.length) + ' محلول</button></div>');
   }
   box.innerHTML = '<div class="qcard">' + h.join("") + '</div>';
+  /* focus mode: the shell reads this class and steps the bar out of the way */
+  try{ document.documentElement.classList.add("qopen"); }catch(e){}
   if(QZ.mode === "exam") tickTimer();
 }
 /* ---------- the small rewards: xp on the spot, a bigger moment on a streak ---------- */
@@ -8105,7 +8155,9 @@ function renderDash(){
   /* one bold block: where he stopped */
   if(lt || S.lastQ){
     h.push('<div class="dcont"><div class="k">كمّل من حيث وقفت</div>');
-    h.push('<div class="t ltr" dir="ltr" style="text-align:start">'+esc(lt ? lt.t : "آخر سؤال")+'</div>');
+    h.push(lt
+      ? '<div class="t ltr" dir="ltr" style="text-align:start">'+esc(lt.t)+'</div>'
+      : '<div class="t" style="text-align:start">آخر سؤال</div>');
     h.push('<div class="pbar" style="--f:'+Math.round(cov)+'%" role="img" aria-label="'+aP(cov)+' من البنك"></div>');
     h.push('<button class="go" onclick="'+(lt ? "openTopic('"+lt.id+"')" : "resumeQuestion()")+'"><span class="go-i">'+ic("continue","sm")+'</span>'+(lt ? 'افتح الملف' : 'آخر سؤال')+'</button></div>');
   } else {
@@ -10179,6 +10231,7 @@ var SHELL = (function(){
     } else {
       var open = AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length;
       if(open){ t = "راجع "+open+" خطأ"; fn = "openMistakes()"; icn = "repeat"; }
+      else if(CURRENT === "dash") return "";
       else { t = "افتح لوحة التقدّم"; fn = "go('dash')"; icn = "chart"; }
     }
     return '<button class="actbar-b" onclick="'+fn+'"><span class="ab-i">'+ic(icn,"sm")+'</span><span>'+t+'</span></button>';
