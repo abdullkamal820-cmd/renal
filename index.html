@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r14-20261229-r14">
+<link rel="stylesheet" href="mind-palace.css?v=r15-20261229-r15">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5252,6 +5252,54 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
  var l=document.createElement("link");l.rel="preload";l.as="image";l.href=f;document.head.appendChild(l);
 }catch(e){}})();</script>
 
+<!-- ===== legibility pass =====
+     Measured, not guessed: every text style was checked against the panel behind it
+     in all four themes at phone width, and this block fixes what came out under
+     WCAG AA. The lesson bullets carried a fixed dark ink that only worked on the
+     light themes, so the body of a lesson was unreadable on نار, زجاج داكن and
+     قهوة. Content now follows the same four-step palette the question screens use,
+     and the muted labels are dark enough to read on the paper theme's green page. -->
+<style>
+/* lesson body: bullets, their English gloss and the summary box are content */
+html#mp body .block li{ color: var(--c-body) !important }
+html#mp body .block li b{ color: var(--c-q) !important }
+html#mp body .block li .en, html#mp body .block .en{ color: var(--c-src) !important }
+html#mp:not([data-theme]) body .pearl li, html#mp[data-theme="forest"] body .pearl li{ color: #5F4A12 !important }
+html#mp[data-theme="glassdark"] body .pearl li{ color: #DCE3EE !important }
+html#mp[data-theme="coffee"] body .pearl li{ color: #E8CEAA !important }
+html#mp[data-theme="fire"] body .pearl li{ color: #F0C9A9 !important }
+html#mp:not([data-theme]) body .pearl h4, html#mp[data-theme="forest"] body .pearl h4{ color: #7E5A16 !important }
+
+/* the paper theme's green page background ate the small grey labels: the muted
+   steps are darker now, so a caption reads on the page as well as on a card */
+html#mp:not([data-theme]) body, html#mp[data-theme="forest"] body{
+  --mut2:#47594E; --c-src:#4E5F54;
+}
+/* an empty past-paper cell is faded by opacity, which drops its text with it */
+html#mp body .pickcell.empty{ opacity: 1 !important }
+html#mp body .pickcell.empty .pc-name, html#mp body .pickcell.empty .pc-sub{ color: var(--mut) !important }
+
+/* the small caps label above a card title */
+html#mp[data-theme="fire"] body .eyebrow{ color:#F3AB90 !important }
+html#mp[data-theme="glassdark"] body .eyebrow{ color:#EABBA0 !important }
+html#mp[data-theme="coffee"] body .eyebrow{ color:#E9AC82 !important }
+html#mp:not([data-theme]) body .eyebrow, html#mp[data-theme="forest"] body .eyebrow{ color:#8A4A22 !important }
+
+/* the "last time: wrong" pill, and the level chip on the paper theme */
+html#mp:not([data-theme]) body .qprior, html#mp[data-theme="forest"] body .qprior{ color:#8C2F26 !important }
+html#mp[data-theme="coffee"] body .qprior{ color:#FFA48C !important }
+html#mp[data-theme="fire"] body .qprior{ color:#FF9E8C !important }
+html#mp[data-theme="glassdark"] body .qprior{ color:#FFA9A2 !important }
+html#mp:not([data-theme]) body .xpchip .x1, html#mp[data-theme="forest"] body .xpchip .x1{ color:#77530E !important }
+html#mp body .qprior .tag.rose{ color: inherit !important }
+/* a struck-through wrong pick and its note sit on the page, not only on a card */
+html#mp body .mist-pick{ opacity: 1 !important }
+html#mp body .mist-why{ opacity: 1 !important }
+html#mp:not([data-theme]) body .mist-pick, html#mp[data-theme="forest"] body .mist-pick{ color:#8A4A22 !important }
+html#mp:not([data-theme]) body .mist-why, html#mp[data-theme="forest"] body .mist-why{ color:#8C2F26 !important }
+/* coffee: the source line sits on a tinted band that is lighter than the card */
+html#mp[data-theme="coffee"] body{ --c-src:#CBA98D; --mut2:#C2A489; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -5292,10 +5340,10 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r14";</script>
-<script src="data.js?v=forest-20261229-r14"></script>
-<script src="exams.js?v=forest-20261229-r14"></script>
-<script src="mid-q.js?v=forest-20261229-r14"></script>
+<script>window.__BUILD="forest-20261229-r15";</script>
+<script src="data.js?v=forest-20261229-r15"></script>
+<script src="exams.js?v=forest-20261229-r15"></script>
+<script src="mid-q.js?v=forest-20261229-r15"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6432,6 +6480,7 @@ function go(view, data, push){
     view = "home"; data = null; push = false;
   }
   if(push !== false && CURRENT !== view) STACK.push({v:CURRENT});
+  if(view === "mistakes"){ if(!MIST_KEEP) MIST_SCOPE = null; MIST_KEEP = false; }
   CURRENT = view;
   VIEWS.forEach(function(v){ const el = $("view-"+v); if(el) el.hidden = (v !== view); });
   /* focus mode ends the moment he leaves the quiz */
@@ -7099,14 +7148,34 @@ function mistakesList(){
 function mistakesResolved(){
   return AN.mistakes(S, BYID).filter(function(r){ return !r.open; });
 }
-function openMistakes(){ try{ MIST_SHOW = 15; }catch(e){} go("mistakes"); }
-function startMistakes(){
+/* Mistakes are reviewed where they were made: a sitting, a model or a section
+   opens its own mistakes, while the whole platform's mistakes stay a place of
+   their own that he reaches deliberately. */
+var MIST_SCOPE = null, MIST_KEEP = false;
+function openMistakes(scope){
+  MIST_SCOPE = scope || null; MIST_KEEP = true;
+  try{ MIST_SHOW = 15; }catch(e){}
+  go("mistakes");
+}
+function mistakesInScope(){
   const rows = mistakesList();
-  if(!rows.length){ toast("مفيش أخطاء مسجّلة"); return; }
+  if(!MIST_SCOPE || !MIST_SCOPE.ids) return rows;
+  return rows.filter(function(r){ return !!MIST_SCOPE.ids[r.q.id]; });
+}
+function midScope(){
+  const ids = {};
+  (typeof MID_EXAMS !== "undefined" ? MID_EXAMS : []).forEach(function(m){
+    midIds(m).forEach(function(id){ ids[id] = 1; });
+  });
+  return {ids:ids, title:"أخطاء النماذج"};
+}
+function startMistakes(){
+  const rows = mistakesInScope();
+  if(!rows.length){ toast(MIST_SCOPE ? "مفيش أخطاء في اللي خلصته ده" : "مفيش أخطاء مسجّلة"); return; }
   if(!window.MID_KEYS_READY && rows.some(function(r){ return r.q && typeof r.q.a !== "number"; })){
     loadMidKeys(startMistakes); return;
   }
-  startQuiz(rows.map(function(r){ return r.id; }), "الأخطاء", "practice");
+  startQuiz(rows.map(function(r){ return r.id; }), (MIST_SCOPE ? MIST_SCOPE.title : "الأخطاء"), "practice");
 }
 function renderMistakes(){
   const box = $("view-mistakes"); if(!box) return;
@@ -7637,6 +7706,9 @@ function finishQuiz(){
   h.push('<div class="card mt"><div class="row" style="justify-content:space-between;align-items:baseline"><div style="font-weight:800">مراجعة كل الأسئلة</div><span class="mut2" style="font-size:11.5px">وشرح كل اختيار</span></div>');
   h.push(reviewBlock(QZ.ids, (function(){ var p={}; QZ.ids.forEach(function(id){ var d=QZ.done[id]; p[id]= d?d.p:null; }); return p; })(), QZ.qIn));
   h.push('</div>');
+  /* the set is over: its own mistakes stay reachable from the screen that ends it */
+  window.LASTSET = {ids:QZ.ids.slice(), title:QZ.title, key:QZ.key || null};
+  const _scoped = mistakesList().filter(function(r){ return QZ.ids.indexOf(r.q.id) >= 0; }).length;
   /* the set is over: "another session" starts a fresh set from the same source,
      never just back to the list, so a session always leads to questions */
   var _again = "startDaily()";
@@ -7648,7 +7720,12 @@ function finishQuiz(){
   else if(_k.indexOf("subj:") === 0) _again = "quizSubject('" + _k.slice(5) + "')";
   else if(_k.indexOf("sweep:") === 0) _again = "startSweep('" + _k.slice(6) + "')";
   else if(_k.indexOf("topic:") === 0) _again = "quizTopic('" + _k.slice(6) + "',true)";
-  h.push('<div class="row wrap mt"><button class="btn primary grow" onclick="startMistakes()">راجع أخطاءك</button><button class="btn grow" onclick="'+_again+'">جلسة تانية</button></div>');
+  h.push('<div class="row wrap mt">'
+    + (_scoped
+        ? '<button class="btn primary grow" onclick="openMistakes({ids:LASTSET.ids.reduce(function(a,id){a[id]=1;return a;},{}), title:LASTSET.title})">أخطاء '+(QZ.key && QZ.key.indexOf("mid:")===0 ? "النموذج" : "الجلسة")+' ('+aD(_scoped)+')</button>'
+        : '<button class="btn grow" onclick="openMistakes(null)">كل الأخطاء</button>')
+    + '<button class="btn grow" onclick="'+_again+'">جلسة تانية</button></div>');
+  h.push('<div class="row mt"><button class="btn wide ghost" onclick="openMistakes(null)">كل الأخطاء ('+aD(mistakesList().length)+')</button></div>');
   h.push('<div class="row mt"><button class="btn wide ghost" onclick="QZ=null;go(\'home\')">الرئيسية</button></div>');
   $("view-quiz").innerHTML = h.join("");
   QZ = null;
@@ -7663,6 +7740,69 @@ function finishQuiz(){
    every question with its explanation and the page it came from. The questions are
    bank-shaped, so the answers land in the same progress and mistakes records. */
 function midIds(m){ return (m.ids && m.ids.length) ? m.ids : ((m.items||[]).map(function(q){ return q.id; })); }
+/* The section used to open with a model of ours and his five sat behind it as 2 to 6.
+   He asked for that first model to go, so his five are now 1 to 5: every saved thing
+   that pointed at a model number moves down one, and everything belonging to the old
+   model 1 goes with it - its score, its place in his history, its answers and its
+   mistakes. The questions' own ids keep their mx2- to mx6- prefix, because the saved
+   answers, mistakes and attempt log point at those ids and nothing shows them. */
+function midRenumber(){
+  if(typeof S === "undefined" || !S) return;
+  if(!S.meta) S.meta = {};
+  if(S.meta.midRenumber === 1) return;
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  var toNum = function(str){
+    var out = 0, seen = false;
+    for(var i = 0; i < (str||"").length; i++){ var d = AR.indexOf(str[i]); if(d < 0) return null; out = out*10 + d; seen = true; }
+    return seen ? out : null;
+  };
+  var shift = function(map){
+    var out = {};
+    Object.keys(map || {}).forEach(function(k){
+      var m = k.match(/^mid:(\d+)$/);
+      if(!m){ out[k] = map[k]; return; }
+      var n = +m[1];
+      if(n >= 2) out["mid:" + (n-1)] = map[k];
+    });
+    return out;
+  };
+  S.midBest = shift(S.midBest);
+  S.runs = shift(S.runs);
+  if(S.quiz && S.quiz.key){
+    var qm = String(S.quiz.key).match(/^mid:(\d+)$/);
+    if(qm){
+      var qn = +qm[1];
+      if(qn >= 2) S.quiz.key = "mid:" + (qn-1);
+      else S.quiz = null;                 /* a sitting of the removed model */
+    }
+  }
+  S.history = (S.history || []).filter(function(h){
+    var m = /^امتحان الميد (.+)$/.exec((h && h.title) || "");
+    if(!m) return true;
+    var n = toNum(m[1]);
+    if(n === null) return true;
+    if(n <= 1) return false;              /* the removed model's score goes with it */
+    h.title = "امتحان الميد " + aD(n-1);
+    return true;
+  });
+  if(S.lastReview){
+    if((S.lastReview.ids || []).some(function(id){ return /^mx1-/.test(id); })) S.lastReview = null;
+    else {
+      var lm = /^امتحان الميد (.+)$/.exec(S.lastReview.title || "");
+      var ln = lm ? toNum(lm[1]) : null;
+      if(ln && ln > 1) S.lastReview.title = "امتحان الميد " + aD(ln-1);
+    }
+  }
+  ["seenQ","wrong","fav","fixed","cards","notesRead"].forEach(function(k){
+    var m = S[k];
+    if(!m || typeof m !== "object") return;
+    Object.keys(m).forEach(function(id){ if(/^mx1-/.test(id)) delete m[id]; });
+  });
+  if(Array.isArray(S.attempts)) S.attempts = S.attempts.filter(function(a){ return !(a && /^mx1-/.test(a.q)); });
+  if(S.parked) Object.keys(S.parked).forEach(function(id){ if(/^mx1-/.test(id)) delete S.parked[id]; });
+  S.meta.midRenumber = 1;
+  save();
+}
 function midKeyed(key){
   /* only the models he wrote himself hide their key; model 1 keeps its answers
      inline and shows the explanation the moment he answers, as it always has */
@@ -7733,6 +7873,15 @@ function renderMid(){
     + '<button class="go" onclick="startMid(' + first + ')"><span class="go-i">' + ic("continue","sm") + '</span>ابدأ نموذج ' + aD(first) + '</button></div>');
   h.push('<div class="sec"><div class="sec-h"><h2>النماذج</h2><span class="meta">' + aD(40) + ' سؤال لكل نموذج</span></div>');
   MID_EXAMS.forEach(function(m){ h.push(midRow(m)); });
+  /* the same five sittings as a file he can keep: served from the site itself, with
+     the name it should land under in his downloads folder */
+  h.push('<a class="drow" href="files/Renal-5-Mock-Exams.pdf" download="Renal-5-Mock-Exams.pdf" rel="noopener">'
+    + '<span class="line"><span class="n">ملف الأسئلة</span><span class="p">' + ic("download","sm") + '</span></span>'
+    + '<span class="sub">النماذج الخمسة كـ PDF، نفس الأسئلة اللي هنا — نزّله على جهازك</span></a>');
+  const _mm = mistakesList().filter(function(r){ return /^mx[2-6]-/.test(r.q.id); }).length;
+  h.push('<button class="drow" onclick="openMistakes(midScope())">'
+    + '<span class="line"><span class="n">أخطاء النماذج</span><span class="p"><bdi dir="ltr">' + aD(_mm) + '</bdi></span></span>'
+    + '<span class="sub">' + (_mm ? 'اللي غلطت فيه في النماذج الخمسة بس' : 'مفيش أخطاء في النماذج لحد دلوقتي') + '</span></button>');
   h.push('</div>');
   h.push('<div class="sec"><div class="sec-h"><h2>اللي داخل في الامتحان</h2><span class="meta">حسب مقرر الميد</span></div>');
   var scope = [
@@ -7748,8 +7897,7 @@ function renderMid(){
       + '<span class="sub">' + r[1] + ' من المقرر</span></div>');
   });
   h.push('</div>');
-  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">نموذج ١ مكتوب من كتبك وشرائح المحاضرات، وأسئلة الباثولوجي من شرح د. محمود صفوت بالتركيز على كلامه هو. '
-    + 'والنماذج ٢ لـ ٦ هي الخمسة اللي كتبتها بنفسك، جاية زي ما هي بألفاظك وترتيبك، وكل سؤال معاه الصفحة اللي الإجابة جاية منها. '
+  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">النماذج الخمسة هي اللي كتبتها بنفسك، جاية زي ما هي بألفاظك وترتيبك، وكل سؤال معاه الصفحة اللي الإجابة جاية منها. '
     + 'مفيش إجابة ظاهرة قبل التسليم: التصحيح والشرح بيوصلوا أول ما تسلّم النموذج.</div></div>');
   box.innerHTML = h.join("");
 }
@@ -9013,7 +9161,8 @@ function topMissedTopics(n){
 }
 function renderMistakes(){
   const box = $("view-mistakes"); if(!box) return;
-  const rows = mistakesList();
+  const rows = mistakesInScope();
+  const allN = mistakesList().length;
   /* a mistake from one of his own five models carries no answer in a fresh
      session, so the key is fetched before the row can show one */
   if(!window.MID_KEYS_READY && rows.some(function(r){ return r.q && typeof r.q.a !== "number"; })){
@@ -9024,7 +9173,10 @@ function renderMistakes(){
   const rep = rows.filter(function(r){ return (r.m.n||1) >= 2; }).length;
   const tops = topMissedTopics(3);
   const h = [];
-  h.push('<div class="dhead"><h1 class="dh-t">الأخطاء</h1><p class="dh-s">كل سؤال غلطت فيه، ومعاه اللي اخترته والصفحة.</p></div>');
+  h.push('<div class="dhead"><h1 class="dh-t">'+(MIST_SCOPE ? esc(MIST_SCOPE.title) : "الأخطاء")+'</h1><p class="dh-s">'
+    + (MIST_SCOPE ? 'اللي غلطت فيه هنا بس، ومعاه اللي اخترته والصفحة.' : 'كل سؤال غلطت فيه، ومعاه اللي اخترته والصفحة.')
+    + '</p></div>');
+  if(MIST_SCOPE) h.push('<div class="sec"><button class="drow" onclick="openMistakes(null)"><span class="line"><span class="n">كل الأخطاء</span><span class="p"><bdi dir="ltr">'+aD(allN)+'</bdi></span></span><span class="sub">أخطاء المنصة كلها في مكان واحد</span></button></div>');
 
   if(!rows.length){
     h.push('<div class="sec"><div class="empty"><div class="t">مفيش أخطاء مفتوحة</div>'
@@ -9976,7 +10128,7 @@ function renderMore(){
   h.push('<div class="grid2">');
   ACH.forEach(function(a){
     const on = !!S.ach[a.id];
-    h.push('<div class="card tight" style="'+(on?'':'background-color:#EDF3E3;color:#5E7566')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic('trophy','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
+    h.push('<div class="card tight" style="'+(on?'':'background-color:var(--panel2);color:var(--mut)')+'"><div class="row" style="gap:8px"><div style="width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:'+(on?'#EAF3F0':'var(--panel2)')+';border:1px solid var(--line2);flex:0 0 auto">'+ic('trophy','sm')+'</div><div class="grow"><div style="font-weight:700;font-size:12.5px">'+esc(a.name)+'</div><div class="mut2" style="font-size:10.5px;line-height:1.35">'+esc(a.desc)+'</div></div></div></div>');
   });
   h.push('</div>');
   h.push('<div class="sechead"><h3>أدوات</h3></div>');
@@ -10294,6 +10446,7 @@ function checkBuild(){
 /* ===================== init ===================== */
 function boot(){
   reconcileState();
+  try{ midRenumber(); }catch(e){ console.warn('mid renumber', e); }
   /* a repaired stem or a replaced option under a stored answer is handled
      before any number is drawn */
   try{ contentFixes(); }catch(e){ console.warn('content fix', e); }
@@ -10718,6 +10871,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r14" defer></script>
+<script src="mind-palace.js?v=r15" defer></script>
 </body>
 </html>
