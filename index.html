@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r6-20261229-r5">
+<link rel="stylesheet" href="mind-palace.css?v=r7-20261229-r5">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5280,6 +5280,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
     <section class="view" id="view-more" hidden></section>
     <section class="view" id="view-mistakes" hidden></section>
     <section class="view" id="view-past" hidden></section>
+    <section class="view" id="view-mid" hidden></section>
   </main>
 
   <nav class="nav" id="nav">
@@ -5291,8 +5292,9 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r5";</script>
-<script src="data.js?v=forest-20261229-r5"></script>
+<script>window.__BUILD="forest-20261229-r7";</script>
+<script src="data.js?v=forest-20261229-r7"></script>
+<script src="exams.js?v=forest-20261229-r7"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6420,7 +6422,7 @@ function paintChips(){
 function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme==="dark"?"dark":"light"); }
 
 /* ---------- navigation ---------- */
-const VIEWS = ["home","dash","modules","subjects","quiz","cards","reader","more","mistakes","past"];
+const VIEWS = ["home","dash","modules","subjects","quiz","cards","reader","more","mistakes","past","mid"];
 let CURRENT = "home";
 const STACK = [];
 function go(view, data, push){
@@ -6435,7 +6437,7 @@ function go(view, data, push){
   if(view !== "quiz"){ try{ document.documentElement.classList.remove("qopen"); }catch(e){} }
   document.querySelectorAll(".navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
   document.querySelectorAll("#tabrow button, #nav .navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
-  if(view === "mistakes"){ const mb = document.querySelector('#nav .navbtn[data-go="quiz"]'); if(mb) mb.classList.add("on"); }
+  if(view === "mistakes" || view === "mid"){ const mb = document.querySelector('#nav .navbtn[data-go="quiz"]'); if(mb) mb.classList.add("on"); }
   const main = $("view-"+view);
   if(view === "home") renderHome();
   else if(view === "dash") renderDash();
@@ -6447,6 +6449,7 @@ function go(view, data, push){
   else if(view === "more") renderMore();
   else if(view === "mistakes") renderMistakes();
   else if(view === "past") renderPast();
+  else if(view === "mid") renderMid();
   /* focus mode follows the screen, whichever order the render happened in */
   try{ document.documentElement.classList.toggle("qopen", view === "quiz" && !!document.querySelector("#view-quiz .qcard")); }catch(e){}
   if(push !== false && history.replaceState){ try{ history.replaceState(null, "", "#"+view); }catch(e){} }
@@ -6978,6 +6981,9 @@ const BYID = {}; ALLQ.forEach(function(q){ BYID[q.id] = q; });
 /* the sweep items live outside ALLQ but still need a lookup, or a sweep set
    would open on a question it cannot find and finish itself as 0 of N */
 try{ Object.keys(BANK).forEach(function(sid){ (BANK[sid]||[]).forEach(function(q){ BYID[q.id] = q; }); }); }catch(e){}
+/* the mid-exam models are bank-shaped questions too, so a sitting scores, saves
+   its mistakes and reviews with the same page line as any other session */
+try{ (typeof MID_EXAMS !== "undefined" ? MID_EXAMS : []).forEach(function(m){ (m.items||[]).forEach(function(q){ BYID[q.id] = q; }); }); }catch(e){}
 let QZ = null;
 
 /* ---- the running session is part of the saved progress, not just memory ---- */
@@ -7181,6 +7187,16 @@ function renderQuiz(){
   if(!QZ){
     const h = [];
     h.push('<div class="dhead"><h1 class="dh-t">بنك الأسئلة</h1><p class="dh-s">'+aCount(ALLQ.length,"سؤال","سؤالين","أسئلة","سؤال")+' في '+aD(SUBJECTS.length)+' مواد، وشرح تحت كل سؤال.</p></div>');
+
+    /* mid exams: five fixed sittings, above the random mock */
+    const _midReady = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(m){ return m.ready; }) : [];
+    if(_midReady.length){
+      const _mb = (S.midBest || {});
+      const _done = _midReady.filter(function(m){ return _mb["mid:"+m.n]; }).length;
+      h.push('<div class="dcont"><div class="k">امتحانات الميد</div>'
+        + '<div class="t">'+aCount(_midReady.length,"نموذج","نموذجين","نماذج","نموذج")+' · '+aD(40)+' سؤال · تصحيح ومراجعة في الآخر</div>'
+        + '<button class="go" onclick="go(\'mid\')"><span class="go-i">'+ic("continue","sm")+'</span>'+(_done ? 'كمّل ('+aD(_done)+' من '+aD(_midReady.length)+')' : 'افتح النماذج')+'</button></div>');
+    }
 
     /* the one bold block on this screen */
     const em = examMeta();
@@ -7485,6 +7501,9 @@ function reviewItem(q, pick, n, secs){
   });
   h.push('</div>');
   h.push('<div class="rq-e" dir="ltr">'+esc(q.e||"")+'</div>');
+  /* the page it came from, under the explanation: a wrong answer should be one
+     glance from the line in the book that fixes it */
+  if(pageLine(q)) h.push('<div class="rq-src" dir="auto">'+esc(pageLine(q))+'</div>');
   h.push(quoteHtml(q));
   if(secs) h.push('<div class="rq-t2 ltr" dir="ltr">'+secs+'s</div>');
   h.push('</div>');
@@ -7562,6 +7581,7 @@ function finishQuiz(){
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
   if(pct >= 80) setTimeout(function(){ fx("complete"); }, 260);
   if(QZ.mode === "random" && pct > (S.best||0)) S.best = pct;
+  if(QZ.key && QZ.key.indexOf("mid:") === 0){ S.midBest = S.midBest || {}; if(!S.midBest[QZ.key] || pct > S.midBest[QZ.key]) S.midBest[QZ.key] = pct; }
   S.quiz = null;
   /* the set is finished, so its place is cleared: next time he opens it he starts at the top */
   if(QZ && QZ.key){ if(!S.runs) S.runs = {}; delete S.runs[QZ.key]; }
@@ -7602,7 +7622,8 @@ function finishQuiz(){
      never just back to the list, so a session always leads to questions */
   var _again = "startDaily()";
   var _k = (QZ.key || "");
-  if(QZ.mode === "exam") _again = "startExam()";
+  if(_k.indexOf("mid:") === 0) _again = "startMid(" + _k.slice(4) + ")";
+  else if(QZ.mode === "exam") _again = "startExam()";
   else if(_k === "lec:h1" || _k === "lec:h2") _again = "startLecture(" + _k.slice(5) + ")";
   else if(_k === "sweep:h1" || _k === "sweep:h2") _again = "startSweepLec(" + _k.slice(7) + ")";
   else if(_k.indexOf("subj:") === 0) _again = "quizSubject('" + _k.slice(5) + "')";
@@ -7614,6 +7635,59 @@ function finishQuiz(){
   QZ = null;
   /* the set is over, so the bar that was hidden during it comes back */
   try{ if(window.syncBar) window.syncBar(); }catch(e){}
+}
+
+/* ===================== mid exams ===================== */
+/* Five fixed sittings of forty questions, drawn only from the mid-term scope and
+   written from his own books and slides. Each one runs on the same exam engine as
+   the random mock: answer, move between questions, submit, score, and a review of
+   every question with its explanation and the page it came from. The questions are
+   bank-shaped, so the answers land in the same progress and mistakes records. */
+function midBestOf(n){ return ((S.midBest||{})["mid:"+n]) || null; }
+function midRow(m){
+  const best = midBestOf(m.n);
+  const n = (m.items||[]).length;
+  const sub = m.ready
+    ? (aD(n) + ' سؤال · ' + aD(m.minutes) + ' دقيقة' + (best !== null ? ' · أحسن نتيجة ' + aP(best) : ''))
+    : 'لسه بيتكتب';
+  return '<button class="drow' + (m.ready ? '' : ' drow-empty') + '"' + (m.ready ? ' onclick="startMid(' + m.n + ')"' : ' disabled') + '>'
+    + '<span class="line"><span class="n">نموذج ' + aD(m.n) + '</span><span class="p"><bdi dir="ltr">' + (m.ready ? aD(n) : '—') + '</bdi></span></span>'
+    + '<span class="sub">' + sub + '</span></button>';
+}
+function renderMid(){
+  const box = $("view-mid"); if(!box) return;
+  const ready = MID_EXAMS.filter(function(m){ return m.ready; });
+  const done = ready.filter(function(m){ return midBestOf(m.n) !== null; }).length;
+  const first = ready.length ? ready[0].n : 1;
+  const h = [];
+  h.push('<div class="dhead"><h1 class="dh-t">امتحانات الميد</h1><p class="dh-s">خمس نماذج على مقرر الميد، أربعين سؤال لكل نموذج، والتصحيح والمراجعة في الآخر.</p></div>');
+  h.push('<div class="dcont"><div class="k">' + (done ? 'كمّلت ' + aD(done) + ' من ' + aD(ready.length) : 'ابدأ من هنا') + '</div>'
+    + '<div class="t">' + aD(40) + ' سؤال · ' + aD(40) + ' دقيقة · الأسئلة من كتبك وبس</div>'
+    + '<button class="go" onclick="startMid(' + first + ')"><span class="go-i">' + ic("continue","sm") + '</span>ابدأ نموذج ' + aD(first) + '</button></div>');
+  h.push('<div class="sec"><div class="sec-h"><h2>النماذج</h2><span class="meta">' + aD(40) + ' سؤال لكل نموذج</span></div>');
+  MID_EXAMS.forEach(function(m){ h.push(midRow(m)); });
+  h.push('</div>');
+  h.push('<div class="sec"><div class="sec-h"><h2>اللي داخل في الامتحان</h2><span class="meta">حسب مقرر الميد</span></div>');
+  var scope = [
+    ['Anatomy', 'شرائح ١-٨', MID_MIX.anat],
+    ['Histology', 'ص. ٢١-٢٦', MID_MIX.histo],
+    ['Physiology', 'ص. ٣٥-٤٩', MID_MIX.physio],
+    ['Microbiology', 'ص. ١٠٨-١١٤', MID_MIX.micro],
+    ['Pharmacology', 'ص. ١٢٧-١٤٠', MID_MIX.pharm]
+  ];
+  scope.forEach(function(r){
+    h.push('<div class="drow drow-static"><span class="line"><span class="n">' + r[0] + '</span><span class="p"><bdi dir="ltr">' + aD(r[2]) + '</bdi></span></span>'
+      + '<span class="sub">' + r[1] + ' من المقرر</span></div>');
+  });
+  h.push('</div>');
+  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">الأسئلة مكتوبة من كتبك وشرائح المحاضرات، وكل سؤال معاه الصفحة اللي جاي منها. '
+    + 'الباثولوجي مش داخل النموذج ده لأن مفيش كتاب باثولوجي في المكتبة لحد الآن.</div></div>');
+  box.innerHTML = h.join("");
+}
+function startMid(n){
+  var m = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(x){ return x.n === n; })[0] : null;
+  if(!m || !m.ready || !(m.items||[]).length){ toast("النموذج ده لسه بيتكتب"); return; }
+  startQuiz(m.items.map(function(q){ return q.id; }), "امتحان الميد " + aD(m.n), "exam", "mid:" + m.n, m.minutes * 60000);
 }
 
 /* ===================== flashcards ===================== */
@@ -9813,7 +9887,7 @@ function renderMore(){
 
   h.push('<div class="sechead"><h3>الانتقال السريع</h3></div>');
   h.push('<div class="navgrid">');
-  var _tiles = [['dash','لوحة التقدّم','chart'],['modules','الموديولات','book'],['cards','الكروت','cards'],['subjects','المواد','anatomy']];
+  var _tiles = [['dash','لوحة التقدّم','chart'],['mid','امتحانات الميد','target'],['modules','الموديولات','book'],['cards','الكروت','cards'],['subjects','المواد','anatomy']];
   _tiles.forEach(function(x){
     h.push('<button class="navtile" onclick="go(\''+x[0]+'\')"><span class="nticon">'+ic(x[2])+'</span><span class="ntlabel">'+x[1]+'</span></button>');
   });
@@ -10559,6 +10633,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r6-20261229-r5" defer></script>
+<script src="mind-palace.js?v=r7" defer></script>
 </body>
 </html>

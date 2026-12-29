@@ -1156,3 +1156,11 @@ html#mp#mp body .rq-opt.mine .rq-m { color: var(--rose-ink) !important; }
 
 /* the wrong-answer letter chip: a light rose fill needs dark type on fire */
 html#mp#mp[data-theme="fire"] body .opt.wrong .k { color: #2A0A02 !important; }
+
+/* ==========================================================================
+   v13 — the source line in a review row
+   The review explained every option but never said where the question came
+   from. It now carries the page under the explanation, in the same muted ink
+   the rest of the secondary text uses, so it reads without competing.
+   ========================================================================== */
+html#mp body .rq-src { font-size: 11.5px; line-height: 1.5; color: var(--sub-ink); margin-top: 6px; letter-spacing: .01em; }
