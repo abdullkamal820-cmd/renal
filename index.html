@@ -5021,6 +5021,41 @@ html#mp body #view-subjects button:focus-visible{ outline:2px solid var(--teal);
 
 /* the figures strip leads from the right in every view */
 html#mp body .dnum{ direction:rtl; }
+
+/* ---- ذاكر: a grid of tiles, never a swipe row with a void beside it ---- */
+html#mp body .subjgrid{
+  display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px !important;
+  overflow:visible !important; flex-wrap:wrap !important; margin-top:12px !important;
+}
+html#mp body .subjtile{
+  background:color-mix(in srgb, var(--panel) 90%, transparent) !important;
+  border:1px solid color-mix(in srgb, currentColor 14%, transparent) !important;
+  border-radius:16px !important; box-shadow:none !important;
+  padding:14px !important; text-align:start; min-height:0 !important; width:auto !important;
+  flex:0 0 auto !important; scroll-snap-align:none !important;
+}
+html#mp body .subjtile::after{ display:none !important; }
+html#mp body .subjtile .stname{ font-size:16px !important; font-weight:800 !important; color:var(--ink) !important; margin-top:10px !important; }
+html#mp body .subjtile .stmeta{ font-size:13px !important; color:var(--mut) !important; }
+html#mp body .subjtile .stpct{ font-size:14px !important; color:var(--mut) !important; font-variant-numeric:tabular-nums; }
+html#mp body .subjtile .sticon{ color:var(--teal) !important; }
+html#mp body .subjtile .stbar{ direction:rtl; height:5px; border-radius:3px; margin-top:10px; }
+html#mp body .subjtile .stbar i{ border-radius:3px; }
+
+/* the finder above the quiz list */
+html#mp body .qfind{ margin:18px 0 4px; }
+html#mp body .qfin{
+  width:100%; box-sizing:border-box; padding:12px 14px; font:inherit; font-size:15px;
+  color:var(--ink); background:color-mix(in srgb, var(--panel) 80%, transparent);
+  border:1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius:14px;
+}
+html#mp body .qfin:focus{ outline:2px solid var(--teal); outline-offset:1px; }
+html#mp body .drow-sub{ padding-inline-start:16px; }
+html#mp body .drow-empty .n{ color:var(--mut); }
+
+/* a long title wraps to two lines and stops, it never runs off the row */
+html#mp body .drow .n{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+html#mp body .qfin::placeholder{ color:var(--mut); opacity:1; }
 </style>
 </head>
 <body>
@@ -5062,8 +5097,8 @@ html#mp body .dnum{ direction:rtl; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="ec5b29c8";</script>
-<script src="data.js?v=ec5b29c8"></script>
+<script>window.__BUILD="356776d6";</script>
+<script src="data.js?v=356776d6"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6304,8 +6339,8 @@ function subjectTile(s, st){
   const translating = !isBook && qs === 0 && (BANK_HIDDEN[s.id] || 0) > 0;
   const meta = isBook ? 'كتابه في المكتبة'
     : translating ? 'الأسئلة بتتترجم'
-    : (qs + ' سؤال');
-  const right = isBook ? 'كتاب' : (st.pct + '%');
+    : aCount(qs,"سؤال","سؤالين","أسئلة","سؤال");
+  const right = isBook ? 'كتاب' : aP(st.pct);
   const w = isBook ? 100 : Math.max(2, st.pct);
   return '<button class="subjtile" style="--c:' + s.color + '" onclick="' + action + '">'
    + '<div class="stitop"><span class="sticon">' + ic(s.icon) + '</span><span class="stpct">' + right + '</span></div>'
@@ -6322,6 +6357,13 @@ function renderSubjects(){
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push(subjectTile(s, st));
+  });
+  h.push('</div>');
+  h.push('<div class="sec"><div class="sec-h"><h2>الكتب</h2><span class="meta">'+aCount(BOOKS.length,"كتاب","كتابين","كتب","كتاب")+'</span></div>');
+  BOOKS.forEach(function(b){
+    const at = ((S.readPos||{})[b.id]) || 0;
+    h.push('<button class="drow" onclick="openBook(\''+b.id+'\')"><span class="line"><span class="n">'+esc(b.t)+'</span><span class="p">'+(at ? 'ص. '+aD(at) : '')+'</span></span>'
+      + '<span class="sub">PDF · '+aD(b.kb)+' كيلوبايت</span></button>');
   });
   h.push('</div>');
   h.push('<div class="sec"><button class="row drow" onclick="go(\'quiz\')"><span class="line"><span class="n">بنك الأسئلة الكامل</span><span class="p">'+aCount(ALLQ.length,"سؤال","سؤالين","أسئلة","سؤال")+'</span></span><span class="sub">شرح تحت كل سؤال</span></button></div>');
@@ -6679,7 +6721,7 @@ const GAME = (function(){
   }
   function pill(){
     const L = level();
-    return '<span class="tag amb ltr" dir="ltr" style="white-space:nowrap">Lv ' + L.n + ' · ' + xp() + ' XP</span>';
+    return '<span class="tag amb ltr" dir="ltr" style="white-space:nowrap">Lv ' + aD(L.n) + ' · ' + aD(xp()) + ' XP</span>';
   }
   function dots(){
     return strip(7).map(function(d){
@@ -6927,77 +6969,93 @@ function renderQuiz(){
   if(window.MODE_PANEL && typeof renderModes === "function"){ renderModes(); return; }
   if(!QZ){
     const h = [];
-    h.push('<div class="sechead"><h3>بنك الأسئلة</h3><span class="mut2" style="font-size:12px">'+ALLQ.length+' سؤال</span></div>');
-    if(window.GAME) h.push(GAME.stripBar());
-    if(S.quiz && S.quiz.ids && S.quiz.i < S.quiz.ids.length){
-      const z = S.quiz;
-      h.push('<div class="card tight resumeq"><div class="spread"><div><div style="font-weight:800;font-size:15px">كمّل جلستك</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(z.title||"جلسة")+' · سؤال <bdi class="ltr">'+((z.i||0)+1)+'</bdi> من <bdi class="ltr">'+z.ids.length+'</bdi></div></div><button class="btn primary sm" onclick="resumeQuestion()">كمّل</button></div></div>');
-    }
-    h.push('<button class="allq" onclick="startRandom()"><span class="aq-t">كل الأسئلة</span><span class="aq-n ltr" dir="ltr">'+ALLQ.length+' · كل المواد</span><span class="aq-go">›</span></button>');
-    /* the last session can be read again, with the reason for every option */
-    if(S.lastReview && S.lastReview.ids && S.lastReview.ids.length){
-      const lr = S.lastReview;
-      const lrOk = lr.ids.filter(function(id){ const q = BYID[id]; return q && lr.picks && lr.picks[id] === q.a; }).length;
-      h.push('<div class="card tight mt"><div class="spread"><div><div style="font-weight:800;font-size:14.5px">مراجعة آخر جلسة</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(lr.title||"جلسة")+' · <bdi class="ltr" dir="ltr">'+lrOk+'/'+lr.ids.length+'</bdi></div></div><button class="btn sm" onclick="openLastReview()">افتح</button></div></div>');
-    }
-    h.push('<div class="pickgrid">');
-    SUBJECTS.forEach(function(s){
-      /* Histology is one card that opens into its two lectures: the lectures keep
-         their own ranges, counts and bars, and nothing pools them. */
-      if(s.id === "histo"){
+    h.push('<div class="dhead"><h1 class="dh-t">بنك الأسئلة</h1><p class="dh-s">'+aCount(ALLQ.length,"سؤال","سؤالين","أسئلة","سؤال")+' في '+aD(SUBJECTS.length)+' مواد، وشرح تحت كل سؤال.</p></div>');
+
+    /* the one bold block on this screen */
+    const em = examMeta();
+    h.push('<div class="dcont"><div class="k">امتحان تجريبي</div>'
+      + '<div class="t">'+aCount(em.n,"سؤال","سؤالين","أسئلة","سؤال")+' · '+aD(em.minutes)+' دقيقة · التصحيح في الآخر</div>'
+      + '<button class="go" onclick="startExam()"><span class="go-i">'+ic("continue","sm")+'</span>ابدأ الامتحان</button></div>');
+
+    /* the finder, above the list it filters */
+    h.push('<div class="sec qfind"><input class="qfin" id="qSearch" dir="auto" oninput="searchBank(this.value)" placeholder="دوّر في '+aD(ALLQ.length)+' سؤال" autocomplete="off"><div id="searchOut"></div></div>');
+
+    /* every subject on one ruled list: the row is the action */
+    h.push('<div class="sec"><div class="sec-h"><h2>المواد</h2><span class="meta">محلول من كل مادة</span></div>');
+    SUBJECTS.forEach(function(s2){
+      if(s2.id === "histo"){
         const i1 = lectureIds(1), i2 = lectureIds(2);
         const all = i1.concat(i2);
         const seenAll = all.filter(function(id){ return S.seenQ[id]; }).length;
         const pctAll = all.length ? Math.round(seenAll / all.length * 100) : 0;
-        h.push('<div class="pickcell histocard'+(HISTO_OPEN ? ' open' : '')+'" onclick="toggleHisto()">');
-        h.push('<div class="pc-name"><span class="hc-caret">'+(HISTO_OPEN ? '▾' : '▸')+'</span> Histology</div>');
-        h.push('<div class="pc-sub" dir="rtl">ص. <bdi dir="ltr">22-34</bdi> · <bdi dir="rtl">'+all.length+' سؤال · محاضرتين</bdi></div>');
-        h.push('<div class="pc-bar"><i style="width:'+pctAll+'%;background:'+s.color+'"></i></div>');
-        h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seenAll+'/'+all.length+'</span></div>');
-        h.push('</div>');
+        h.push('<button class="drow" onclick="toggleHisto()">'
+          + '<span class="line"><span class="n">Histology</span><span class="p"><bdi dir="ltr">'+aP(pctAll)+'</bdi></span></span>'
+          + '<span class="pbar" style="--f:'+pctAll+'%"></span>'
+          + '<span class="sub">'+aD(seenAll)+' من '+aD(all.length)+' سؤال · محاضرتين</span></button>');
         if(HISTO_OPEN){
           [1, 2].forEach(function(lec){
             const ids = lectureIds(lec);
             const seen = ids.filter(function(id){ return S.seenQ[id]; }).length;
             const pct = ids.length ? Math.round(seen / ids.length * 100) : 0;
             const pages = lec === 1 ? "22-29" : "30-34";
-            h.push('<div class="pickcell lecchild'+(ids.length ? '' : ' empty')+'" onclick="startLecture('+lec+')">');
-            h.push('<div class="pc-name">Histology · محاضرة '+lec+'</div>');
-            h.push('<div class="pc-sub" dir="rtl">ص. <bdi dir="ltr">'+pages+'</bdi> · <bdi dir="rtl">'+ids.length+' سؤال</bdi></div>');
-            h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
-            h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+ids.length+'</span></div>');
-            h.push('</div>');
+            h.push('<button class="drow drow-sub" onclick="startLecture('+lec+')">'
+              + '<span class="line"><span class="n">محاضرة '+aD(lec)+'</span><span class="p"><bdi dir="ltr">'+aP(pct)+'</bdi></span></span>'
+              + '<span class="pbar" style="--f:'+pct+'%"></span>'
+              + '<span class="sub">ص. <bdi dir="ltr">'+pages+'</bdi> · '+aD(seen)+' من '+aD(ids.length)+' سؤال</span></button>');
           });
         }
         return;
       }
-      const b = (BANK[s.id] || []).filter(function(q){ return !q.sweep; });
-      const seen = b.filter(function(q){ return S.seenQ[q.id]; }).length;
+      const b = (BANK[s2.id] || []).filter(function(q2){ return !q2.sweep; });
+      const seen = b.filter(function(q2){ return S.seenQ[q2.id]; }).length;
       const pct = b.length ? Math.round(seen / b.length * 100) : 0;
-      h.push('<div class="pickcell'+(b.length ? '' : ' empty')+'" onclick="openSubject(\''+s.id+'\')">');
-      h.push('<div class="pc-name">'+esc(s.name)+'</div>');
-      h.push('<div class="pc-sub ltr" dir="ltr">'+(b.length ? b.length+' سؤال' : 'الأسئلة جاية')+'</div>');
-      h.push('<div class="pc-bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></div>');
-      h.push('<div class="pc-foot"><span class="pc-n ltr" dir="ltr">'+seen+'/'+b.length+'</span></div>');
-      h.push('</div>');
+      h.push('<button class="drow'+(b.length ? '' : ' drow-empty')+'" onclick="openSubject(\''+s2.id+'\')">'
+        + '<span class="line"><span class="n">'+esc(s2.name)+'</span><span class="p"><bdi dir="ltr">'+(b.length ? aP(pct) : '—')+'</bdi></span></span>'
+        + (b.length ? '<span class="pbar" style="--f:'+pct+'%"></span>' : '')
+        + '<span class="sub">'+(b.length ? aD(seen)+' من '+aD(b.length)+' سؤال' : 'الأسئلة جاية')+'</span></button>');
     });
     h.push('</div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">امتحان تجريبي</div><div class="mut" style="font-size:12.5px">'+examMeta().n+' سؤال · '+examMeta().minutes+' دقيقة · التصحيح في الآخر</div></div><button class="btn primary" onclick="startExam()">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">اختبار عشوائي</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · كل المواد'+(S.best?' · أحسن '+S.best+'%':'')+'</div></div><button class="btn" onclick="startRandom()">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">جلسة سريعة</div><div class="mut" style="font-size:12.5px">٢٠ سؤال عشوائي · شرح فوري</div></div><button class="btn" onclick="startDaily()">ابدأ</button></div></div>');
-    h.push('<div class="card mt"><div class="field" style="margin:0"><label>دوّر في '+ALLQ.length+' سؤال</label><input type="text" id="qSearch" dir="ltr" oninput="searchBank(this.value)" placeholder="اكتب كلمة أو اتنين" autocomplete="off"></div><div id="searchOut" class="mt"></div></div>');
+
+    /* the rest: ruled rows, one shape */
+    h.push('<div class="sec"><div class="sec-h"><h2>جلسات وبنوك</h2></div>');
+    if(S.quiz && S.quiz.ids && S.quiz.i < S.quiz.ids.length){
+      const z = S.quiz;
+      h.push('<button class="drow" onclick="resumeQuestion()"><span class="line"><span class="n">كمّل جلستك</span><span class="p"><bdi dir="ltr">'+aD((z.i||0)+1)+' / '+aD(z.ids.length)+'</bdi></span></span>'
+        + '<span class="sub">'+esc(z.title||"جلسة")+'</span></button>');
+    }
+    if(S.lastReview && S.lastReview.ids && S.lastReview.ids.length){
+      const lr = S.lastReview;
+      const lrOk = lr.ids.filter(function(id){ const q2 = BYID[id]; return q2 && lr.picks && lr.picks[id] === q2.a; }).length;
+      h.push('<button class="drow" onclick="openLastReview()"><span class="line"><span class="n">مراجعة آخر جلسة</span><span class="p"><bdi dir="ltr">'+aD(lrOk)+' / '+aD(lr.ids.length)+'</bdi></span></span>'
+        + '<span class="sub">'+esc(lr.title||"جلسة")+' · سبب تحت كل اختيار</span></button>');
+    }
+    h.push('<button class="drow" onclick="startRandom()"><span class="line"><span class="n">كل الأسئلة</span><span class="p">'+aD(ALLQ.length)+'</span></span>'
+      + '<span class="sub">عشوائي من كل المواد</span></button>');
+    h.push('<button class="drow" onclick="startRandom()"><span class="line"><span class="n">اختبار عشوائي</span><span class="p">'+aD(20)+'</span></span>'
+      + '<span class="sub">٢٠ سؤال عشوائي من كل المواد'+(S.best?' · أحسن '+aP(S.best):'')+'</span></button>');
+    h.push('<button class="drow" onclick="startDaily()"><span class="line"><span class="n">جلسة سريعة</span><span class="p">'+aD(20)+'</span></span>'
+      + '<span class="sub">شرح فوري بعد كل سؤال</span></button>');
     const mrows = mistakesList();
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">الأخطاء</div><div class="mut" style="font-size:12.5px">'+(mrows.length ? mrows.length+' سؤال غلطت فيه · راجعه بصفحته' : 'مفيش أخطاء مسجّلة')+'</div></div>'+(mrows.length ? '<span class="tag amb ltr" dir="ltr">'+mrows.length+'</span>' : '')+'<button class="btn" onclick="openMistakes()">افتح</button></div></div>');
-    if(Object.keys(S.fav||{}).length) h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">المفضلة</div><div class="mut" style="font-size:12.5px">'+Object.keys(S.fav).length+' سؤال متعلّم</div></div><button class="btn" onclick="startFav()">ابدأ</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة سنين سابقة</div><div class="mut" style="font-size:12.5px">'+(typeof PAST_SCORED!=="undefined"?PAST_SCORED.length+" سؤال محسوم من كتبك · "+PAST_PARKED.length+" في القسم المقفول":"")+'</div></div><button class="btn primary" onclick="go(\'past\')">افتح</button></div></div>');
+    h.push('<button class="drow" onclick="openMistakes()"><span class="line"><span class="n">الأخطاء</span><span class="p">'+aD(mrows.length)+'</span></span>'
+      + '<span class="sub">'+(mrows.length ? 'راجعها بصفحتها' : 'مفيش أخطاء مسجّلة')+'</span></button>');
+    const favN = Object.keys(S.fav||{}).length;
+    if(favN) h.push('<button class="drow" onclick="startFav()"><span class="line"><span class="n">المفضلة</span><span class="p">'+aD(favN)+'</span></span>'
+      + '<span class="sub">الأسئلة اللي علّمتها</span></button>');
+    h.push('<button class="drow" onclick="go(\'past\')"><span class="line"><span class="n">أسئلة سنين سابقة</span><span class="p">'+(typeof PAST_SCORED!=="undefined"?aD(PAST_SCORED.length):'')+'</span></span>'
+      + '<span class="sub">من كتبك، والصح في الآخر</span></button>');
     [1, 2].forEach(function(lec){
       const ids = sweepIdsLec(lec);
       if(!ids.length) return;
       const pages = lec === 1 ? "22-29" : "30-34";
-      h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">مراجعة شاملة · Histology · محاضرة '+lec+'</div><div class="mut" style="font-size:12.5px" dir="rtl">ص. <bdi dir="ltr">'+pages+'</bdi> · <bdi dir="rtl">'+ids.length+' سؤال</bdi> · واحدة لكل نقطة في الهاندأوت · مش جزء من بنك الأسئلة</div></div><button class="btn" onclick="startSweepLec('+lec+')">ابدأ</button></div></div>');
+      h.push('<button class="drow" onclick="startSweepLec('+lec+')"><span class="line"><span class="n">مراجعة شاملة · محاضرة '+aD(lec)+'</span><span class="p">'+aD(ids.length)+'</span></span>'
+        + '<span class="sub">ص. <bdi dir="ltr">'+pages+'</bdi> · مش جزء من بنك الأسئلة</span></button>');
     });
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أوضاع وأفلاتر</div><div class="mut" style="font-size:12.5px">تغطية · نقاط الضعف · مراجعة · تحدّي · مختلط · امتحان مخصص</div></div><button class="btn" onclick="openModes()">افتح</button></div></div>');
-    h.push('<div class="card"><div class="row"><div class="grow"><div style="font-weight:800">أسئلة مقالية</div><div class="mut" style="font-size:12.5px">'+WRITTEN.length+' سؤال اكتب وعدّد · اكتب وبعدين صحّح</div></div><button class="btn" onclick="openWritten()">افتح</button></div></div>');
+    h.push('<button class="drow" onclick="openModes()"><span class="line"><span class="n">أوضاع وأفلاتر</span></span>'
+      + '<span class="sub">تغطية · نقاط الضعف · مراجعة · تحدّي · مختلط · امتحان مخصص</span></button>');
+    h.push('<button class="drow" onclick="openWritten()"><span class="line"><span class="n">أسئلة مقالية</span><span class="p">'+aD(WRITTEN.length)+'</span></span>'
+      + '<span class="sub">اكتب وعدّد، وبعدين صحّح</span></button>');
+    h.push('</div>');
+    h.push('<div class="sig"><span class="sig-m">'+icArch()+'</span><span>Mind Palace</span></div>');
     box.innerHTML = h.join("");
     return;
   }
@@ -7019,7 +7077,7 @@ function renderQuiz(){
   h.push('<button class="iconbtn flagbtn'+((QZ.flags&&QZ.flags[q.id])?' on':'')+'" onclick="toggleFlag()" title="علّم السؤال للرجوع له">'+ic('flag','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   if(window.GAME){ var _L=GAME.level();
-    h.push('<div class="xprow"><span class="xpchip" id="xpChip" dir="ltr">Lv '+_L.n+' · '+(S.xp||0)+' XP</span>'
+    h.push('<div class="xprow"><span class="xpchip" id="xpChip" dir="ltr">Lv '+aD(_L.n)+' · '+aD(S.xp||0)+' XP</span>'
       +'<div class="grow"><div class="bar xpbar"><i id="xpFill" style="width:'+Math.round(_L.into/_L.need*100)+'%"></i></div></div></div>');
     try{ if(window.MOMENT){ setTimeout(function(){ MOMENT.xpTo(S.xp||0); }, 30); } }catch(e){} }
   if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
@@ -7931,7 +7989,7 @@ function renderDash(){
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     const right = st.total ? aP(st.pct) : '—';
-    const sub = st.total ? ('محلولة '+aD(st.seen)+' من '+aD(st.total)+' · دقة '+aP(st.acc)) : 'كتابه في المكتبة';
+    const sub = st.total ? (aD(st.seen)+' من '+aD(st.total)+' سؤال محلول') : 'كتابه في المكتبة';
     h.push('<button class="row drow" onclick="openSubject(\''+s.id+'\')">'
       + '<span class="line"><span class="n">'+esc(s.en)+'</span><span class="p"><bdi dir="ltr">'+right+'</bdi></span></span>'
       + (st.total ? '<span class="pbar" style="--f:'+Math.round(st.pct)+'%"></span>' : '')
