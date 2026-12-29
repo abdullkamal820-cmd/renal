@@ -162,6 +162,7 @@ body{
 .rowbtns{display:flex;gap:8px;margin-top:10px}
 .rowbtns .dbtn{flex:1;text-align:center;text-decoration:none}
 </style>
+<link rel="stylesheet" href="reader-theme.css?v=forest-20261229-r2">
 </head>
 <body>
 <div class="top">
@@ -189,8 +190,8 @@ var book = null, doc = null, page = 1, pages = 0, zoom = 1, busy = false;
 (function(){
   try{
     var t = localStorage.getItem("mp.theme");
-    if(t === "paper" || t === "light" || t === "cream") t = "paper";
-    if(["paper","fire","glassdark","coffee"].indexOf(t) < 0) t = "glassdark";
+    if(t === "light" || t === "cream" || !t) t = "paper";
+    if(["paper","fire","glassdark","coffee"].indexOf(t) < 0) t = "paper";
     document.documentElement.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
     if(m) m.setAttribute("content", t === "paper" ? "#E7EEE1" : (t === "fire" ? "#0A0406" : (t === "coffee" ? "#100A05" : "#070B14")));

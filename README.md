@@ -1,11 +1,22 @@
-# منصة الرينال — Renal Module Platform
+# Mind Palace — Renal Learning Workspace
 
-منصة مذاكرة لموديول الرينال (كلية الطب): ملفات ملخّصة مع أسئلتها، فلاش كاردز، امتحانات تجريبية، حاسبات كلوية، وAI Tutor.
+A browser-based study workspace for the Renal Module. The interface is organized around four main destinations: Today, Study, Question Bank, and Progress.
 
-- 40 ملف ملخص: تشريح، هستولوجي، فسيولوجي، باثولوجي، ميكروبيولوجي
-- 190+ سؤال MCQ بشرح لكل إجابة
-- 120 فلاش كارد بمراجعة متباعدة
-- AI Tutor بمفتاح Gemini مجاني خاص بك (يتخزّن على جهازك فقط)
-- تقدّمك محفوظ في متصفحك
+## Included
+- Subject notes and original course-book reader
+- Question bank, explanations, custom practice, mock exams, and past questions
+- Flashcards and spaced review
+- Mistake tracking, progress analytics, daily plan, and Pomodoro
+- Local progress persistence and import/export backup tools
+- Responsive Forest Edition interface for desktop, tablet, and phone
 
-ملف واحد `index.html` بدون خادم أو قاعدة بيانات. المحتوى تعليمي لطلبة الطب وليس بديلاً عن المراجع الرسمية.
+## Intentional exclusions
+The Practical Exam area and AI Tutor have been retired from the visible product and route system. They are not part of this edition.
+
+## Run
+This is a static site. Keep `index.html`, `data.js`, `mind-palace.css`, `mind-palace.js`, `reader.html`, `reader-theme.css`, the `books/` directory, and the image assets together in the same repository structure. It can be served through GitHub Pages or any static web host.
+
+## Progress and backups
+Progress is stored in the browser unless a supported cloud account backend is configured. Use the platform's backup/export controls before clearing browser data or moving to a different device.
+
+Educational use only; course materials should be checked against the official teaching resources.

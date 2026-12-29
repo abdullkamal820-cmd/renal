@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E3A8A">
-<title>Mind Palace — Renal Module</title>
+<meta name="theme-color" content="#173D2B">
+<meta name="description" content="Mind Palace — a focused renal module learning workspace for notes, question practice, flashcards, textbooks and progress tracking.">
+<title>Mind Palace — Renal Learning Workspace</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
@@ -5241,19 +5242,21 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
+<link rel="stylesheet" href="mind-palace.css?v=forest-20261229-r2">
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <svg class="logo logomark" viewBox="572 240 456 420" width="34" height="31" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mind Palace"><path d="M584 648V468A216 216 0 0 1 1016 468V648H896V468A96 96 0 0 0 704 468V648Z"/></svg>
+      <img class="logo logomark" src="mark_forest.webp" width="52" height="36" alt="Mind Palace emblem" decoding="async">
       <div class="brandtxt">
         <div class="bt1">Mind Palace</div>
         <div class="bt2">Renal Module</div>
       </div>
     </div>
     <div class="topchips">
-      <button class="iconbtn themebtn" id="themeBtn" aria-label="theme" onclick="cycleTheme()"><span class="tglyph">◐</span></button>
+      <button class="iconbtn searchbtn" id="searchBtn" type="button" aria-label="ابحث في بنك الأسئلة" title="بحث" onclick="SHELL.search()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+      <button class="iconbtn themebtn" id="themeBtn" aria-label="تغيير المظهر" title="تغيير المظهر" onclick="cycleTheme()"><span class="tglyph">◐</span></button>
     </div>
   </header>
 
@@ -5262,9 +5265,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
     <section class="view" id="view-subjects" hidden></section>
     <section class="view" id="view-quiz" hidden></section>
     <section class="view" id="view-cards" hidden></section>
-    <section class="view" id="view-practical" hidden></section>
     <section class="view" id="view-reader" hidden></section>
-    <section class="view" id="view-ai" hidden></section>
     <section class="view" id="view-dash" hidden></section>
     <section class="view" id="view-modules" hidden></section>
     <section class="view" id="view-more" hidden></section>
@@ -5281,8 +5282,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="eaabff0f";</script>
-<script src="data.js?v=eaabff0f"></script>
+<script>window.__BUILD="forest-20261229-r2";</script>
+<script src="data.js?v=forest-20261229-r2"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6412,10 +6413,14 @@ function paintChips(){
 function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme==="dark"?"dark":"light"); }
 
 /* ---------- navigation ---------- */
-const VIEWS = ["home","dash","modules","subjects","quiz","cards","practical","reader","ai","more","mistakes","past"];
+const VIEWS = ["home","dash","modules","subjects","quiz","cards","reader","more","mistakes","past"];
 let CURRENT = "home";
 const STACK = [];
 function go(view, data, push){
+  /* Retired screens remain inaccessible even through an old bookmark or stale button. */
+  if(view === "practical" || view === "ai" || VIEWS.indexOf(view) < 0){
+    view = "home"; data = null; push = false;
+  }
   if(push !== false && CURRENT !== view) STACK.push({v:CURRENT});
   CURRENT = view;
   VIEWS.forEach(function(v){ const el = $("view-"+v); if(el) el.hidden = (v !== view); });
@@ -6431,9 +6436,7 @@ function go(view, data, push){
   else if(view === "subjects") renderSubjects(data);
   else if(view === "quiz") renderQuiz(data);
   else if(view === "cards") renderCards(data);
-  else if(view === "practical") renderPractical();
   else if(view === "reader") renderReader();
-  else if(view === "ai" && FEATURES.ai) renderAI();
   else if(view === "more") renderMore();
   else if(view === "mistakes") renderMistakes();
   else if(view === "past") renderPast();
@@ -6463,7 +6466,7 @@ function renderHome(){
   const h = [];
   h.push('<div class="hero"><div class="kicker">موديول الرينال · بنك الأسئلة</div>');
   h.push('<h1>'+(name? "أهلاً بعودتك، "+esc(name)+"." : "ذاكر بذكاء.")+'<br><span class="two">وافهم الترابط.</span></h1>');
-  h.push('<p dir="ltr" style="text-align:right">'+(name? "كل موادك وأسئلتها وكروتها والمدرّس الذكي في مكان واحد." : "كل مواد الرينال: التشريح والهستولوجي والفسيولوجي والباثولوجي والميكروبيولوجي، مع ملخصات وأسئلة وشرح.")+'</p>');
+  h.push('<p dir="ltr" style="text-align:right">'+(name? "كل موادك وأسئلتها وكروتها في مكان واحد." : "كل مواد الرينال: التشريح والهستولوجي والفسيولوجي والباثولوجي والميكروبيولوجي، مع ملخصات وأسئلة وشرح.")+'</p>');
   h.push('<div class="ringwrap"><div class="ring" style="--p:'+pct+'"><span>'+today+'/'+(S.goal||20)+'</span></div>');
   h.push('<div class="grow"><div style="font-weight:800;font-size:15px">هدف النهاردة</div><div class="mut ltr" dir="ltr" style="font-size:12.5px;text-align:right">'+pct+'% خلصت · حافظ على السلسلة');
   h.push('<div class="cta"><button class="btn primary" onclick="'+(S.lastQ?"resumeQuestion()":"startDaily()")+'">كمّل من حيث وقفت</button><button class="btn wide mt" onclick="startDaily()">جلسة النهاردة (٢٠ سؤال)</button></div></div></div></div>');
@@ -8223,9 +8226,7 @@ function renderDash(){
 function renderModules(){
   const h = [];
   h.push('<div class="hero hero-sm"><h1>موديول الرينال</h1><p class="mut" style="font-size:13px;margin-top:6px">موديول واحد، تلات ورقات. افتح اللي موجود، والباقي بيقول مستني إيه.</p></div>');
-  const prac = SLIDES.length + SLIDES_ANAT.length;
   h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow">نهائي</div><div style="font-weight:800;font-size:16px;margin-top:4px">ورقة الفاينل</div><div class="mut" style="font-size:12.5px">لسه ما اتضافتش: ورقة الفاينل بتاعة الكلية ما اتبعتتش. بنك الأسئلة هو البديل لحد ما تيجي.</div></div><button class="btn sm" onclick="go(\'quiz\')">بنك الأسئلة</button></div></div>');
-  h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow">عملي</div><div style="font-weight:800;font-size:16px;margin-top:4px">العملي</div><div class="mut" style="font-size:12.5px">'+prac+' صورة وتمارين دبابيس من لوحات الأناتومي وشرائح الهيستولوجي.</div></div><button class="btn primary sm" onclick="go(\'practical\')">افتح</button></div></div>');
   h.push('<div class="card"><div class="row"><div class="grow"><div class="eyebrow">ميد</div><div style="font-weight:800;font-size:16px;margin-top:4px">ورقة الميد</div><div class="mut" style="font-size:12.5px">لسه ما اتضافتش، لنفس السبب. الامتحان التجريبي اللي تحت أقرب بديل أمين.</div></div><button class="btn sm" onclick="startExam()">امتحان تجريبي</button></div></div>');
   h.push('<div class="sechead"><h3>في هذا الموديول</h3></div>');
   SUBJECTS.forEach(function(s){
@@ -9795,13 +9796,13 @@ function renderMore(){
   const m = mastery();
   const h = [];
   h.push('<div class="card"><div class="row">');
-  h.push('<div class="logo" style="width:44px;height:44px">R</div>');
+  h.push('<img class="more-logo" src="mark_forest.webp" alt="Mind Palace" width="56" height="40">');
   h.push('<div class="grow"><div style="font-weight:800">تقدمك</div><div class="mut2" style="font-size:12px">محفوظ على هذا الجهاز</div></div></div>');
   h.push('</div>');
 
   h.push('<div class="sechead"><h3>الانتقال السريع</h3></div>');
   h.push('<div class="navgrid">');
-  var _tiles = [['dash','لوحة التقدّم','chart'],['modules','الموديولات','book'],['cards','الكروت','cards'],['practical','العملي','micro'],['subjects','المواد','anatomy'],['ai','المدرّس الذكي','bot']].filter(function(x){ return x[0] !== 'ai' || FEATURES.ai; });
+  var _tiles = [['dash','لوحة التقدّم','chart'],['modules','الموديولات','book'],['cards','الكروت','cards'],['subjects','المواد','anatomy']];
   _tiles.forEach(function(x){
     h.push('<button class="navtile" onclick="go(\''+x[0]+'\')"><span class="nticon">'+ic(x[2])+'</span><span class="ntlabel">'+x[1]+'</span></button>');
   });
@@ -10210,14 +10211,15 @@ var SHELL = (function(){
   /* which tab owns a screen: everything hangs off one of the four */
   var OWNER = {
     home:"home", dash:"dash", mistakes:"dash", past:"dash",
-    subjects:"subjects", modules:"subjects", reader:"subjects", cards:"subjects", practical:"subjects",
-    quiz:"quiz", ai:"quiz", more:"home"
+    subjects:"subjects", modules:"subjects", reader:"subjects", cards:"subjects",
+    quiz:"quiz", more:"home"
   };
   function areaOf(view){ return OWNER[view] || "home"; }
 
   function navHtml(view){
     var on = areaOf(view);
-    var h = ['<div class="tnav-in">'];
+    var h = ['<div class="tnav-in">',
+      '<div class="tnav-brand"><img src="mark_forest.webp" alt=""><span><b>Mind Palace</b><small>RENAL MODULE</small></span></div>'];
     AREAS.forEach(function(a){
       h.push('<button class="tnav-b'+(a.id === on ? " on" : "")+'" data-area="'+a.id+'" onclick="SHELL.goArea(\''+a.id+'\')">'
         + '<span class="tnav-i">'+ic(a.ic,"sm")+'</span><span class="tnav-t">'+a.t+'</span></button>');
@@ -10512,5 +10514,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
+<script src="mind-palace.js?v=forest-20261229-r2" defer></script>
 </body>
 </html>
