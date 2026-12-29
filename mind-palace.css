@@ -208,12 +208,14 @@ html#mp[data-theme="coffee"] {
   --bg-glow: rgba(196, 150, 92, .30);
   --bg-glow2: rgba(226, 208, 178, .55);
 
-  --card-a: #FFFCF6;
-  --card-b: #F8F1E3;
-  --hi: rgba(255, 255, 255, .92);
-  --sh: rgba(74, 52, 30, .14);
-  --sh-deep: rgba(74, 52, 30, .22);
-  --well: rgba(74, 52, 30, .08);
+  /* the coffee theme is an espresso page: its cards are the cup, not paper,
+     so the light ink stays readable on them */
+  --card-a: #2C1B10;
+  --card-b: #372314;
+  --hi: rgba(255, 214, 168, .12);
+  --sh: rgba(0, 0, 0, .55);
+  --sh-deep: rgba(0, 0, 0, .72);
+  --well: rgba(0, 0, 0, .48);
 
   --rail-a: #4B3423;
   --rail-b: #221610;
@@ -1066,3 +1068,39 @@ html#mp body .dhead:has(.dh-ring) {
   html#mp body #view-subjects .subjgrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   html#mp body #view-subjects .subjtile { min-height: 0 !important; }
 }
+
+/* ==========================================================================
+   v11 — legibility
+   One token per theme for secondary text that has to stay readable on a card,
+   and the two places that had drifted below the line: the brand subtitle and
+   the small figure inside the day ring.
+   ========================================================================== */
+html#mp body { --sub-ink: #3A4A3E; }
+html#mp[data-theme="glassdark"] body { --sub-ink: #A6BBD4; }
+html#mp[data-theme="fire"] body { --sub-ink: #C8A597; }
+html#mp[data-theme="coffee"] body { --sub-ink: #C9AC90; }
+
+html#mp body .bt2,
+html#mp body .bh-s,
+html#mp body .dperf .days span,
+html#mp body .dperf .axis text,
+html#mp body .dperf .meta { color: var(--sub-ink) !important; }
+html#mp body .dh-rn i { color: rgba(255, 255, 255, .92) !important; }
+html#mp body .dh-rl { color: rgba(255, 255, 255, .88) !important; }
+
+/* the two rules above lost to the inline sheet: same selector, later in the
+   document. These carry an extra id so they win outright. */
+html#mp body .app .topbar .bt2,
+html#mp body .app .brandhead .bt2 { color: var(--sub-ink) !important; }
+html#mp body #view-home .dperf .days span,
+html#mp body #view-dash .dperf .days span { color: var(--sub-ink) !important; }
+/* on the forest photograph the glass disc is light, so the ring gets a darker
+   glass rather than white text on a pale wash */
+html#mp:not([data-theme]) body .dh-ring,
+html#mp[data-theme="paper"] body .dh-ring { background: rgba(10, 28, 20, .42) !important; }
+
+/* the muted token itself: on paper it sat just under the line on the page
+   ground, on glassdark on a card. Bumped at the token, not at the selector. */
+html#mp:not([data-theme]) body,
+html#mp[data-theme="paper"] body { --mut: #4A5C4E; }
+html#mp[data-theme="glassdark"] body { --mut: #93A9C4; }

@@ -507,7 +507,7 @@ body::after{opacity:0}
 .topbar::after{display:none}
 .bt1{color:#fff}
 .bt2{color:#BFD0F0}
-.logo{background:#fff;color:var(--royal);border:0;font-weight:800}
+.logo{background:var(--card-a);color:var(--royal);border:0;font-weight:800}
 .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px !important}
 .chip.fire{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
 .chip#chipMute{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
@@ -595,7 +595,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .stbar i{display:block;height:100%;background:var(--c);border-radius:99px}
 .stat .n{letter-spacing:0 !important}
 .stat .n span{margin-inline-start:1px}
-.filecard{background:#fff !important;border:1px solid var(--line) !important}
+.filecard{background:var(--card-a) !important;border:1px solid var(--line) !important}
 .filecard .ft{color:#0E1A33 !important}
 .filecard .fm{color:#5A6780 !important}
 /* ---------- warm paper theme ---------- */
@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=forest-20261229-r4">
+<link rel="stylesheet" href="mind-palace.css?v=forest-20261229-r5">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5291,8 +5291,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r4";</script>
-<script src="data.js?v=forest-20261229-r4"></script>
+<script>window.__BUILD="forest-20261229-r5";</script>
+<script src="data.js?v=forest-20261229-r5"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -10559,6 +10559,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=forest-20261229-r4" defer></script>
+<script src="mind-palace.js?v=forest-20261229-r5" defer></script>
 </body>
 </html>
