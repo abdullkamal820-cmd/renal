@@ -5056,6 +5056,10 @@ html#mp body .drow-empty .n{ color:var(--mut); }
 /* a long title wraps to two lines and stops, it never runs off the row */
 html#mp body .drow .n{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
 html#mp body .qfin::placeholder{ color:var(--mut); opacity:1; }
+
+/* the level chip: two isolated runs, so no bidi pass can swap the level and the points */
+html#mp body .xpchip2{ display:inline-flex; align-items:baseline; gap:9px; }
+html#mp body .xpchip2 > span{ unicode-bidi:isolate; }
 </style>
 </head>
 <body>
@@ -5097,8 +5101,8 @@ html#mp body .qfin::placeholder{ color:var(--mut); opacity:1; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="356776d6";</script>
-<script src="data.js?v=356776d6"></script>
+<script>window.__BUILD="10b63c95";</script>
+<script src="data.js?v=10b63c95"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6185,7 +6189,12 @@ function aPl(n, one, two, few, many){
   if(t >= 3 && t <= 10) return few;
   return many;
 }
-function aCount(n, one, two, few, many){ return aD(n) + " " + aPl(n, one, two, few, many); }
+function aCount(n, one, two, few, many){
+  /* the dual and the singular carry the number in Arabic, so they take no digit */
+  if(n === 1) return one;
+  if(n === 2) return two;
+  return aD(n) + " " + aPl(n, one, two, few, many);
+}
 function toast(msg){
   const t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2200);
@@ -6363,7 +6372,7 @@ function renderSubjects(){
   BOOKS.forEach(function(b){
     const at = ((S.readPos||{})[b.id]) || 0;
     h.push('<button class="drow" onclick="openBook(\''+b.id+'\')"><span class="line"><span class="n">'+esc(b.t)+'</span><span class="p">'+(at ? 'ص. '+aD(at) : '')+'</span></span>'
-      + '<span class="sub">PDF · '+aD(b.kb)+' كيلوبايت</span></button>');
+      + '<span class="sub">'+aD(b.kb)+' كيلوبايت</span></button>');
   });
   h.push('</div>');
   h.push('<div class="sec"><button class="row drow" onclick="go(\'quiz\')"><span class="line"><span class="n">بنك الأسئلة الكامل</span><span class="p">'+aCount(ALLQ.length,"سؤال","سؤالين","أسئلة","سؤال")+'</span></span><span class="sub">شرح تحت كل سؤال</span></button></div>');
@@ -6721,7 +6730,9 @@ const GAME = (function(){
   }
   function pill(){
     const L = level();
-    return '<span class="tag amb ltr" dir="ltr" style="white-space:nowrap">Lv ' + aD(L.n) + ' · ' + aD(xp()) + ' XP</span>';
+    return '<span class="tag amb xpchip2" style="white-space:nowrap">'
+      + '<span class="x1">المستوى ' + aD(L.n) + '</span>'
+      + '<span class="x2">' + aD(xp()) + ' نقطة</span></span>';
   }
   function dots(){
     return strip(7).map(function(d){
@@ -7077,7 +7088,7 @@ function renderQuiz(){
   h.push('<button class="iconbtn flagbtn'+((QZ.flags&&QZ.flags[q.id])?' on':'')+'" onclick="toggleFlag()" title="علّم السؤال للرجوع له">'+ic('flag','sm')+'</button></div></div>');
   h.push('<div class="bar mb"><i style="width:'+Math.round((QZ.i)/QZ.ids.length*100)+'%"></i></div>');
   if(window.GAME){ var _L=GAME.level();
-    h.push('<div class="xprow"><span class="xpchip" id="xpChip" dir="ltr">Lv '+aD(_L.n)+' · '+aD(S.xp||0)+' XP</span>'
+    h.push('<div class="xprow"><span class="xpchip xpchip2" id="xpChip"><span class="x1">المستوى '+aD(_L.n)+'</span><span class="x2">'+aD(S.xp||0)+' نقطة</span></span>'
       +'<div class="grow"><div class="bar xpbar"><i id="xpFill" style="width:'+Math.round(_L.into/_L.need*100)+'%"></i></div></div></div>');
     try{ if(window.MOMENT){ setTimeout(function(){ MOMENT.xpTo(S.xp||0); }, 30); } }catch(e){} }
   if(q.past && q.tag) h.push('<div class="qpasttag"><span class="tag amb ltr" dir="ltr">'+esc(q.tag)+'</span></div>');
@@ -8639,19 +8650,19 @@ function renderMistakes(){
   const fixed = mistakesResolved().length;
   const by = mistakesBySubject();
   const h = [];
-  h.push('<div class="sechead"><h3>الأخطاء</h3><span class="mut2" style="font-size:12px">'+rows.length+' مفتوح</span></div>');
-  h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+rows.length+'</div><div class="l">مفتوح</div></div><div class="stat"><div class="n">'+fixed+'</div><div class="l">اتصلح</div></div></div>');
+  h.push('<div class="sechead"><h3>الأخطاء</h3><span class="mut2" style="font-size:12px">'+aCount(rows.length,"سؤال","سؤالين","أسئلة","سؤال")+' مفتوح</span></div>');
+  h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+aD(rows.length)+'</div><div class="l">مفتوح</div></div><div class="stat"><div class="n">'+aD(fixed)+'</div><div class="l">اتصلح</div></div></div>');
   const rep = rows.filter(function(r){ return (r.m.n||1) >= 2; }).length;
   const tops = topMissedTopics(3);
   if(rows.length){
-    h.push('<div class="mut2" style="font-size:12px;margin-top:8px;line-height:1.7">'+rep+' سؤال غلطت فيه أكتر من مرة · أكتر مواضيع بتفلت منك: '+tops.map(function(x){ return esc(x.t)+' ('+x.n+')'; }).join(' · ')+'</div>');
+    h.push('<div class="mut2" style="font-size:12px;margin-top:8px;line-height:1.7">'+aCount(rep,"سؤال","سؤالين","أسئلة","سؤال")+' غلطت فيه أكتر من مرة · أكتر مواضيع بتفلت منك: '+tops.map(function(x){ return esc(x.t)+' ('+aD(x.n)+')'; }).join(' · ')+'</div>');
   }
   h.push('</div>');
   if(!rows.length){
     h.push('<div class="card center"><div style="font-weight:800;font-size:15px">مفيش أخطاء مفتوحة</div><div class="mut" style="font-size:13px;margin-top:6px;line-height:1.7">كل سؤال تغلط فيه بيتسجّل هنا لوحده، ومعاه صفحته والاختيار اللي اخترته. أول ما تغلط في سؤال هتلاقيه مستنيك.</div><button class="btn mt" onclick="go(\'quiz\')">ارجع لبنك الأسئلة</button></div>');
     box.innerHTML = h.join(""); return;
   }
-  h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:15px">مراجعة الأخطاء</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+rows.length+' سؤال · اللي غلطت فيه أكتر بييجي الأول</div></div><button class="btn primary sm" onclick="startMistakes()">ابدأ</button></div></div>');
+  h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:15px">مراجعة الأخطاء</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+aCount(rows.length,"سؤال","سؤالين","أسئلة","سؤال")+' · اللي غلطت فيه أكتر بييجي الأول</div></div><button class="btn primary sm" onclick="startMistakes()">ابدأ</button></div></div>');
   /* the list is drawn a page at a time, like the review: a bank-wide mistakes
      list would otherwise put every row on the screen at once */
   let drawn = 0;
@@ -8780,7 +8791,7 @@ function renderCards(){
     const tgt = cardsDailyTarget(), today = cardsToday();
     const pct = Math.min(100, Math.round(today / Math.max(1,tgt) * 100));
     const h = [];
-    h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+b.total+' كارد</span></div>');
+    h.push('<div class="sechead"><h3>الفلاش كاردز</h3><span class="mut2" style="font-size:12px">'+aCount(b.total,"كارت","كارتين","كروت","كارت")+'</span></div>');
     /* a remembered deck whose cards are no longer in the app is dropped, not
        offered: an empty card is worse than starting again */
     if(S.cardRun && S.cardRun.ids){
@@ -8791,7 +8802,7 @@ function renderCards(){
       const r = S.cardRun;
       h.push('<div class="card tight"><div class="spread"><div><div style="font-weight:800;font-size:14.5px">كمّل جلستك</div><div class="mut2" style="font-size:12.5px;margin-top:2px">'+esc(r.title||"كاردز")+' · كارد <bdi class="ltr" dir="ltr">'+(r.i+1)+'</bdi> من <bdi class="ltr" dir="ltr">'+r.ids.length+'</bdi></div></div><button class="btn primary sm" onclick="resumeCards()">كمّل</button></div></div>');
     }
-    h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">هدف النهاردة</div><div class="mut2" style="font-size:12px">'+today+' من '+tgt+' كارد</div></div><span class="tag amb ltr" dir="ltr">'+pct+'%</span></div><div class="bar mt"><i style="width:'+pct+'%"></i></div></div>');
+    h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">هدف النهاردة</div><div class="mut2" style="font-size:12px">'+aD(today)+' من '+aD(tgt)+' كارت</div></div><span class="tag amb ltr" dir="ltr">'+pct+'%</span></div><div class="bar mt"><i style="width:'+pct+'%"></i></div></div>');
     h.push('<div class="card tight"><div class="grid2"><div class="stat"><div class="n">'+b.fresh+'</div><div class="l">جديد</div></div><div class="stat"><div class="n">'+b.due+'</div><div class="l">مستحق</div></div><div class="stat"><div class="n">'+b.hard+'</div><div class="l">صعب</div></div><div class="stat"><div class="n">'+b.done+'</div><div class="l">اتقنته</div></div></div></div>');
     [["due","مراجعة المستحق","اللي ميعاده جه"],["new","كروت جديدة","ما شفتهاش قبل كده"],["hard","الكروت الصعبة","اللي بتفلت منك"],["all","كل الكروت","عشوائي من كل حاجة"]].forEach(function(x){
       h.push('<div class="card tight"><div class="row"><div class="grow"><div style="font-weight:800">'+x[1]+'</div><div class="mut" style="font-size:12.5px">'+x[2]+'</div></div><button class="btn primary sm" onclick="startBucket(\''+x[0]+'\')">ابدأ</button></div></div>');
@@ -8800,7 +8811,7 @@ function renderCards(){
     SUBJECTS.forEach(function(s){
       const n = CARDS.filter(function(c){ return TOPICS[c.t] && TOPICS[c.t].s === s.id; }).length;
       if(!n) return;
-      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+n+' كارد</div></div><div class="mut2">›</div></div>');
+      h.push('<div class="subj" onclick="cardsSubject(\''+s.id+'\')"><div class="ic" style="background:'+s.color+'22;border-color:'+s.color+'55">'+ic(s.icon)+'</div><div class="grow"><div class="t1">'+s.name+'</div><div class="t2">'+aCount(n,"كارت","كارتين","كروت","كارت")+'</div></div><div class="mut2">›</div></div>');
     });
     box.innerHTML = h.join("");
     return;
