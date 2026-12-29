@@ -3787,9 +3787,9 @@ html#mp[data-theme="glassdark"] body .subjgrid{ gap:12px !important; }
 
 /* the moon keeps its light but stops reading as a bright blob in the gaps */
 html#mp[data-theme="glassdark"] body .app::before{
-  background-position:50% calc(100% - 92px), 50% calc(100% - 92px), 12% 9%, 31% 21%, 63% 6%, 90% 33% !important;
-  background-size:100% 100%, 132px 132px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
-  opacity:.70;
+  background-position:50% calc(100% - 8px), 50% calc(100% - 8px), 12% 9%, 31% 21%, 63% 6%, 90% 33% !important;
+  background-size:100% 100%, 96px 96px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  opacity:.38;
 }
 
 /* ============================================================
@@ -4954,11 +4954,12 @@ html#mp body .dweak .p, html#mp body .dn b{ display:inline-flex; direction:ltr; 
    one of them sat at 12% 9% and read as a stray dot under the greeting. */
 html#mp[data-theme="glassdark"] body .app::before{
   background-image:
-    radial-gradient(40% 26% at 50% 86%, rgba(237,242,247,.22), rgba(237,242,247,.06) 42%, rgba(237,242,247,0) 74%),
+    radial-gradient(38% 20% at 50% 100%, rgba(237,242,247,.16), rgba(237,242,247,.05) 42%, rgba(237,242,247,0) 74%),
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%0A%3Cdefs%3E%0A%3CradialGradient%20id%3D%22m%22%20cx%3D%2234%25%22%20cy%3D%2228%25%22%20r%3D%2282%25%22%3E%0A%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%0A%3Cstop%20offset%3D%2246%25%22%20stop-color%3D%22%23EEF4F8%22%2F%3E%0A%3Cstop%20offset%3D%2278%25%22%20stop-color%3D%22%23CFE0EC%22%2F%3E%0A%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ADC5D8%22%2F%3E%0A%3C%2FradialGradient%3E%0A%3Cmask%20id%3D%22c%22%3E%0A%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23000%22%2F%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2264%22%20fill%3D%22%23fff%22%2F%3E%0A%3Ccircle%20cx%3D%22126%22%20cy%3D%2276%22%20r%3D%2258%22%20fill%3D%22%23000%22%2F%3E%0A%3C%2Fmask%3E%0A%3C%2Fdefs%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2264%22%20fill%3D%22url%28%23m%29%22%20mask%3D%22url%28%23c%29%22%2F%3E%0A%3C%2Fsvg%3E") !important;
   background-repeat:no-repeat, no-repeat !important;
-  background-position:50% 86%, 50% 86% !important;
-  background-size:100% 100%, 168px 168px !important;
+  background-position:50% calc(100% - 8px), 50% calc(100% - 8px) !important;
+  background-size:100% 100%, 96px 96px !important;
+  opacity:.38;
 }
 
 /* ---- the brand marks: the arch, and the icons that come from the same sheet ---- */
@@ -5122,6 +5123,28 @@ html#mp[data-theme="glassdark"] body .qstem{ padding-inline:12px; margin-inline:
 html#mp body .drow-static{ cursor:default; }
 html#mp body .drow-static:hover{ background:transparent; }
 html#mp body .drow-static .n{ color:var(--ink); }
+
+/* a fraction, a ratio, a date: one unbreakable run wherever it sits in a line */
+html#mp body .drow .p,
+html#mp body .line .p,
+html#mp body .dn b,
+html#mp body .qcount,
+html#mp body .maphead .mut2,
+html#mp body .sechead .mut2{ white-space:nowrap; }
+html#mp body .drow .n{ min-width:0; }
+
+/* the home's last activity carries running text too: no sky under it */
+html#mp[data-theme="glassdark"] body .drec .row{
+  background-color:var(--paper) !important;
+  padding-inline:12px !important; margin-inline:-12px;
+}
+
+/* the moon belongs to the end of the page, behind the wordmark, not to the
+   middle of a list: the sky is anchored to the app's own height, so it can
+   never rise behind rows on a long screen. */
+html#mp[data-theme="glassdark"] body .app{ position:relative; }
+html#mp[data-theme="glassdark"] body .app::before{ position:absolute !important; }
+html#mp[data-theme="glassdark"] body .sig{ position:relative; }
 </style>
 </head>
 <body>
@@ -5163,8 +5186,8 @@ html#mp body .drow-static .n{ color:var(--ink); }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="64257c2d";</script>
-<script src="data.js?v=64257c2d"></script>
+<script>window.__BUILD="cd6a2d87";</script>
+<script src="data.js?v=cd6a2d87"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6242,6 +6265,9 @@ function ic(name, cls){
 const $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 /* Arabic-Indic digits and plurals, for every screen outside the home's closure */
+/* a slash fraction is one unbreakable LTR run: the isolate characters survive
+   CSS direction rules that a dir attribute does not. */
+function frac(a,b){ return '\u2066' + aD(a) + ' / ' + aD(b) + '\u2069'; }
 function aD(n){ return String(n==null?"":n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 function aP(n){ return aD(Math.round(n))+"%"; }
 function aPl(n, one, two, few, many){
@@ -6817,7 +6843,7 @@ const GAME = (function(){
     const qs = questRows();
     const h = [];
     h.push('<div class="card">');
-    h.push('<div class="row" style="justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:15px">المستوى ' + L.n + ' · ' + L.title + '</div><div class="mut2" style="font-size:12px">' + L.into + ' / ' + L.need + ' XP للمستوى اللي بعده</div></div><span class="tag amb ltr" dir="ltr">' + xp() + ' XP</span></div>');
+    h.push('<div class="row" style="justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:15px">المستوى ' + aD(L.n) + ' · ' + L.title + '</div><div class="mut2" style="font-size:12px">' + frac(L.into, L.need) + ' XP للمستوى اللي بعده</div></div><span class="tag amb ltr" dir="ltr">' + xp() + ' XP</span></div>');
     h.push(bar(pct, ' mt'));
     h.push('<div class="row mt" style="gap:4px">' + dots() + '</div>');
     qs.forEach(function(q){
@@ -7093,13 +7119,13 @@ function renderQuiz(){
     h.push('<div class="sec"><div class="sec-h"><h2>جلسات وبنوك</h2></div>');
     if(S.quiz && S.quiz.ids && S.quiz.i < S.quiz.ids.length){
       const z = S.quiz;
-      h.push('<button class="drow" onclick="resumeQuestion()"><span class="line"><span class="n">كمّل جلستك</span><span class="p"><bdi dir="ltr">'+aD((z.i||0)+1)+' / '+aD(z.ids.length)+'</bdi></span></span>'
+      h.push('<button class="drow" onclick="resumeQuestion()"><span class="line"><span class="n">كمّل جلستك</span><span class="p">'+frac((z.i||0)+1,z.ids.length)+'</span></span>'
         + '<span class="sub">'+esc(z.title||"جلسة")+'</span></button>');
     }
     if(S.lastReview && S.lastReview.ids && S.lastReview.ids.length){
       const lr = S.lastReview;
       const lrOk = lr.ids.filter(function(id){ const q2 = BYID[id]; return q2 && lr.picks && lr.picks[id] === q2.a; }).length;
-      h.push('<button class="drow" onclick="openLastReview()"><span class="line"><span class="n">مراجعة آخر جلسة</span><span class="p"><bdi dir="ltr">'+aD(lrOk)+' / '+aD(lr.ids.length)+'</bdi></span></span>'
+      h.push('<button class="drow" onclick="openLastReview()"><span class="line"><span class="n">مراجعة آخر جلسة</span><span class="p">'+frac(lrOk,lr.ids.length)+'</span></span>'
         + '<span class="sub">'+esc(lr.title||"جلسة")+' · سبب تحت كل اختيار</span></button>');
     }
     h.push('<button class="drow" onclick="startRandom()"><span class="line"><span class="n">كل الأسئلة</span><span class="p">'+aD(ALLQ.length)+'</span></span>'
@@ -7182,7 +7208,7 @@ function renderQuiz(){
   }
   if(QZ.mode === "exam"){
     var _left = QZ.ids.filter(function(id){ return !QZ.done[id]; }).length;
-    h.push('<div class="row mt"><button class="btn wide" onclick="submitExam()">تسليم الامتحان · ' + (QZ.ids.length - _left) + '/' + QZ.ids.length + ' محلول</button></div>');
+    h.push('<div class="row mt"><button class="btn wide" onclick="submitExam()">تسليم الامتحان · ' + frac(QZ.ids.length - _left, QZ.ids.length) + ' محلول</button></div>');
   }
   box.innerHTML = '<div class="qcard">' + h.join("") + '</div>';
   if(QZ.mode === "exam") tickTimer();
@@ -8884,15 +8910,21 @@ function resumeCards(){
   FC = {ids:r.ids.slice(), i:r.i, flipped:false, title:r.title || "كاردز", ok:r.ok || 0};
   go("cards");
 }
+function agoPlural(n, one, two, few, many){
+  if(n === 1) return one;
+  if(n === 2) return two;
+  return aD(n) + " " + (n <= 10 ? few : many);
+}
 function agoAr(t){
   if(!t) return "";
   const m = Math.round((Date.now() - t) / 60000);
   if(m < 1) return "دلوقتي";
-  if(m < 60) return "من " + aD(m) + " دقيقة";
+  if(m < 60) return "من " + agoPlural(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
   const hr = Math.round(m / 60);
-  if(hr < 24) return "من " + aD(hr) + " ساعة";
+  if(hr < 24) return "من " + agoPlural(hr, "ساعة", "ساعتين", "ساعات", "ساعة");
   const d = Math.round(hr / 24);
-  return d === 1 ? "امبارح" : "من " + aD(d) + " يوم";
+  if(d === 1) return "امبارح";
+  return "من " + agoPlural(d, "يوم", "يومين", "أيام", "يوم");
 }
 function renderCards(){
   const box = $("view-cards"); if(!box) return;
@@ -8926,7 +8958,7 @@ function renderCards(){
     if(S.cardRun && S.cardRun.ids && S.cardRun.ids.length && S.cardRun.i < S.cardRun.ids.length){
       const r = S.cardRun;
       h.push('<div class="sec"><div class="sec-h"><h2>جلسة ناقصة</h2></div>');
-      h.push('<button class="drow" onclick="resumeCards()"><span class="line"><span class="n">'+esc(r.title||"كاردز")+'</span><span class="p"><bdi dir="ltr">'+aD(r.i+1)+' / '+aD(r.ids.length)+'</bdi></span></span>'
+      h.push('<button class="drow" onclick="resumeCards()"><span class="line"><span class="n">'+esc(r.title||"كاردز")+'</span><span class="p">'+frac(r.i+1,r.ids.length)+'</span></span>'
         + '<span class="sub">كمّل من الكارت اللي وقفت عنده</span></button></div>');
     }
 
@@ -8971,7 +9003,7 @@ function renderCards(){
     if(last.length){
       h.push('<div class="sec"><div class="sec-h"><h2>آخر اللي راجعته</h2><span class="meta">بالبوكس</span></div>');
       last.forEach(function(x){
-        h.push('<div class="drow drow-static"><span class="line"><span class="n ltr" dir="ltr">'+esc(String(x.c.f||"").slice(0,64))+'</span><span class="p">'+aD((x.st.box||0)+1)+' / ٦</span></span>'
+        h.push('<div class="drow drow-static"><span class="line"><span class="n ltr" dir="ltr">'+esc(String(x.c.f||"").slice(0,64))+'</span><span class="p"><bdi>'+aD((x.st.box||0)+1)+' من ٦</bdi></span></span>'
           + '<span class="sub">'+esc(cardSubj(x.c) ? SUB(cardSubj(x.c)).name : "من غير مادة")+' · '+agoAr(x.st.last)+'</span></div>');
       });
       h.push('</div>');
@@ -8992,7 +9024,7 @@ function renderCards(){
   h.push('</div></div>');
   if(FC.flipped){
     h.push('<div class="grid2 mt"><button class="btn" onclick="rate(0)">تاني</button><button class="btn" onclick="rate(1)">صعب</button><button class="btn" onclick="rate(2)">كويس</button><button class="btn primary" onclick="rate(3)">سهل</button></div>');
-    h.push('<div class="mut2" style="font-size:11.5px;text-align:center;margin-top:6px">الصندوق '+((st.box||0)+1)+' من ٦ · راجعته '+(st.n||0)+' مرة</div>');
+    h.push('<div class="mut2" style="font-size:11.5px;text-align:center;margin-top:6px">الصندوق '+aD((st.box||0)+1)+' من ٦ · راجعته '+aD(st.n||0)+' مرة</div>');
   } else {
     h.push('<div class="row mt"><button class="btn wide primary" onclick="cardTap()">اعرض الإجابة</button></div>');
   }
@@ -9717,7 +9749,7 @@ function showResults(){
 function showStats(){
   const h = ['<div class="backrow"><button class="iconbtn" onclick="back()">→</button><div style="font-weight:800">تقدّمي</div></div>'];
   const m = mastery();
-  h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">'+m.seen+' / '+m.total+' سؤال</div><div class="mut2" style="font-size:12px">'+m.pct+'% من البنك</div></div><div class="ring" style="--p:'+m.pct+'"><span>'+m.pct+'%</span></div></div></div>');
+  h.push('<div class="card"><div class="spread"><div><div style="font-weight:800">'+frac(m.seen,m.total)+' سؤال</div><div class="mut2" style="font-size:12px">'+m.pct+'% من البنك</div></div><div class="ring" style="--p:'+m.pct+'"><span>'+m.pct+'%</span></div></div></div>');
   SUBJECTS.forEach(function(s){
     const st = subjStats(s.id);
     h.push('<div class="card tight"><div class="spread mb"><div style="font-weight:700">'+s.icon+' '+s.name+'</div><div class="mut2" style="font-size:12px">'+st.seen+'/'+st.total+' · '+st.acc+'% صح</div></div><div class="bar"><i style="width:'+st.pct+'%;background:'+s.color+'"></i></div></div>');
