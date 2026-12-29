@@ -5145,6 +5145,23 @@ html#mp[data-theme="glassdark"] body .drec .row{
 html#mp[data-theme="glassdark"] body .app{ position:relative; }
 html#mp[data-theme="glassdark"] body .app::before{ position:absolute !important; }
 html#mp[data-theme="glassdark"] body .sig{ position:relative; }
+
+/* a bare pair inside a figure cell: block layout, LTR, so the numerator stays
+   on the left whatever the surrounding row does (a flex cell kept reversing it) */
+html#mp body .dn b.ltr,
+html#mp body .dn b{
+  display:inline-block !important;
+  direction:ltr !important;
+  unicode-bidi:isolate !important;
+  white-space:nowrap;
+}
+
+/* a bare pair: three boxes, one LTR row, so the first number is always leftmost */
+html#mp body .pcell{
+  display:inline-flex; flex-direction:row; align-items:baseline; gap:.22em;
+  direction:ltr !important; unicode-bidi:isolate !important; white-space:nowrap;
+}
+html#mp body .pcell .ps{ opacity:.55; }
 </style>
 </head>
 <body>
@@ -5186,8 +5203,8 @@ html#mp[data-theme="glassdark"] body .sig{ position:relative; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="cd6a2d87";</script>
-<script src="data.js?v=cd6a2d87"></script>
+<script>window.__BUILD="4f0a5891";</script>
+<script src="data.js?v=4f0a5891"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6267,7 +6284,10 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 /* Arabic-Indic digits and plurals, for every screen outside the home's closure */
 /* a slash fraction is one unbreakable LTR run: the isolate characters survive
    CSS direction rules that a dir attribute does not. */
-function frac(a,b){ return '\u2066' + aD(a) + ' / ' + aD(b) + '\u2069'; }
+function frac(a,b){ return pairL(aD(a), aD(b)); }
+/* a bare pair, drawn as three boxes in one LTR flex row: DOM order is visual
+   order, so no bidi rule can put the numerator on the right. */
+function pairL(a,b){ return '<span class="pcell"><span>'+a+'</span><span class="ps">/</span><span>'+b+'</span></span>'; }
 function aD(n){ return String(n==null?"":n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 function aP(n){ return aD(Math.round(n))+"%"; }
 function aPl(n, one, two, few, many){
@@ -8068,7 +8088,7 @@ function renderDash(){
 
   /* the numbers: one ruled strip, no ring, no six equal tiles */
   h.push('<div class="dnum">');
-  h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+aD(an.uniq)+' / '+aD(an.total)+'</b>'
+  h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(aD(an.uniq),aD(an.total))+'</b>'
     + '<span class="l">غطيت <bdi dir="ltr">'+aP(cov)+'</bdi></span></div>');
   h.push('<div class="dn"><b><bdi dir="ltr">'+aP(attAcc)+'</bdi></b><span>دقة المحاولات</span></div>');
   h.push('<div class="dn"><b><bdi dir="ltr">'+aP(latAcc)+'</bdi></b><span>آخر إجابة</span></div>');
@@ -8949,7 +8969,7 @@ function renderCards(){
 
     /* the figures, one ruled strip */
     h.push('<div class="dnum">');
-    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+aD(today)+' / '+aD(tgt)+'</b><span class="l">هدف النهاردة</span></div>');
+    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(aD(today),aD(tgt))+'</b><span class="l">هدف النهاردة</span></div>');
     h.push('<div class="dn"><b>'+aD(b.fresh)+'</b><span>جديد</span></div>');
     h.push('<div class="dn"><b>'+aD(b.due)+'</b><span>مستحق</span></div>');
     h.push('<div class="dn"><b>'+aD(b.done)+'</b><span>اتقنته</span></div>');
@@ -10261,7 +10281,7 @@ var SHELL = (function(){
 
     /* ---- his numbers, one ruled strip ---- */
     h.push('<div class="dnum">');
-    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+ar(an.uniq)+' / '+ar(an.total)+'</b>'
+    h.push('<div class="dn dn-lead"><b class="ltr" dir="ltr">'+pairL(ar(an.uniq),ar(an.total))+'</b>'
       + '<span class="l">غطيت <bdi dir="ltr">'+pct(an.coverage)+'</bdi></span>'
       + '</div>');
     h.push('<div class="dn"><b>'+ar(S.streak)+'</b><span>يوم متواصل</span></div>');
