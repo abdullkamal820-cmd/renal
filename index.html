@@ -5120,6 +5120,8 @@ html#mp[data-theme="glassdark"] body .qstem{
 }
 html#mp[data-theme="glassdark"] body .mistrow{ padding-inline:12px !important; margin-inline:-12px; }
 html#mp[data-theme="glassdark"] body .qstem{ padding-inline:12px; margin-inline:-12px; }
+/* the stem is inside the card: it takes the card's surface, not the page's night */
+html#mp[data-theme="glassdark"] body .qstem{ background-color:transparent !important; }
 
 /* a row that only reports, and does not open anything */
 html#mp body .drow-static{ cursor:default; }
@@ -5193,9 +5195,15 @@ html#mp body .sec{ margin-top:26px; }
 
 /* the toast leaves the action button alone: it goes to the top */
 html#mp body #toast.toast{
-  top:calc(12px + env(safe-area-inset-top,0px)) !important; bottom:auto !important;
+  top:auto !important;
+  bottom:calc(77px + env(safe-area-inset-bottom,0px)) !important;
+}
+/* clear of the action button too, when the bar is carrying one */
+html#mp body:has(.actbar-b) #toast.toast{
+  bottom:calc(142px + env(safe-area-inset-bottom,0px)) !important;
 }
 /* while a question is open it sits at the foot instead, where the bar has stepped out */
+/* with the bar and the action button both out of the way, the foot is free */
 html#mp.qopen #toast.toast{
   top:auto !important; bottom:16px !important;
 }
@@ -5270,8 +5278,8 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="33d4f996";</script>
-<script src="data.js?v=33d4f996"></script>
+<script>window.__BUILD="5e158a14";</script>
+<script src="data.js?v=5e158a14"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
