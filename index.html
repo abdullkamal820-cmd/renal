@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r16-20261229-r16">
+<link rel="stylesheet" href="mind-palace.css?v=r17-20261229-r17">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5340,10 +5340,11 @@ html#mp[data-theme="coffee"] body{ --c-src:#CBA98D; --mut2:#C2A489; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r16";</script>
-<script src="data.js?v=forest-20261229-r16"></script>
-<script src="exams.js?v=forest-20261229-r16"></script>
-<script src="mid-q.js?v=forest-20261229-r16"></script>
+<script>window.__BUILD="forest-20261229-r17";</script>
+<script src="data.js?v=forest-20261229-r17"></script>
+<script src="exams.js?v=forest-20261229-r17"></script>
+<script src="mid-q.js?v=forest-20261229-r17"></script>
+<script src="past-mid.js?v=forest-20261229-r17"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7035,6 +7036,7 @@ try{ Object.keys(BANK).forEach(function(sid){ (BANK[sid]||[]).forEach(function(q
    its mistakes and reviews with the same page line as any other session */
 try{ (typeof MID_EXAMS !== "undefined" ? MID_EXAMS : []).forEach(function(m){ (m.items||[]).forEach(function(q){ BYID[q.id] = q; }); }); }catch(e){}
 try{ Object.keys(typeof MID_Q !== "undefined" ? MID_Q : {}).forEach(function(id){ BYID[id] = MID_Q[id]; }); }catch(e){}
+try{ (typeof MID_PAST !== "undefined" ? MID_PAST.groups : []).forEach(function(g){ (g.qs||[]).forEach(function(q){ BYID[q.id] = q; }); }); }catch(e){}
 let QZ = null;
 
 /* ---- the running session is part of the saved progress, not just memory ---- */
@@ -7070,7 +7072,7 @@ function resumeExam(key){
   QZ = {ids:ids, i:Math.max(0, Math.min(e.i||0, ids.length-1)), ok:0, mode:"exam", title:e.title||"امتحان",
         picked:(e.picked===undefined?null:e.picked), locked:false, t0:Date.now(),
         limit:Math.max(60000, e.left||0), done:e.done||{}, seen:{}, backTo:null,
-        key:key, keyed:midKeyed(key), sid:e.sid||("s"+Date.now().toString(36)), flags:e.flags||{}};
+        key:key, keyed:sittingKeyed(key), sid:e.sid||("s"+Date.now().toString(36)), flags:e.flags||{}};
   recount(); saveQZ(); go("quiz"); return true;
 }
 function askResume(key, label, st){
@@ -7106,7 +7108,7 @@ function restoreQZ(){
   QZ = {ids:z.ids.slice(), i:z.i||0, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
         picked:(z.picked===undefined?null:z.picked), locked:!!z.locked, t0:z.t0||Date.now(),
         limit:z.limit||0, done:z.done||{}, seen:{}, backTo:z.backTo||null, sid:z.sid||"",
-        flags:z.flags||{}, key:z.key||null, keyed:midKeyed(z.key)};
+        flags:z.flags||{}, key:z.key||null, keyed:sittingKeyed(z.key)};
   return true;
 }
 function resumeQZ(){
@@ -7296,7 +7298,7 @@ function startQuiz(ids, title, mode, key, limitMs){
   /* a question can reach a session twice (mistakes, favourites, a mixed pick).
      One row per question, or the score and the counts both double. */
   ids = ids.filter(function(v, i, a){ return a.indexOf(v) === i; });
-  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null, keyed:midKeyed(key),
+  QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null, keyed:sittingKeyed(key),
         sid: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), flags:{}};
   saveQZ();
   go("quiz");
@@ -7690,7 +7692,7 @@ function openLastReview(){
 function finishQuiz(){
   /* a keyed model has no answer on the page until he submits: the key is fetched
      and merged here, then this same call runs again to score and to review */
-  if(QZ && QZ.keyed && !window.MID_KEYS_READY){ loadMidKeys(finishQuiz); return; }
+  if(QZ && QZ.keyed && !sittingKeysReady(QZ.key)){ loadSittingKeys(QZ.key, finishQuiz); return; }
   clearInterval(window._qt); clearInterval(window._qe);
   if(QZ && QZ.t0) addStudyTime(Date.now() - QZ.t0);
   /* the score is read from the answer he ends up with on each question, so
@@ -7715,7 +7717,7 @@ function finishQuiz(){
   S.lastQuiz = {title:QZ.title, ok:ok, total:total, pct:pct};
   if(pct >= 80) setTimeout(function(){ fx("complete"); }, 260);
   if(QZ.mode === "random" && pct > (S.best||0)) S.best = pct;
-  if(QZ.key && QZ.key.indexOf("mid:") === 0){ S.midBest = S.midBest || {}; if(!S.midBest[QZ.key] || pct > S.midBest[QZ.key]) S.midBest[QZ.key] = pct; }
+  if(QZ.key && (QZ.key.indexOf("mid:") === 0 || QZ.key.indexOf("past:") === 0)){ S.midBest = S.midBest || {}; if(!S.midBest[QZ.key] || pct > S.midBest[QZ.key]) S.midBest[QZ.key] = pct; }
   S.quiz = null;
   if(QZ && QZ.key) dropExam(QZ.key, true);
   /* the set is finished, so its place is cleared: next time he opens it he starts at the top */
@@ -7850,6 +7852,73 @@ function midRenumber(){
   S.meta.midRenumber = 1;
   save();
 }
+function pastKeyed(){ return (typeof MID_PAST !== "undefined") && !!MID_PAST.scored; }
+function sittingKeyed(key){
+  var k = String(key || "");
+  if(k.indexOf("past:") === 0) return pastKeyed();
+  return midKeyed(k);
+}
+function sittingKeysReady(key){
+  return (String(key||"").indexOf("past:") === 0) ? !!window.PAST_KEYS_READY : !!window.MID_KEYS_READY;
+}
+function loadSittingKeys(key, cb){
+  if(String(key||"").indexOf("past:") === 0) return loadPastKeys(cb);
+  return loadMidKeys(cb);
+}
+/* the past-year key arrives as one letter per question. It is read the same way the
+   models' key is: fetched at submit, decoded, and written onto the items - by our
+   question id when the file uses one, or by "subject-number" when it uses that. */
+function loadPastKeys(cb){
+  if(window.PAST_KEYS_READY){ cb(); return; }
+  if(window._pastKeyLoad){ window._pastKeyLoad.push(cb); return; }
+  window._pastKeyLoad = [cb];
+  var sc = document.createElement("script");
+  sc.src = "past-key.js?v=" + (window.__BUILD || "");
+  sc.onload = function(){
+    try{
+      var raw = window.PAST_KEY_B64 || "";
+      var bin = atob(raw), bytes = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var key = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      var letters = "ABCDE";
+      var put = function(id, val){
+        var q = BYID[id]; if(!q) return false;
+        var idx = (typeof val === "number") ? val : letters.indexOf(String(val).trim().toUpperCase());
+        if(!(idx >= 0 && idx < (q.o||[]).length)) return false;
+        q.a = idx;
+        return true;
+      };
+      var n = 0;
+      Object.keys(key || {}).forEach(function(k){
+        var v = key[k];
+        if(v && typeof v === "object") v = v.a !== undefined ? v.a : (v.answer !== undefined ? v.answer : v.letter);
+        if(put(k, v)) n++;
+      });
+      (typeof MID_PAST !== "undefined" ? MID_PAST.groups : []).forEach(function(g){
+        g.qs.forEach(function(q){
+          if(typeof q.a === "number") return;
+          var byNum = key[g.t + "-" + q.n] || key[g.s + "-" + q.n] || key[g.t + ":" + q.n];
+          if(byNum !== undefined) put(q.id, byNum);
+        });
+      });
+      window.PAST_KEYS_READY = true;
+      if(QZ && QZ.keyed && String(QZ.key||"").indexOf("past:") === 0){
+        QZ.ids.forEach(function(id){
+          var d = QZ.done[id], q = BYID[id];
+          if(!d || !q || typeof q.a !== "number") return;
+          recordAnswer(q, d.p === q.a, d.p, true);
+        });
+      }
+    }catch(e){ toast("الإجابات مش راضية تفتح، جرّب تسلّم تاني"); }
+    var waiting = window._pastKeyLoad || []; window._pastKeyLoad = null;
+    waiting.forEach(function(f){ try{ f(); }catch(e){} });
+  };
+  sc.onerror = function(){
+    window._pastKeyLoad = null;
+    toast("مفيش مفتاح إجابات لسه للأسئلة دي");
+  };
+  document.head.appendChild(sc);
+}
 function midKeyed(key){
   /* only the models he wrote himself hide their key; model 1 keeps its answers
      inline and shows the explanation the moment he answers, as it always has */
@@ -7898,6 +7967,7 @@ function loadMidKeys(cb){
   document.head.appendChild(sc);
 }
 function midBestOf(n){ return ((S.midBest||{})["mid:"+n]) || null; }
+function bestOfKey(key){ return ((S.midBest||{})[key]) || null; }
 function midRow(m){
   const best = midBestOf(m.n);
   const n = midIds(m).length;
@@ -7913,8 +7983,41 @@ function midRow(m){
     + '<span class="p"><bdi dir="ltr">' + p + '</bdi></span></span>'
     + '<span class="sub">' + sub + '</span></button>';
 }
+/* ---- أسئلة السنين السابقة: his صقور collection, read only, no answers ---- */
+let PAST_OPEN = null;
+function pastCount(){
+  var n = 0;
+  (typeof MID_PAST !== "undefined" ? MID_PAST.groups : []).forEach(function(g){ n += (g.qs||[]).length; });
+  return n;
+}
+function renderPastGroup(){
+  var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[PAST_OPEN] : null;
+  if(!g) return "";
+  var h = [];
+  h.push('<div class="backrow"><button class="iconbtn" onclick="PAST_OPEN=null;renderMid()">→</button><div class="grow"><div style="font-weight:800">' + esc(g.t) + '</div><div class="mut2" style="font-size:12.5px">' + aD(g.qs.length) + ' سؤال · زي ما هي من الملف</div></div></div>');
+  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.7">الأسئلة دي من ملف صقور ال Renal (ميد)، منقولة زي ما هي بألفاظها واختياراتها، ومعاها مصدر كل سؤال. '
+    + (MID_PAST.scored ? 'الإجابات من الملف نفسه، فالسؤال بيتصحح ويتشرح في المراجعة.' : 'الإجابات لسه ما وصلتش، فالأسئلة دي للقراءة بس دلوقتي.') + '</div></div>');
+  if(MID_PAST.scored){
+    var _ps = examState("past:" + g.s);
+    h.push('<div class="row wrap mb"><button class="btn primary grow" onclick="startPastGroup(' + PAST_OPEN + ')">'
+      + (_ps ? 'كمّل (' + aD(Math.min(_ps.i + 1, g.qs.length)) + '/' + aD(g.qs.length) + ')' : 'ابدأ الجلسة (' + aD(g.qs.length) + ')') + '</button>'
+      + '<button class="btn grow" onclick="openMistakes(pastScope(' + PAST_OPEN + '))">أخطاء ' + esc(g.t) + '</button></div>');
+  }
+  g.qs.forEach(function(q, i){
+    h.push('<div class="card tight" style="margin-top:10px">');
+    h.push('<div class="row" style="justify-content:space-between;align-items:center;gap:8px"><span class="mut2 ltr" dir="ltr" style="font-size:12px">' + aD(i+1) + '</span><span class="tag amb ltr" dir="ltr" style="font-size:11px">' + esc(q.src) + '</span></div>');
+    h.push('<div class="qstem" style="font-size:15px;margin-top:8px">' + esc(q.q) + '</div>');
+    (q.o||[]).forEach(function(o, j){
+      h.push('<div class="opt" style="cursor:default"><span class="k">' + ["A","B","C","D","E"][j] + '</span><span>' + esc(o) + '</span></div>');
+    });
+    h.push('</div>');
+  });
+  h.push('<div class="row mt"><button class="btn wide ghost" onclick="PAST_OPEN=null;renderMid();window.scrollTo(0,0)">رجوع للنماذج</button></div>');
+  return h.join("");
+}
 function renderMid(){
   const box = $("view-mid"); if(!box) return;
+  if(PAST_OPEN !== null){ box.innerHTML = renderPastGroup(); return; }
   const ready = MID_EXAMS.filter(function(m){ return m.ready; });
   const done = ready.filter(function(m){ return midBestOf(m.n) !== null; }).length;
   const first = ready.length ? ready[0].n : 1;
@@ -7939,6 +8042,23 @@ function renderMid(){
     + '<span class="line"><span class="n">أخطاء النماذج</span><span class="p"><bdi dir="ltr">' + aD(_mm) + '</bdi></span></span>'
     + '<span class="sub">' + (_mm ? 'اللي غلطت فيه في النماذج الخمسة بس' : 'مفيش أخطاء في النماذج لحد دلوقتي') + '</span></button>');
   h.push('</div>');
+  /* his past-year collection: readable here, no key, so nothing is scored */
+  if(typeof MID_PAST !== "undefined" && MID_PAST.groups && MID_PAST.groups.length){
+    h.push('<div class="sec"><div class="sec-h"><h2>أسئلة السنين السابقة</h2><span class="meta">' + aD(pastCount()) + ' سؤال · من غير إجابات</span></div>');
+    MID_PAST.groups.forEach(function(g, i){
+      var _open = examState("past:" + g.s);
+      h.push('<button class="drow" onclick="PAST_OPEN=' + i + ';renderMid();window.scrollTo(0,0)">'
+        + '<span class="line"><span class="n">' + esc(g.t) + (_open ? ' <span class="tag amb">ناقص</span>' : '') + '</span><span class="p"><bdi dir="ltr">' + aD(g.qs.length) + '</bdi></span></span>'
+        + '<span class="sub">' + aD(g.qs.length) + ' سؤال · ' + (MID_PAST.scored
+            ? ('جلسة بتتصحح' + (bestOfKey("past:" + g.s) !== null ? ' · أحسن نتيجة ' + aP(bestOfKey("past:" + g.s)) : ''))
+            : 'اقرأهم زي ما هم') + '</span></button>');
+    });
+    h.push('<a class="drow" href="' + MID_PAST.file + '" download="Saqour-Renal-Mid-Questions.pdf" rel="noopener">'
+      + '<span class="line"><span class="n">ملف الأسئلة</span><span class="p">' + ic("download","sm") + '</span></span>'
+      + '<span class="sub">صقور ال Renal (ميد) كـ PDF — نفس الأسئلة اللي فوق</span></a>');
+    h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">الملف مفيهوش إجابات، فالأسئلة دي للقراءة بس لحد ما تتحل من كتبك.</div></div>');
+    h.push('</div>');
+  }
   h.push('<div class="sec"><div class="sec-h"><h2>اللي داخل في الامتحان</h2><span class="meta">حسب مقرر الميد</span></div>');
   var scope = [
     ['Anatomy', 'شرائح ١-٨', MID_MIX.anat],
@@ -7957,6 +8077,25 @@ function renderMid(){
     + 'مفيش إجابة ظاهرة قبل التسليم: التصحيح والشرح بيوصلوا أول ما تسلّم النموذج.</div></div>');
   box.innerHTML = h.join("");
 }
+function startPastGroup(i){
+  var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[i] : null;
+  if(!g) return;
+  if(!MID_PAST.scored){ toast("إجابات الأسئلة دي لسه ما وصلتش"); return; }
+  var st = examState("past:" + g.s);
+  if(st){ askResume("past:" + g.s, "أسئلة " + g.t, st); return; }
+  beginPastGroup(i);
+}
+function beginPastGroup(i){
+  var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[i] : null;
+  if(!g || !MID_PAST.scored) return;
+  startQuiz(g.qs.map(function(q){ return q.id; }), "أسئلة السنين · " + g.t, "exam", "past:" + g.s, g.qs.length * 60000);
+}
+function pastScope(i){
+  var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[i] : null;
+  if(!g) return null;
+  var ids = {}; g.qs.forEach(function(q){ ids[q.id] = 1; });
+  return {ids:ids, title:"أخطاء " + g.t};
+}
 function startMid(n){
   var m = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(x){ return x.n === n; })[0] : null;
   if(!m || !m.ready || !midIds(m).length){ toast("النموذج ده لسه بيتكتب"); return; }
@@ -7972,7 +8111,11 @@ function beginMid(n){
 function startFresh(key){
   dropExam(key);
   var hit = String(key||"").match(/^mid:(\d+)$/);
-  if(hit) beginMid(+hit[1]);
+  if(hit){ beginMid(+hit[1]); return; }
+  var ps = String(key||"").match(/^past:([a-z]+)$/);
+  if(ps && typeof MID_PAST !== "undefined"){
+    MID_PAST.groups.forEach(function(g, i){ if(g.s === ps[1]) beginPastGroup(i); });
+  }
 }
 
 /* ===================== flashcards ===================== */
@@ -10946,6 +11089,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r16" defer></script>
+<script src="mind-palace.js?v=r17" defer></script>
 </body>
 </html>
