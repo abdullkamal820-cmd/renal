@@ -5178,6 +5178,14 @@ html#mp.neo-b body .qprog{
 html#mp{ scroll-behavior:smooth; scroll-padding-bottom:170px; }
 html#mp body .sec{ margin-top:26px; }
 @media (prefers-reduced-motion: reduce){ html#mp{ scroll-behavior:auto; } }
+
+
+/* the app's own head, back above the day: the arch and the wordmark, no box */
+.brandhead{ display:flex; align-items:center; gap:10px; padding:2px 0 12px; color:var(--teal); }
+.brandhead .logomark{ width:30px; height:27px; display:block; flex:0 0 auto; }
+.brandhead .bh{ line-height:1.15; }
+.brandhead .bh-n{ font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
+.brandhead .bh-s{ font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mut); }
 </style>
 </head>
 <body>
@@ -5219,8 +5227,8 @@ html#mp body .sec{ margin-top:26px; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="a9545ae8";</script>
-<script src="data.js?v=a9545ae8"></script>
+<script>window.__BUILD="4e960f79";</script>
+<script src="data.js?v=4e960f79"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -10293,6 +10301,10 @@ var SHELL = (function(){
     var series = weekSeries();
     var weekN = series.reduce(function(a,b){ return a + b.n; }, 0);
     var h = [];
+
+    /* ---- the app's own head: the arch and the wordmark, above the day ---- */
+    h.push('<div class="brandhead"><svg class="logo logomark" viewBox="572 240 456 420" width="30" height="27" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mind Palace"><path d="M584 648V468A216 216 0 0 1 1016 468V648H896V468A96 96 0 0 0 704 468V648Z"/></svg>'
+      + '<div class="bh"><div class="bh-n">Mind Palace</div><div class="bh-s">Renal Module</div></div></div>');
 
     /* ---- the top strip: who he is, what needs him, and the way to search ---- */
     h.push('<div class="dtop">');
