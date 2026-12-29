@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r13-20261229-r13">
+<link rel="stylesheet" href="mind-palace.css?v=r14-20261229-r14">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5292,10 +5292,10 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r13";</script>
-<script src="data.js?v=forest-20261229-r13"></script>
-<script src="exams.js?v=forest-20261229-r13"></script>
-<script src="mid-q.js?v=forest-20261229-r13"></script>
+<script>window.__BUILD="forest-20261229-r14";</script>
+<script src="data.js?v=forest-20261229-r14"></script>
+<script src="exams.js?v=forest-20261229-r14"></script>
+<script src="mid-q.js?v=forest-20261229-r14"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7103,6 +7103,9 @@ function openMistakes(){ try{ MIST_SHOW = 15; }catch(e){} go("mistakes"); }
 function startMistakes(){
   const rows = mistakesList();
   if(!rows.length){ toast("مفيش أخطاء مسجّلة"); return; }
+  if(!window.MID_KEYS_READY && rows.some(function(r){ return r.q && typeof r.q.a !== "number"; })){
+    loadMidKeys(startMistakes); return;
+  }
   startQuiz(rows.map(function(r){ return r.id; }), "الأخطاء", "practice");
 }
 function renderMistakes(){
@@ -7124,7 +7127,7 @@ function renderMistakes(){
       h.push('<div class="mist-top"><span class="tag '+tagColor(q.s)+'">'+esc(SUB(q.s).name)+'</span>'+(times>1?'<span class="tag amb ltr" dir="ltr">×'+times+'</span>':'')+'</div>');
       h.push('<div class="mist-q">'+esc(q.q)+'</div>');
       if(picked) h.push('<div class="mist-pick"><span class="mi">'+ic("close","sm")+'</span><span>'+esc(picked)+'</span></div>');
-      h.push('<div class="mist-key"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
+      if(typeof q.a === "number") h.push('<div class="mist-key"><span class="mi">'+ic("check","sm")+'</span><span>'+esc(q.o[q.a])+'</span></div>');
       if(sec) h.push('<div class="mist-sec">'+esc(sec)+'</div>');
       if(page) h.push('<div class="mist-page ltr" dir="ltr">'+esc(page)+'</div>');
       if(q.quote) h.push(quoteHtml(q));
@@ -7559,6 +7562,9 @@ function saveReview(ids, done, qin, title){
 function openLastReview(){
   const r = S.lastReview;
   if(!r || !r.ids || !r.ids.length){ toast("لسه مفيش جلسة تتراجع"); return; }
+  if(!window.MID_KEYS_READY && r.ids.some(function(id){ var q = BYID[id]; return q && typeof q.a !== "number"; })){
+    loadMidKeys(openLastReview); return;
+  }
   go("quiz");
   const h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="QZ=null;go(\'quiz\')">→</button><div class="grow"><div style="font-weight:800">مراجعة الجلسة</div><div class="mut2" style="font-size:12.5px">'+esc(r.title||"")+' · '+r.ids.length+' سؤال</div></div></div>');
@@ -7830,6 +7836,9 @@ function startRandom(){
 function startFav(){
   const ids = Object.keys(S.fav||{}).filter(function(id){ return BYID[id]; });
   if(!ids.length){ toast("مفيش أسئلة محفوظة لسه"); return; }
+  if(!window.MID_KEYS_READY && ids.some(function(id){ return typeof BYID[id].a !== "number"; })){
+    loadMidKeys(startFav); return;
+  }
   startQuiz(ids, "المفضلة", "practice");
 }
 function searchBank(v){
@@ -9005,6 +9014,11 @@ function topMissedTopics(n){
 function renderMistakes(){
   const box = $("view-mistakes"); if(!box) return;
   const rows = mistakesList();
+  /* a mistake from one of his own five models carries no answer in a fresh
+     session, so the key is fetched before the row can show one */
+  if(!window.MID_KEYS_READY && rows.some(function(r){ return r.q && typeof r.q.a !== "number"; })){
+    loadMidKeys(function(){ try{ renderMistakes(); }catch(e){} });
+  }
   const fixed = mistakesResolved().length;
   const by = mistakesBySubject();
   const rep = rows.filter(function(r){ return (r.m.n||1) >= 2; }).length;
@@ -10225,7 +10239,14 @@ function storageBanner(){
 /* ===================== state has to match the data on disk ===================== */
 function reconcileState(){
   const known = {};
-  ALLQ.forEach(function(q){ known[q.id] = 1; });
+  /* the main bank plus his own five mock models, which live in mid-q.js: a
+     question that exists in this build is known even when it is not in ALLQ, so
+     its answers and its mistakes are not parked away on the next open */
+  if(typeof BYID !== "undefined" && BYID && Object.keys(BYID).length){
+    Object.keys(BYID).forEach(function(id){ known[id] = 1; });
+  } else {
+    ALLQ.forEach(function(q){ known[q.id] = 1; });
+  }
   let dropped = 0;
   /* an answer whose question is not in this build is moved aside, not deleted:
      if the question comes back, its history is still there. Analytics counts
@@ -10697,6 +10718,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r13" defer></script>
+<script src="mind-palace.js?v=r14" defer></script>
 </body>
 </html>
