@@ -5243,6 +5243,15 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
 }
 </style>
 <link rel="stylesheet" href="mind-palace.css?v=forest-20261229-r4">
+<script>/* the active theme's photograph is the first thing painted: ask for it
+ before the stylesheet is parsed, so it is not discovered late. */
+(function(){try{
+ var q=(new URLSearchParams(location.search)).get("theme");
+ var t=q||localStorage.getItem("mp.theme")||"paper";
+ var f={paper:"hero_paper.webp",fire:"hero_fire.webp",glassdark:"hero_glass.webp",coffee:"hero_coffee.webp"}[t]||"hero_paper.webp";
+ var l=document.createElement("link");l.rel="preload";l.as="image";l.href=f;document.head.appendChild(l);
+}catch(e){}})();</script>
+
 </head>
 <body>
 <div class="app">
