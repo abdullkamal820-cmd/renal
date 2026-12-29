@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r17-20261229-r17">
+<link rel="stylesheet" href="mind-palace.css?v=r18-20261229-r18">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5340,11 +5340,11 @@ html#mp[data-theme="coffee"] body{ --c-src:#CBA98D; --mut2:#C2A489; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r17";</script>
-<script src="data.js?v=forest-20261229-r17"></script>
-<script src="exams.js?v=forest-20261229-r17"></script>
-<script src="mid-q.js?v=forest-20261229-r17"></script>
-<script src="past-mid.js?v=forest-20261229-r17"></script>
+<script>window.__BUILD="forest-20261229-r18";</script>
+<script src="data.js?v=forest-20261229-r18"></script>
+<script src="exams.js?v=forest-20261229-r18"></script>
+<script src="mid-q.js?v=forest-20261229-r18"></script>
+<script src="past-mid.js?v=forest-20261229-r18"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7996,17 +7996,19 @@ function renderPastGroup(){
   var h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="PAST_OPEN=null;renderMid()">→</button><div class="grow"><div style="font-weight:800">' + esc(g.t) + '</div><div class="mut2" style="font-size:12.5px">' + aD(g.qs.length) + ' سؤال · زي ما هي من الملف</div></div></div>');
   h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.7">الأسئلة دي من ملف صقور ال Renal (ميد)، منقولة زي ما هي بألفاظها واختياراتها، ومعاها مصدر كل سؤال. '
-    + (MID_PAST.scored ? 'الإجابات من الملف نفسه، فالسؤال بيتصحح ويتشرح في المراجعة.' : 'الإجابات لسه ما وصلتش، فالأسئلة دي للقراءة بس دلوقتي.') + '</div></div>');
+    + (MID_PAST.scored ? 'الإجابات من الملف نفسه، فالسؤال بيتصحح في الآخر زي النماذج.' : 'الإجابات لسه ما وصلتش، فالأسئلة دي للقراءة بس دلوقتي.') + '</div></div>');
   if(MID_PAST.scored){
     var _ps = examState("past:" + g.s);
+    var _pn = g.qs.filter(function(q){ return !q.excluded; }).length;
     h.push('<div class="row wrap mb"><button class="btn primary grow" onclick="startPastGroup(' + PAST_OPEN + ')">'
-      + (_ps ? 'كمّل (' + aD(Math.min(_ps.i + 1, g.qs.length)) + '/' + aD(g.qs.length) + ')' : 'ابدأ الجلسة (' + aD(g.qs.length) + ')') + '</button>'
+      + (_ps ? 'كمّل (' + aD(Math.min(_ps.i + 1, _pn)) + '/' + aD(_pn) + ')' : 'ابدأ الجلسة (' + aD(_pn) + ')') + '</button>'
       + '<button class="btn grow" onclick="openMistakes(pastScope(' + PAST_OPEN + '))">أخطاء ' + esc(g.t) + '</button></div>');
   }
   g.qs.forEach(function(q, i){
     h.push('<div class="card tight" style="margin-top:10px">');
     h.push('<div class="row" style="justify-content:space-between;align-items:center;gap:8px"><span class="mut2 ltr" dir="ltr" style="font-size:12px">' + aD(i+1) + '</span><span class="tag amb ltr" dir="ltr" style="font-size:11px">' + esc(q.src) + '</span></div>');
     h.push('<div class="qstem" style="font-size:15px;margin-top:8px">' + esc(q.q) + '</div>');
+    if(q.excluded) h.push('<div class="mut2" style="font-size:12px;margin-top:4px">مشغول في الورقة بقلم شطب على الاختيارات — مش داخل في التصحيح</div>');
     (q.o||[]).forEach(function(o, j){
       h.push('<div class="opt" style="cursor:default"><span class="k">' + ["A","B","C","D","E"][j] + '</span><span>' + esc(o) + '</span></div>');
     });
@@ -8049,7 +8051,7 @@ function renderMid(){
       var _open = examState("past:" + g.s);
       h.push('<button class="drow" onclick="PAST_OPEN=' + i + ';renderMid();window.scrollTo(0,0)">'
         + '<span class="line"><span class="n">' + esc(g.t) + (_open ? ' <span class="tag amb">ناقص</span>' : '') + '</span><span class="p"><bdi dir="ltr">' + aD(g.qs.length) + '</bdi></span></span>'
-        + '<span class="sub">' + aD(g.qs.length) + ' سؤال · ' + (MID_PAST.scored
+        + '<span class="sub">' + aD(g.qs.filter(function(q){ return !q.excluded; }).length) + ' سؤال · ' + (MID_PAST.scored
             ? ('جلسة بتتصحح' + (bestOfKey("past:" + g.s) !== null ? ' · أحسن نتيجة ' + aP(bestOfKey("past:" + g.s)) : ''))
             : 'اقرأهم زي ما هم') + '</span></button>');
     });
@@ -8088,7 +8090,8 @@ function startPastGroup(i){
 function beginPastGroup(i){
   var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[i] : null;
   if(!g || !MID_PAST.scored) return;
-  startQuiz(g.qs.map(function(q){ return q.id; }), "أسئلة السنين · " + g.t, "exam", "past:" + g.s, g.qs.length * 60000);
+  var ids = g.qs.filter(function(q){ return !q.excluded; }).map(function(q){ return q.id; });
+  startQuiz(ids, "أسئلة السنين · " + g.t, "exam", "past:" + g.s, ids.length * 60000);
 }
 function pastScope(i){
   var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[i] : null;
@@ -11089,6 +11092,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r17" defer></script>
+<script src="mind-palace.js?v=r18" defer></script>
 </body>
 </html>
