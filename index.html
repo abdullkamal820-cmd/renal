@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r20-20261229-r20">
+<link rel="stylesheet" href="mind-palace.css?v=r21-20261229-r21">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5518,12 +5518,12 @@ html#mp.mode-alt body .hr{ background: var(--line) !important; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r20";</script>
-<script src="data.js?v=forest-20261229-r20"></script>
-<script src="exams.js?v=forest-20261229-r20"></script>
-<script src="mid-q.js?v=forest-20261229-r20"></script>
-<script src="past-mid.js?v=forest-20261229-r20"></script>
-<script src="news.js?v=forest-20261229-r20"></script>
+<script>window.__BUILD="forest-20261229-r21";</script>
+<script src="data.js?v=forest-20261229-r21"></script>
+<script src="exams.js?v=forest-20261229-r21"></script>
+<script src="mid-q.js?v=forest-20261229-r21"></script>
+<script src="past-mid.js?v=forest-20261229-r21"></script>
+<script src="news.js?v=forest-20261229-r21"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -8165,6 +8165,24 @@ function midRow(m){
 }
 /* ---- أسئلة السنين السابقة: his صقور collection, read only, no answers ---- */
 let PAST_OPEN = null;
+/* the reading view answers in place: tapping an option scores it, tells him at once,
+   and writes the attempt exactly where every other question writes it, so it lands in
+   his progress, his subject counts and his mistakes */
+let PAST_ANS = {};
+function pastAnswer(gi, qi, idx){
+  var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[gi] : null;
+  if(!g) return;
+  var q = g.qs[qi]; if(!q) return;
+  if(q.excluded){ toast("السؤال ده مشغول بالقلم في الورقة، مش داخل في التصحيح"); return; }
+  if(typeof q.a !== "number"){ toast("الإجابة لسه ما وصلتش"); return; }
+  if(PAST_ANS[q.id] !== undefined) return;
+  var good = idx === q.a;
+  PAST_ANS[q.id] = idx;
+  STORE.recordAttempt(S, q, idx, good, {sid:"", mode:"practice", day:todayKey(), sec:q.t, page:pageLine(q)});
+  save();
+  beep(good ? "ok" : "bad");
+  renderMid();
+}
 function pastCount(){
   var n = 0;
   (typeof MID_PAST !== "undefined" ? MID_PAST.groups : []).forEach(function(g){ n += (g.qs||[]).length; });
@@ -8176,7 +8194,10 @@ function renderPastGroup(){
   var h = [];
   h.push('<div class="backrow"><button class="iconbtn" onclick="PAST_OPEN=null;renderMid()">→</button><div class="grow"><div style="font-weight:800">' + esc(g.t) + '</div><div class="mut2" style="font-size:12.5px">' + aD(g.qs.length) + ' سؤال · زي ما هي من الملف</div></div></div>');
   h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.7">الأسئلة دي من ملف صقور ال Renal (ميد)، منقولة زي ما هي بألفاظها واختياراتها، ومعاها مصدر كل سؤال. '
-    + (MID_PAST.scored ? 'الإجابات من الملف نفسه، فالسؤال بيتصحح في الآخر زي النماذج.' : 'الإجابات لسه ما وصلتش، فالأسئلة دي للقراءة بس دلوقتي.') + '</div></div>');
+    + (MID_PAST.scored ? 'دوس على أي اختيار وهتعرف صح ولا غلط على طول، والاختيار بيتحسب في تقدّمك وأخطائك. ولو عايز تمتحن من غير ما تشوف، ابدأ الجلسة.' : 'الإجابات لسه ما وصلتش، فالأسئلة دي للقراءة بس دلوقتي.') + '</div></div>');
+  if(MID_PAST.scored && !window.PAST_KEYS_READY){
+    loadPastKeys(function(){ try{ renderMid(); }catch(e){} });
+  }
   if(MID_PAST.scored){
     var _ps = examState("past:" + g.s);
     var _pn = g.qs.filter(function(q){ return !q.excluded; }).length;
@@ -8189,9 +8210,26 @@ function renderPastGroup(){
     h.push('<div class="row" style="justify-content:space-between;align-items:center;gap:8px"><span class="mut2 ltr" dir="ltr" style="font-size:12px">' + aD(i+1) + '</span><span class="tag amb ltr" dir="ltr" style="font-size:11px">' + esc(q.src) + '</span></div>');
     h.push('<div class="qstem" style="font-size:15px;margin-top:8px">' + esc(q.q) + '</div>');
     if(q.excluded) h.push('<div class="mut2" style="font-size:12px;margin-top:4px">مشغول في الورقة بقلم شطب على الاختيارات — مش داخل في التصحيح</div>');
+    var picked = PAST_ANS[q.id];
+    var done = picked !== undefined;
     (q.o||[]).forEach(function(o, j){
-      h.push('<div class="opt" style="cursor:default"><span class="k">' + ["A","B","C","D","E"][j] + '</span><span>' + esc(o) + '</span></div>');
+      var cls = "opt";
+      if(done){
+        if(j === q.a) cls += " correct";
+        else if(j === picked) cls += " wrong";
+        else cls += " dim";
+      }
+      var can = (!done && !q.excluded && typeof q.a === "number");
+      h.push('<button class="' + cls + '"' + (can ? ' onclick="pastAnswer(' + PAST_OPEN + ',' + (i) + ',' + j + ')"' : ' disabled style="cursor:default"') + '>'
+        + '<span class="k">' + ["A","B","C","D","E"][j] + '</span><span>' + esc(o) + '</span></button>');
     });
+    if(done){
+      var right = picked === q.a;
+      h.push('<div class="expl' + (right ? '' : ' bad') + '"><div class="h">'
+        + (right ? ic("check","sm") + ' <span class="lbl">صح</span>'
+                 : ic("check","sm") + ' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">' + esc(q.o[q.a]) + '</bdi>')
+        + '</div>' + (q.e ? '<div style="margin-top:4px">' + esc(q.e) + '</div>' : '') + '</div>');
+    }
     h.push('</div>');
   });
   h.push('<div class="row mt"><button class="btn wide ghost" onclick="PAST_OPEN=null;renderMid();window.scrollTo(0,0)">رجوع للنماذج</button></div>');
@@ -11389,6 +11427,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r20" defer></script>
+<script src="mind-palace.js?v=r21" defer></script>
 </body>
 </html>
