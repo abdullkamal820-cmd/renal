@@ -860,27 +860,129 @@ const NOTES = {anat:NOTES_ANAT, histo:NOTES_HISTO, physio:NOTES_PHYSIO, patho:NO
 /* the questions that sit after the enterococci: same treatment, and each one
    gets the page of the book its answer comes from */
 const MICRO_LATE_PAGES = [114, 115, 115, 115, 116, 116, 117, 118, 119, 112, 114, 115, 116];
-const MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","micro11"].indexOf(q.t) >= 0; }).map(function(q, i){
-  q.t = "microLate";
-  /* the page travels in the data now; the fallback only fills an item that arrives without one */
-  if(!q.page) q.page = MICRO_LATE_PAGES[i];
-  if(!q.src) q.src = "Microbiology, p. " + q.page;
-  return q;
-});
-/* pathology carries its own lecture-3 set beside the rest, and parasitology is a
-   subject of its own: two banks imported from his JSON, each keeping its own set
-   so nothing is merged into what was already there */
-const BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO.concat(MCQ_PATHO_L3), parasito:MCQ_PARASITO, biochem:MCQ_BIOCHEM_STONES, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
+/* the questions that sit after the enterococci are built when the bank arrives:
+   they are cut out of the microbiology bank, so they cannot exist before it */
+var MICRO_LATE = [];
+/* the bank itself lives in bank.js and arrives after the first paint. These two
+   start empty and are filled by installBank(); nothing that paints the home or
+   opens a book reads them, and every screen that does waits on bankReady. */
+var BANK = {};
 const CARDS = [].concat(CARD_ANAT, CARD_HISTO, CARD_PHYSIO, CARD_PATHO, CARD_MICRO);
 /* Every question carries an id that follows the question, not its place in the
    array: reordering, adding or rebuilding a bank can never move a saved answer
    onto a different question. One function decides it for every subject. */
 function qhash(str){ return QID.hash(str); }
-Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q){ q.s = s; }); });
-var QID_REPORT = QID.assignAll(BANK);
-/* a save written by an older build still carries ids that followed the array
-   position; the migration needs the questions, so it runs here, once */
-bootMigrate();
+var QID_REPORT = {subjects:{}, duplicates:[], missing:0};
+
+/* ===================== the bank arrives after the first paint =====================
+   data.js carries what the home and the reader need. The question banks are
+   about 880KB and no first-screen number needs them, so they live in bank.js,
+   which is fetched beside the page and never blocks the first paint. Every
+   screen that needs a question goes through this gate: it shows one loading row,
+   and the work it asked for runs the moment the bank lands. Nothing here reads
+   or writes saved progress until the bank is in and reconciled against it.
+   ================================================================================ */
+var BANK_STATE = "loading";            /* loading | ready | failed */
+var BANK_WAITERS = [];
+var BANK_TRIES = 0;
+var PENDING_VIEW = null;
+/* the screens whose every number is counted from the bank */
+var BANK_VIEWS = {subjects:1, quiz:1, mistakes:1, past:1, mid:1, dash:1};
+
+function bankReady(){ return BANK_STATE === "ready"; }
+/* the home may paint before the bank, and must still paint if it never arrives */
+function bankSettled(){ return BANK_STATE !== "loading"; }
+
+function bankRowHtml(){
+  if(BANK_STATE === "failed"){
+    return '<div class="card tight bankload bad"><div class="bl-t">الأسئلة مش وصلت</div>'
+      + '<div class="bl-s">الصفحة شغالة، بس بنك الأسئلة محتاج النت عشان ينزل. اتأكد من الاتصال وجرّب تاني.</div>'
+      + '<button class="btn primary sm mt" onclick="retryBank()">جرّب تاني</button></div>';
+  }
+  return '<div class="card tight bankload"><span class="bl-spin" aria-hidden="true"></span>'
+    + '<div class="bl-t">بيحمّل الأسئلة…</div>'
+    + '<div class="bl-s">القراءة والكروت شغالين على طول، والأسئلة بتيجي في ثانية.</div></div>';
+}
+function paintBankLoading(view){
+  var box = $("view-" + view);
+  if(!box) return;
+  box.innerHTML = bankRowHtml();
+}
+/* run fn now if the bank is in, otherwise the moment it lands */
+function whenBank(fn){
+  if(bankReady()) return true;
+  if(BANK_STATE === "loading") BANK_WAITERS.push(fn);
+  return false;
+}
+function flushBankWaiters(){
+  var w = BANK_WAITERS.splice(0);
+  w.forEach(function(f){ try{ f(); }catch(e){ try{ console.warn("bank waiter", e); }catch(_){} } });
+}
+
+/* the one place the bank becomes the app's: the same steps, in the same order,
+   that used to run inline at the top of this file */
+function installBank(){
+  if(BANK_STATE === "ready") return;
+  if(!window.__BANK_JS) return;
+  /* the questions after the enterococci: cut out of the microbiology bank, and
+     each one gets the page of the book its answer comes from */
+  MICRO_LATE = MCQ_MICRO.filter(function(q){ return ["micro9","micro10","micro11"].indexOf(q.t) >= 0; }).map(function(q, i){
+    q.t = "microLate";
+    if(!q.page) q.page = MICRO_LATE_PAGES[i];
+    if(!q.src) q.src = "Microbiology, p. " + q.page;
+    return q;
+  });
+  /* pathology carries its own lecture-3 set beside the rest, and parasitology is
+     a subject of its own: two banks imported from his JSON, each keeping its own
+     set so nothing is merged into what was already there */
+  BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO.concat(MCQ_PATHO_L3), parasito:MCQ_PARASITO, biochem:MCQ_BIOCHEM_STONES, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
+  Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q){ q.s = s; }); });
+  QID_REPORT = QID.assignAll(BANK);
+  /* a save written by an older build still carries ids that followed the array
+     position; the migration needs the questions, so it runs here, once */
+  bootMigrate();
+  filterArabicBanks();
+  ALLQ.forEach(function(q){ BYID[q.id] = q; });
+  /* the sweep items live outside ALLQ but still need a lookup, or a sweep set
+     would open on a question it cannot find and finish itself as 0 of N */
+  Object.keys(BANK).forEach(function(sid){ (BANK[sid]||[]).forEach(function(q){ BYID[q.id] = q; }); });
+  /* the past-year items keep their own section: registered here, out of the bank */
+  try{ registerPastItems(); }catch(e){ try{ console.warn("past items", e); }catch(_){} }
+  BANK_STATE = "ready";
+  window.__bankReady = true;
+  window.__bankCounts = {bank:Object.keys(BANK).reduce(function(a,k){ return a + (BANK[k]||[]).length; }, 0), allq:ALLQ.length, byid:Object.keys(BYID).length};
+  /* the saved state is reconciled against a bank that exists: run any earlier,
+     and an answer to a question this build knows would be parked as unknown */
+  try{ reconcileState(); }catch(e){ try{ console.warn("reconcile", e); }catch(_){} }
+  try{ contentFixes(); }catch(e){ try{ console.warn("content fix", e); }catch(_){} }
+  /* the screen he asked for while the bank was in flight */
+  if(PENDING_VIEW){ var pv = PENDING_VIEW; PENDING_VIEW = null; try{ go(pv.view, pv.data, false); }catch(e){} }
+  flushBankWaiters();
+}
+
+function bankFailed(why){
+  try{ console.warn("bank.js", why); }catch(e){}
+  if(BANK_TRIES < 3){ setTimeout(loadBank, 1200 * BANK_TRIES); return; }
+  BANK_STATE = "failed";
+  window.__bankReady = false;
+  try{ toast("مش قادر أجيب الأسئلة، اتأكد من النت وجرّب تاني"); }catch(e){}
+  if(PENDING_VIEW) paintBankLoading(PENDING_VIEW.view);
+  try{ if(CURRENT === "home") renderHome(); }catch(e){}
+}
+function retryBank(){ BANK_TRIES = 0; BANK_STATE = "loading"; loadBank(); }
+function loadBank(){
+  if(BANK_STATE === "ready") return;
+  if(typeof document === "undefined" || !document.head) return;
+  BANK_TRIES++;
+  var s = document.createElement("script");
+  s.src = "bank.js?v=" + (window.__BUILD || "1");
+  s.onload = function(){
+    if(!window.__BANK_JS){ bankFailed("did not evaluate"); return; }
+    try{ installBank(); }catch(e){ bankFailed(e && e.message ? e.message : "install"); }
+  };
+  s.onerror = function(){ bankFailed("network"); };
+  document.head.appendChild(s);
+}
 
 /* ---------- content repairs ----------
    Two stems were repaired after he had already answered them. A histology
@@ -1143,6 +1245,12 @@ function go(view, data, push){
   document.querySelectorAll("#tabrow button, #nav .navbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.go === view); });
   if(view === "mistakes" || view === "mid"){ const mb = document.querySelector('#nav .navbtn[data-go="quiz"]'); if(mb) mb.classList.add("on"); }
   const main = $("view-"+view);
+  /* a screen whose every number comes from the bank: one loading row, and the
+     screen he asked for opens the moment the bank lands */
+  const _gated = !!BANK_VIEWS[view] && !bankReady();
+  if(_gated){ PENDING_VIEW = {view:view, data:data}; paintBankLoading(view); }
+  else {
+  PENDING_VIEW = null;
   if(view === "home") renderHome();
   else if(view === "dash") renderDash();
   else if(view === "modules") renderModules();
@@ -1154,6 +1262,7 @@ function go(view, data, push){
   else if(view === "mistakes") renderMistakes();
   else if(view === "past") renderPast();
   else if(view === "mid") renderMid();
+  }
   /* focus mode follows the screen, whichever order the render happened in */
   try{ document.documentElement.classList.toggle("qopen", view === "quiz" && !!document.querySelector("#view-quiz .qcard")); }catch(e){}
   if(push !== false && history.replaceState){ try{ history.replaceState(null, "", "#"+view); }catch(e){} }
@@ -1171,6 +1280,9 @@ document.addEventListener("click", function(e){
 
 /* ---------- home ---------- */
 function renderHome(){
+  /* the home is already painted as static markup in index.html; painting it again
+     before the bank is here would draw counts that are not true yet */
+  if(!bankSettled()) return;
   const m = mastery();
   const today = S.days[todayKey()] || 0;
   const pct = Math.min(100, Math.round(today / (S.goal||20) * 100));
@@ -1233,7 +1345,9 @@ function isArabicText(s){
   return /[\u0600-\u06FF]/.test(String(s || ''));
 }
 var BANK_HIDDEN = {patho:0, micro:0};
-(function filterArabicBanks(){
+/* only English stems and options reach the bank; runs once, the moment the bank
+   arrives, before any screen can count a question */
+function filterArabicBanks(){
   Object.keys(BANK).forEach(function(sid){
     var arr = BANK[sid] || [];
     var keep = arr.filter(function(q){
@@ -1245,7 +1359,7 @@ var BANK_HIDDEN = {patho:0, micro:0};
     BANK[sid] = keep;
   });
   rebuildAllQ();
-})();
+}
 
 function subjectTile(s, st){
   /* count the questions a student can actually practise: the sweep set is a
@@ -1356,6 +1470,7 @@ function toggleFilter(k){
 }
 function clearFilter(){ PICK.f = {}; filterSave(); renderSubject(); }
 function startFiltered(sid, fresh){
+  if(!whenBank(function(){ startFiltered(sid, fresh); })) return;
   const ids = filterIds(sid);
   if(!ids.length){ toast("مفيش سؤال بالفلتر ده"); return; }
   const on = filterOn();
@@ -1379,6 +1494,7 @@ function secIds(sid, i){
   return ids;
 }
 function quizSection(sid, i, fresh){
+  if(!whenBank(function(){ quizSection(sid, i, fresh); })) return;
   const g = secOf(sid, i); if(!g) return;
   const key = "section:" + sid + ":" + i;
   if(!fresh && typeof resumeRun === "function" && resumeRun(key)) return;
@@ -1400,6 +1516,7 @@ function quizAll(sid, fresh){
   startRun(b.map(function(q){ return q.id; }), "كل أسئلة " + SUB(sid).name, "practice", key);
 }
 function startPick(fresh){
+  if(!whenBank(function(){ startPick(fresh); })) return;
   const sel = Object.keys(PICK.sel).filter(function(t){ return qsByTopic(t).length > 0; });
   let ids = [];
   if(sel.length){ sel.forEach(function(t){ ids = ids.concat(qsByTopic(t).map(function(q){ return q.id; })); }); }
@@ -1498,8 +1615,10 @@ function renderSubject(){
   $("view-subjects").innerHTML = h.join("");
   window.scrollTo(0,0);
 }
-function openSubject(sid){ go("subjects"); pickReset(sid); renderSubject(); }
+function openSubject(sid){
+  if(!whenBank(function(){ openSubject(sid); })) return; go("subjects"); pickReset(sid); renderSubject(); }
 function openTopic(tid){
+  if(!whenBank(function(){ openTopic(tid); })) return;
   go("subjects");
   const t = TOPICS[tid]; if(!t) return;
   S.lastTopic = tid; save();
@@ -1766,6 +1885,7 @@ function restoreQZ(){
   return true;
 }
 function resumeQZ(){
+  if(!whenBank(function(){ resumeQZ(); })) return;
   if(restoreQZ()){ go("quiz"); return true; }
   return false;
 }
@@ -1779,6 +1899,7 @@ function runInfo(key){
   return {i:z.i||0, n:z.ids.length, title:z.title||"جلسة"};
 }
 function resumeRun(key){
+  if(!whenBank(function(){ resumeRun(key); })) return;
   const z = (S.runs||{})[key];
   if(!z || !z.ids || !z.ids.length) return false;
   const ids = z.ids.filter(function(id){ return !!BYID[id]; });
@@ -1813,13 +1934,16 @@ function pickUnseen(list, n){
   return un.concat(rest);
 }
 function startDaily(){
+  if(!whenBank(function(){ startDaily(); })) return;
   startQuiz(pickUnseen(ALLQ, 20).map(function(q){ return q.id; }), "جلسة النهاردة", "practice");
 }
 function quizSubject(sid){
+  if(!whenBank(function(){ quizSubject(sid); })) return;
   if(!(BANK[sid]||[]).length){ toast("أسئلة المادة دي لسه بتتترجم للإنجليزي"); return; }
   startRun(pickUnseen((BANK[sid]||[]).filter(function(q){ return !q.sweep; }), 15).map(function(q){return q.id;}), "أسئلة "+SUB(sid).name, "practice", "subj:"+sid);
 }
 function quizTopic(tid, fresh){
+  if(!whenBank(function(){ quizTopic(tid, fresh); })) return;
   const key = "topic:" + tid;
   if(!fresh && resumeRun(key)) return;
   const l = qsByTopic(tid);
@@ -1855,6 +1979,7 @@ function mistakesResolved(){
    their own that he reaches deliberately. */
 var MIST_SCOPE = null, MIST_KEEP = false;
 function openMistakes(scope){
+  if(!whenBank(function(){ openMistakes(scope); })) return;
   MIST_SCOPE = scope || null; MIST_KEEP = true;
   try{ MIST_SHOW = 15; }catch(e){}
   go("mistakes");
@@ -1872,6 +1997,7 @@ function midScope(){
   return {ids:ids, title:"أخطاء النماذج"};
 }
 function startMistakes(){
+  if(!whenBank(function(){ startMistakes(); })) return;
   const rows = mistakesInScope();
   if(!rows.length){ toast(MIST_SCOPE ? "مفيش أخطاء في اللي خلصته ده" : "مفيش أخطاء مسجّلة"); return; }
   if(!window.MID_KEYS_READY && rows.some(function(r){ return r.q && typeof r.q.a !== "number"; })){
@@ -1910,6 +2036,7 @@ function renderMistakes(){
 function examMeta(){ return {n:25, minutes:20}; }
 function sweepIds(sid){ return (BANK[sid]||[]).filter(function(q){ return !!q.sweep; }).map(function(q){ return q.id; }); }
 function startSweep(sid, part){
+  if(!whenBank(function(){ startSweep(sid, part); })) return;
   var all = sweepIds(sid);
   if(!all.length){ toast("مفيش مراجعة شاملة للمادة دي"); return; }
   /* handout order, first lecture then second, never shuffled */
@@ -1934,20 +2061,24 @@ function sweepIdsLec(lec){
   }).map(function(q){ return q.id; });
 }
 function startLecture(lec){
+  if(!whenBank(function(){ startLecture(lec); })) return;
   const ids = lectureIds(lec);
   if(!ids.length){ toast("مفيش أسئلة في المحاضرة دي"); return; }
   startQuiz(pickN(ids, ids.length), "Histology · محاضرة " + lec, "practice", "lec:h" + lec);
 }
 function startSweepLec(lec){
+  if(!whenBank(function(){ startSweepLec(lec); })) return;
   const ids = sweepIdsLec(lec);
   if(!ids.length){ toast("مفيش مراجعة شاملة للمحاضرة دي"); return; }
   startQuiz(ids, "مراجعة شاملة · Histology · محاضرة " + lec, "practice", "sweep:h" + lec);
 }
 function startExam(){
+  if(!whenBank(function(){ startExam(); })) return;
   const m = examMeta();
   startQuiz(pickN(ALLQ, m.n).map(function(q){return q.id;}), "امتحان محاكاة", "exam", null, m.minutes*60000);
 }
 function startQuiz(ids, title, mode, key, limitMs){
+  if(!whenBank(function(){ startQuiz(ids, title, mode, key, limitMs); })) return;
   if(!ids || !ids.length){ toast("مفيش أسئلة كفاية"); return; }
   /* a question can reach a session twice (mistakes, favourites, a mixed pick).
      One row per question, or the score and the counts both double. */
@@ -2917,6 +3048,7 @@ function renderMid(){
   box.innerHTML = h.join("");
 }
 function startPastGroup(i){
+  if(!whenBank(function(){ startPastGroup(i); })) return;
   var g = (typeof MID_PAST !== "undefined") ? MID_PAST.groups[i] : null;
   if(!g) return;
   if(!MID_PAST.scored){ toast("إجابات الأسئلة دي لسه ما وصلتش"); return; }
@@ -2937,6 +3069,7 @@ function pastScope(i){
   return {ids:ids, title:"أخطاء " + g.t};
 }
 function startMid(n){
+  if(!whenBank(function(){ startMid(n); })) return;
   var m = (typeof MID_EXAMS !== "undefined") ? MID_EXAMS.filter(function(x){ return x.n === n; })[0] : null;
   if(!m || !m.ready || !midIds(m).length){ toast("النموذج ده لسه بيتكتب"); return; }
   var st = examState("mid:" + n);
@@ -3028,11 +3161,13 @@ function toggleFav(qid){
   renderQuiz();
 }
 function startRandom(){
+  if(!whenBank(function(){ startRandom(); })) return;
   const pool = ALLQ.slice();
   for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
   startQuiz(pool.slice(0,20).map(function(q){ return q.id; }), "اختبار عشوائي", "random");
 }
 function startFav(){
+  if(!whenBank(function(){ startFav(); })) return;
   const ids = Object.keys(S.fav||{}).filter(function(id){ return BYID[id]; });
   if(!ids.length){ toast("مفيش أسئلة محفوظة لسه"); return; }
   if(!window.MID_KEYS_READY && ids.some(function(id){ return typeof BYID[id].a !== "number"; })){
@@ -3041,6 +3176,7 @@ function startFav(){
   startQuiz(ids, "المفضلة", "practice");
 }
 function searchBank(v){
+  if(!whenBank(function(){ searchBank(v); })) return;
   const out = $("searchOut"); if(!out) return;
   const q = (v||"").trim();
   if(q.length < 2){ out.innerHTML = '<div class="mut2" style="font-size:12px">اكتب حرفين على الأقل.</div>'; return; }
@@ -3053,6 +3189,7 @@ function searchBank(v){
   }).join("");
 }
 function readOnly(tid){
+  if(!whenBank(function(){ readOnly(tid); })) return;
   const t = TOPICS[tid]; const qs = qsByTopic(tid);
   const h = [];
   h.push('<div class="spread mb"><div><div style="font-weight:700;font-size:15px">'+esc(t.t)+'</div><div class="mut2" style="font-size:12px">'+qs.length+' سؤال · الإجابة الصح متعلّمة والشرح تحتها</div></div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>');
@@ -3068,6 +3205,7 @@ function readOnly(tid){
   openModal(h.join(""));
 }
 function resumeQuestion(){
+  if(!whenBank(function(){ resumeQuestion(); })) return;
   if(resumeQZ()) return;
   const q = BYID[S.lastQ]; if(!q){ toast("مفيش سؤال محفوظ"); return; }
   quizTopic(q.t);
@@ -3076,6 +3214,7 @@ function resumeQuestion(){
 
 /* ================= written questions (self-graded) ================= */
 function openWritten(){
+  if(!whenBank(function(){ openWritten(); })) return;
   if(!S.written) S.written = {};
   const h = [];
   h.push('<div class="spread mb"><div><div style="font-weight:700;font-size:15px">أسئلة مكتوبة</div><div class="mut2 ltr" dir="ltr" style="font-size:12px">'+WRITTEN.length+' سؤال · تصحيح ذاتي</div></div><button class="iconbtn" onclick="closeModal()">'+ic('close','sm')+'</button></div>');
@@ -3180,8 +3319,9 @@ function openMap(){
 const PAST_ORDER = ['physio', 'patho', 'anat', 'histo', 'micro', 'pharm'];
 
 /* register the scored items with the quiz engine, without putting them in the
-   normal bank (they are their own section and must not turn up in a random run) */
-(function(){
+   normal bank (they are their own section and must not turn up in a random run).
+   They arrive with the bank, so this runs from installBank(). */
+function registerPastItems(){
   PAST_SCORED.forEach(function(q){
     q.s = q.subj;
     q.t = 'past-' + q.subj;
@@ -3193,12 +3333,13 @@ const PAST_ORDER = ['physio', 'patho', 'anat', 'histo', 'micro', 'pharm'];
     }
   });
   PAST_PARKED.forEach(function(q){ q.t = 'past-' + q.subj; });
-})();
+}
 
 function pastScoredOf(subj){ return PAST_SCORED.filter(function(q){ return q.subj === subj; }); }
 function pastParkedOf(subj){ return PAST_PARKED.filter(function(q){ return q.subj === subj; }); }
 
 function startPast(subj, fresh){
+  if(!whenBank(function(){ startPast(subj, fresh); })) return;
   const key = "past:" + subj;
   if(!fresh && resumeRun(key)) return;
   const list = pastScoredOf(subj);
@@ -3503,7 +3644,7 @@ function topicLabel(tid, fallback){
   const t = TOPICS[tid];
   if(t && t.t && t.t !== tid) return t.t;
   let found = "";
-  Object.keys(SEC || {}).forEach(function(sid){
+  Object.keys(typeof SEC !== "undefined" && SEC ? SEC : {}).forEach(function(sid){
     (SEC[sid] || []).forEach(function(g){
       const list = (g.q || []).concat(g.ids || []);
       if(list.indexOf(tid) >= 0 && !found) found = String(g.n || "").split("·").pop().trim();
@@ -3525,6 +3666,7 @@ function weakestTopic(){
   return {id:w.id, name:topicLabel(w.id, w.name), acc:w.latestAcc, seen:w.uniq};
 }
 function drillWeak(tid){
+  if(!whenBank(function(){ drillWeak(tid); })) return;
   const ids = qsByTopic(tid).filter(function(q){ return !q.sweep; }).map(function(q){ return q.id; });
   if(!ids.length){ toast("مفيش أسئلة في الموضوع ده"); return; }
   startRun(interleaveIds(ids).slice(0, 20), "تدريب · " + ((TOPICS[tid]||{}).t || tid), "practice", "weak:" + tid);
@@ -4023,6 +4165,7 @@ function weaknessTopics(){
     .sort(function(a,b){ return acc[a].acc - acc[b].acc; }).slice(0, 3);
 }
 function startMode(mode){
+  if(!whenBank(function(){ startMode(mode); })) return;
   const pool = modePool();
   if(!pool.length){ toast("مفيش أسئلة بالفلتر ده"); return; }
   let ids = [], title = "", m = "practice", limitMs = 0;
@@ -4097,7 +4240,7 @@ function renderModes(){
     + '</div></div>');
   box.innerHTML = h.join("");
 }
-function openModes(){ window.MODE_PANEL = true; go("quiz"); }
+function openModes(){ if(!whenBank(openModes)) return; window.MODE_PANEL = true; go("quiz"); }
 function closeModes(){ window.MODE_PANEL = false; go("quiz"); }
 
 /* ===================== analytics =====================
@@ -4498,6 +4641,7 @@ function rate(k){
   renderCards();
 }
 function startBucket(which){
+  if(!whenBank(function(){ startBucket(which); })) return;
   const list = CARDS.filter(function(c){
     const st = cardState(c.id);
     if(which === "due") return cardDue(st) && st.n;
@@ -5627,11 +5771,10 @@ window.addEventListener("beforeunload", function(){ saveExam(); });
 
 /* ===================== init ===================== */
 function boot(){
-  reconcileState();
+  /* nothing is reconciled against a bank that is not here yet: installBank()
+     runs reconcileState() and contentFixes() the moment it lands, before any
+     screen counts a question. midRenumber reads only the saved state. */
   try{ midRenumber(); }catch(e){ console.warn('mid renumber', e); }
-  /* a repaired stem or a replaced option under a stored answer is handled
-     before any number is drawn */
-  try{ contentFixes(); }catch(e){ console.warn('content fix', e); }
   try{
     const q = new URLSearchParams(location.search);
     const t = q.get("theme");
@@ -5645,12 +5788,16 @@ function boot(){
   if(hv && VIEWS.indexOf(hv) >= 0){ go(hv, null, false); }
   /* a set or an exam he was in the middle of opens where he stopped: closing the
      app is not the same as giving up on it. An exam whose clock ran out while it
-     was closed is submitted the moment it reopens. */
-  try{
-    if(!(hv && VIEWS.indexOf(hv) >= 0) && S.quiz && S.quiz.ids && S.quiz.ids.length && restoreQZ()){
-      go("quiz", null, false);
-    }
-  }catch(e){}
+     was closed is submitted the moment it reopens. The sitting is questions, so
+     this waits for the bank; a screen he asked for in the meantime wins. */
+  whenBank(function(){
+    if(hv && VIEWS.indexOf(hv) >= 0){ if(CURRENT === "home") go(hv, null, false); return; }
+    if(CURRENT !== "home") return;
+    try{
+      if(S.quiz && S.quiz.ids && S.quiz.ids.length && restoreQZ()){ go("quiz", null, false); return; }
+    }catch(e){}
+    try{ renderHome(); }catch(e){}
+  });
   window.__booted = true;
   try{
     localStorage.setItem("__mp_probe","1"); localStorage.removeItem("__mp_probe");
@@ -5665,6 +5812,14 @@ function boot(){
     const bk = qq.get("book"); if(bk) setTimeout(function(){ openBook(bk); }, 250);
   }catch(e){}
   checkBuild();
+  /* the question banks: asked for once the first screen has painted, never in
+     front of it. A phone on a slow link gives the page its whole bandwidth
+     until the home is up, then the bank rides in behind it. */
+  try{
+    var goBank = function(){ setTimeout(loadBank, 0); };
+    if(window.requestIdleCallback) requestIdleCallback(goBank, {timeout:900});
+    else setTimeout(goBank, 350);
+  }catch(e){}
 }
 boot();
 
@@ -5888,6 +6043,8 @@ var SHELL = (function(){
     return Math.round(h / 24) + " ي";
   }
   function home(){
+    /* the skeleton in index.html is the home until the bank can be counted */
+    if(!bankSettled()) return;
     var today = (S.days && S.days[todayKey()]) || 0;
     var goal = S.goal || 20;
     var m = mastery();

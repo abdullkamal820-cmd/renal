@@ -4694,3 +4694,12 @@ html#mp.neo-b[data-mode].mode-alt body .opt.wrong .k{ background-color: var(--ro
 .lqswitch{ white-space:nowrap; }
 .drow.choose .line{ align-items:center; }
 .drow.choose.last{ border-color:color-mix(in srgb, var(--teal) 40%, transparent); }
+
+/* ---- the bank row: what a question screen shows while bank.js is on its way ---- */
+.bankload{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:26px 18px;margin:16px 2px}
+.bankload .bl-t{font-weight:800;font-size:15px}
+.bankload .bl-s{font-size:12.5px;line-height:1.75;color:var(--mut);max-width:32ch}
+.bankload .bl-spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--teal);display:block;animation:blspin .9s linear infinite}
+.bankload.bad .bl-t{color:var(--clay)}
+@keyframes blspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.bankload .bl-spin{animation:none;border-top-color:var(--line2);border-right-color:var(--teal)}}
