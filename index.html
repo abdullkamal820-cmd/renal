@@ -5563,6 +5563,23 @@ html#mp.neo-b[data-mode].mode-alt body .xpchip{ background-color: var(--panel2) 
 html#mp.neo-b[data-mode].mode-alt body .opt .k{ background-color: var(--panel2) !important; color: var(--mut) !important; border-color: var(--line) !important; }
 html#mp.neo-b[data-mode].mode-alt body .opt.correct .k{ background-color: var(--teal) !important; color: var(--paper) !important; }
 html#mp.neo-b[data-mode].mode-alt body .opt.wrong .k{ background-color: var(--rose) !important; color: var(--paper) !important; }
+/* ---------- one page, or one question ---------- */
+@keyframes qIn{ from{ opacity:0; transform:translateY(7px) } to{ opacity:1; transform:none } }
+#view-quiz .qcard:not(.listq){ animation:qIn .22s ease both; }
+@media (prefers-reduced-motion: reduce){ #view-quiz .qcard:not(.listq){ animation:none } }
+.lqhead{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:2px 0 10px; }
+.lqhead .lqcount{ margin-inline-start:auto; font-size:14px; font-weight:800; color:var(--ink); }
+.lqhead .lqswitch{ margin-inline-start:2px; }
+.qhead .lqswitch{ margin-inline-start:auto; font-size:11.5px; padding:5px 9px; }
+.lqwrap .qcard{ margin:0 0 14px; }
+.listq .lq-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.listq .lq-top .qcount{ font-size:12.5px; color:var(--mut); }
+.listq .lq-top .flagbtn{ width:34px; height:34px; }
+.listq .qstem{ font-size:15.5px; }
+.listq .opt{ margin-top:8px; }
+.lqswitch{ white-space:nowrap; }
+.drow.choose .line{ align-items:center; }
+.drow.choose.last{ border-color:color-mix(in srgb, var(--teal) 40%, transparent); }
 </style>
 </head>
 <body>
@@ -5604,12 +5621,12 @@ html#mp.neo-b[data-mode].mode-alt body .opt.wrong .k{ background-color: var(--ro
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261230-r22";</script>
-<script src="data.js?v=forest-20261230-r22"></script>
-<script src="exams.js?v=forest-20261230-r22"></script>
-<script src="mid-q.js?v=forest-20261230-r22"></script>
-<script src="past-mid.js?v=forest-20261230-r22"></script>
-<script src="news.js?v=forest-20261230-r22"></script>
+<script>window.__BUILD="forest-20261230-r23";</script>
+<script src="data.js?v=forest-20261230-r23"></script>
+<script src="exams.js?v=forest-20261230-r23"></script>
+<script src="mid-q.js?v=forest-20261230-r23"></script>
+<script src="past-mid.js?v=forest-20261230-r23"></script>
+<script src="news.js?v=forest-20261230-r23"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -7357,7 +7374,7 @@ function saveQZ(){
   S.quiz = {ids:QZ.ids.slice(), i:QZ.i, ok:QZ.ok, mode:QZ.mode, title:QZ.title,
             done:QZ.done, picked:(QZ.picked===undefined?null:QZ.picked), locked:!!QZ.locked,
             t0:QZ.t0, limit:QZ.limit||0, backTo:QZ.backTo||null, sid:QZ.sid||"",
-            flags:QZ.flags||{}, key:QZ.key||null};
+            flags:QZ.flags||{}, key:QZ.key||null, list:!!QZ.list};
   /* every set he opens keeps its own place: opening a subject again lands on the
      question he stopped at, not on the first one */
   if(QZ.key && QZ.mode !== "exam"){
@@ -7374,7 +7391,7 @@ function restoreQZ(){
   QZ = {ids:z.ids.slice(), i:z.i||0, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
         picked:(z.picked===undefined?null:z.picked), locked:!!z.locked, t0:z.t0||Date.now(),
         limit:z.limit||0, done:z.done||{}, seen:{}, backTo:z.backTo||null, sid:z.sid||"",
-        flags:z.flags||{}, key:z.key||null, keyed:sittingKeyed(z.key)};
+        flags:z.flags||{}, key:z.key||null, keyed:sittingKeyed(z.key), list:!!z.list};
   return true;
 }
 function resumeQZ(){
@@ -7399,7 +7416,7 @@ function resumeRun(key){
   QZ = {ids:ids, i:i, ok:z.ok||0, mode:z.mode||"practice", title:z.title||"جلسة",
         picked:null, locked:false, t0:z.t0||Date.now(), limit:z.limit||0,
         done:z.done||{}, seen:{}, backTo:z.backTo||null, key:key, sid:z.sid||("s"+Date.now().toString(36)),
-        flags:z.flags||{}};
+        flags:z.flags||{}, list:!!z.list};
   saveQZ(); go("quiz"); return true;
 }
 function clearRun(key){ if(key && S.runs && S.runs[key]){ delete S.runs[key]; save(); } }
@@ -7565,7 +7582,8 @@ function startQuiz(ids, title, mode, key, limitMs){
      One row per question, or the score and the counts both double. */
   ids = ids.filter(function(v, i, a){ return a.indexOf(v) === i; });
   QZ = {ids:ids, i:0, ok:0, mode:mode||"practice", title:title||"جلسة", picked:null, locked:false, t0:Date.now(), limit: mode==="exam"? (limitMs || ids.length*66*1000) : 0, done:{}, seen:{}, backTo:(typeof PICK !== "undefined" && PICK.sid) ? PICK.sid : null, key:key||null, keyed:sittingKeyed(key),
-        sid: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), flags:{}};
+        sid: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), flags:{}, choose:true,
+        list: (S.solveMode === "list")};
   saveQZ();
   go("quiz");
 }
@@ -7675,6 +7693,8 @@ function renderQuiz(){
     try{ document.documentElement.classList.remove("qopen"); }catch(e){}
     return;
   }
+  if(QZ.choose){ renderQuizChoose(); return; }
+  if(QZ.list){ renderQuizList(); return; }
   const q = BYID[QZ.ids[QZ.i]];
   if(!q){ finishQuiz(); return; }
   if(QZ.mode === "exam"){ if(!QZ.qIn) QZ.qIn = {}; if(!QZ.qT0) QZ.qT0 = Date.now(); }
@@ -7688,6 +7708,7 @@ function renderQuiz(){
   h.push('<div class="qhead"><div class="qmeta"><span class="qcount ltr" dir="ltr">'+pairL(aD(QZ.i+1),aD(QZ.ids.length))+'</span>'+(QZ.mode==="exam"?'<span class="timer" id="qTimer">--:--</span>':'')+'<span class="tag '+tagColor(q.s)+(_sname.length > 8 ? ' tag-long' : '')+'"'+(_sname.length > 8 ? ' style="font-size:9px !important;letter-spacing:.02em !important;padding:3px 6px !important;max-width:138px !important;line-height:1.45 !important"' : '')+'>'+_sname+'</span></div>');
   h.push('<div class="row" style="gap:6px"><button class="iconbtn" onclick="exitQuiz()" title="خروج">'+ic('exit','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="openMap()" title="خريطة الأسئلة">'+ic('grid','sm')+'</button>');
+  h.push('<button class="btn sm lqswitch" onclick="setSolveMode(\'list\')" title="كل الأسئلة تحت بعض">كلهم</button>');
   if(QZ.i>0) h.push('<button class="iconbtn" onclick="prevQ()" title="السؤال اللي قبله">'+ic('back','sm')+'</button>');
   h.push('<button class="iconbtn" onclick="toggleFav(\''+q.id+'\')" title="المفضلة">'+ic((S.fav&&S.fav[q.id])?'star':'starOff','sm')+'</button>');
   h.push('<button class="iconbtn flagbtn'+((QZ.flags&&QZ.flags[q.id])?' on':'')+'" onclick="toggleFlag()" title="علّم السؤال للرجوع له">'+ic('flag','sm')+'</button></div></div>');
@@ -7734,6 +7755,147 @@ function renderQuiz(){
   try{ document.documentElement.classList.add("qopen"); }catch(e){}
   if(QZ.mode === "exam") tickTimer();
 }
+/* ===================== how he solves: one at a time, or the whole set =====
+   Opening a set asks which of the two he wants, and remembers the answer, so the
+   next set opens on the chooser with last time's pick marked. Inside a sitting the
+   same two words switch it without losing anything: answers, flags, the clock and
+   the place in the set all live on the sitting, not on the screen.
+   ======================================================================== */
+function solveMode(){ return (S.solveMode === "list") ? "list" : "single"; }
+function setSolveMode(m){
+  const mode = (m === "list") ? "list" : "single";
+  S.solveMode = mode;
+  if(QZ){ QZ.list = (mode === "list"); QZ.choose = false; saveQZ(); }
+  renderQuiz();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function startWithMode(m){
+  if(!QZ) return;
+  S.solveMode = (m === "list") ? "list" : "single";
+  QZ.choose = false; QZ.list = (S.solveMode === "list");
+  saveQZ(); renderQuiz();
+}
+function renderQuizChoose(){
+  const box = $("view-quiz");
+  const last = solveMode();
+  const h = [];
+  h.push('<div class="dhead"><h1 class="dh-t">' + esc(QZ.title || "جلسة") + '</h1>'
+    + '<p class="dh-s">' + aCount(QZ.ids.length, "سؤال", "سؤالين", "أسئلة", "سؤال")
+    + (QZ.mode === "exam" ? ' · ' + aD(Math.round((QZ.limit || 0) / 60000)) + ' دقيقة' : '')
+    + ' · إزاي تحب تحل؟</p></div>');
+  h.push('<div class="sec">');
+  h.push('<button class="drow choose' + (last === "single" ? ' last' : '') + '" onclick="startWithMode(\'single\')">'
+    + '<span class="line"><span class="n">سؤال واحد في الصفحة</span>'
+    + (last === "single" ? '<span class="tag em">آخر مرة</span>' : '') + '</span>'
+    + '<span class="sub">تختار الإجابة، تشوف الصح، وبعدين اللي بعده</span></button>');
+  h.push('<button class="drow choose' + (last === "list" ? ' last' : '') + '" onclick="startWithMode(\'list\')">'
+    + '<span class="line"><span class="n">كل الأسئلة تحت بعض</span>'
+    + (last === "list" ? '<span class="tag em">آخر مرة</span>' : '') + '</span>'
+    + '<span class="sub">صفحة واحدة تنزّل فيها وتجاوب بالترتيب</span></button>');
+  h.push('</div>');
+  h.push('<div class="mut2" style="font-size:12px;margin:10px 2px">تقدر تبدّل بينهم في أي وقت وإنت بتحل، ومكانك وإجاباتك بتفضل زي ما هي.</div>');
+  h.push('<div class="row mt"><button class="btn grow" onclick="exitQuiz()">رجوع</button></div>');
+  box.innerHTML = h.join("");
+  try{ document.documentElement.classList.remove("qopen"); }catch(e){}
+}
+function qCardHtml(q, i){
+  const d = QZ.done[q.id];
+  const answered = !!d;
+  const showKey = answered && QZ.mode !== "exam";
+  const h = [];
+  h.push('<div class="qcard listq" id="qc-' + q.id + '">');
+  h.push('<div class="lq-top"><span class="qcount ltr" dir="ltr">' + pairL(aD(i + 1), aD(QZ.ids.length)) + '</span>'
+    + '<button class="iconbtn flagbtn' + ((QZ.flags && QZ.flags[q.id]) ? ' on' : '') + '" onclick="flagAt(\'' + q.id + '\')" title="علّم السؤال للرجوع له">' + ic('flag','sm') + '</button></div>');
+  h.push('<div class="qstem">' + esc(q.q) + '</div>');
+  q.o.forEach(function(opt, idx){
+    let cls = "opt";
+    if(answered){
+      if(showKey){ if(idx === q.a) cls += " correct"; else if(idx === d.p) cls += " wrong"; else cls += " dim"; }
+      else if(idx === d.p) cls += " pick";
+    }
+    h.push('<button class="' + cls + '" onclick="answerAt(\'' + q.id + '\',' + idx + ')"><span class="k">' + ["A","B","C","D","E"][idx] + '</span><span>' + esc(opt) + '</span></button>');
+  });
+  if(showKey){
+    const good = d.p === q.a;
+    let whyHtml = "";
+    if(q.why && q.why.length){
+      whyHtml = '<ul class="why">' + q.why.map(function(w, k){
+        if(k === q.a) return "";
+        return '<li><b>' + esc(q.o[k]) + '</b> — ' + esc(w) + '</li>';
+      }).join("") + '</ul>';
+    }
+    h.push('<div class="expl' + (good ? "" : " bad") + '"><div class="h">' + (good ? ic("check","sm") + ' <span class="lbl">صح</span>' : ic("check","sm") + ' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">' + esc(q.o[q.a]) + '</bdi>') + '</div>'
+      + (q.src ? '<div class="expl-page">' + esc(q.src) + '</div>' : (q.page ? '<div class="expl-page">' + esc(SUB(q.s).name) + ', p. ' + q.page + '</div>' : ''))
+      + esc(q.e || "") + whyHtml + '</div>');
+  }
+  h.push('</div>');
+  return h.join("");
+}
+function renderQuizList(){
+  const box = $("view-quiz");
+  const answeredN = QZ.ids.filter(function(id){ return !!QZ.done[id]; }).length;
+  const flaggedN = QZ.ids.filter(function(id){ return QZ.flags && QZ.flags[id]; }).length;
+  const h = [];
+  h.push('<div class="lqhead">'
+    + '<button class="iconbtn" onclick="exitQuiz()" title="خروج">' + ic('exit','sm') + '</button>'
+    + '<button class="iconbtn" onclick="openMap()" title="خريطة الأسئلة">' + ic('grid','sm') + '</button>'
+    + '<button class="btn sm lqswitch" onclick="setSolveMode(\'single\')" title="سؤال واحد في الصفحة">واحد واحد</button>'
+    + '<span class="lqcount" dir="ltr">' + aD(answeredN) + ' / ' + aD(QZ.ids.length) + '</span>'
+    + (QZ.mode === "exam" ? '<span class="timer" id="qTimer">--:--</span>' : '')
+    + (flaggedN ? '<span class="tag amb">' + aD(flaggedN) + ' معلّم</span>' : '')
+    + '</div>');
+  h.push('<div class="pbar qprog" style="--f:' + Math.round(answeredN / Math.max(1, QZ.ids.length) * 100) + '%" role="img" aria-label="' + aD(answeredN) + ' من ' + aD(QZ.ids.length) + '"></div>');
+  h.push('<div class="lqwrap">');
+  QZ.ids.forEach(function(id, i){ const q = BYID[id]; if(q) h.push(qCardHtml(q, i)); });
+  h.push('</div>');
+  h.push('<div class="qfoot"><button class="btn primary wide" onclick="' + (QZ.mode === "exam" ? 'submitExam()' : 'finishQuiz()') + '">'
+    + (QZ.mode === "exam" ? 'تسليم الامتحان · ' + frac(answeredN, QZ.ids.length) + ' محلول' : 'خلّص الجلسة') + '</button></div>');
+  box.innerHTML = h.join("");
+  try{ document.documentElement.classList.add("qopen"); }catch(e){}
+  if(QZ.mode === "exam") tickTimer();
+}
+function refreshCard(id){
+  const el = document.getElementById("qc-" + id);
+  if(!el || !QZ) return;
+  const i = QZ.ids.indexOf(id);
+  const q = BYID[id];
+  if(i < 0 || !q) return;
+  const tmp = document.createElement("div");
+  tmp.innerHTML = qCardHtml(q, i);
+  const fresh = tmp.firstElementChild;
+  if(!fresh) return;
+  el.replaceWith(fresh);
+  try{ fresh.scrollIntoView({block:"nearest"}); }catch(e){}
+}
+function answerAt(id, idx){
+  if(!QZ) return;
+  const q = BYID[id];
+  const i = QZ.ids.indexOf(id);
+  if(!q || i < 0) return;
+  QZ.i = i;
+  if(QZ.mode === "exam"){
+    const first = !QZ.done[id];
+    const good = idx === q.a;
+    QZ.done[id] = {p:idx, ok:good}; QZ.picked = idx;
+    if(first) recordAnswer(q, good, idx, true); else remarkAnswer(q, good, idx);
+    recount(); saveQZ(); beep(first ? (good ? "ok" : "bad") : "ok");
+    refreshCard(id);
+    return;
+  }
+  if(QZ.done[id]) return;                       /* one answer per question, like the single view */
+  const good = idx === q.a;
+  QZ.done[id] = {p:idx, ok:good}; QZ.picked = idx; QZ.locked = true;
+  recordAnswer(q, good, idx);
+  recount(); saveQZ(); beep(good ? "ok" : "bad");
+  refreshCard(id);
+}
+function flagAt(id){
+  if(!QZ) return;
+  if(!QZ.flags) QZ.flags = {};
+  if(QZ.flags[id]) delete QZ.flags[id]; else QZ.flags[id] = 1;
+  saveQZ(); beep("ok"); refreshCard(id);
+}
+
 /* ---------- the small rewards: xp on the spot, a bigger moment on a streak ---------- */
 function xpPop(gain){
   try{
@@ -8602,7 +8764,14 @@ function prevQ(){
 function jumpQ(i){
   if(!QZ) return;
   QZ.i = i; QZ.locked = false; QZ.picked = null;
-  closeModal(); renderQuiz();
+  closeModal();
+  if(QZ.list){
+    const id = QZ.ids[i];
+    const el = id ? document.getElementById("qc-" + id) : null;
+    saveQZ();
+    if(el){ try{ el.scrollIntoView({block:"start"}); }catch(e){} return; }
+  }
+  renderQuiz();
 }
 function openMap(){
   if(!QZ) return;
