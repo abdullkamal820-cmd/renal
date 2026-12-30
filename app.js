@@ -2242,7 +2242,7 @@ function renderQuiz(){
         return '<li><b>'+esc(q.o[i])+'</b> — '+esc(w)+'</li>';
       }).join("") + '</ul>';
     }
-    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+' <span class="lbl">صح</span>':ic("check","sm")+' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">'+esc(q.o[q.a])+'</bdi>')+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">'+esc(SUB(q.s).name)+', p. '+q.page+'</div>':''))+quoteHtml(q)+esc(q.e||"")+whyHtml+'</div>');
+    h.push('<div class="expl'+(good?"":" bad")+'"><div class="h">'+(good?ic("check","sm")+' <span class="lbl">صح</span>':ic("check","sm")+' <span class="lbl">الإجابة الصح:</span> <bdi class="ans" dir="ltr">'+esc(q.o[q.a])+'</bdi>')+'</div>'+(q.src?'<div class="expl-page">'+esc(q.src)+'</div>':(q.page?'<div class="expl-page">'+esc(SUB(q.s).name)+', p. '+q.page+'</div>':''))+quoteHtml(q)+bidiRuns(q.e||"")+whyHtml+'</div>');
     var _tut = (typeof FEATURES !== "undefined" && FEATURES.ai);
     h.push('<div class="qfoot"><button class="btn primary '+(_tut?"grow":"wide")+'" onclick="nextQ()">'+(QZ.i+1>=QZ.ids.length?"النتيجة":"السؤال اللي بعده")+'</button>'+(_tut?'<button class="btn sm" onclick="askAIQuestion()">'+ic('bot','sm')+' اشرحلي</button>':'')+'</div>');
   } else if(QZ.locked){
@@ -2560,7 +2560,7 @@ function reviewItem(q, pick, n, secs){
     if(!isKey && q.why && q.why[i]) h.push('<div class="rq-why" dir="ltr">'+esc(q.why[i])+'</div>');
   });
   h.push('</div>');
-  h.push('<div class="rq-e" dir="ltr">'+esc(q.e||"")+'</div>');
+  h.push('<div class="rq-e" dir="ltr">'+bidiRuns(q.e||"")+'</div>');
   /* the page it came from, under the explanation: a wrong answer should be one
      glance from the line in the book that fixes it */
   if(pageLine(q)) h.push('<div class="rq-src" dir="auto">'+esc(pageLine(q))+'</div>');
@@ -3962,10 +3962,54 @@ try{ const qp=new URLSearchParams(location.search).get('theme'); if(qp && THEMES
 })();
 
 /* the source's own sentence, shown under the answer wherever an item carries one */
+/* a line can carry English and Arabic together: the quote in the book, an
+   explanation that names a drug in English inside an Arabic sentence. Each run
+   of one script is isolated, so the words keep their order in both directions and
+   the quote marks stay with the text they belong to. Where the source glues a
+   Latin word straight onto an Arabic one, one space is put back between them -
+   the wording is untouched. */
+var BIDI_AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+function bidiRuns(s){
+  var t = String(s == null ? "" : s);
+  if(!t) return "";
+  var isArCh = function(c){ return BIDI_AR.test(c); };
+  var isLetCh = function(c){ return isArCh(c) || /[A-Za-z\u00C0-\u024F]/.test(c); };
+  /* the punctuation that opens and closes the whole line (the quote marks) stays
+     in the line's own direction, so it always sits outside the quoted words */
+  var firstL = -1, lastL = -1;
+  for(var k = 0; k < t.length; k++){
+    if(isLetCh(t.charAt(k))){ if(firstL < 0) firstL = k; lastL = k; }
+  }
+  if(firstL < 0) return esc(t);
+  var head = t.slice(0, firstL), body = t.slice(firstL, lastL + 1), tail = t.slice(lastL + 1);
+  /* one run per script: each is isolated, so a word keeps its order whichever way
+     the line itself reads, and a Latin word glued to an Arabic one gets its space
+     back without a letter of either being touched */
+  var runs = [], cur = "", curAr = false, curHas = false;
+  for(var j = 0; j < body.length; j++){
+    var c = body.charAt(j), a = isArCh(c), l = isLetCh(c);
+    if(l && curHas && a !== curAr){ runs.push({ar:curAr, t:cur}); cur = c; curAr = a; curHas = true; continue; }
+    cur += c;
+    if(l){ curAr = a; curHas = true; }
+  }
+  runs.push({ar:curAr, t:cur});
+  var out = esc(head);
+  runs.forEach(function(r, i){
+    if(i > 0){
+      var prev = runs[i-1].t;
+      if(!/\s$/.test(prev) && !/^\s/.test(r.t)) out += " ";
+    }
+    out += '<bdi dir="' + (r.ar ? "rtl" : "ltr") + '">' + esc(r.t) + '</bdi>';
+  });
+  return out + esc(tail);
+}
 function quoteHtml(q){
   if(!q || !q.quote) return "";
   const where = q.slide ? ("slide " + q.slide) : (q.page ? ("p. " + q.page) : "");
-  return '<div class="srcline"><span class="ltr" dir="ltr">"' + esc(q.quote) + '"</span>'
+  /* the book's own quotation marks are kept when it carries them, so a line like
+     "Intermediate host" هو قوقع المياه العذبة quotes the term and not the gloss */
+  var _q = /["\u201C\u201D]/.test(q.quote) ? q.quote : ('"' + q.quote + '"');
+  return '<div class="srcline" dir="auto">' + bidiRuns(_q)
        + (where ? ' <span class="mut2">· ' + esc(where) + '</span>' : '') + '</div>';
 }
 

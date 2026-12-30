@@ -4703,3 +4703,17 @@ html#mp.neo-b[data-mode].mode-alt body .opt.wrong .k{ background-color: var(--ro
 .bankload.bad .bl-t{color:var(--clay)}
 @keyframes blspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.bankload .bl-spin{animation:none;border-top-color:var(--line2);border-right-color:var(--teal)}}
+
+/* ---- the question head on a phone ----
+   At 412px the subject tag used to sit on top of the counter and push "١ / ٢٠"
+   out of the card, worst with the long names (PARASITOLOGY, PHYSIOLOGY). The head
+   becomes two lines: the counter and the tag share the first, the buttons take
+   the second, and the count itself never shrinks or leaves the card. */
+@media (max-width: 430px){
+  .qhead{display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:6px !important; align-items:center !important}
+  .qhead .qmeta{order:1; display:flex !important; align-items:center !important; justify-content:space-between !important; gap:8px !important; min-width:0 !important; flex-wrap:nowrap !important}
+  .qhead .qmeta .qcount{flex:0 0 auto !important; white-space:nowrap !important}
+  .qhead .qmeta .timer{flex:0 0 auto !important}
+  .qhead .qmeta .tag{flex:0 1 auto !important; min-width:0 !important; max-width:60% !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap !important}
+  .qhead > .row{order:2; justify-content:space-between !important; gap:6px !important; flex-wrap:nowrap !important}
+}
