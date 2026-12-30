@@ -1700,6 +1700,13 @@ html#mp.neo-b body .tag.em, html#mp.neo-b body .tag.cy{ background:var(--tint) !
 html#mp.neo-b body .tag.amb{ background:var(--tintwarm) !important; color:var(--amb) !important; border-color:transparent !important }
 html#mp.neo-b body .tag.rose{ background:var(--tintbad) !important; color:var(--rose) !important; border-color:transparent !important }
 html#mp.neo-b body .topbar{ background:transparent !important; border-bottom:0 !important; padding:18px 0 10px !important; backdrop-filter:none !important }
+/* it is sticky and the page scrolls under it, so it cannot be see-through:
+   without a surface the lesson header writes over the brand */
+html#mp.neo-b body .topbar{
+  background: color-mix(in srgb, var(--paper) 96%, transparent) !important;
+  border-bottom: 1px solid var(--line) !important;
+  -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important;
+}
 html#mp.neo-b body .logo{ width:36px; height:36px; border-radius:12px !important; border:0 !important; background:var(--teal) !important; color:var(--onacc) !important; font-size:17px }
 html#mp.neo-b body .bt1{ font-size:16px; letter-spacing:.1px }
 html#mp.neo-b body .bt2{ font-size:9.5px; letter-spacing:1.4px; text-transform:uppercase; color:var(--mut2) !important }
