@@ -7,7 +7,7 @@
    versioned assets (their URL carries ?v=BUILD) are cache-first, which is safe
    because a new build gives them a new URL. Nothing here touches saved progress,
    which lives in localStorage, not in this cache. */
-const CACHE = 'mp-shell-v19';
+const CACHE = 'mp-shell-v20';
 const ASSET = /\.(?:css|js|webp|png|jpg|jpeg|svg|woff2?)$/i;
 
 self.addEventListener('install', function (event) {

@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r19-20261229-r19">
+<link rel="stylesheet" href="mind-palace.css?v=r20-20261229-r20">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5300,6 +5300,61 @@ html#mp:not([data-theme]) body .mist-why, html#mp[data-theme="forest"] body .mis
 /* coffee: the source line sits on a tinted band that is lighter than the card */
 html#mp[data-theme="coffee"] body{ --c-src:#CBA98D; --mut2:#C2A489; }
 </style>
+<!-- ===== light and dark for every theme =====
+     Each of the four themes keeps its own character in both modes: fire stays warm,
+     glassdark stays cool silver, coffee stays tan, and the forest paper theme gets a
+     night version. The theme's own look is its default mode; the toggle in المزيد
+     flips the current theme and the choice is remembered per theme. -->
+<style>
+html#mp[data-mode="light"][data-theme="fire"]{
+  --paper:#FCF2EA; --paper2:#FFF9F4; --panel:#FFFFFF; --panel2:#F7E9DE;
+  --ink:#2A1109; --tx:#2A1109; --mut:#6E4A3A; --mut2:#8A6553;
+  --line:#EBD6C8; --line2:#D9BCA9;
+  --teal:#0C6B5A; --teal2:#0F8570; --clay:#B24A1E; --gold:#8A5A10; --rose:#A62B1F;
+  --blu:#1F5A7A; --amb:#8A5A10; --cy:#0C6B5A; --em:#0C6B5A; --em2:#0F8570;
+  --card-a:#FFFFFF; --card-b:#FCEFE5; --hi:rgba(255,255,255,.9); --sh:rgba(122,62,32,.20);
+  --n-surface:#FFF9F4; --n-bg:#F8ECE2; --n-flat:#FDF3EC;
+  --nm-surf:#FFFFFF; --nm-hi:rgba(255,255,255,.95); --nm-lo:rgba(122,62,32,.18);
+  --nm-lo2:rgba(122,62,32,.10); --nm-sink:rgba(122,62,32,.12);
+  --c-q:#2A1109; --c-opt:#4A2418; --c-body:#6B4133; --c-src:#8A6553;
+}
+html#mp[data-mode="light"][data-theme="glassdark"]{
+  --paper:#EFF3FA; --paper2:#F8FAFE; --panel:#FFFFFF; --panel2:#E9EFF8;
+  --ink:#0E1A2E; --tx:#0E1A2E; --mut:#3F5170; --mut2:#5F7290;
+  --line:#D6DEEE; --line2:#BFCBE0;
+  --teal:#0B5E86; --teal2:#0F7BA8; --clay:#A6522A; --gold:#8A6410; --rose:#A32A3A;
+  --blu:#1D4ED8; --amb:#8A6410; --cy:#0B5E86; --em:#0B5E86; --em2:#0F7BA8;
+  --card-a:#FFFFFF; --card-b:#F2F6FD; --hi:rgba(255,255,255,.9); --sh:rgba(30,50,90,.18);
+  --n-surface:#FFFFFF; --n-bg:#EAF0FA; --n-flat:#F5F8FE;
+  --nm-surf:#FFFFFF; --nm-hi:rgba(255,255,255,.95); --nm-lo:rgba(30,50,90,.18);
+  --nm-lo2:rgba(30,50,90,.10); --nm-sink:rgba(30,50,90,.12);
+  --c-q:#0E1A2E; --c-opt:#26364F; --c-body:#42536E; --c-src:#5F7290;
+}
+html#mp[data-mode="light"][data-theme="coffee"]{
+  --paper:#FAF2E8; --paper2:#FFFBF6; --panel:#FFFFFF; --panel2:#F3E7D9;
+  --ink:#2A1B10; --tx:#2A1B10; --mut:#5F4632; --mut2:#7E6249;
+  --line:#E7D6C2; --line2:#D3BCA2;
+  --teal:#0E5F52; --teal2:#12796A; --clay:#A9531F; --gold:#7E5A12; --rose:#A32B22;
+  --blu:#2A5B7E; --amb:#7E5A12; --cy:#0E5F52; --em:#0E5F52; --em2:#12796A;
+  --card-a:#FFFFFF; --card-b:#F9EFE2; --hi:rgba(255,255,255,.9); --sh:rgba(105,70,35,.18);
+  --n-surface:#FFFBF6; --n-bg:#F5EADD; --n-flat:#FCF4EA;
+  --nm-surf:#FFFFFF; --nm-hi:rgba(255,255,255,.95); --nm-lo:rgba(105,70,35,.18);
+  --nm-lo2:rgba(105,70,35,.10); --nm-sink:rgba(105,70,35,.12);
+  --c-q:#2A1B10; --c-opt:#463020; --c-body:#5F4632; --c-src:#7E6249;
+}
+html#mp[data-mode="dark"]:not([data-theme]), html#mp[data-mode="dark"][data-theme="paper"]{
+  --paper:#0C1512; --paper2:#111C18; --panel:#13201B; --panel2:#182722;
+  --ink:#EAF3EC; --tx:#EAF3EC; --mut:#AFC3B5; --mut2:#8AA294;
+  --line:#22332B; --line2:#2E4338;
+  --teal:#4FD1B5; --teal2:#7FE3CC; --clay:#E08A5A; --gold:#E3B25C; --rose:#F0787A;
+  --blu:#7FA8D8; --amb:#E3B25C; --cy:#4FD1B5; --em:#4FD1B5; --em2:#7FE3CC;
+  --card-a:#16231E; --card-b:#101B17; --hi:rgba(180,220,200,.10); --sh:rgba(0,0,0,.55);
+  --n-surface:#16231E; --n-bg:#0B1411; --n-flat:#111D19;
+  --nm-surf:#16231E; --nm-hi:rgba(180,220,200,.10); --nm-lo:rgba(0,0,0,.60);
+  --nm-lo2:rgba(0,0,0,.42); --nm-sink:rgba(0,0,0,.50);
+  --c-q:#F2F8F3; --c-opt:#C9D8CD; --c-body:#A9BDAF; --c-src:#88A091;
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -5340,12 +5395,12 @@ html#mp[data-theme="coffee"] body{ --c-src:#CBA98D; --mut2:#C2A489; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r19";</script>
-<script src="data.js?v=forest-20261229-r19"></script>
-<script src="exams.js?v=forest-20261229-r19"></script>
-<script src="mid-q.js?v=forest-20261229-r19"></script>
-<script src="past-mid.js?v=forest-20261229-r19"></script>
-<script src="news.js?v=forest-20261229-r19"></script>
+<script>window.__BUILD="forest-20261229-r20";</script>
+<script src="data.js?v=forest-20261229-r20"></script>
+<script src="exams.js?v=forest-20261229-r20"></script>
+<script src="mid-q.js?v=forest-20261229-r20"></script>
+<script src="past-mid.js?v=forest-20261229-r20"></script>
+<script src="news.js?v=forest-20261229-r20"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -8836,6 +8891,27 @@ function animateNumbers(root){
 
 /* ---------- theme system: paper (default) / fire / glassdark / coffee ---------- */
 const THEMES = ['paper','fire','glassdark','coffee'];
+/* every theme has a light and a dark version; the theme's own look is its default
+   mode, and whatever he picks is remembered per theme so switching themes or pages
+   never resets it */
+const NATIVE_MODE = {paper:'light', fire:'dark', glassdark:'dark', coffee:'dark'};
+/* flipped on once every theme's two modes pass the measured contrast sweep */
+const MODES_LIVE = false;
+function themeMode(t){
+  t = t || currentTheme();
+  var m = (S && S.modes) ? S.modes[t] : null;
+  return (m === 'light' || m === 'dark') ? m : (NATIVE_MODE[t] || 'light');
+}
+function setMode(mode){
+  var t = currentTheme();
+  if(!S.modes) S.modes = {};
+  S.modes[t] = (mode === 'light') ? 'light' : 'dark';
+  save();
+  applyTheme(t);
+  try{ renderMore(); }catch(e){}
+  try{ go(CURRENT, null, false); }catch(e){}
+}
+function toggleMode(){ setMode(themeMode() === 'dark' ? 'light' : 'dark'); }
 const THEME_LABEL = {paper:'ورق الغابة', fire:'نار', glassdark:'زجاج داكن', coffee:'قهوة'};
 function currentTheme(){ try{ var v=localStorage.getItem('mp.theme'); return THEMES.indexOf(v) >= 0 ? v : 'paper'; }catch(e){ return 'paper'; } }
 function applyTheme(t){
@@ -8845,6 +8921,11 @@ function applyTheme(t){
   if(typeof S !== 'undefined'){ S.theme = t; }
   if(t === 'paper'){ document.documentElement.removeAttribute('data-theme'); }
   else { document.documentElement.setAttribute('data-theme', t); }
+  document.documentElement.setAttribute('data-mode', themeMode(t));
+  var mm = document.querySelector('meta[name="theme-color"]');
+  if(mm) mm.setAttribute('content', themeMode(t) === 'light'
+    ? (t === 'fire' ? '#FBF1EA' : (t === 'glassdark' ? '#EDF2FA' : (t === 'coffee' ? '#FAF2E8' : '#E7EEE1')))
+    : (t === 'fire' ? '#140609' : (t === 'glassdark' ? '#070B14' : (t === 'coffee' ? '#150C06' : '#E7EEE1'))));
   const g = document.querySelector('.tglyph');
   if(g) g.textContent = t === 'fire' ? '✷' : (t === 'glassdark' ? '◒' : (t === 'coffee' ? '☕' : '◐'));
   const m = document.querySelector('meta[name="theme-color"]');
@@ -9527,7 +9608,7 @@ function setGoal(n){
     chips[i].classList.toggle("primary", Number(chips[i].getAttribute("data-goal")) === S.goal);
   }
   var def = document.getElementById("goalDefault");
-  if(def) def.hidden = (S.goal === GOAL_DEFAULT);
+  if(def) def.style.display = (Number(S.goal) === GOAL_DEFAULT) ? "none" : "";
 }
 function goalDone(){
   closeModal();
@@ -9586,7 +9667,7 @@ function openGoalEditor(){
     h.push('<button class="btn sm' + (n === goal ? ' primary' : '') + '" data-goal="' + n + '" onclick="setGoal(' + n + ')">' + aD(n) + '</button>');
   });
   h.push('</div>');
-  h.push('<div class="row mt"><button class="btn wide ghost" id="goalDefault" onclick="setGoal(' + GOAL_DEFAULT + ')"' + (goal === GOAL_DEFAULT ? ' hidden' : '') + '>رجّع الافتراضي (' + aD(GOAL_DEFAULT) + ')</button></div>');
+  h.push('<div class="row mt"><button class="btn wide ghost" id="goalDefault" onclick="setGoal(' + GOAL_DEFAULT + ')" style="' + (Number(goal) === GOAL_DEFAULT ? 'display:none' : '') + '">رجّع الافتراضي (' + aD(GOAL_DEFAULT) + ')</button></div>');
   h.push('<div class="row mt"><button class="btn primary wide" onclick="goalDone()">تم</button></div>');
   openModal(h.join(""));
 }
@@ -10448,6 +10529,10 @@ function renderMore(){
   var _tl=(typeof THEME_LABEL!=='undefined'&&THEME_LABEL[_ct])?THEME_LABEL[_ct]:"ورق الغابة";
   var _ti=(_ct==="glassdark")?ic('moon','sm'):(_ct==="fire"?'<span class="ic-svg">\u2737</span>':(_ct==="coffee"?'<span class="ic-svg">\u2615</span>':ic('sun','sm')));
   h.push('<div class="row mt" style="justify-content:space-between"><div>الثيم</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
+  var _md = themeMode();
+  if(MODES_LIVE) h.push('<div class="row mt" style="justify-content:space-between"><div>الوضع</div>'
+    + '<button class="btn sm" onclick="toggleMode();renderMore()" aria-label="بدّل بين الفاتح والغامق">'
+    + (_md === 'dark' ? ic('moon','sm') + ' غامق' : ic('sun','sm') + ' فاتح') + ' · بدّل</button></div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><button class="btn sm" onclick="openGoalEditor()">'+(S.goal||20)+' سؤال · عدّل</button></div>');
   h.push('<div class="row mt" style="justify-content:space-between"><div>الجديد على المنصة</div><button class="btn sm" onclick="openNews()">شوف التحديثات</button></div>');
   h.push('<div class="savedline mt"><span class="dot"></span>'+savedAgo()+'</div>');
@@ -11178,6 +11263,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r19" defer></script>
+<script src="mind-palace.js?v=r20" defer></script>
 </body>
 </html>
