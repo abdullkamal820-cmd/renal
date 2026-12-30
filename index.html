@@ -5355,6 +5355,129 @@ html#mp[data-mode="dark"]:not([data-theme]), html#mp[data-mode="dark"][data-them
   --c-q:#F2F8F3; --c-opt:#C9D8CD; --c-body:#A9BDAF; --c-src:#88A091;
 }
 </style>
+<style>
+/* The theme blocks paint their surfaces and text with fixed colours, so a theme read
+   in the other mode needs those repainted from its palette. Every rule here is scoped
+   to .mode-alt, which only exists when the mode differs from the theme's own look, so
+   the four native combinations are untouched. */
+html#mp.mode-alt body{ background: var(--paper) !important; color: var(--ink) !important; }
+html#mp.mode-alt body::before,
+html#mp.mode-alt body::after{ display: none !important; }
+html#mp.mode-alt body .app,
+html#mp.mode-alt body .topbar,
+html#mp.mode-alt body .brand,
+html#mp.mode-alt body .tnav-in,
+html#mp.mode-alt body #nav{ background: transparent !important; }
+html#mp.mode-alt body .card,
+html#mp.mode-alt body .card.tight,
+html#mp.mode-alt body .qcard,
+html#mp.mode-alt body .hero,
+html#mp.mode-alt body .stat,
+html#mp.mode-alt body .statrow,
+html#mp.mode-alt body .qact,
+html#mp.mode-alt body .subjtile,
+html#mp.mode-alt body .pickcell,
+html#mp.mode-alt body .allq,
+html#mp.mode-alt body .navtile,
+html#mp.mode-alt body .topicitem,
+html#mp.mode-alt body .filecard,
+html#mp.mode-alt body .modal-card,
+html#mp.mode-alt body .opt,
+html#mp.mode-alt body .expl,
+html#mp.mode-alt body .out,
+html#mp.mode-alt body .face,
+html#mp.mode-alt body .msg.bot,
+html#mp.mode-alt body .msg.me,
+html#mp.mode-alt body .mistrow,
+html#mp.mode-alt body .drow,
+html#mp.mode-alt body .dnum .dn,
+html#mp.mode-alt body .pickbar,
+html#mp.mode-alt body .qmap .qn,
+html#mp.mode-alt body .srcline,
+html#mp.mode-alt body .pearl,
+html#mp.mode-alt body .block,
+html#mp.mode-alt body .planrow,
+html#mp.mode-alt body .savedline{
+  background-color: var(--panel) !important;
+  background-image: none !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 1px 0 var(--hi), 0 10px 24px -20px var(--sh) !important;
+}
+html#mp.mode-alt body .dcont,
+html#mp.mode-alt body .dhead,
+html#mp.mode-alt body .dplan,
+html#mp.mode-alt body .dweak{
+  background-color: var(--n-surface) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html#mp.mode-alt body .dcont .k,
+html#mp.mode-alt body .dcont .t,
+html#mp.mode-alt body .dhead .dh-t,
+html#mp.mode-alt body .dhead .dh-s,
+html#mp.mode-alt body .sec-h h2,
+html#mp.mode-alt body .brand .bt1,
+html#mp.mode-alt body .brand .bt2,
+html#mp.mode-alt body .tnav-t,
+html#mp.mode-alt body .drow .n,
+html#mp.mode-alt body .drow .p,
+html#mp.mode-alt body .drow .sub,
+html#mp.mode-alt body .dq .l,
+html#mp.mode-alt body .t,
+html#mp.mode-alt body .n,
+html#mp.mode-alt body .l,
+html#mp.mode-alt body .k,
+html#mp.mode-alt body .ps,
+html#mp.mode-alt body .pc-name,
+html#mp.mode-alt body .pc-sub,
+html#mp.mode-alt body .pc-n,
+html#mp.mode-alt body .mut,
+html#mp.mode-alt body .mut2,
+html#mp.mode-alt body .sub,
+html#mp.mode-alt body .qstem,
+html#mp.mode-alt body .qcount,
+html#mp.mode-alt body .timer,
+html#mp.mode-alt body .sig,
+html#mp.mode-alt body .eyebrow,
+html#mp.mode-alt body .savedline{
+  color: var(--ink) !important;
+}
+html#mp.mode-alt body .mut,
+html#mp.mode-alt body .mut2,
+html#mp.mode-alt body .sub,
+html#mp.mode-alt body .drow .sub,
+html#mp.mode-alt body .pc-sub,
+html#mp.mode-alt body .dhead .dh-s,
+html#mp.mode-alt body .sig{ color: var(--mut) !important; }
+html#mp.mode-alt body .drow .p{ color: var(--teal) !important; }
+html#mp.mode-alt body .sec-h h2{ color: var(--ink) !important; }
+html#mp.mode-alt body .btn,
+html#mp.mode-alt body .iconbtn,
+html#mp.mode-alt body .chip,
+html#mp.mode-alt body .pill{
+  background-color: var(--panel2) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border-color: var(--line2) !important;
+  box-shadow: inset 0 1px 0 var(--hi) !important;
+}
+html#mp.mode-alt body .btn.primary,
+html#mp.mode-alt body .go{
+  background-color: var(--teal) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: var(--teal) !important;
+}
+html#mp.mode-alt body .opt.correct{ background-color: color-mix(in srgb, var(--teal) 14%, var(--panel)) !important; border-color: var(--teal) !important; }
+html#mp.mode-alt body .opt.wrong{ background-color: color-mix(in srgb, var(--rose) 12%, var(--panel)) !important; border-color: var(--rose) !important; }
+html#mp.mode-alt body .opt.pick{ border-color: var(--line2) !important; }
+html#mp.mode-alt body .bar{ background: var(--panel2) !important; }
+html#mp.mode-alt body .bar > i{ background: var(--teal) !important; }
+html#mp.mode-alt body .tag{ background-color: var(--panel2) !important; color: var(--ink) !important; border-color: var(--line2) !important; }
+html#mp.mode-alt body .hr{ background: var(--line) !important; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -8922,6 +9045,9 @@ function applyTheme(t){
   if(t === 'paper'){ document.documentElement.removeAttribute('data-theme'); }
   else { document.documentElement.setAttribute('data-theme', t); }
   document.documentElement.setAttribute('data-mode', themeMode(t));
+  /* a theme switched away from its own look gets the light-skin rules: they are the
+     only ones that repaint the fixed surfaces the theme blocks hard-coded */
+  document.documentElement.classList.toggle('mode-alt', themeMode(t) !== NATIVE_MODE[t]);
   var mm = document.querySelector('meta[name="theme-color"]');
   if(mm) mm.setAttribute('content', themeMode(t) === 'light'
     ? (t === 'fire' ? '#FBF1EA' : (t === 'glassdark' ? '#EDF2FA' : (t === 'coffee' ? '#FAF2E8' : '#E7EEE1')))
