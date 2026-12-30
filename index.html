@@ -5242,7 +5242,7 @@ html#mp :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; borde
   html#mp body .tnav-in{ max-width:620px; margin-inline:auto; }
 }
 </style>
-<link rel="stylesheet" href="mind-palace.css?v=r18-20261229-r18">
+<link rel="stylesheet" href="mind-palace.css?v=r19-20261229-r19">
 <script>/* the active theme's photograph is the first thing painted: ask for it
  before the stylesheet is parsed, so it is not discovered late. */
 (function(){try{
@@ -5340,11 +5340,12 @@ html#mp[data-theme="coffee"] body{ --c-src:#CBA98D; --mut2:#C2A489; }
 </div>
 <div id="toast" class="toast"></div>
 <div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
-<script>window.__BUILD="forest-20261229-r18";</script>
-<script src="data.js?v=forest-20261229-r18"></script>
-<script src="exams.js?v=forest-20261229-r18"></script>
-<script src="mid-q.js?v=forest-20261229-r18"></script>
-<script src="past-mid.js?v=forest-20261229-r18"></script>
+<script>window.__BUILD="forest-20261229-r19";</script>
+<script src="data.js?v=forest-20261229-r19"></script>
+<script src="exams.js?v=forest-20261229-r19"></script>
+<script src="mid-q.js?v=forest-20261229-r19"></script>
+<script src="past-mid.js?v=forest-20261229-r19"></script>
+<script src="news.js?v=forest-20261229-r19"></script>
 <script>/* ===================== the data layer =====================
    One place decides what a saved answer means, what a flashcard is,
    and how every number is counted. Screens ask this module; they do
@@ -6547,6 +6548,7 @@ function renderHome(){
   if(weak) h.push(qact("target","أضعف نقطة عندك", esc(weak.t)+" · "+weak.acc+"% صح", "quizTopic('"+weak.id+"')"));
   const _openWrong = AN.mistakes(S, BYID).filter(function(r){ return r.open; }).length;
   if(_openWrong) h.push(qact("repeat","راجع أخطاءك", _openWrong+" سؤال محتاج مراجعة", "openMistakes()"));
+  h.push(qact("bolt","الجديد على المنصة", aCount((typeof NEWS!=="undefined"?NEWS.length:0),"تحديث واحد","تحديثين","تحديثات","تحديث") + " · الأحدث الأول", "openNews()"));
   h.push(qact("book","المكتبة","كتبه الأصلية مقروءة جوه المنصة", "go('reader')"));
   h.push(qact("exam","امتحان تجريبي","٢٥ سؤال · ٢٠ دقيقة · النتيجة في الآخر", "startExam()"));
 
@@ -9505,6 +9507,89 @@ function cardBuckets(){
   return {fresh:fresh, due:due, hard:hard, done:done, total:CARDS.length};
 }
 function cardsDailyTarget(){ return (S.goal || 20); }
+/* The daily target is his: a number he sets, kept in his saved progress, so it
+   survives a reload and rides the same account sync as the rest of his state.
+   It can go down as easily as up, and there is always a way back to the default. */
+const GOAL_DEFAULT = 20, GOAL_MIN = 1, GOAL_MAX = 300;
+function goalToday(){ return (S.days && S.days[todayKey()]) || 0; }
+function setGoal(n){
+  var v = Math.round(Number(n));
+  if(!isFinite(v)) return;
+  S.goal = Math.max(GOAL_MIN, Math.min(GOAL_MAX, v));
+  save();
+  var num = document.getElementById("goalNum"); if(num) num.textContent = aD(S.goal);
+  var sub = document.getElementById("goalSub");
+  if(sub) sub.textContent = "النهاردة: " + aD(goalToday()) + " من " + aD(S.goal);
+  var bar = document.getElementById("goalBar");
+  if(bar) bar.style.width = Math.min(100, Math.round(goalToday() / Math.max(1, S.goal) * 100)) + "%";
+  var chips = document.querySelectorAll("[data-goal]");
+  for(var i = 0; i < chips.length; i++){
+    chips[i].classList.toggle("primary", Number(chips[i].getAttribute("data-goal")) === S.goal);
+  }
+  var def = document.getElementById("goalDefault");
+  if(def) def.hidden = (S.goal === GOAL_DEFAULT);
+}
+function goalDone(){
+  closeModal();
+  try{ go(CURRENT, null, false); }catch(e){}
+  toast("الهدف اليومي: " + aD(S.goal||GOAL_DEFAULT) + " سؤال");
+}
+/* ---- what has landed: a short dated list, newest first ---- */
+function newsList(){
+  var list = (typeof NEWS !== "undefined" ? NEWS.slice() : []);
+  list.sort(function(a, b){ return String(b.d).localeCompare(String(a.d)); });
+  return list;
+}
+function newsDate(d){
+  var t = String(d || "");
+  var day = t.slice(8, 10), mon = t.slice(5, 7), hh = t.slice(11, 13), mm = t.slice(14, 16);
+  var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var m = months[Math.max(0, Math.min(11, parseInt(mon, 10) - 1))] || "";
+  var h = parseInt(hh, 10), ap = h >= 12 ? "م" : "ص";
+  h = h % 12; if(h === 0) h = 12;
+  return aD(parseInt(day, 10)) + " " + m + " · " + aD(h) + ":" + aD(String(mm).padStart(2, "0")) + " " + ap;
+}
+function openNews(){
+  var list = newsList();
+  var h = [];
+  h.push('<div class="spread mb"><div><div style="font-weight:800;font-size:16px">الجديد على المنصة</div>'
+    + '<div class="mut2" style="font-size:12.5px">' + aD(list.length) + ' تحديث · الأحدث الأول</div></div>'
+    + '<button class="iconbtn" onclick="closeModal()">' + ic('close','sm') + '</button></div>');
+  if(!list.length) h.push('<div class="mut">لسه مفيش جديد.</div>');
+  list.forEach(function(n){
+    h.push('<div class="card tight" style="margin-top:8px">');
+    h.push('<div class="row" style="justify-content:space-between;align-items:center;gap:8px">'
+      + '<span class="tag" style="font-size:11px">' + esc(n.tag || "المنصة") + '</span>'
+      + '<span class="mut2" style="font-size:11.5px">' + newsDate(n.d) + '</span></div>');
+    h.push('<div style="font-weight:800;font-size:14.5px;margin-top:6px">' + esc(n.t) + '</div>');
+    if(n.b) h.push('<div class="mut" style="font-size:12.5px;line-height:1.7;margin-top:3px">' + esc(n.b) + '</div>');
+    h.push('</div>');
+  });
+  h.push('<div class="row mt"><button class="btn wide ghost" onclick="closeModal()">قفل</button></div>');
+  openModal(h.join(""));
+}
+function openGoalEditor(){
+  var goal = S.goal || GOAL_DEFAULT, today = goalToday();
+  var pct = Math.min(100, Math.round(today / Math.max(1, goal) * 100));
+  var h = [];
+  h.push('<div class="spread mb"><div><div style="font-weight:800;font-size:16px">الهدف اليومي</div>'
+    + '<div class="mut2" id="goalSub" style="font-size:12.5px">النهاردة: ' + aD(today) + ' من ' + aD(goal) + '</div></div>'
+    + '<button class="iconbtn" onclick="goalDone()">' + ic('close','sm') + '</button></div>');
+  h.push('<div class="row" style="align-items:center;justify-content:space-between;gap:10px">'
+    + '<button class="btn" style="min-width:56px" onclick="setGoal((S.goal||' + GOAL_DEFAULT + ') - 5)" aria-label="أقل">−</button>'
+    + '<div style="text-align:center"><div id="goalNum" style="font-size:36px;font-weight:850;line-height:1">' + aD(goal) + '</div>'
+    + '<div class="mut2" style="font-size:11.5px">سؤال في اليوم</div></div>'
+    + '<button class="btn" style="min-width:56px" onclick="setGoal((S.goal||' + GOAL_DEFAULT + ') + 5)" aria-label="أكتر">+</button></div>');
+  h.push('<div class="bar" style="margin-top:14px"><i id="goalBar" style="width:' + pct + '%"></i></div>');
+  h.push('<div class="row wrap mt">');
+  [10,20,30,40,50,60].forEach(function(n){
+    h.push('<button class="btn sm' + (n === goal ? ' primary' : '') + '" data-goal="' + n + '" onclick="setGoal(' + n + ')">' + aD(n) + '</button>');
+  });
+  h.push('</div>');
+  h.push('<div class="row mt"><button class="btn wide ghost" id="goalDefault" onclick="setGoal(' + GOAL_DEFAULT + ')"' + (goal === GOAL_DEFAULT ? ' hidden' : '') + '>رجّع الافتراضي (' + aD(GOAL_DEFAULT) + ')</button></div>');
+  h.push('<div class="row mt"><button class="btn primary wide" onclick="goalDone()">تم</button></div>');
+  openModal(h.join(""));
+}
 function cardsToday(){
   return CARDS.filter(function(c){ const st = cardState(c.id); return st.n > 0 && st.last && new Date(st.last).toDateString() === new Date().toDateString(); }).length;
 }
@@ -10363,7 +10448,8 @@ function renderMore(){
   var _tl=(typeof THEME_LABEL!=='undefined'&&THEME_LABEL[_ct])?THEME_LABEL[_ct]:"ورق الغابة";
   var _ti=(_ct==="glassdark")?ic('moon','sm'):(_ct==="fire"?'<span class="ic-svg">\u2737</span>':(_ct==="coffee"?'<span class="ic-svg">\u2615</span>':ic('sun','sm')));
   h.push('<div class="row mt" style="justify-content:space-between"><div>الثيم</div><button class="btn sm" onclick="cycleTheme();renderMore()">'+_ti+' '+_tl+'</button></div>');
-  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><span class="pill">'+(S.goal||20)+' سؤال</span></div>');
+  h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>هدف يومي</div><button class="btn sm" onclick="openGoalEditor()">'+(S.goal||20)+' سؤال · عدّل</button></div>');
+  h.push('<div class="row mt" style="justify-content:space-between"><div>الجديد على المنصة</div><button class="btn sm" onclick="openNews()">شوف التحديثات</button></div>');
   h.push('<div class="savedline mt"><span class="dot"></span>'+savedAgo()+'</div>');
   h.push('<div class="hr"></div><div class="row" style="justify-content:space-between"><div>مسح كل التقدّم</div><button class="btn sm danger" onclick="resetAll()">مسح</button></div>');
   h.push('</div>');
@@ -10950,13 +11036,13 @@ var SHELL = (function(){
     var dayPct = Math.min(100, Math.round(today / Math.max(1, goal) * 100));
     h.push('<div class="dhead"><div class="dh-top"><div class="dh-txt"><h1 class="dh-t">'+greet()+(name ? " يا "+esc(name) : "")+'</h1>');
     h.push('<p class="dh-s">كل صفحة بتقراها بتقربك.</p></div>');
-    h.push('<div class="dh-ring" role="img" aria-label="'+ar(today)+' من '+ar(goal)+' سؤال النهاردة">'
+    h.push('<div class="dh-ring" role="button" tabindex="0" onclick="openGoalEditor()" aria-label="'+ar(today)+' من '+ar(goal)+' سؤال النهاردة، اضغط تعدّل الهدف">'
       + '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rg" cx="24" cy="24" r="20"></circle>'
       + '<circle class="rf" cx="24" cy="24" r="20" style="stroke-dasharray:'+(dayPct*1.2566).toFixed(1)+' 125.66"></circle></svg>'
       + '<span class="dh-rn">'+ar(today)+'<i>/'+ar(goal)+'</i></span>'
       + '<span class="dh-rl">النهاردة</span></div></div>'
       + '<div class="dh-glass">'
-      + '<div class="g"><b>'+pairL(aZ(today),ar(goal))+'</b><span>هدف النهاردة</span></div>'
+      + '<button class="g" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-align:center;cursor:pointer" onclick="openGoalEditor()" aria-label="عدّل الهدف اليومي"><b>'+pairL(aZ(today),ar(goal))+'</b><span>هدف النهاردة</span></button>'
       + '<div class="g"><b>'+(buckets.due?ar(buckets.due):"—")+'</b><span>كروت مستحقة</span></div>'
       + '<div class="g"><b>'+(open?ar(open):"—")+'</b><span>أخطاء مفتوحة</span></div>'
       + '</div></div>');
@@ -11092,6 +11178,6 @@ var SHELL = (function(){
 if(document.readyState !== "loading") SHELL.install();
 else document.addEventListener("DOMContentLoaded", SHELL.install);
 </script>
-<script src="mind-palace.js?v=r18" defer></script>
+<script src="mind-palace.js?v=r19" defer></script>
 </body>
 </html>
