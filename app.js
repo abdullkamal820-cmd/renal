@@ -2743,6 +2743,44 @@ function midIds(m){ return (m.ids && m.ids.length) ? m.ids : ((m.items||[]).map(
    model 1 goes with it - its score, its place in his history, its answers and its
    mistakes. The questions' own ids keep their mx2- to mx6- prefix, because the saved
    answers, mistakes and attempt log point at those ids and nothing shows them. */
+
+/* The answer key used to sit on the same letter far too often. Every mid item's options
+   were re-ordered with the key travelling with them, seeded by the item id, so the file
+   and the page agree. A pick he already made was stored as an index into the OLD order,
+   so this walks every saved pick once and moves it to the new order. It touches nothing
+   else: scores, mistakes and attempt counts are untouched. */
+function midRotateMigrate(){
+  if(typeof S === "undefined" || !S) return;
+  if(!S.meta) S.meta = {};
+  if(S.meta.midRotate === 1) return;
+  var M = (typeof window !== "undefined" && window.MID_ROTMAP) || null;
+  if(!M){ return; }
+  var moved = 0;
+  function mv(id, p){
+    if(p === null || p === undefined) return p;
+    var m = M[id];
+    if(!m || typeof p !== "number" || p < 0 || p >= m.length) return p;
+    moved++; return m[p];
+  }
+  if(S.attempts && S.attempts.length){
+    S.attempts.forEach(function(a){ if(a && M[a.q]) a.p = mv(a.q, a.p); });
+  }
+  if(S.exams){
+    Object.keys(S.exams).forEach(function(k){
+      var e = S.exams[k]; if(!e || !e.done) return;
+      Object.keys(e.done).forEach(function(id){
+        var d = e.done[id]; if(d && typeof d === "object" && M[id]) d.p = mv(id, d.p);
+      });
+    });
+  }
+  if(S.lastReview && S.lastReview.picks){
+    Object.keys(S.lastReview.picks).forEach(function(id){ if(M[id]) S.lastReview.picks[id] = mv(id, S.lastReview.picks[id]); });
+  }
+  S.meta.midRotate = 1;
+  save();
+  try{ console.log("mid rotate migration: " + moved + " picks moved"); }catch(e){}
+}
+
 function midRenumber(){
   if(typeof S === "undefined" || !S) return;
   if(!S.meta) S.meta = {};
@@ -5837,6 +5875,7 @@ function boot(){
      runs reconcileState() and contentFixes() the moment it lands, before any
      screen counts a question. midRenumber reads only the saved state. */
   try{ midRenumber(); }catch(e){ console.warn('mid renumber', e); }
+  try{ midRotateMigrate(); }catch(e){ console.warn('mid rotate', e); }
   try{
     const q = new URLSearchParams(location.search);
     const t = q.get("theme");
