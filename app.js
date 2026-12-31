@@ -944,7 +944,8 @@ function installBank(){
     Object.keys(midAt).forEach(function(sid){
       var sec = (SEC[sid] || [])[midAt[sid]];
       var mid = "mid" + sid.charAt(0).toUpperCase() + sid.slice(1);
-      if(sec && sec.ids.indexOf(mid) < 0) sec.ids.push(mid);
+      var live = (NOTES[sid] || []).some(function(t){ return t.id === mid; });
+      if(sec && live && sec.ids.indexOf(mid) < 0) sec.ids.push(mid);
     });
   }
   Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q){ q.s = s; }); });
