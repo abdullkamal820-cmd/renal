@@ -1035,7 +1035,6 @@ const BOOKS = [
 
 /* the mid-term set's topics: the questions themselves travel in bank.js */
 const MID_TOPICS = [
-  {"id":"midAnat","t":"أسئلة الميد · Anatomy","en":"Kidney, book pp. 1–8","blocks":[],"pearls":[]},
   {"id":"midHisto","t":"أسئلة الميد · Histology","en":"book pp. 21–26","blocks":[],"pearls":[]},
   {"id":"midPhysio","t":"أسئلة الميد · Physiology","en":"book pp. 35–49","blocks":[],"pearls":[]},
   {"id":"midMicro","t":"أسئلة الميد · Microbiology","en":"book pp. 108–114","blocks":[],"pearls":[]},
