@@ -936,6 +936,17 @@ function installBank(){
      a subject of its own: two banks imported from his JSON, each keeping its own
      set so nothing is merged into what was already there */
   BANK = {anat:MCQ_ANAT, histo:MCQ_HISTO, physio:MCQ_PHYSIO, patho:MCQ_PATHO.concat(MCQ_PATHO_L3), parasito:MCQ_PARASITO, biochem:MCQ_BIOCHEM_STONES, micro:MCQ_MICRO_UTI.concat(MICRO_LATE), pharm:MCQ_PHARM};
+  /* the mid-term set joins each subject's bank as its own topic, so the bank and
+     the topic screens count it apart from what was already there */
+  if(typeof MCQ_MID !== "undefined"){
+    Object.keys(MCQ_MID).forEach(function(sid){ BANK[sid] = (BANK[sid] || []).concat(MCQ_MID[sid]); });
+    var midAt = {anat:0, histo:0, physio:0, micro:0, pharm:0, patho:1};
+    Object.keys(midAt).forEach(function(sid){
+      var sec = (SEC[sid] || [])[midAt[sid]];
+      var mid = "mid" + sid.charAt(0).toUpperCase() + sid.slice(1);
+      if(sec && sec.ids.indexOf(mid) < 0) sec.ids.push(mid);
+    });
+  }
   Object.keys(BANK).forEach(function(s){ BANK[s].forEach(function(q){ q.s = s; }); });
   QID_REPORT = QID.assignAll(BANK);
   /* a save written by an older build still carries ids that followed the array
@@ -1042,7 +1053,13 @@ function rebuildAllQ(){ ALLQ.length = 0; ['anat','histo','physio','patho','paras
   ALLQ = ALLQ.concat((BANK[sid]||[]).filter(function(q){ return !q.sweep; })); }); }
 const TOPICS = {}; const TOPICLIST = [];
 Object.keys(NOTES).forEach(function(s){ NOTES[s].forEach(function(t){ const o = Object.assign({s:s}, t); TOPICS[t.id] = o; TOPICLIST.push(o); }); });
-CARDS.forEach(function(c,i){ c.id = "c"+i; });
+
+/* the mid-term set registers its own topic per subject, beside the lecture topics */
+if(typeof MID_TOPICS !== "undefined") MID_TOPICS.forEach(function(tp){
+  var sid = tp.id.slice(3).toLowerCase();
+  (NOTES[sid] = NOTES[sid] || []).push(tp);
+  var o = Object.assign({s:sid}, tp); TOPICS[tp.id] = o; TOPICLIST.push(o);
+});CARDS.forEach(function(c,i){ c.id = "c"+i; });
 const SUBCOL = {}; SUBJECTS.forEach(function(s){ SUBCOL[s.id] = s.color; });
 
 function qsByTopic(tid){ return ALLQ.filter(function(q){ return q.t === tid; }); }
