@@ -3022,13 +3022,13 @@ function renderMid(){
   MID_EXAMS.forEach(function(m){ h.push(midRow(m)); });
   /* the same five sittings as a file he can keep: served from the site itself, with
      the name it should land under in his downloads folder */
-  h.push('<a class="drow" href="files/Renal-5-Mock-Exams.pdf" download="Renal-5-Mock-Exams.pdf" rel="noopener">'
+  h.push('<a class="drow" href="files/Renal_Mid_Term_7_Models.pdf" download="Renal_Mid_Term_7_Models.pdf" rel="noopener">'
     + '<span class="line"><span class="n">ملف الأسئلة</span><span class="p">' + ic("download","sm") + '</span></span>'
-    + '<span class="sub">النماذج الخمسة كـ PDF، نفس الأسئلة اللي هنا — نزّله على جهازك</span></a>');
-  const _mm = mistakesList().filter(function(r){ return /^mx[2-6]-/.test(r.q.id); }).length;
+    + '<span class="sub">النماذج السبعة كـ PDF، نفس الأسئلة اللي هنا — نزّله على جهازك</span></a>');
+  const _mm = mistakesList().filter(function(r){ return /^mx[1-7]-/.test(r.q.id); }).length;
   h.push('<button class="drow" onclick="openMistakes(midScope())">'
     + '<span class="line"><span class="n">أخطاء النماذج</span><span class="p"><bdi dir="ltr">' + aD(_mm) + '</bdi></span></span>'
-    + '<span class="sub">' + (_mm ? 'اللي غلطت فيه في النماذج الخمسة بس' : 'مفيش أخطاء في النماذج لحد دلوقتي') + '</span></button>');
+    + '<span class="sub">' + (_mm ? 'اللي غلطت فيه في النماذج السبعة بس' : 'مفيش أخطاء في النماذج لحد دلوقتي') + '</span></button>');
   h.push('</div>');
   /* his past-year collection: readable here, no key, so nothing is scored */
   if(typeof MID_PAST !== "undefined" && MID_PAST.groups && MID_PAST.groups.length){
@@ -3061,7 +3061,7 @@ function renderMid(){
       + '<span class="sub">' + r[1] + ' من المقرر</span></div>');
   });
   h.push('</div>');
-  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">النماذج الخمسة هي اللي كتبتها بنفسك، جاية زي ما هي بألفاظك وترتيبك، وكل سؤال معاه الصفحة اللي الإجابة جاية منها. '
+  h.push('<div class="card tight"><div class="mut" style="font-size:12.5px;line-height:1.75">النماذج السبعة: الأناتومي من محاضرتك لحد آخر الحالب، والباثو من ملف الـ glomerular، والباقي زي ما هو. '
     + 'مفيش إجابة ظاهرة قبل التسليم: التصحيح والشرح بيوصلوا أول ما تسلّم النموذج.</div></div>');
   box.innerHTML = h.join("");
 }
